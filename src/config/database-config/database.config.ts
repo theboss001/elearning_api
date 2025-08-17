@@ -80,28 +80,28 @@ export class DatabaseConfig implements IDatabaseConfig {
     this.acquireTimeout = Number(process.env.DATABASE_ACQUIRE_TIMEOUT);
     this.idleTimeout = Number(process.env.DATABASE_IDLE_TIMEOUT);
     this.ssl = process.env.DATABASE_SSL === 'true' || false;
-    this.connectTimeout = Number(process.env.DATABASE_CONNECT_TIMEOUT) || 30000;
-    this.queryTimeout = Number(process.env.DATABASE_QUERY_TIMEOUT) || 30000;
-    this.charset = process.env.DATABASE_CHARSET || 'utf8';
-    this.timezone = process.env.DATABASE_TIMEZONE || 'UTC';
-    this.collation = process.env.DATABASE_COLLATION || 'utf8_general_ci';
+    this.connectTimeout = Number(process.env.DATABASE_CONNECT_TIMEOUT);
+    this.queryTimeout = Number(process.env.DATABASE_QUERY_TIMEOUT);
+    this.charset = process.env.DATABASE_CHARSET;
+    this.timezone = process.env.DATABASE_TIMEZONE;
+    this.collation = process.env.DATABASE_COLLATION;
     // Only set replication if master host is provided
     if (process.env.DATABASE_MASTER_HOST) {
       this.replication = {
         master: {
           host: process.env.DATABASE_MASTER_HOST,
-          port: Number(process.env.DATABASE_MASTER_PORT) || 5432,
-          username: process.env.DATABASE_MASTER_USERNAME || 'postgres',
-          password: process.env.DATABASE_MASTER_PASSWORD || 'password',
-          database: process.env.DATABASE_MASTER_DATABASE || 'elearning',
+          port: Number(process.env.DATABASE_MASTER_PORT),
+          username: process.env.DATABASE_MASTER_USERNAME,
+          password: process.env.DATABASE_MASTER_PASSWORD,
+          database: process.env.DATABASE_MASTER_DATABASE,
         },
         slaves: process.env.DATABASE_SLAVES
           ? process.env.DATABASE_SLAVES.split(',').map((slave) => ({
               host: slave,
-              port: Number(process.env.DATABASE_SLAVE_PORT) || 5432,
-              username: process.env.DATABASE_SLAVE_USERNAME || 'postgres',
-              password: process.env.DATABASE_SLAVE_PASSWORD || 'password',
-              database: process.env.DATABASE_SLAVE_DATABASE || 'elearning',
+              port: Number(process.env.DATABASE_SLAVE_PORT),
+              username: process.env.DATABASE_SLAVE_USERNAME,
+              password: process.env.DATABASE_SLAVE_PASSWORD,
+              database: process.env.DATABASE_SLAVE_DATABASE,
             }))
           : [],
       };
