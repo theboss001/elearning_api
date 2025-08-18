@@ -1,10 +1,9 @@
 import { validateEnvironment } from './environment-validation';
 import { validateDatabase } from './database-validation';
-import { validateFeaturesToogle } from './feature-validation';
+import { validateFeaturesToggle } from './feature-validation';
 import { IAppEnvironment } from '@interfaces/app-environment';
 import { IDatabaseConfig } from '@interfaces/database-config';
-import { IFeaturesToogleConfig } from '@interfaces/features-toogle';
-
+import { IFeaturesToggleConfig } from '@interfaces/features-toggle';
 export * from './environment-validation';
 export * from './database-validation';
 export * from './feature-validation';
@@ -12,12 +11,12 @@ export * from './feature-validation';
 export class AppConfigValidators {
   environment: typeof validateEnvironment;
   database: typeof validateDatabase;
-  featuresToogle: typeof validateFeaturesToogle;
+  featuresToggle: typeof validateFeaturesToggle;
 
   constructor() {
     this.environment = validateEnvironment;
     this.database = validateDatabase;
-    this.featuresToogle = validateFeaturesToogle;
+    this.featuresToggle = validateFeaturesToggle;
   }
 
   /**
@@ -28,12 +27,12 @@ export class AppConfigValidators {
   validate(config: Record<string, unknown>) {
     this.validateEnvironment(config);
     this.validateDatabase(config);
-    this.validateFeaturesToogle(config);
+    this.validateFeaturesToggle(config);
 
     return {
       environment: this.environment(config),
       database: this.database(config),
-      featuresToogle: this.featuresToogle(config),
+      featuresToogle: this.featuresToggle(config),
     };
   }
 
@@ -60,9 +59,9 @@ export class AppConfigValidators {
    * @param config - The config to validate
    * @returns The validated config
    */
-  validateFeaturesToogle(
+  validateFeaturesToggle(
     config: Record<string, unknown>,
-  ): IFeaturesToogleConfig {
-    return this.featuresToogle(config) as unknown as IFeaturesToogleConfig;
+  ): IFeaturesToggleConfig {
+    return this.featuresToggle(config) as unknown as IFeaturesToggleConfig;
   }
 }

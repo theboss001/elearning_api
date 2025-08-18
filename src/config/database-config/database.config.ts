@@ -1,6 +1,5 @@
 import { registerAs } from '@nestjs/config';
 import { IDatabaseConfig } from '@interfaces/database-config';
-import { NamespacedConfigTokens } from '@enums/tokens/namespaced-config.tokens';
 import { validateDatabase } from '@validators/config-validation';
 
 export class DatabaseConfig implements IDatabaseConfig {
@@ -144,7 +143,7 @@ export class DatabaseConfig implements IDatabaseConfig {
 
   getDatabaseConfig(): Record<string, IDatabaseConfig> {
     return {
-      [NamespacedConfigTokens.DATABASE]: {
+      database: {
         host: this.host,
         port: this.port,
         username: this.username,
@@ -179,18 +178,9 @@ export class DatabaseConfig implements IDatabaseConfig {
   }
 }
 
-export const databaseConfig = registerAs(
-  NamespacedConfigTokens.DATABASE,
-  () => {
-    const dbConfig = new DatabaseConfig();
-    const config = dbConfig.getDatabaseConfig();
+export const databaseConfig = registerAs('database', () => {
+  const dbConfig = new DatabaseConfig();
+  const config = dbConfig.getDatabaseConfig();
 
-    // Validate the config
-    return validateDatabase(
-      config[NamespacedConfigTokens.DATABASE] as unknown as Record<
-        string,
-        unknown
-      >,
-    );
-  },
-);
+  return validateDatabase(config);
+});

@@ -13,8 +13,8 @@ import { AppProvidersTokens } from '@utils/app-constants';
 import { ConfigModule } from '@nestjs/config';
 import { environmentConfig } from './environment-config/environment.config';
 import { databaseConfig } from './database-config/database.config';
-import { featuresToogleConfig } from './features-toogle/features-toogle.config';
-import { FeaturesToogleModule } from './features-toogle/features-toogle.module';
+import { featuresToggleConfig } from './features-toggle/features-toggle.config';
+import { FeaturesToggleModule } from './features-toggle/features-toggle.module';
 
 export const AppConfigModuleProviders: ProvidersType = [
   {
@@ -30,7 +30,7 @@ export const AppConfigModuleProviders: ProvidersType = [
 export const AppConfigModuleImports: ImportsType = [
   EnvironmentModule,
   DatabaseModule,
-  FeaturesToogleModule,
+  FeaturesToggleModule,
   ConfigModule.forRoot({
     isGlobal: true,
     envFilePath: ['.env.development', '.env.local', '.env'],
@@ -43,7 +43,7 @@ export const AppConfigModuleImports: ImportsType = [
     ignoreEnvFile: false,
     validatePredefined: false,
     skipProcessEnv: false,
-    load: [environmentConfig, databaseConfig, featuresToogleConfig],
+    load: [environmentConfig, databaseConfig, featuresToggleConfig],
   }),
 ];
 

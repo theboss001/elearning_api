@@ -6,22 +6,22 @@ import {
 import { AppProvidersTokens } from '@utils/app-constants';
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
-import { featuresToogleConfig } from './features-toogle.config';
-import { FeaturesToogleConfigService } from './features-toogle.service';
+import { featuresToggleConfig } from './features-toggle.config';
+import { FeaturesToggleConfigService } from './features-toggle.service';
 
 export const FeaturesToogleModuleProviders: ProvidersType = [
   {
-    provide: AppProvidersTokens.APP_FEATURES_TOOGLE_CONFIG_SERVICE,
-    useClass: FeaturesToogleConfigService,
+    provide: AppProvidersTokens.APP_FEATURES_TOGGLE_CONFIG_SERVICE,
+    useClass: FeaturesToggleConfigService,
   },
 ];
 
 export const FeaturesToogleModuleImports: ImportsType = [
-  ConfigModule.forFeature(featuresToogleConfig),
+  ConfigModule.forFeature(featuresToggleConfig),
 ];
 
 export const FeaturesToogleModuleExports: ExportsType = [
-  AppProvidersTokens.APP_FEATURES_TOOGLE_CONFIG_SERVICE,
+  AppProvidersTokens.APP_FEATURES_TOGGLE_CONFIG_SERVICE,
 ];
 
 @Module({
@@ -29,4 +29,4 @@ export const FeaturesToogleModuleExports: ExportsType = [
   providers: [...FeaturesToogleModuleProviders],
   exports: [...FeaturesToogleModuleExports],
 })
-export class FeaturesToogleModule {}
+export class FeaturesToggleModule {}

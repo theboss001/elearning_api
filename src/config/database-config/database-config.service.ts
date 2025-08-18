@@ -5,7 +5,6 @@ import {
   IDatabaseValidationSchema,
 } from '@interfaces/database-config';
 import { ConfigService } from '@nestjs/config';
-import { NamespacedConfigTokens } from '@enums/tokens/namespaced-config.tokens';
 
 export interface CompositeConfigServiceSchema
   extends IDatabaseValidationSchema {}
@@ -32,111 +31,75 @@ export class DatabaseConfigService
   ) {}
 
   getHost(): string {
-    return this.configService.get<string>(
-      `${NamespacedConfigTokens.DATABASE}.host`,
-      {
-        infer: true,
-      },
-    );
+    return this.configService.get<string>(`database.host`, {
+      infer: true,
+    });
   }
 
   getPort(): number {
-    return this.configService.get<number>(
-      `${NamespacedConfigTokens.DATABASE}.port`,
-      {
-        infer: true,
-      },
-    );
+    return this.configService.get<number>(`database.port`, {
+      infer: true,
+    });
   }
 
   getUsername(): string {
-    return this.configService.get<string>(
-      `${NamespacedConfigTokens.DATABASE}.username`,
-      {
-        infer: true,
-      },
-    );
+    return this.configService.get<string>(`database.username`, {
+      infer: true,
+    });
   }
 
   getPassword(): string {
-    return this.configService.get<string>(
-      `${NamespacedConfigTokens.DATABASE}.password`,
-      {
-        infer: true,
-      },
-    );
+    return this.configService.get<string>(`database.password`, {
+      infer: true,
+    });
   }
 
   getDatabase(): string {
-    return this.configService.get<string>(
-      `${NamespacedConfigTokens.DATABASE}.database`,
-      {
-        infer: true,
-      },
-    );
+    return this.configService.get<string>(`database.database`, {
+      infer: true,
+    });
   }
 
   getSynchronize?(): boolean {
-    return this.configService.get<boolean>(
-      `${NamespacedConfigTokens.DATABASE}.synchronize`,
-      {
-        infer: true,
-      },
-    );
+    return this.configService.get<boolean>(`database.synchronize`, {
+      infer: true,
+    });
   }
 
   getLogging?(): boolean {
-    return this.configService.get<boolean>(
-      `${NamespacedConfigTokens.DATABASE}.logging`,
-      {
-        infer: true,
-      },
-    );
+    return this.configService.get<boolean>(`database.logging`, {
+      infer: true,
+    });
   }
 
   getPoolSize?(): number {
-    return this.configService.get<number>(
-      `${NamespacedConfigTokens.DATABASE}.poolSize`,
-      {
-        infer: true,
-      },
-    );
+    return this.configService.get<number>(`database.poolSize`, {
+      infer: true,
+    });
   }
 
   getMaxConnections?(): number {
-    return this.configService.get<number>(
-      `${NamespacedConfigTokens.DATABASE}.maxConnections`,
-      {
-        infer: true,
-      },
-    );
+    return this.configService.get<number>(`database.maxConnections`, {
+      infer: true,
+    });
   }
 
   getMinConnections?(): number {
-    return this.configService.get<number>(
-      `${NamespacedConfigTokens.DATABASE}.minConnections`,
-      {
-        infer: true,
-      },
-    );
+    return this.configService.get<number>(`database.minConnections`, {
+      infer: true,
+    });
   }
 
   getAcquireTimeout?(): number {
-    return this.configService.get<number>(
-      `${NamespacedConfigTokens.DATABASE}.acquireTimeout`,
-      {
-        infer: true,
-      },
-    );
+    return this.configService.get<number>(`database.acquireTimeout`, {
+      infer: true,
+    });
   }
 
   getIdleTimeout?(): number {
-    return this.configService.get<number>(
-      `${NamespacedConfigTokens.DATABASE}.idleTimeout`,
-      {
-        infer: true,
-      },
-    );
+    return this.configService.get<number>(`database.idleTimeout`, {
+      infer: true,
+    });
   }
 
   getSsl?():
@@ -149,75 +112,51 @@ export class DatabaseConfigService
       } {
     return {
       rejectUnauthorized: this.configService.get<boolean>(
-        `${NamespacedConfigTokens.DATABASE}.ssl.rejectUnauthorized`,
+        `database.ssl.rejectUnauthorized`,
         {
           infer: true,
         },
       ),
-      ca: this.configService.get<string>(
-        `${NamespacedConfigTokens.DATABASE}.ssl.ca`,
-        {
-          infer: true,
-        },
-      ),
-      cert: this.configService.get<string>(
-        `${NamespacedConfigTokens.DATABASE}.ssl.cert`,
-        {
-          infer: true,
-        },
-      ),
-      key: this.configService.get<string>(
-        `${NamespacedConfigTokens.DATABASE}.ssl.key`,
-        {
-          infer: true,
-        },
-      ),
+      ca: this.configService.get<string>(`database.ssl.ca`, {
+        infer: true,
+      }),
+      cert: this.configService.get<string>(`database.ssl.cert`, {
+        infer: true,
+      }),
+      key: this.configService.get<string>(`database.ssl.key`, {
+        infer: true,
+      }),
     };
   }
 
   getConnectTimeout?(): number {
-    return this.configService.get<number>(
-      `${NamespacedConfigTokens.DATABASE}.connectTimeout`,
-      {
-        infer: true,
-      },
-    );
+    return this.configService.get<number>(`database.connectTimeout`, {
+      infer: true,
+    });
   }
 
   getQueryTimeout?(): number {
-    return this.configService.get<number>(
-      `${NamespacedConfigTokens.DATABASE}.queryTimeout`,
-      {
-        infer: true,
-      },
-    );
+    return this.configService.get<number>(`database.queryTimeout`, {
+      infer: true,
+    });
   }
 
   getCharset?(): string {
-    return this.configService.get<string>(
-      `${NamespacedConfigTokens.DATABASE}.charset`,
-      {
-        infer: true,
-      },
-    );
+    return this.configService.get<string>(`database.charset`, {
+      infer: true,
+    });
   }
 
   getTimezone?(): string {
-    return this.configService.get<string>(
-      `${NamespacedConfigTokens.DATABASE}.timezone`,
-      {
-        infer: true,
-      },
-    );
+    return this.configService.get<string>(`database.timezone`, {
+      infer: true,
+    });
   }
 
   getCollation?(): string {
-    return this.configService.get<string>(
-      `${NamespacedConfigTokens.DATABASE}.collation`,
-      {
-        infer: true,
-      },
-    );
+    return this.configService.get<string>(`database.collation`, {
+      infer: true,
+    });
   }
 
   getReplication?(): {
@@ -239,31 +178,31 @@ export class DatabaseConfigService
     return {
       master: {
         host: this.configService.get<string>(
-          `${NamespacedConfigTokens.DATABASE}.replication.master.host`,
+          `database.replication.master.host`,
           {
             infer: true,
           },
         ),
         port: this.configService.get<number>(
-          `${NamespacedConfigTokens.DATABASE}.replication.master.port`,
+          `database.replication.master.port`,
           {
             infer: true,
           },
         ),
         username: this.configService.get<string>(
-          `${NamespacedConfigTokens.DATABASE}.replication.master.username`,
+          `database.replication.master.username`,
           {
             infer: true,
           },
         ),
         password: this.configService.get<string>(
-          `${NamespacedConfigTokens.DATABASE}.replication.master.password`,
+          `database.replication.master.password`,
           {
             infer: true,
           },
         ),
         database: this.configService.get<string>(
-          `${NamespacedConfigTokens.DATABASE}.replication.master.database`,
+          `database.replication.master.database`,
           {
             infer: true,
           },
@@ -281,44 +220,32 @@ export class DatabaseConfigService
       duration: number;
       type: 'database' | 'redis' | 'memory';
       options?: any;
-    }>(`${NamespacedConfigTokens.DATABASE}.cache`, {
+    }>(`database.cache`, {
       infer: true,
     });
   }
   getMigrationsRun?(): boolean {
-    return this.configService.get<boolean>(
-      `${NamespacedConfigTokens.DATABASE}.migrationsRun`,
-      {
-        infer: true,
-      },
-    );
+    return this.configService.get<boolean>(`database.migrationsRun`, {
+      infer: true,
+    });
   }
   getMigrationsTableName?(): string {
-    return this.configService.get<string>(
-      `${NamespacedConfigTokens.DATABASE}.migrationsTableName`,
-      {
-        infer: true,
-      },
-    );
+    return this.configService.get<string>(`database.migrationsTableName`, {
+      infer: true,
+    });
   }
   getSubscribers?(): string[] {
     return this.subscribers.map((subscriber) => subscriber.path);
   }
   getNamingStrategy?() {
-    return this.configService.get<string>(
-      `${NamespacedConfigTokens.DATABASE}.namingStrategy`,
-      {
-        infer: true,
-      },
-    );
+    return this.configService.get<string>(`database.namingStrategy`, {
+      infer: true,
+    });
   }
   getMetadataTableName?(): string {
-    return this.configService.get<string>(
-      `${NamespacedConfigTokens.DATABASE}.metadataTableName`,
-      {
-        infer: true,
-      },
-    );
+    return this.configService.get<string>(`database.metadataTableName`, {
+      infer: true,
+    });
   }
   getQueryCache?(): {
     duration: number;
@@ -327,17 +254,14 @@ export class DatabaseConfigService
     return this.configService.get<{
       duration: number;
       type: 'database' | 'redis' | 'memory';
-    }>(`${NamespacedConfigTokens.DATABASE}.queryCache`, {
+    }>(`database.queryCache`, {
       infer: true,
     });
   }
   getExtra?() {
-    return this.configService.get<string>(
-      `${NamespacedConfigTokens.DATABASE}.extra`,
-      {
-        infer: true,
-      },
-    );
+    return this.configService.get<string>(`database.extra`, {
+      infer: true,
+    });
   }
 
   registerSlave(slave: {

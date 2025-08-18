@@ -17,43 +17,43 @@ import {
 
 class AppEnvironmentVariable implements IAppValidationSchema {
   @IsEnum(NODE_ENVIRONMENT)
-  NODE_ENV: NODE_ENVIRONMENT;
+  nodeEnv: NODE_ENVIRONMENT;
 
   @IsEnum(APP_ENVIRONMENT)
-  APP_ENV: APP_ENVIRONMENT;
+  appEnv: APP_ENVIRONMENT;
 
   @IsNumber()
   @Min(0)
   @Max(65535)
-  APP_PORT: number;
+  appPort: number;
 
   @IsString()
   @IsNotEmpty()
-  APP_NAME: string;
+  appName: string;
 
   @IsString()
   @IsOptional()
-  APP_DESCRIPTION?: string;
+  appDescription?: string;
 
   @IsString()
   @IsOptional()
-  APP_VERSION: string;
+  appVersion?: string;
 
   @IsString()
   @IsOptional()
-  APP_AUTHOR: string;
+  appAuthor?: string;
 
   @IsString()
   @IsOptional()
-  APP_LICENSE: string;
+  appLicense?: string;
 
   @IsString()
   @IsOptional()
-  APP_COPYRIGHT: string;
+  appCopyright?: string;
 
   @IsString()
   @IsOptional()
-  APP_CONTACT: string;
+  appContact?: string;
 }
 
 export function validateEnvironment(
