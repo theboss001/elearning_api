@@ -159,7 +159,8 @@ export class DatabaseConfig implements IDatabaseConfig {
         acquireTimeout: this.acquireTimeout,
         idleTimeout: this.idleTimeout,
         ssl: JSON.parse(this.ssl as string),
-        connectTimeout: this.connectTimeout,
+        //by default the connetinTimeout is set to 30 sec
+        connectTimeout: this.connectTimeout ?? 30000,
         queryTimeout: this.queryTimeout,
         charset: this.charset,
         timezone: this.timezone,
