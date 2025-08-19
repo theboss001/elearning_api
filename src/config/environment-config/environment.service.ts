@@ -1,5 +1,4 @@
 import { APP_ENVIRONMENT, NODE_ENVIRONMENT } from '@enums/app-environment';
-import { NamespacedConfigTokens } from '@enums/tokens';
 import {
   IAppEnvironment,
   IAppValidationSchema,
@@ -18,92 +17,62 @@ export class EnvironmentConfigService
     private readonly configService: ConfigService<CompositeConfigServiceSchema>,
   ) {}
   getNodeEnv(): NODE_ENVIRONMENT {
-    return this.configService.get<NODE_ENVIRONMENT>(
-      `${NamespacedConfigTokens.ENVIRONMENT}.node_env`,
-      {
-        infer: true,
-      },
-    ) as NODE_ENVIRONMENT;
+    return this.configService.get<NODE_ENVIRONMENT>(`environment.nodeEnv`, {
+      infer: true,
+    }) as NODE_ENVIRONMENT;
   }
 
   getAppPort(): number {
-    return this.configService.get<number>(
-      `${NamespacedConfigTokens.ENVIRONMENT}.app_port`,
-      {
-        infer: true,
-      },
-    );
+    return this.configService.get<number>(`environment.appPort`, {
+      infer: true,
+    });
   }
 
   getAppEnv(): APP_ENVIRONMENT {
-    return this.configService.get<APP_ENVIRONMENT>(
-      `${NamespacedConfigTokens.ENVIRONMENT}.app_env`,
-      {
-        infer: true,
-      },
-    ) as APP_ENVIRONMENT;
+    return this.configService.get<APP_ENVIRONMENT>(`environment.appEnv`, {
+      infer: true,
+    }) as APP_ENVIRONMENT;
   }
 
   getAppName(): string {
-    return this.configService.get<string>(
-      `${NamespacedConfigTokens.ENVIRONMENT}.app_name`,
-      {
-        infer: true,
-      },
-    );
+    return this.configService.get<string>(`environment.appName`, {
+      infer: true,
+    });
   }
 
   getAppDescription(): string {
-    return this.configService.get<string>(
-      `${NamespacedConfigTokens.ENVIRONMENT}.app_description`,
-      {
-        infer: true,
-      },
-    );
+    return this.configService.get<string>(`environment.appDescription`, {
+      infer: true,
+    });
   }
 
   getAppVersion(): string {
-    return this.configService.get<string>(
-      `${NamespacedConfigTokens.ENVIRONMENT}.app_version`,
-      {
-        infer: true,
-      },
-    );
+    return this.configService.get<string>(`environment.appVersion`, {
+      infer: true,
+    });
   }
 
   getAppAuthor(): string {
-    return this.configService.get<string>(
-      `${NamespacedConfigTokens.ENVIRONMENT}.app_author`,
-      {
-        infer: true,
-      },
-    );
+    return this.configService.get<string>(`environment.appAuthor`, {
+      infer: true,
+    });
   }
 
   getAppLicense(): string {
-    return this.configService.get<string>(
-      `${NamespacedConfigTokens.ENVIRONMENT}.app_license`,
-      {
-        infer: true,
-      },
-    );
+    return this.configService.get<string>(`environment.appLicense`, {
+      infer: true,
+    });
   }
 
   getAppCopyright(): string {
-    return this.configService.get<string>(
-      `${NamespacedConfigTokens.ENVIRONMENT}.app_copyright`,
-      {
-        infer: true,
-      },
-    );
+    return this.configService.get<string>(`environment.appCopyright`, {
+      infer: true,
+    });
   }
 
   getAppContact(): string {
-    return this.configService.get<string>(
-      `${NamespacedConfigTokens.ENVIRONMENT}.app_contact`,
-      {
-        infer: true,
-      },
-    );
+    return this.configService.get<string>(`environment.appContact`, {
+      infer: true,
+    });
   }
 }

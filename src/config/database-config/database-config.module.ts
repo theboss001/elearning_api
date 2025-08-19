@@ -10,7 +10,7 @@ import {
 } from '@app-types/app-modules';
 import { AppProvidersTokens } from '@utils/app-constants';
 
-const DatabaseConfigProviders: ProvidersType[] = [
+const DatabaseConfigProviders: ProvidersType = [
   {
     provide: AppProvidersTokens.APP_DATABASE_CONFIG_SERVICE,
     useClass: DatabaseConfigService,
@@ -21,7 +21,9 @@ const DatabaseConfigImports: ImportsType = [
   ConfigModule.forFeature(databaseConfig),
 ];
 
-const DatabaseConfigExports: ExportsType = [...DatabaseConfigProviders];
+const DatabaseConfigExports: ExportsType = [
+  AppProvidersTokens.APP_DATABASE_CONFIG_SERVICE,
+];
 
 const DatabaseConfigControllers: ControllersType = [];
 
