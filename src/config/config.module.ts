@@ -30,6 +30,7 @@ export const AppConfigModuleProviders: ProvidersType = [
 export const AppConfigModuleImports: ImportsType = [
   EnvironmentConfigModule,
   DatabaseConfigModule,
+  FeaturesToggleModule,
   ConfigModule.forRoot({
     isGlobal: true,
     envFilePath: [
