@@ -14,7 +14,7 @@ export const EnvironmentConfigImports: ImportsType = [
   ConfigModule.forFeature(environmentConfig),
 ];
 
-export const EnvironmentConfigProviders: ProvidersType[] = [
+export const EnvironmentConfigProviders: ProvidersType = [
   {
     provide: AppProvidersTokens.APP_ENVIRONMENT_CONFIG_SERVICE,
     useClass: EnvironmentConfigService,

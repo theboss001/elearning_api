@@ -11,7 +11,7 @@ import {
 import { AppProvidersTokens } from '@utils/app-constants';
 import { EnvironmentConfigModule } from '@config/environment-config/environment-config.module';
 
-const DatabaseConfigProviders: ProvidersType[] = [
+const DatabaseConfigProviders: ProvidersType = [
   {
     provide: AppProvidersTokens.APP_DATABASE_CONFIG_SERVICE,
     useClass: DatabaseConfigService,
@@ -23,7 +23,9 @@ const DatabaseConfigImports: ImportsType = [
   EnvironmentConfigModule,
 ];
 
-const DatabaseConfigExports: ExportsType = [...DatabaseConfigProviders];
+const DatabaseConfigExports: ExportsType = [
+  AppProvidersTokens.APP_DATABASE_CONFIG_SERVICE,
+];
 
 const DatabaseConfigControllers: ControllersType = [];
 

@@ -1,17 +1,16 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { FeaturesToogleConfigService } from './features-toogle.service';
-import { AppProvidersTokens } from '@utils/app-constants';
+import { FeaturesToggleConfigService } from './features-toggle.service';
 
-describe('FeaturesToogleConfigService', () => {
-  let service: FeaturesToogleConfigService;
+describe('FeaturesToggleConfigService', () => {
+  let service: FeaturesToggleConfigService;
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [FeaturesToogleConfigService],
+      providers: [FeaturesToggleConfigService],
     }).compile();
 
-    service = module.get<FeaturesToogleConfigService>(
-      AppProvidersTokens.APP_FEATURES_TOOGLE_CONFIG_SERVICE,
+    service = module.get<FeaturesToggleConfigService>(
+      FeaturesToggleConfigService,
     );
   });
 

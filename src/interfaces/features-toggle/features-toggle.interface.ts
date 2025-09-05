@@ -1,4 +1,4 @@
-export interface FeatureToogleConfig {
+export interface FeatureToggleConfig {
   feature: string;
   scope: 'global' | 'local';
   enabled: boolean;
@@ -6,30 +6,30 @@ export interface FeatureToogleConfig {
   description?: string;
 }
 
-export interface IFeaturesToogleConfig<
-  T extends Record<string, FeatureToogleConfig> = Record<
+export interface IFeaturesToggleConfig<
+  T extends Record<string, FeatureToggleConfig> = Record<
     string,
-    FeatureToogleConfig
+    FeatureToggleConfig
   >,
 > {
   features: T;
 }
 
-export interface IFeaturesToogleValidationSchema {
-  FEATURES: Record<string, FeatureToogleConfig>;
+export interface IFeaturesToggleValidationSchema {
+  FEATURES: Record<string, FeatureToggleConfig>;
   SCOPE: 'global' | 'local';
   ENABLED: boolean;
   DESCRIPTION: string;
   STATE: 'beta' | 'stable' | 'deprecated';
 }
 
-export interface IFeaturesToogleConfigService<T extends IFeaturesToogleConfig> {
+export interface IFeaturesToggleConfigService<T extends IFeaturesToggleConfig> {
   getFeature(feature: T['features']): T['features'][keyof T['features']];
 
   getFeatureByScope(
     feature: T['features'],
     scope: T['features'][keyof T['features']]['scope'],
-  ): FeatureToogleConfig | null;
+  ): FeatureToggleConfig | null;
 
   setFeature(
     feature: T['features'],
@@ -53,18 +53,18 @@ export interface IFeaturesToogleConfigService<T extends IFeaturesToogleConfig> {
 
   getFeaturesByScope(
     scope: T['features'][keyof T['features']]['scope'],
-  ): FeatureToogleConfig[];
+  ): FeatureToggleConfig[];
 
   getFeaturesByEnabled(
     enabled: T['features'][keyof T['features']]['enabled'],
-  ): FeatureToogleConfig[];
+  ): FeatureToggleConfig[];
 
   getFeaturesByScopeAndEnabled(
     scope: T['features'][keyof T['features']]['scope'],
     enabled: T['features'][keyof T['features']]['enabled'],
-  ): FeatureToogleConfig[];
+  ): FeatureToggleConfig[];
 
   getFeaturesByState(
     state: T['features'][keyof T['features']]['state'],
-  ): FeatureToogleConfig[];
+  ): FeatureToggleConfig[];
 }

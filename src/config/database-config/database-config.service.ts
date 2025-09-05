@@ -160,7 +160,6 @@ export class DatabaseConfigService
       infer: true,
     });
   }
-
   getQueryCache?(): {
     duration: number;
     type: 'database' | 'redis' | 'memory';

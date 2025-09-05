@@ -1,5 +1,4 @@
 import { registerAs } from '@nestjs/config';
-import { NamespacedConfigTokens } from '@enums/tokens/namespaced-config.tokens';
 import { validateDatabase } from '@validators/config-validation';
 
 export class DatabaseConfig {
@@ -60,11 +59,8 @@ export class DatabaseConfig {
   }
 }
 
-export const databaseConfig = registerAs(
-  NamespacedConfigTokens.DATABASE,
-  () => {
-    const dbConfig = new DatabaseConfig();
-    const config = dbConfig.getDatabaseConfig();
-    return validateDatabase(config);
-  },
-);
+export const databaseConfig = registerAs('database', () => {
+  const dbConfig = new DatabaseConfig();
+  const config = dbConfig.getDatabaseConfig();
+  return validateDatabase(config);
+});

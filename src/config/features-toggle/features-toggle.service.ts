@@ -1,16 +1,15 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { NamespacedConfigTokens } from '@enums/tokens';
 import {
-  IFeaturesToogleConfig,
-  FeatureToogleConfig,
-} from '@interfaces/features-toogle';
+  IFeaturesToggleConfig,
+  FeatureToggleConfig,
+} from '@interfaces/features-toggle';
 
-export interface CompositeConfigServiceSchema extends IFeaturesToogleConfig {}
+export interface CompositeConfigServiceSchema extends IFeaturesToggleConfig {}
 
 @Injectable()
-export class FeaturesToogleConfigService {
-  private readonly featureBuilder: Record<string, FeatureToogleConfig> = {};
+export class FeaturesToggleConfigService {
+  private readonly featureBuilder: Record<string, FeatureToggleConfig> = {};
 
   constructor(
     private readonly configService: ConfigService<CompositeConfigServiceSchema>,
@@ -22,17 +21,17 @@ export class FeaturesToogleConfigService {
     }
   }
 
-  getFeatures(): IFeaturesToogleConfig['features'] {
+  getFeatures(): IFeaturesToggleConfig['features'] {
     return this.featureBuilder;
   }
 
-  getFeaturesByScope(scope: 'global' | 'local'): FeatureToogleConfig[] {
+  getFeaturesByScope(scope: 'global' | 'local'): FeatureToggleConfig[] {
     return Object.values(this.featureBuilder).filter(
       (feature) => feature.scope === scope,
     );
   }
 
-  getFeaturesByEnabled(enabled: boolean): FeatureToogleConfig[] {
+  getFeaturesByEnabled(enabled: boolean): FeatureToggleConfig[] {
     return Object.values(this.featureBuilder).filter(
       (feature) => feature.enabled === enabled,
     );
@@ -41,7 +40,7 @@ export class FeaturesToogleConfigService {
   getFeaturesByScopeAndEnabled(
     scope: 'global' | 'local',
     enabled: boolean,
-  ): FeatureToogleConfig[] {
+  ): FeatureToggleConfig[] {
     return Object.values(this.featureBuilder).filter(
       (feature) => feature.scope === scope && feature.enabled === enabled,
     );
@@ -49,7 +48,7 @@ export class FeaturesToogleConfigService {
 
   getFeaturesByState(
     state: 'beta' | 'stable' | 'deprecated',
-  ): FeatureToogleConfig[] {
+  ): FeatureToggleConfig[] {
     return Object.values(this.featureBuilder).filter(
       (feature) => feature.state === state,
     );
@@ -58,12 +57,12 @@ export class FeaturesToogleConfigService {
   getFeature(feature: string) {
     if (!this.featureBuilder[feature]) {
       this.featureBuilder[feature] =
-        this.configService.get<FeatureToogleConfig>(
-          `${NamespacedConfigTokens.FEATURES_TOOGLE}.features.${feature}`,
+        this.configService.get<FeatureToggleConfig>(
+          `featuresToggle.features.${feature}`,
           {
             infer: true,
           },
-        ) as FeatureToogleConfig;
+        ) as FeatureToggleConfig;
     }
     return this.featureBuilder[feature];
   }
@@ -71,7 +70,7 @@ export class FeaturesToogleConfigService {
   getFeatureByScope(
     feature: string,
     scope: 'global' | 'local',
-  ): FeatureToogleConfig | null {
+  ): FeatureToggleConfig | null {
     const featureConfig = this.getFeature(feature);
     if (featureConfig && featureConfig.scope === scope) {
       return featureConfig;

@@ -1,21 +1,12 @@
 import {
   Type,
-  ClassProvider,
-  ValueProvider,
-  FactoryProvider,
-  ExistingProvider,
   DynamicModule,
   ForwardReference,
   Abstract,
   Provider,
 } from '@nestjs/common';
 
-export type ProvidersType<T = any> =
-  | Type<any>
-  | ClassProvider<T>
-  | ValueProvider<T>
-  | FactoryProvider<T>
-  | ExistingProvider<T>;
+export type ProvidersType = Provider[];
 
 export type ImportsType = Array<
   Type<any> | DynamicModule | Promise<DynamicModule> | ForwardReference

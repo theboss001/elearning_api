@@ -1,8 +1,8 @@
 import { plainToInstance } from 'class-transformer';
 import { validateSync, IsBoolean, IsNotEmpty } from 'class-validator';
-import { IFeaturesToogleValidationSchema } from '@interfaces/features-toogle';
+import { IFeaturesToggleValidationSchema } from '@interfaces/features-toggle';
 
-class FeaturesToogleConfig {
+class FeaturesToggleConfig {
   @IsBoolean()
   @IsNotEmpty()
   feature1: boolean;
@@ -12,10 +12,10 @@ class FeaturesToogleConfig {
   feature2: boolean;
 }
 
-export function validateFeaturesToogle(
+export function validateFeaturesToggle(
   config: Record<string, unknown>,
-): IFeaturesToogleValidationSchema {
-  const validatedConfig = plainToInstance(FeaturesToogleConfig, config, {
+): IFeaturesToggleValidationSchema {
+  const validatedConfig = plainToInstance(FeaturesToggleConfig, config, {
     enableImplicitConversion: true,
   });
   const errors = validateSync(validatedConfig, {
@@ -24,5 +24,5 @@ export function validateFeaturesToogle(
   if (errors.length > 0) {
     throw new Error(errors.toString());
   }
-  return validatedConfig as unknown as IFeaturesToogleValidationSchema;
+  return validatedConfig as unknown as IFeaturesToggleValidationSchema;
 }
