@@ -1,7 +1,6 @@
 import { plainToInstance } from 'class-transformer';
 import {
   IsNumber,
-  IsEnum,
   Max,
   Min,
   validateSync,
@@ -16,10 +15,10 @@ import {
 } from '@interfaces/app-environment';
 
 class AppEnvironmentVariable implements IAppValidationSchema {
-  @IsEnum(NODE_ENVIRONMENT)
+  @IsString()
   nodeEnv: NODE_ENVIRONMENT;
 
-  @IsEnum(APP_ENVIRONMENT)
+  @IsString()
   appEnv: APP_ENVIRONMENT;
 
   @IsNumber()
@@ -37,23 +36,23 @@ class AppEnvironmentVariable implements IAppValidationSchema {
 
   @IsString()
   @IsOptional()
-  appVersion?: string;
+  appVersion: string;
 
   @IsString()
   @IsOptional()
-  appAuthor?: string;
+  appAuthor: string;
 
   @IsString()
   @IsOptional()
-  appLicense?: string;
+  appLicense: string;
 
   @IsString()
   @IsOptional()
-  appCopyright?: string;
+  appCopyright: string;
 
   @IsString()
   @IsOptional()
-  appContact?: string;
+  appContact: string;
 }
 
 export function validateEnvironment(

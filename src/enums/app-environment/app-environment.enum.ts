@@ -8,5 +8,6 @@ export enum APP_ENVIRONMENT {
 export enum NODE_ENVIRONMENT {
   PRODUCTION = 'production',
   DEVELOPMENT = 'development',
+  STAGING = 'staging',
   TEST = 'test',
 }

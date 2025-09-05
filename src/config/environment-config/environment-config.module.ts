@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { EnvironmentConfigService } from './environment.service';
+import { EnvironmentConfigService } from './environment-config.service';
 import { ConfigModule } from '@nestjs/config';
 import {
   ControllersType,
@@ -32,4 +32,4 @@ export const EnvironmentConfigControllers: ControllersType[] = [];
   imports: [...EnvironmentConfigImports],
   exports: [...EnvironmentConfigExports],
 })
-export class EnvironmentModule {}
+export class EnvironmentConfigModule {}

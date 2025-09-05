@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { AppConfigService } from './config.service';
-import { EnvironmentModule } from './environment-config/environment.module';
-import { DatabaseModule } from './database-config/database-config.module';
+import { EnvironmentConfigModule } from './environment-config/environment-config.module';
+import { DatabaseConfigModule } from './database-config/database-config.module';
 import {
   ImportsType,
   ProvidersType,
@@ -28,12 +28,17 @@ export const AppConfigModuleProviders: ProvidersType = [
 ];
 
 export const AppConfigModuleImports: ImportsType = [
-  EnvironmentModule,
-  DatabaseModule,
+  EnvironmentConfigModule,
+  DatabaseConfigModule,
   FeaturesToggleModule,
   ConfigModule.forRoot({
     isGlobal: true,
-    envFilePath: ['.env.development', '.env.local', '.env'],
+    envFilePath: [
+      '.env.development',
+      '.env.production',
+      '.env.staging',
+      '.env.test',
+    ],
     cache: true,
     validationOptions: {
       allowUnknown: true,

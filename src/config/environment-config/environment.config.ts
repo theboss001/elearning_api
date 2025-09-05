@@ -2,7 +2,6 @@ import { registerAs } from '@nestjs/config';
 import { validateEnvironment } from '@validators/config-validation';
 
 export const environmentConfig = registerAs('environment', () => {
-  // Create config with fallback values
   const config = {
     nodeEnv: process.env.NODE_ENV,
     appEnv: process.env.APP_ENV,
@@ -15,6 +14,5 @@ export const environmentConfig = registerAs('environment', () => {
     appCopyright: process.env.APP_COPYRIGHT,
     appContact: process.env.APP_CONTACT,
   };
-  // Validate the config
   return validateEnvironment(config);
 });

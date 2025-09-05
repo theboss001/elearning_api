@@ -16,6 +16,37 @@ export class EnvironmentConfigService
   constructor(
     private readonly configService: ConfigService<CompositeConfigServiceSchema>,
   ) {}
+
+  getHost(): string {
+    return this.configService.get<string>(`database.host`, {
+      infer: true,
+    });
+  }
+
+  getPort(): number {
+    return this.configService.get<number>(`database.port`, {
+      infer: true,
+    });
+  }
+
+  getUsername(): string {
+    return this.configService.get<string>(`database.username`, {
+      infer: true,
+    });
+  }
+
+  getPassword(): string {
+    return this.configService.get<string>(`database.password`, {
+      infer: true,
+    });
+  }
+
+  getDatabase(): string {
+    return this.configService.get<string>(`database.database`, {
+      infer: true,
+    });
+  }
+
   getNodeEnv(): NODE_ENVIRONMENT {
     return this.configService.get<NODE_ENVIRONMENT>(`environment.nodeEnv`, {
       infer: true,
