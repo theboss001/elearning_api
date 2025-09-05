@@ -9,6 +9,7 @@ import {
   ControllersType,
 } from '@app-types/app-modules';
 import { AppProvidersTokens } from '@utils/app-constants';
+import { EnvironmentConfigModule } from '@config/environment-config/environment-config.module';
 
 const DatabaseConfigProviders: ProvidersType[] = [
   {
@@ -19,6 +20,7 @@ const DatabaseConfigProviders: ProvidersType[] = [
 
 const DatabaseConfigImports: ImportsType = [
   ConfigModule.forFeature(databaseConfig),
+  EnvironmentConfigModule,
 ];
 
 const DatabaseConfigExports: ExportsType = [...DatabaseConfigProviders];
@@ -31,4 +33,4 @@ const DatabaseConfigControllers: ControllersType = [];
   controllers: [...DatabaseConfigControllers],
   exports: [...DatabaseConfigExports],
 })
-export class DatabaseModule {}
+export class DatabaseConfigModule {}

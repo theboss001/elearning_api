@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { EnvironmentConfigService } from './environment.service';
+import { EnvironmentConfigService } from './environment-config.service';
 import { ConfigModule } from '@nestjs/config';
 import {
   ControllersType,
@@ -8,17 +8,21 @@ import {
   ProvidersType,
 } from '@app-types/app-modules';
 import { environmentConfig } from './environment.config';
+import { AppProvidersTokens } from '@utils/app-constants';
 
 export const EnvironmentConfigImports: ImportsType = [
   ConfigModule.forFeature(environmentConfig),
 ];
 
-export const EnvironmentConfigProviders: ProvidersType[] = [
-  EnvironmentConfigService,
+export const EnvironmentConfigProviders: ProvidersType = [
+  {
+    provide: AppProvidersTokens.APP_ENVIRONMENT_CONFIG_SERVICE,
+    useClass: EnvironmentConfigService,
+  },
 ];
 
 export const EnvironmentConfigExports: ExportsType = [
-  ...EnvironmentConfigProviders,
+  AppProvidersTokens.APP_ENVIRONMENT_CONFIG_SERVICE,
 ];
 
 export const EnvironmentConfigControllers: ControllersType[] = [];
@@ -28,4 +32,4 @@ export const EnvironmentConfigControllers: ControllersType[] = [];
   imports: [...EnvironmentConfigImports],
   exports: [...EnvironmentConfigExports],
 })
-export class EnvironmentModule {}
+export class EnvironmentConfigModule {}

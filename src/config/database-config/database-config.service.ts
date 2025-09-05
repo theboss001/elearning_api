@@ -1,11 +1,13 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
+import { TypeOrmModuleOptions } from '@nestjs/typeorm';
 import {
   IDatabaseConfig,
   IDatabaseConfigService,
   IDatabaseValidationSchema,
 } from '@interfaces/database-config';
 import { ConfigService } from '@nestjs/config';
-import { NamespacedConfigTokens } from '@enums/tokens/namespaced-config.tokens';
+import { EnvironmentConfigService } from '@config/environment-config/environment-config.service';
+import { AppProvidersTokens } from '@utils/app-constants';
 
 export interface CompositeConfigServiceSchema
   extends IDatabaseValidationSchema {}
@@ -29,116 +31,30 @@ export class DatabaseConfigService
 
   constructor(
     private readonly configService: ConfigService<CompositeConfigServiceSchema>,
+    @Inject(AppProvidersTokens.APP_ENVIRONMENT_CONFIG_SERVICE)
+    private readonly environmentService: EnvironmentConfigService,
   ) {}
-
   getHost(): string {
-    return this.configService.get<string>(
-      `${NamespacedConfigTokens.DATABASE}.host`,
-      {
-        infer: true,
-      },
-    );
+    return this.environmentService.getHost();
   }
-
   getPort(): number {
-    return this.configService.get<number>(
-      `${NamespacedConfigTokens.DATABASE}.port`,
-      {
-        infer: true,
-      },
-    );
+    return this.environmentService.getPort();
   }
-
   getUsername(): string {
-    return this.configService.get<string>(
-      `${NamespacedConfigTokens.DATABASE}.username`,
-      {
-        infer: true,
-      },
-    );
+    return this.environmentService.getUsername();
   }
-
   getPassword(): string {
-    return this.configService.get<string>(
-      `${NamespacedConfigTokens.DATABASE}.password`,
-      {
-        infer: true,
-      },
-    );
+    return this.environmentService.getPassword();
   }
-
   getDatabase(): string {
-    return this.configService.get<string>(
-      `${NamespacedConfigTokens.DATABASE}.database`,
-      {
-        infer: true,
-      },
-    );
+    return this.environmentService.getDatabase();
   }
-
   getSynchronize?(): boolean {
-    return this.configService.get<boolean>(
-      `${NamespacedConfigTokens.DATABASE}.synchronize`,
-      {
-        infer: true,
-      },
-    );
+    return this.environmentService.getNodeEnv() != 'production' ? true : false;
   }
-
   getLogging?(): boolean {
-    return this.configService.get<boolean>(
-      `${NamespacedConfigTokens.DATABASE}.logging`,
-      {
-        infer: true,
-      },
-    );
+    throw new Error('Method not implemented.');
   }
-
-  getPoolSize?(): number {
-    return this.configService.get<number>(
-      `${NamespacedConfigTokens.DATABASE}.poolSize`,
-      {
-        infer: true,
-      },
-    );
-  }
-
-  getMaxConnections?(): number {
-    return this.configService.get<number>(
-      `${NamespacedConfigTokens.DATABASE}.maxConnections`,
-      {
-        infer: true,
-      },
-    );
-  }
-
-  getMinConnections?(): number {
-    return this.configService.get<number>(
-      `${NamespacedConfigTokens.DATABASE}.minConnections`,
-      {
-        infer: true,
-      },
-    );
-  }
-
-  getAcquireTimeout?(): number {
-    return this.configService.get<number>(
-      `${NamespacedConfigTokens.DATABASE}.acquireTimeout`,
-      {
-        infer: true,
-      },
-    );
-  }
-
-  getIdleTimeout?(): number {
-    return this.configService.get<number>(
-      `${NamespacedConfigTokens.DATABASE}.idleTimeout`,
-      {
-        infer: true,
-      },
-    );
-  }
-
   getSsl?():
     | boolean
     | {
@@ -147,79 +63,17 @@ export class DatabaseConfigService
         cert?: string;
         key?: string;
       } {
-    return {
-      rejectUnauthorized: this.configService.get<boolean>(
-        `${NamespacedConfigTokens.DATABASE}.ssl.rejectUnauthorized`,
-        {
-          infer: true,
-        },
-      ),
-      ca: this.configService.get<string>(
-        `${NamespacedConfigTokens.DATABASE}.ssl.ca`,
-        {
-          infer: true,
-        },
-      ),
-      cert: this.configService.get<string>(
-        `${NamespacedConfigTokens.DATABASE}.ssl.cert`,
-        {
-          infer: true,
-        },
-      ),
-      key: this.configService.get<string>(
-        `${NamespacedConfigTokens.DATABASE}.ssl.key`,
-        {
-          infer: true,
-        },
-      ),
-    };
+    throw new Error('Method not implemented.');
   }
-
-  getConnectTimeout?(): number {
-    return this.configService.get<number>(
-      `${NamespacedConfigTokens.DATABASE}.connectTimeout`,
-      {
-        infer: true,
-      },
-    );
-  }
-
-  getQueryTimeout?(): number {
-    return this.configService.get<number>(
-      `${NamespacedConfigTokens.DATABASE}.queryTimeout`,
-      {
-        infer: true,
-      },
-    );
-  }
-
   getCharset?(): string {
-    return this.configService.get<string>(
-      `${NamespacedConfigTokens.DATABASE}.charset`,
-      {
-        infer: true,
-      },
-    );
+    throw new Error('Method not implemented.');
   }
-
   getTimezone?(): string {
-    return this.configService.get<string>(
-      `${NamespacedConfigTokens.DATABASE}.timezone`,
-      {
-        infer: true,
-      },
-    );
+    throw new Error('Method not implemented.');
   }
-
   getCollation?(): string {
-    return this.configService.get<string>(
-      `${NamespacedConfigTokens.DATABASE}.collation`,
-      {
-        infer: true,
-      },
-    );
+    throw new Error('Method not implemented.');
   }
-
   getReplication?(): {
     master: {
       host: string;
@@ -236,42 +90,63 @@ export class DatabaseConfigService
       database: string;
     }[];
   } {
-    return {
-      master: {
-        host: this.configService.get<string>(
-          `${NamespacedConfigTokens.DATABASE}.replication.master.host`,
-          {
-            infer: true,
-          },
-        ),
-        port: this.configService.get<number>(
-          `${NamespacedConfigTokens.DATABASE}.replication.master.port`,
-          {
-            infer: true,
-          },
-        ),
-        username: this.configService.get<string>(
-          `${NamespacedConfigTokens.DATABASE}.replication.master.username`,
-          {
-            infer: true,
-          },
-        ),
-        password: this.configService.get<string>(
-          `${NamespacedConfigTokens.DATABASE}.replication.master.password`,
-          {
-            infer: true,
-          },
-        ),
-        database: this.configService.get<string>(
-          `${NamespacedConfigTokens.DATABASE}.replication.master.database`,
-          {
-            infer: true,
-          },
-        ),
-      },
-      slaves: [...this.slaves],
-    };
+    throw new Error('Method not implemented.');
   }
+  getMigrationsRun?(): boolean {
+    throw new Error('Method not implemented.');
+  }
+  getMigrationsTableName?(): string {
+    throw new Error('Method not implemented.');
+  }
+  getSubscribers?(): string[] {
+    throw new Error('Method not implemented.');
+  }
+  getNamingStrategy?() {
+    throw new Error('Method not implemented.');
+  }
+  getMetadataTableName?(): string {
+    throw new Error('Method not implemented.');
+  }
+  getExtra?() {
+    throw new Error('Method not implemented.');
+  }
+  getEntities?(): string[] {
+    throw new Error('Method not implemented.');
+  }
+  getMigrations?(): string[] {
+    throw new Error('Method not implemented.');
+  }
+
+  getMinConnections?(): number {
+    return this.configService.get<number>(`database.minConnections`, {
+      infer: true,
+    });
+  }
+
+  getAcquireTimeout?(): number {
+    return this.configService.get<number>(`database.acquireTimeout`, {
+      infer: true,
+    });
+  }
+
+  getIdleTimeout?(): number {
+    return this.configService.get<number>(`database.idleTimeout`, {
+      infer: true,
+    });
+  }
+
+  getConnectTimeout?(): number {
+    return this.configService.get<number>(`database.connectTimeout`, {
+      infer: true,
+    });
+  }
+
+  getQueryTimeout?(): number {
+    return this.configService.get<number>(`database.queryTimeout`, {
+      infer: true,
+    });
+  }
+
   getCache?(): {
     duration: number;
     type: 'database' | 'redis' | 'memory';
@@ -281,45 +156,11 @@ export class DatabaseConfigService
       duration: number;
       type: 'database' | 'redis' | 'memory';
       options?: any;
-    }>(`${NamespacedConfigTokens.DATABASE}.cache`, {
+    }>(`database.cache`, {
       infer: true,
     });
   }
-  getMigrationsRun?(): boolean {
-    return this.configService.get<boolean>(
-      `${NamespacedConfigTokens.DATABASE}.migrationsRun`,
-      {
-        infer: true,
-      },
-    );
-  }
-  getMigrationsTableName?(): string {
-    return this.configService.get<string>(
-      `${NamespacedConfigTokens.DATABASE}.migrationsTableName`,
-      {
-        infer: true,
-      },
-    );
-  }
-  getSubscribers?(): string[] {
-    return this.subscribers.map((subscriber) => subscriber.path);
-  }
-  getNamingStrategy?() {
-    return this.configService.get<string>(
-      `${NamespacedConfigTokens.DATABASE}.namingStrategy`,
-      {
-        infer: true,
-      },
-    );
-  }
-  getMetadataTableName?(): string {
-    return this.configService.get<string>(
-      `${NamespacedConfigTokens.DATABASE}.metadataTableName`,
-      {
-        infer: true,
-      },
-    );
-  }
+
   getQueryCache?(): {
     duration: number;
     type: 'database' | 'redis' | 'memory';
@@ -327,30 +168,25 @@ export class DatabaseConfigService
     return this.configService.get<{
       duration: number;
       type: 'database' | 'redis' | 'memory';
-    }>(`${NamespacedConfigTokens.DATABASE}.queryCache`, {
+    }>(`database.queryCache`, {
       infer: true,
     });
   }
-  getExtra?() {
-    return this.configService.get<string>(
-      `${NamespacedConfigTokens.DATABASE}.extra`,
-      {
-        infer: true,
-      },
-    );
-  }
 
-  registerSlave(slave: {
-    host: string;
-    port: number;
-    username: string;
-    password: string;
-    database: string;
-  }) {
-    this.slaves.push(slave);
-  }
+  get typeOrmConfig(): TypeOrmModuleOptions {
+    const dataSourceConfig: TypeOrmModuleOptions = {
+      type: 'postgres',
+      host: this.getHost(),
+      port: this.getPort(),
+      database: this.getDatabase(),
+      username: this.getUsername(),
+      password: this.getPassword(),
+      synchronize: this.getSynchronize(),
+      autoLoadEntities: true,
+      migrations: [__dirname + '/../migrations/*.{ts,js}'],
+      entities: [__dirname + '/../entities/*.{ts,js}'],
+    };
 
-  registerSubscriber(subscriber: { name: string; path: string }) {
-    this.subscribers.push(subscriber);
+    return dataSourceConfig;
   }
 }
