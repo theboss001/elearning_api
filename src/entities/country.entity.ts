@@ -1,0 +1,142 @@
+import { Entity, Column, ManyToMany, JoinTable } from 'typeorm';
+import { ApplicationEntity } from './application.entity';
+import { ICountry, ILanguage } from '@interfaces/IEntities';
+import { SupportedLanguageEntity } from './supported-language.entity';
+
+@Entity({ name: 'country' })
+export class CountryEntity extends ApplicationEntity implements ICountry {
+  @Column({ type: 'varchar', length: 100, nullable: true })
+  name?: string;
+
+  @Column({ name: 'name_local', type: 'varchar', length: 100, nullable: true })
+  nameLocal?: string;
+
+  @Column({ type: 'char', length: 2, nullable: true })
+  code?: string;
+
+  @Column({ name: 'area_sq_km', type: 'float', nullable: true })
+  areaSqKm?: number;
+
+  @Column({ type: 'varchar', length: 50, nullable: true })
+  continent?: string;
+
+  @Column({ type: 'varchar', length: 100, nullable: true })
+  region?: string;
+
+  @Column({
+    name: 'capital_name',
+    type: 'varchar',
+    length: 100,
+    nullable: true,
+  })
+  capitalName?: string;
+
+  @Column({
+    name: 'capital_latitude',
+    type: 'double precision',
+    nullable: true,
+  })
+  capitalLatitude?: number;
+
+  @Column({
+    name: 'capital_longitude',
+    type: 'double precision',
+    nullable: true,
+  })
+  capitalLongitude?: number;
+
+  @Column({ type: 'varchar', length: 100, nullable: true, default: 'USD' })
+  currency?: string;
+
+  @Column({
+    name: 'currency_local',
+    type: 'varchar',
+    length: 100,
+    nullable: true,
+  })
+  currencyLocal?: string;
+
+  @Column({ name: 'currency_code', type: 'char', length: 3, nullable: true })
+  currencyCode?: string;
+
+  @Column({
+    name: 'currency_symbol',
+    type: 'varchar',
+    length: 10,
+    nullable: true,
+  })
+  currencySymbol?: string;
+
+  @Column({ name: 'currency_numeric', type: 'int', nullable: true })
+  currencyNumeric?: number;
+
+  @Column({ name: 'currency_subunit_value', type: 'int', nullable: true })
+  currencySubunitValue?: number;
+
+  @Column({
+    name: 'currency_subunit_name',
+    type: 'varchar',
+    length: 50,
+    nullable: true,
+  })
+  currencySubunitName?: string;
+
+  @Column({ type: 'varchar', length: 10, nullable: true })
+  flag?: string;
+
+  @Column({ name: 'is_landlocked', type: 'boolean', default: true })
+  isLandlocked?: boolean;
+
+  @Column({
+    name: 'postal_code_format',
+    type: 'varchar',
+    length: 255,
+    nullable: true,
+  })
+  postalCodeFormat?: string;
+
+  @Column({
+    name: 'postal_code_regex',
+    type: 'varchar',
+    length: 255,
+    nullable: true,
+  })
+  postalCodeRegex?: string;
+
+  @Column({ name: 'iso_3166_1_numeric', type: 'int', nullable: true })
+  iso31661Numeric?: number;
+
+  @Column({
+    name: 'iso_3166_1_alpha2',
+    type: 'char',
+    length: 2,
+    nullable: true,
+  })
+  iso31661Alpha2?: string;
+
+  @Column({
+    name: 'iso_3166_1_alpha3',
+    type: 'char',
+    length: 3,
+    nullable: true,
+  })
+  iso31661Alpha3?: string;
+
+  @Column({ type: 'varchar', length: 10, nullable: true })
+  tld?: string;
+
+  @Column({ name: 'vehicle_code', type: 'varchar', length: 10, nullable: true })
+  vehicleCode?: string;
+
+  @ManyToMany(() => SupportedLanguageEntity, (lang) => lang.countries, {
+    cascade: true,
+    eager: true,
+    onDelete: 'NO ACTION',
+  })
+  @JoinTable({
+    name: 'country_supported_language',
+    joinColumn: { name: 'country_id', referencedColumnName: 'id' },
+    inverseJoinColumn: { name: 'language_id', referencedColumnName: 'id' },
+  })
+  languages: ILanguage[];
+}
