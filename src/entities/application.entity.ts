@@ -1,25 +1,21 @@
-import { PrimaryGeneratedColumn, Column, CreateDateColumn } from 'typeorm';
+import {
+  PrimaryGeneratedColumn,
+  CreateDateColumn,
+  UpdateDateColumn,
+  DeleteDateColumn,
+} from 'typeorm';
+import { IApplicationEntity } from '@interfaces/IEntities';
 
-export interface IApplicationEntity {
-  id: string;
-
-  createAt: Date;
-  
-  updatedAt?: Date;
-
-  deletedAt?: Date;
-}
-
-export class ApplicationEntity implements IApplicationEntity {
+export abstract class ApplicationEntity implements IApplicationEntity {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  @CreateDateColumn({name: 'created_at', nullable: false})
+  @CreateDateColumn({ name: 'created_at', nullable: false })
   createAt: Date;
 
-  @CreateDateColumn({name: 'updated_at', update: true, nullable: false})
+  @UpdateDateColumn({ name: 'updated_at', nullable: true })
   updatedAt?: Date;
 
-  @CreateDateColumn({name: 'deleted_at', nullable: true})
+  @DeleteDateColumn({ name: 'deleted_at', nullable: true })
   deletedAt?: Date;
 }

@@ -1,6 +1,14 @@
-import { Entity, Column } from 'typeorm';
+import { Entity, Column, OneToMany, ManyToOne, JoinColumn } from 'typeorm';
 import { ApplicationEntity } from './application.entity';
-import { SchoolLevelEnum } from '@enums/entites-enums';
+import {
+  SchoolLevelEnum,
+  UserActivationStatusEnum,
+} from '@enums/entites-enums';
+import { UserCertificateEntity } from './user-certificate.entity';
+import { CertificateEntity } from './certificate.entity';
+import { CountryEntity } from './country.entity';
+import { UserCourseEntity } from './user-course.entity';
+import { CountryCourseEntity } from './country-course.entity';
 
 @Entity({ name: 'user', comment: 'Any user who use the plateform' })
 export class UserEntity extends ApplicationEntity {
@@ -22,9 +30,37 @@ export class UserEntity extends ApplicationEntity {
   @Column({ name: 'date_of_birth', type: 'date' })
   dateOfBirth: string;
 
+  @Column({ name: 'country_id', type: 'uuid', nullable: false })
+  countryId: string;
+
   @Column({ name: 'school_level_enum', type: 'enum', enum: SchoolLevelEnum })
   schoolLevel: SchoolLevelEnum;
 
-  @Column({ name: 'country_id', type: 'uuid', nullable: false })
-  countryId: string;
+  @Column({
+    name: 'activation_status',
+    type: 'enum',
+    enum: UserActivationStatusEnum,
+  })
+  activationStatus: UserActivationStatusEnum;
+
+  @OneToMany(() => UserCertificateEntity, (uc) => uc.user)
+  certificates: CertificateEntity[];
+
+  @ManyToOne(() => CountryEntity, (country) => country.users)
+  @JoinColumn({
+    name: 'country_id',
+    foreignKeyConstraintName: 'fk_user_country',
+    referencedColumnName: 'id',
+  })
+  country: CountryEntity;
+
+  @OneToMany(() => UserCourseEntity, (userCourse) => userCourse.user, {
+    nullable: true,
+  })
+  courses?: UserCourseEntity[];
+
+  @OneToMany(() => CountryCourseEntity, (countryCourse) => countryCourse.user, {
+    nullable: true,
+  })
+  countryCourses: CountryCourseEntity[];
 }

@@ -1,9 +1,12 @@
-import { Entity, Column, ManyToMany, JoinTable } from 'typeorm';
+import { Entity, Column, OneToMany } from 'typeorm';
 import { ApplicationEntity } from './application.entity';
-import { ICountry, ILanguage } from '@interfaces/IEntities';
-import { SupportedLanguageEntity } from './supported-language.entity';
+import { ICountry } from '@interfaces/IEntities';
+import { CountrySupportedLanguageEntity } from './country-supported-language.entity';
+import { UserEntity } from './user.entity';
+import { CountryCourseEntity } from './country-course.entity';
+import { CourseEntity } from './course.entity';
 
-@Entity({ name: 'country' })
+@Entity({ name: 'country', comment: 'country table' })
 export class CountryEntity extends ApplicationEntity implements ICountry {
   @Column({ type: 'varchar', length: 100, nullable: true })
   name?: string;
@@ -128,15 +131,15 @@ export class CountryEntity extends ApplicationEntity implements ICountry {
   @Column({ name: 'vehicle_code', type: 'varchar', length: 10, nullable: true })
   vehicleCode?: string;
 
-  @ManyToMany(() => SupportedLanguageEntity, (lang) => lang.countries, {
-    cascade: true,
-    eager: true,
-    onDelete: 'NO ACTION',
-  })
-  @JoinTable({
-    name: 'country_supported_language',
-    joinColumn: { name: 'country_id', referencedColumnName: 'id' },
-    inverseJoinColumn: { name: 'language_id', referencedColumnName: 'id' },
-  })
-  languages: ILanguage[];
+  @OneToMany(
+    () => CountrySupportedLanguageEntity,
+    (country) => country.language,
+  )
+  languages: CountrySupportedLanguageEntity[];
+
+  @OneToMany(() => UserEntity, (user) => user.country)
+  users: UserEntity[];
+
+  @OneToMany(() => CountryCourseEntity, (countryCourse) => countryCourse.course)
+  courses: CourseEntity[];
 }
