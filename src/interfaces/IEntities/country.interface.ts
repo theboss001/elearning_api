@@ -1,12 +1,6 @@
-export interface ILanguage {
-  name: string;
-  nameLocal: string;
-  iso6391: string;
-  iso6392: string;
-  iso6393: string;
-}
-
+import { CountrySupportedLanguageEntity } from '@entities/index';
 export interface ICountry {
+  id: string;
   name?: string;
   nameLocal?: string;
   code?: string;
@@ -32,5 +26,5 @@ export interface ICountry {
   iso31661Alpha3?: string;
   tld?: string;
   vehicleCode?: string;
-  languages: ILanguage[];
+  languages: CountrySupportedLanguageEntity[];
 }
