@@ -4,6 +4,7 @@ import { Column, Entity, OneToMany } from 'typeorm';
 import { CourseSupportedLanguageEntity } from './course-supported-language.entity';
 import { CourseSubtitleSupportedLanguageEntity } from './course-subtitle-supported-language.entity';
 import { CountryCourseEntity } from './country-course.entity';
+import { UserCourseEntity } from './user-course.entity';
 
 @Entity({
   name: 'course',
@@ -44,4 +45,7 @@ export class CourseEntity extends ApplicationEntity implements ICourse {
     { nullable: true },
   )
   countries: CourseEntity[];
+
+  @OneToMany(() => UserCourseEntity, (course) => course.userCourse)
+  userCourses: UserCourseEntity[];
 }

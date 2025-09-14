@@ -9,6 +9,14 @@ import { SupportedLanguageEntity } from './supported-language.entity';
     'Any language that is understandable for the teacher who make the course',
 })
 export class CourseSupportedLanguageEntity extends ApplicationEntity {
+  @Column({
+    name: 'is_default',
+    type: 'boolean',
+    default: false,
+    nullable: false,
+  })
+  isDefault: boolean;
+
   @Column({ name: 'language_id', nullable: false, type: 'uuid' })
   languageId: string;
 

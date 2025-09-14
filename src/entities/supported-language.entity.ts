@@ -1,6 +1,6 @@
 import { ISupportedLanguage } from '@interfaces/IEntities';
 import { ApplicationEntity } from './application.entity';
-import { Column, Entity, OneToMany } from 'typeorm';
+import { Column, Entity, OneToMany, OneToOne } from 'typeorm';
 import { CountryEntity } from './country.entity';
 import { CountrySupportedLanguageEntity } from './country-supported-language.entity';
 import { CourseSupportedLanguageEntity } from './course-supported-language.entity';
@@ -37,18 +37,29 @@ export class SupportedLanguageEntity
   countries: CountrySupportedLanguageEntity[];
 
   @OneToMany(
-    () => CourseSupportedLanguageEntity,
-    (supportedLanguage) => supportedLanguage.course,
+    () => CourseSubtitleSupportedLanguageEntity,
+    (courseSubtitle) => courseSubtitle.targetLanguage,
     {
+      cascade: true,
+      eager: true,
+      onDelete: 'NO ACTION',
       nullable: true,
     },
   )
-  courses?: CourseSupportedLanguageEntity[];
+  targetLang?: CountrySupportedLanguageEntity[];
 
-  @OneToMany(
+  @OneToOne(
     () => CourseSupportedLanguageEntity,
-    (supportedLanguage) => supportedLanguage.language,
-    { nullable: true },
+    (supportedLanguage) => supportedLanguage.course,
+    {
+      nullable: false,
+      cascade: true,
+      eager: true,
+      onDelete: 'NO ACTION',
+    },
   )
-  subtitles?: CourseSubtitleSupportedLanguageEntity[];
+  sourceLang: CourseSupportedLanguageEntity;
+
+  @OneToMany(() => CourseSupportedLanguageEntity, (cspLang) => cspLang.course)
+  courses: CourseSupportedLanguageEntity[];
 }

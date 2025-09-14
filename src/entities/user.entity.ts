@@ -8,7 +8,6 @@ import { UserCertificateEntity } from './user-certificate.entity';
 import { CertificateEntity } from './certificate.entity';
 import { CountryEntity } from './country.entity';
 import { UserCourseEntity } from './user-course.entity';
-import { CountryCourseEntity } from './country-course.entity';
 
 @Entity({ name: 'user', comment: 'Any user who use the plateform' })
 export class UserEntity extends ApplicationEntity {
@@ -58,9 +57,4 @@ export class UserEntity extends ApplicationEntity {
     nullable: true,
   })
   courses?: UserCourseEntity[];
-
-  @OneToMany(() => CountryCourseEntity, (countryCourse) => countryCourse.user, {
-    nullable: true,
-  })
-  countryCourses: CountryCourseEntity[];
 }

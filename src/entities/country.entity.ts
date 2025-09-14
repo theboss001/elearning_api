@@ -4,7 +4,6 @@ import { ICountry } from '@interfaces/IEntities';
 import { CountrySupportedLanguageEntity } from './country-supported-language.entity';
 import { UserEntity } from './user.entity';
 import { CountryCourseEntity } from './country-course.entity';
-import { CourseEntity } from './course.entity';
 
 @Entity({ name: 'country', comment: 'country table' })
 export class CountryEntity extends ApplicationEntity implements ICountry {
@@ -140,6 +139,10 @@ export class CountryEntity extends ApplicationEntity implements ICountry {
   @OneToMany(() => UserEntity, (user) => user.country)
   users: UserEntity[];
 
-  @OneToMany(() => CountryCourseEntity, (countryCourse) => countryCourse.course)
-  courses: CourseEntity[];
+  @OneToMany(
+    () => CountryCourseEntity,
+    (countryCourse) => countryCourse.course,
+    { nullable: true },
+  )
+  courses?: CountryCourseEntity[];
 }

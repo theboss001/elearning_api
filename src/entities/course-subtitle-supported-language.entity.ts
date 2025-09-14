@@ -1,4 +1,4 @@
-import { Entity, JoinColumn, ManyToOne } from 'typeorm';
+import { Entity, JoinColumn, ManyToOne, Column, OneToOne } from 'typeorm';
 import { ApplicationEntity } from './application.entity';
 import { CourseEntity } from './course.entity';
 import { SupportedLanguageEntity } from './supported-language.entity';
@@ -8,6 +8,14 @@ import { SupportedLanguageEntity } from './supported-language.entity';
   comment: 'Any supported language for course subtitles',
 })
 export class CourseSubtitleSupportedLanguageEntity extends ApplicationEntity {
+  @Column({
+    name: 'is_default',
+    type: 'boolean',
+    nullable: false,
+    default: 'false',
+  })
+  isDefault: boolean;
+
   @ManyToOne(() => CourseEntity, (course) => course.subtitles)
   @JoinColumn({
     name: 'course_id',
@@ -15,14 +23,25 @@ export class CourseSubtitleSupportedLanguageEntity extends ApplicationEntity {
   })
   course: CourseEntity;
 
-  @ManyToOne(
+  @OneToOne(
     () => SupportedLanguageEntity,
-    (supportedLanguage) => supportedLanguage.subtitles,
+    (supportedLanguage) => supportedLanguage.sourceLang,
   )
   @JoinColumn({
-    name: 'language_id',
-    foreignKeyConstraintName: 'fk_subtitle_language',
+    name: 'source_language_id',
+    foreignKeyConstraintName: 'fk_subtitle_source_language',
     referencedColumnName: 'id',
   })
-  language: SupportedLanguageEntity;
+  sourceLanguage: SupportedLanguageEntity;
+
+  @ManyToOne(
+    () => SupportedLanguageEntity,
+    (supportedLanguage) => supportedLanguage.targetLang,
+  )
+  @JoinColumn({
+    name: 'target_language_id',
+    foreignKeyConstraintName: 'fk_subtitle_target_language',
+    referencedColumnName: 'id',
+  })
+  targetLanguage: SupportedLanguageEntity;
 }
