@@ -22,7 +22,7 @@ export class UserCourseEntity extends ApplicationEntity {
   @ManyToOne(() => UserEntity, (user) => user.courses)
   @JoinColumn({
     name: 'user_id',
-    foreignKeyConstraintName: 'fk_user',
+    foreignKeyConstraintName: 'FK_user',
     referencedColumnName: 'id',
   })
   user: UserEntity;
@@ -30,7 +30,7 @@ export class UserCourseEntity extends ApplicationEntity {
   @ManyToOne(() => CourseEntity, (course) => course.userCourses)
   @JoinColumn({
     name: 'course_id',
-    foreignKeyConstraintName: 'fk_user_course',
+    foreignKeyConstraintName: 'FK_user_course',
     referencedColumnName: 'id',
   })
   userCourse: CourseEntity;

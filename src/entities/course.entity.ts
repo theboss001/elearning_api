@@ -5,6 +5,7 @@ import { CourseSupportedLanguageEntity } from './course-supported-language.entit
 import { CourseSubtitleSupportedLanguageEntity } from './course-subtitle-supported-language.entity';
 import { CountryCourseEntity } from './country-course.entity';
 import { UserCourseEntity } from './user-course.entity';
+import { CourseOrderEntity } from './course-order.entity';
 
 @Entity({
   name: 'course',
@@ -25,6 +26,9 @@ export class CourseEntity extends ApplicationEntity implements ICourse {
 
   @Column({ name: 'subtitle_language_id', type: 'uuid', nullable: true })
   subtitleLanguageId: string;
+
+  @Column({ name: 'discount_id', nullable: true, type: 'uuid' })
+  discountId?: string;
 
   @OneToMany(
     () => CourseSupportedLanguageEntity,
@@ -48,4 +52,11 @@ export class CourseEntity extends ApplicationEntity implements ICourse {
 
   @OneToMany(() => UserCourseEntity, (course) => course.userCourse)
   userCourses: UserCourseEntity[];
+
+  @OneToMany(() => CourseOrderEntity, (courseOrder) => courseOrder.order, {
+    onDelete: 'SET NULL',
+    onUpdate: 'CASCADE',
+    eager: true,
+  })
+  orders: CourseOrderEntity[];
 }

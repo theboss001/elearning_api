@@ -4,6 +4,8 @@ import { ICountry } from '@interfaces/IEntities';
 import { CountrySupportedLanguageEntity } from './country-supported-language.entity';
 import { UserEntity } from './user.entity';
 import { CountryCourseEntity } from './country-course.entity';
+import { CountryPaymentMethodEntity } from './country-payment-method.entity';
+import { TaxeEntity } from './taxe.entity';
 
 @Entity({ name: 'country', comment: 'country table' })
 export class CountryEntity extends ApplicationEntity implements ICountry {
@@ -145,4 +147,17 @@ export class CountryEntity extends ApplicationEntity implements ICountry {
     { nullable: true },
   )
   courses?: CountryCourseEntity[];
+
+  @OneToMany(
+    () => CountryPaymentMethodEntity,
+    (countryMethod) => countryMethod.paymentMethod,
+  )
+  paymentMethods: CountryPaymentMethodEntity[];
+
+  @OneToMany(() => TaxeEntity, (taxe) => taxe.country, {
+    onDelete: 'RESTRICT',
+    onUpdate: 'NO ACTION',
+    eager: true,
+  })
+  taxes: TaxeEntity[];
 }

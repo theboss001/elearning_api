@@ -47,7 +47,6 @@ export async function CountriesSeed(pool: DatabasePool) {
     await pool.query(sql.unsafe`DELETE FROM country_supported_language;`);
 
     for (const country of countries) {
-
       const result = await pool.query(sql.unsafe`
         INSERT INTO country (
           name, name_local, code, area_sq_km, continent, region,
@@ -93,7 +92,6 @@ export async function CountriesSeed(pool: DatabasePool) {
 
         if (!isoCode) continue;
 
-
         const langResult = await pool.query(sql.unsafe`
           INSERT INTO supported_language (name, name_local, iso_639_1, iso_639_2, iso_639_3)
           VALUES (
@@ -107,7 +105,7 @@ export async function CountriesSeed(pool: DatabasePool) {
 
         const langId = langResult.rows[0].id;
 
-          await pool.query(sql.unsafe`
+        await pool.query(sql.unsafe`
             INSERT INTO country_supported_language (country_id, language_id)
             VALUES (${countryId}, ${langId})
             ON CONFLICT (country_id, language_id) DO NOTHING;

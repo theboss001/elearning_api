@@ -11,7 +11,7 @@ export class CountryCourseEntity extends ApplicationEntity {
   @ManyToOne(() => CourseEntity, (course) => course.countries)
   @JoinColumn({
     name: 'course_id',
-    foreignKeyConstraintName: 'fk_course',
+    foreignKeyConstraintName: 'FK_course',
     referencedColumnName: 'id',
   })
   course?: CourseEntity;
@@ -19,7 +19,7 @@ export class CountryCourseEntity extends ApplicationEntity {
   @ManyToOne(() => CountryEntity, (country) => country.courses)
   @JoinColumn({
     name: 'country_id',
-    foreignKeyConstraintName: 'fk_country',
+    foreignKeyConstraintName: 'FK_country',
     referencedColumnName: 'id',
   })
   country?: CountryEntity;
