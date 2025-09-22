@@ -1,3 +1,13 @@
+export type LogLevel =
+  | 'query'
+  | 'migration'
+  | 'info'
+  | 'warn'
+  | 'info'
+  | 'schema'
+  | 'error'
+  | 'log';
+
 export interface IDatabaseConfig {
   host: string;
   port: number;
@@ -5,7 +15,7 @@ export interface IDatabaseConfig {
   password: string;
   database: string;
   synchronize?: boolean;
-  logging?: boolean;
+  logging?: boolean | 'all' | LogLevel[];
   entities?: string[];
   migrations?: string[];
   // Connection pool settings

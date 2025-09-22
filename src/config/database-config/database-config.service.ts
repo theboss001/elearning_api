@@ -8,6 +8,8 @@ import {
 import { ConfigService } from '@nestjs/config';
 import { EnvironmentConfigService } from '@config/environment-config/environment-config.service';
 import { AppProvidersTokens } from '@utils/app-constants';
+import { LogLevel } from '@interfaces/database-config';
+import path from 'node:path';
 
 export interface CompositeConfigServiceSchema
   extends IDatabaseValidationSchema {}
@@ -50,11 +52,14 @@ export class DatabaseConfigService
     return this.environmentService.getDatabase();
   }
   getSynchronize?(): boolean {
-    return this.environmentService.getNodeEnv() != 'production' ? true : false;
+    return this.environmentService.getNodeEnv() !== 'production' ? true : false;
   }
-  getLogging?(): boolean {
-    throw new Error('Method not implemented.');
+  getLogging?(): boolean | 'all' | LogLevel[] {
+    return this.environmentService.getNodeEnv() !== 'production'
+      ? 'all'
+      : ['error', 'log', 'warn', 'info'];
   }
+
   getSsl?():
     | boolean
     | {
@@ -182,8 +187,10 @@ export class DatabaseConfigService
       password: this.getPassword(),
       synchronize: this.getSynchronize(),
       autoLoadEntities: true,
-      migrations: [__dirname + '/../migrations/*.{ts,js}'],
-      entities: [__dirname + '/../entities/*.{ts,js}'],
+      migrations: [__dirname + '/../../migrations/**'],
+      entities: [__dirname + '/../../entities/*.entity.{ts,js}'],
+      subscribers: [__dirname + '/../../subscribers/*.subscriber.{ts,js}'],
+      logging: this.getLogging(),
     };
 
     return dataSourceConfig;
