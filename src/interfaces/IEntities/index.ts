@@ -12,3 +12,6 @@ export * from './course.interface';
 export * from './user-course.interface';
 export * from './user.interface';
 export * from './supported-language.interface';
+export * from './taxe.interface';
+export * from './payment-method.interface';
+export * from './country-payment-method.interface';

@@ -1,5 +1,5 @@
 import { Repository, FindOptionsWhere } from 'typeorm';
-import { CountryEntity } from '@entities/country.entity';
+import { CountryEntity } from '../../entities/country.entity';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import {
@@ -194,6 +194,223 @@ export class CountriesRepository
       .orderBy('country.name', 'ASC')
       .limit(limit)
       .getMany();
+  }
+
+  /**
+   * Get countries with supported languages
+   */
+  async getCountriesWithLanguages(
+    filters?: CountryFilters,
+    pagination?: PaginationOptions,
+  ): Promise<CountryEntity[] | PaginatedResult<CountryEntity>> {
+    const queryBuilder = this.countriesRepository
+      .createQueryBuilder('country')
+      .leftJoinAndSelect('country.languages', 'countryLang')
+      .leftJoinAndSelect('countryLang.language', 'language');
+
+    if (filters) {
+      if (filters.continent) {
+        queryBuilder.andWhere('country.continent = :continent', {
+          continent: filters.continent,
+        });
+      }
+
+      if (filters.region) {
+        queryBuilder.andWhere('country.region = :region', {
+          region: filters.region,
+        });
+      }
+
+      if (filters.currencyCode) {
+        queryBuilder.andWhere('country.currencyCode = :currencyCode', {
+          currencyCode: filters.currencyCode,
+        });
+      }
+
+      if (filters.isLandlocked !== undefined) {
+        queryBuilder.andWhere('country.isLandlocked = :isLandlocked', {
+          isLandlocked: filters.isLandlocked,
+        });
+      }
+
+      if (filters.search) {
+        queryBuilder.andWhere(
+          '(country.name ILIKE :search OR country.nameLocal ILIKE :search OR country.code ILIKE :search)',
+          { search: `%${filters.search}%` },
+        );
+      }
+    }
+
+    queryBuilder.orderBy('country.name', 'ASC');
+
+    if (pagination?.page && pagination?.limit) {
+      const offset = (pagination.page - 1) * pagination.limit;
+      queryBuilder.skip(offset).take(pagination.limit);
+
+      const [data, total] = await queryBuilder.getManyAndCount();
+
+      return {
+        data,
+        total,
+        page: pagination.page,
+        limit: pagination.limit,
+        totalPages: Math.ceil(total / pagination.limit),
+      };
+    }
+
+    const data = await queryBuilder.getMany();
+    return data;
+  }
+
+  /**
+   * Get countries with taxes
+   */
+  async getCountriesWithTaxes(
+    filters?: CountryFilters,
+    pagination?: PaginationOptions,
+  ): Promise<CountryEntity[] | PaginatedResult<CountryEntity>> {
+    const queryBuilder = this.countriesRepository
+      .createQueryBuilder('country')
+      .leftJoinAndSelect('country.taxes', 'tax');
+
+    if (filters) {
+      if (filters.continent) {
+        queryBuilder.andWhere('country.continent = :continent', {
+          continent: filters.continent,
+        });
+      }
+
+      if (filters.region) {
+        queryBuilder.andWhere('country.region = :region', {
+          region: filters.region,
+        });
+      }
+
+      if (filters.currencyCode) {
+        queryBuilder.andWhere('country.currencyCode = :currencyCode', {
+          currencyCode: filters.currencyCode,
+        });
+      }
+
+      if (filters.isLandlocked !== undefined) {
+        queryBuilder.andWhere('country.isLandlocked = :isLandlocked', {
+          isLandlocked: filters.isLandlocked,
+        });
+      }
+
+      if (filters.search) {
+        queryBuilder.andWhere(
+          '(country.name ILIKE :search OR country.nameLocal ILIKE :search OR country.code ILIKE :search)',
+          { search: `%${filters.search}%` },
+        );
+      }
+    }
+
+    queryBuilder.orderBy('country.name', 'ASC');
+
+    if (pagination?.page && pagination?.limit) {
+      const offset = (pagination.page - 1) * pagination.limit;
+      queryBuilder.skip(offset).take(pagination.limit);
+
+      const [data, total] = await queryBuilder.getManyAndCount();
+
+      return {
+        data,
+        total,
+        page: pagination.page,
+        limit: pagination.limit,
+        totalPages: Math.ceil(total / pagination.limit),
+      };
+    }
+
+    const data = await queryBuilder.getMany();
+    return data;
+  }
+
+  /**
+   * Get countries with payment methods
+   */
+  async getCountriesWithPaymentMethods(
+    filters?: CountryFilters,
+    pagination?: PaginationOptions,
+  ): Promise<CountryEntity[] | PaginatedResult<CountryEntity>> {
+    const queryBuilder = this.countriesRepository
+      .createQueryBuilder('country')
+      .leftJoinAndSelect('country.paymentMethods', 'countryPaymentMethod')
+      .leftJoinAndSelect('countryPaymentMethod.paymentMethod', 'paymentMethod');
+
+    if (filters) {
+      if (filters.continent) {
+        queryBuilder.andWhere('country.continent = :continent', {
+          continent: filters.continent,
+        });
+      }
+
+      if (filters.region) {
+        queryBuilder.andWhere('country.region = :region', {
+          region: filters.region,
+        });
+      }
+
+      if (filters.currencyCode) {
+        queryBuilder.andWhere('country.currencyCode = :currencyCode', {
+          currencyCode: filters.currencyCode,
+        });
+      }
+
+      if (filters.isLandlocked !== undefined) {
+        queryBuilder.andWhere('country.isLandlocked = :isLandlocked', {
+          isLandlocked: filters.isLandlocked,
+        });
+      }
+
+      if (filters.search) {
+        queryBuilder.andWhere(
+          '(country.name ILIKE :search OR country.nameLocal ILIKE :search OR country.code ILIKE :search)',
+          { search: `%${filters.search}%` },
+        );
+      }
+    }
+
+    queryBuilder.orderBy('country.name', 'ASC');
+
+    if (pagination?.page && pagination?.limit) {
+      const offset = (pagination.page - 1) * pagination.limit;
+      queryBuilder.skip(offset).take(pagination.limit);
+
+      const [data, total] = await queryBuilder.getManyAndCount();
+
+      return {
+        data,
+        total,
+        page: pagination.page,
+        limit: pagination.limit,
+        totalPages: Math.ceil(total / pagination.limit),
+      };
+    }
+
+    const data = await queryBuilder.getMany();
+    return data;
+  }
+
+  /**
+   * Get country by code with all relations
+   */
+  async getCountryWithAllRelations(
+    code: string,
+  ): Promise<CountryEntity | null> {
+    return await this.countriesRepository.findOne({
+      where: { code } as FindOptionsWhere<CountryEntity>,
+      relations: [
+        'languages',
+        'languages.language',
+        'taxes',
+        'paymentMethods',
+        'paymentMethods.paymentMethod',
+        'users',
+        'courses',
+      ],
+    });
   }
 
   /**

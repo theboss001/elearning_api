@@ -8,6 +8,8 @@ import { DatabaseConfigService } from '@config/database-config/database-config.s
 import { AppProvidersTokens } from '@utils/app-constants';
 import { DatabaseConfigModule } from '@config/database-config/database-config.module';
 import { CountriesModule } from './modules/countries/countries.module';
+import { TaxesModule } from './modules/taxes/taxes.module';
+import { PaymentMethodsModule } from './modules/payment-methods/payment-methods.module';
 
 @Module({
   imports: [
@@ -21,6 +23,8 @@ import { CountriesModule } from './modules/countries/countries.module';
       inject: [AppProvidersTokens.APP_DATABASE_CONFIG_SERVICE],
     }),
     CountriesModule,
+    TaxesModule,
+    PaymentMethodsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
