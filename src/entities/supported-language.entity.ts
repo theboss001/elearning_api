@@ -29,11 +29,15 @@ export class SupportedLanguageEntity
   @Column({ name: 'iso_639_3', type: 'char', length: 3, nullable: false })
   iso6393: string;
 
-  @OneToMany(() => CountryEntity, (countries) => countries.languages, {
-    cascade: true,
-    eager: true,
-    onDelete: 'NO ACTION',
-  })
+  @OneToMany(
+    () => CountrySupportedLanguageEntity,
+    (countryLang) => countryLang.language,
+    {
+      cascade: true,
+      eager: true,
+      onDelete: 'NO ACTION',
+    },
+  )
   countries: CountrySupportedLanguageEntity[];
 
   @OneToMany(

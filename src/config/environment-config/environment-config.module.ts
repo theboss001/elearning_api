@@ -21,7 +21,7 @@ export const EnvironmentConfigProviders: ProvidersType = [
   },
 ];
 
-export const EnvironmentConfigExports: ExportsType = [
+export const EnvironmentConfigExports = [
   AppProvidersTokens.APP_ENVIRONMENT_CONFIG_SERVICE,
 ];
 

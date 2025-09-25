@@ -134,7 +134,7 @@ export class CountryEntity extends ApplicationEntity implements ICountry {
 
   @OneToMany(
     () => CountrySupportedLanguageEntity,
-    (country) => country.language,
+    (countryLang) => countryLang.country,
   )
   languages: CountrySupportedLanguageEntity[];
 
@@ -157,7 +157,6 @@ export class CountryEntity extends ApplicationEntity implements ICountry {
   @OneToMany(() => TaxeEntity, (taxe) => taxe.country, {
     onDelete: 'RESTRICT',
     onUpdate: 'NO ACTION',
-    eager: true,
   })
   taxes: TaxeEntity[];
 }

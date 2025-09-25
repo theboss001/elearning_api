@@ -23,9 +23,7 @@ const DatabaseConfigImports: ImportsType = [
   EnvironmentConfigModule,
 ];
 
-const DatabaseConfigExports: ExportsType = [
-  AppProvidersTokens.APP_DATABASE_CONFIG_SERVICE,
-];
+const DatabaseConfigExports = [AppProvidersTokens.APP_DATABASE_CONFIG_SERVICE];
 
 const DatabaseConfigControllers: ControllersType = [];
 

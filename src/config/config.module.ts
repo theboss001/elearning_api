@@ -52,9 +52,7 @@ export const AppConfigModuleImports: ImportsType = [
   }),
 ];
 
-export const AppConfigModuleExports: ExportsType = [
-  AppProvidersTokens.APP_CONFIG_SERVICE,
-];
+export const AppConfigModuleExports = [AppProvidersTokens.APP_CONFIG_SERVICE];
 
 @Module({
   providers: [...AppConfigModuleProviders],

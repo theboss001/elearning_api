@@ -9,7 +9,6 @@ import { ConfigService } from '@nestjs/config';
 import { EnvironmentConfigService } from '@config/environment-config/environment-config.service';
 import { AppProvidersTokens } from '@utils/app-constants';
 import { LogLevel } from '@interfaces/database-config';
-import path from 'node:path';
 
 export interface CompositeConfigServiceSchema
   extends IDatabaseValidationSchema {}

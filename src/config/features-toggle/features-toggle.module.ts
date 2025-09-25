@@ -20,7 +20,7 @@ export const FeaturesToogleModuleImports: ImportsType = [
   ConfigModule.forFeature(featuresToggleConfig),
 ];
 
-export const FeaturesToogleModuleExports: ExportsType = [
+export const FeaturesToogleModuleExports = [
   AppProvidersTokens.APP_FEATURES_TOGGLE_CONFIG_SERVICE,
 ];
 
