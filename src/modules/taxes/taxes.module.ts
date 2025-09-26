@@ -3,6 +3,7 @@ import { CqrsModule } from '@nestjs/cqrs';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { TaxesController } from '@controllers/taxes/taxes.controller';
 import { TaxesRepository } from '@repositories/taxes-repository/taxes-repository';
+import { UnitOfWorkService } from '@repositories/unit-of-work/unit-of-work.service';
 
 // Commands
 import { CreateTaxHandler } from './handlers/commands/create-tax.handler';
@@ -23,7 +24,7 @@ const QueryHandlers = [GetAllTaxesHandler, GetTaxesByCountryHandler];
 @Module({
   imports: [CqrsModule, TypeOrmModule.forFeature([TaxeEntity])],
   controllers: [TaxesController],
-  providers: [TaxesRepository, ...CommandHandlers, ...QueryHandlers],
+  providers: [TaxesRepository, UnitOfWorkService, ...CommandHandlers, ...QueryHandlers],
   exports: [TaxesRepository],
 })
 export class TaxesModule {}

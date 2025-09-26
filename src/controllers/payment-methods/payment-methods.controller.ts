@@ -26,6 +26,8 @@ import { AssociatePaymentMethodWithCountryCommand } from '@modules/payment-metho
 import { RemovePaymentMethodFromCountryCommand } from '@modules/payment-methods/commands/remove-payment-method-from-country.command';
 import { GetAllPaymentMethodsQuery } from '@modules/payment-methods/queries/get-all-payment-methods.query';
 import { GetPaymentMethodsByCountryQuery } from '@modules/payment-methods/queries/get-payment-methods-by-country.query';
+import { GetPaymentMethodWithCountriesQuery } from '@modules/payment-methods/queries/get-payment-method-with-countries.query';
+import { GetAllPaymentMethodsWithCountriesQuery } from '@modules/payment-methods/queries/get-all-payment-methods-with-countries.query';
 import {
   CreatePaymentMethodDto,
   AssociatePaymentMethodWithCountryDto,
@@ -235,5 +237,110 @@ export class PaymentMethodsController {
       new RemovePaymentMethodFromCountryCommand(paymentMethodId, countryId),
     );
     return { message: 'Payment method removed from country successfully' };
+  }
+
+  /**
+   * Get payment method by ID with associated countries
+   * GET /payment-methods/:id/with-countries
+   */
+  @Get(':id/with-countries')
+  @ApiOperation({
+    summary: 'Get payment method with countries',
+    description:
+      'Retrieves a specific payment method with all its associated countries',
+  })
+  @ApiParam({
+    name: 'id',
+    description: 'Payment method ID',
+    example: 'uuid',
+  })
+  @ApiOkResponse({
+    description: 'Payment method with countries retrieved successfully',
+    type: PaymentMethodResponseDto,
+  })
+  @ApiNotFoundResponse({
+    description: 'Payment method not found',
+  })
+  async getPaymentMethodWithCountries(@Param('id') id: string) {
+    return await this.queryBus.execute(new GetPaymentMethodWithCountriesQuery(id));
+  }
+
+  /**
+   * Get all payment methods with their associated countries
+   * GET /payment-methods/with-countries?page=1&limit=10&provider=STRIPE
+   */
+  @Get('with-countries')
+  @ApiOperation({
+    summary: 'Get all payment methods with countries',
+    description:
+      'Retrieves all payment methods with their associated countries, including filtering and pagination',
+  })
+  @ApiOkResponse({
+    description: 'Payment methods with countries retrieved successfully',
+    type: [PaymentMethodResponseDto],
+  })
+  @ApiQuery({
+    name: 'page',
+    required: false,
+    description: 'Page number',
+    example: 1,
+  })
+  @ApiQuery({
+    name: 'limit',
+    required: false,
+    description: 'Number of items per page',
+    example: 10,
+  })
+  @ApiQuery({
+    name: 'provider',
+    required: false,
+    description: 'Filter by payment method provider',
+    example: 'STRIPE',
+  })
+  @ApiQuery({
+    name: 'type',
+    required: false,
+    description: 'Filter by payment method type',
+    example: 'CREDIT_CARD',
+  })
+  @ApiQuery({
+    name: 'isActivated',
+    required: false,
+    description: 'Filter by activation status',
+    example: true,
+  })
+  @ApiQuery({
+    name: 'countryId',
+    required: false,
+    description: 'Filter by country ID',
+    example: 'uuid',
+  })
+  @ApiQuery({
+    name: 'countryCode',
+    required: false,
+    description: 'Filter by country code',
+    example: 'FR',
+  })
+  async getAllPaymentMethodsWithCountries(
+    @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
+    @Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,
+    @Query('provider') provider?: string,
+    @Query('type') type?: string,
+    @Query('isActivated') isActivated?: string,
+    @Query('countryId') countryId?: string,
+    @Query('countryCode') countryCode?: string,
+  ) {
+    const filters = {
+      provider: provider as any,
+      type: type as any,
+      isActivated: isActivated === 'true' ? true : isActivated === 'false' ? false : undefined,
+      countryId,
+      countryCode,
+    };
+    const pagination = { page, limit };
+
+    return await this.queryBus.execute(
+      new GetAllPaymentMethodsWithCountriesQuery(filters, pagination),
+    );
   }
 }

@@ -7,6 +7,9 @@ import {
   PaginationOptions,
   PaginatedResult,
 } from '@repositories/typeorm-repository';
+
+// Export PaginationOptions for use in other modules
+export { PaginationOptions } from '@repositories/typeorm-repository';
 import { IBaseRepository } from '@repositories/base-repository/base-repository.interface';
 
 export interface TaxFilters {

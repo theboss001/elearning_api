@@ -22,7 +22,7 @@ export class PaymentMethodEntity extends ApplicationEntity {
 
   @OneToMany(
     () => CountryPaymentMethodEntity,
-    (countryMethodes) => countryMethodes.country,
+    (countryMethodes) => countryMethodes.paymentMethod,
     { nullable: false, onDelete: 'RESTRICT', onUpdate: 'NO ACTION' },
   )
   countries: CountryPaymentMethodEntity[];

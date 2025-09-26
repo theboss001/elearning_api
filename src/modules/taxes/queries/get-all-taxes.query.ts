@@ -1,7 +1,5 @@
-import {
-  TaxFilters,
-  PaginationOptions,
-} from '@repositories/taxes-repository/taxes-repository';
+import { TaxFilters } from '@repositories/taxes-repository/taxes-repository';
+import { PaginationOptions } from '@repositories/typeorm-repository';
 
 export class GetAllTaxesQuery {
   constructor(

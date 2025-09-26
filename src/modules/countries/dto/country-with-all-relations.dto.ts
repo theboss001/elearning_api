@@ -1,7 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { CountryWithLanguagesDto } from './country-with-languages.dto';
-import { CountryWithTaxesDto } from './country-with-taxes.dto';
-import { CountryWithPaymentMethodsDto } from './country-with-payment-methods.dto';
 
 export class UserDto {
   @ApiProperty({
