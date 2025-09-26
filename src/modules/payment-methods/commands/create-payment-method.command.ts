@@ -1,0 +1,12 @@
+import {
+  PaymentMethodProvidersEnum,
+  PaymentMethodTypeEnum,
+} from '@enums/entites-enums/payment-method.enum';
+
+export class CreatePaymentMethodCommand {
+  constructor(
+    public readonly provider: PaymentMethodProvidersEnum,
+    public readonly type: PaymentMethodTypeEnum,
+    public readonly isActivated: boolean = true,
+  ) {}
+}
