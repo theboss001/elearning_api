@@ -30,6 +30,9 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Verify ESLint packages
+        run: npm list @typescript-eslint/eslint-plugin @typescript-eslint/parser
+
       - name: Lint code
         run: npm run lint
 
