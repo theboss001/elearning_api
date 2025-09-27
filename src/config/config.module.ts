@@ -28,12 +28,7 @@ export const AppConfigModuleImports: ImportsType = [
   FeaturesToggleModule,
   ConfigModule.forRoot({
     isGlobal: true,
-    envFilePath: [
-      '.env.development',
-      '.env.production',
-      '.env.staging',
-      '.env.test',
-    ],
+    envFilePath: [`.env.${process.env.NODE_ENV || 'development'}`, '.env'],
     cache: true,
     validationOptions: {
       allowUnknown: true,

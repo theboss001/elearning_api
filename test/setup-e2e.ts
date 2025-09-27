@@ -2,12 +2,8 @@ import 'reflect-metadata';
 
 // E2E test setup
 beforeAll(async () => {
-  // Setup E2E test environment
   process.env.NODE_ENV = 'test';
   process.env.APP_ENV = 'test';
-  process.env.DATABASE_SYNCHRONIZE = 'true';
-  process.env.DATABASE_LOGGING = 'false';
-  process.env.APP_PORT = '3001'; // Use different port for E2E tests
 });
 
 afterAll(async () => {
