@@ -414,6 +414,41 @@ export class CountriesController {
   }
 
   /**
+   * Get country by code
+   * GET /countries/US
+   */
+  @Get(':code')
+  @ApiOperation({
+    summary: 'Get country by code',
+    description:
+      'Retrieves details of a specific country using its ISO 3166-1 alpha-2 code',
+  })
+  @ApiParam({
+    name: 'code',
+    description: 'ISO 3166-1 alpha-2 country code (2 uppercase letters)',
+    example: 'FR',
+  })
+  @ApiOkResponse({
+    description: 'Country retrieved successfully',
+    type: CountryResponseDto,
+  })
+  @ApiNotFoundResponse({
+    description: 'Country not found',
+  })
+  @ApiBadRequestResponse({
+    description: 'Invalid country code',
+  })
+  async getCountryByCode(@Param('code') code: string) {
+    const result = await this.queryBus.execute(new GetCountryByCodeQuery(code));
+
+    if (!result) {
+      throw new HttpException('Country not found', HttpStatus.NOT_FOUND);
+    }
+
+    return result;
+  }
+
+  /**
    * Get country by code with all relations
    * GET /countries/FR/with-all-relations
    */
@@ -442,41 +477,6 @@ export class CountriesController {
     const result = await this.queryBus.execute(
       new GetCountryWithAllRelationsQuery(code),
     );
-
-    if (!result) {
-      throw new HttpException('Country not found', HttpStatus.NOT_FOUND);
-    }
-
-    return result;
-  }
-
-  /**
-   * Get country by code
-   * GET /countries/US
-   */
-  @Get(':code')
-  @ApiOperation({
-    summary: 'Get country by code',
-    description:
-      'Retrieves details of a specific country using its ISO 3166-1 alpha-2 code',
-  })
-  @ApiParam({
-    name: 'code',
-    description: 'ISO 3166-1 alpha-2 country code (2 uppercase letters)',
-    example: 'FR',
-  })
-  @ApiOkResponse({
-    description: 'Country retrieved successfully',
-    type: CountryResponseDto,
-  })
-  @ApiNotFoundResponse({
-    description: 'Country not found',
-  })
-  @ApiBadRequestResponse({
-    description: 'Invalid country code',
-  })
-  async getCountryByCode(@Param('code') code: string) {
-    const result = await this.queryBus.execute(new GetCountryByCodeQuery(code));
 
     if (!result) {
       throw new HttpException('Country not found', HttpStatus.NOT_FOUND);
