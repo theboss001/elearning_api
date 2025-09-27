@@ -18,20 +18,22 @@ import {
   ApiOkResponse,
 } from '@nestjs/swagger';
 import { QueryBus } from '@nestjs/cqrs';
-import { GetAllCountriesQuery } from '@modules/countries/queries/get-all-countries.query';
-import { GetCountryByCodeQuery } from '@modules/countries/queries/get-country-by-code.query';
-import { SearchCountriesQuery } from '@modules/countries/queries/search-countries.query';
-import { GetCountryStatisticsQuery } from '@modules/countries/queries/get-country-statistics.query';
-import { GetCountriesWithLanguagesQuery } from '@modules/countries/queries/get-countries-with-languages.query';
-import { GetCountriesWithTaxesQuery } from '@modules/countries/queries/get-countries-with-taxes.query';
-import { GetCountriesWithPaymentMethodsQuery } from '@modules/countries/queries/get-countries-with-payment-methods.query';
-import { GetCountryWithAllRelationsQuery } from '@modules/countries/queries/get-country-with-all-relations.query';
 import {
   CountryResponseDto,
   PaginatedResponseDto,
   CountryStatisticsDto,
   CountryWithAllRelationsDto,
 } from '@modules/countries/dto';
+import {
+  GetAllCountriesQuery,
+  SearchCountriesQuery,
+  GetCountriesWithLanguagesQuery,
+  GetCountriesWithTaxesQuery,
+  GetCountriesWithPaymentMethodsQuery,
+  GetCountryWithAllRelationsQuery,
+  GetCountryByCodeQuery,
+  GetCountryStatisticsQuery,
+} from '@modules/countries';
 
 @ApiTags('countries')
 @Controller('countries')

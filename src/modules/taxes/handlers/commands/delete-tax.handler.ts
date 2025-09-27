@@ -1,6 +1,6 @@
+import { DeleteTaxCommand } from '@modules/taxes/commands';
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
-import { DeleteTaxCommand } from '@modules/taxes/commands/delete-tax.command';
-import { TaxesRepository } from '@repositories/taxes-repository/taxes-repository';
+import { TaxesRepository } from '@repositories/taxes-repository';
 
 @CommandHandler(DeleteTaxCommand)
 export class DeleteTaxHandler implements ICommandHandler<DeleteTaxCommand> {

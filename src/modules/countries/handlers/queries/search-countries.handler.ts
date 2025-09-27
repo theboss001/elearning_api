@@ -1,6 +1,6 @@
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
-import { SearchCountriesQuery } from '@modules/countries/queries/search-countries.query';
-import { CountriesRepository } from '@repositories/countries-repository/countries-repository';
+import { SearchCountriesQuery } from '@modules/countries';
+import { CountriesRepository } from '@repositories/countries-repository';
 import { CountryEntity } from '@entities/country.entity';
 
 @QueryHandler(SearchCountriesQuery)

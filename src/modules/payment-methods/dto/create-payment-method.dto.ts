@@ -1,9 +1,9 @@
-import { ApiProperty } from '@nestjs/swagger';
-import { IsEnum, IsBoolean, IsOptional } from 'class-validator';
 import {
   PaymentMethodProvidersEnum,
   PaymentMethodTypeEnum,
-} from '@enums/entites-enums/payment-method.enum';
+} from '@enums/entites-enums';
+import { ApiProperty } from '@nestjs/swagger';
+import { IsEnum, IsBoolean, IsOptional } from 'class-validator';
 
 export class CreatePaymentMethodDto {
   @ApiProperty({

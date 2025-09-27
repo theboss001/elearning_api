@@ -1,7 +1,7 @@
+import { PaymentMethodEntity } from '@entities/payment-method.entity';
+import { GetAllPaymentMethodsQuery } from '@modules/payment-methods/queries';
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
-import { GetAllPaymentMethodsQuery } from '@modules/payment-methods/queries/get-all-payment-methods.query';
-import { PaymentMethodsRepository } from '@repositories/payment-methods-repository/payment-methods-repository';
-import { PaymentMethodEntity } from '../../../../entities/payment-method.entity';
+import { PaymentMethodsRepository } from '@repositories/payment-methods-repository';
 import { PaginatedResult } from '@repositories/typeorm-repository';
 
 @QueryHandler(GetAllPaymentMethodsQuery)

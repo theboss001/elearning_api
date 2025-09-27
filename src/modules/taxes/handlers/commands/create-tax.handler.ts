@@ -1,8 +1,8 @@
+import { TaxeEntity } from '@entities/taxe.entity';
+import { CreateTaxCommand } from '@modules/taxes/commands';
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
-import { CreateTaxCommand } from '@modules/taxes/commands/create-tax.command';
-import { TaxesRepository } from '@repositories/taxes-repository/taxes-repository';
-import { TaxeEntity } from '../../../../entities/taxe.entity';
-import { UnitOfWorkService } from '@repositories/unit-of-work/unit-of-work.service';
+import { TaxesRepository } from '@repositories/taxes-repository';
+import { UnitOfWorkService } from '@repositories/unit-of-work';
 
 @CommandHandler(CreateTaxCommand)
 export class CreateTaxHandler implements ICommandHandler<CreateTaxCommand> {
@@ -13,7 +13,7 @@ export class CreateTaxHandler implements ICommandHandler<CreateTaxCommand> {
 
   async execute(command: CreateTaxCommand): Promise<TaxeEntity> {
     const { countryId, rate, validFrom, validTo } = command;
-    
+
     // Use Unit of Work for transaction management
     return await this.unitOfWork.executeInTransaction(async (manager) => {
       // Validate country exists before creating tax
@@ -21,7 +21,7 @@ export class CreateTaxHandler implements ICommandHandler<CreateTaxCommand> {
       if (!countryExists) {
         throw new Error(`Country with ID ${countryId} not found`);
       }
-      
+
       // Create the tax within the transaction
       return await this.taxesRepository.createTaxForCountry(
         countryId,

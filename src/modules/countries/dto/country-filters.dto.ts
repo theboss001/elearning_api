@@ -1,16 +1,7 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { IsString, IsOptional, IsBoolean, IsEnum } from 'class-validator';
 import { Transform } from 'class-transformer';
-
-export enum ContinentEnum {
-  EUROPE = 'Europe',
-  ASIA = 'Asia',
-  AFRICA = 'Africa',
-  NORTH_AMERICA = 'North America',
-  SOUTH_AMERICA = 'South America',
-  OCEANIA = 'Oceania',
-  ANTARCTICA = 'Antarctica',
-}
+import { ContinentEnum } from '@enums/countries';
 
 export class CountryFiltersDto {
   @ApiPropertyOptional({

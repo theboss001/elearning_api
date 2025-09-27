@@ -1,8 +1,8 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { UnitOfWorkService } from './unit-of-work/unit-of-work.service';
-import { CountriesRepository } from './countries-repository/countries-repository';
-import { CountryEntity } from '@entities/country.entity';
+import { UnitOfWorkService } from './unit-of-work';
+import { CountryEntity } from '@entities/index';
+import { CountriesRepository } from './countries-repository';
 
 @Module({
   imports: [
