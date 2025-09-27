@@ -79,7 +79,10 @@ export class FeaturesToggleConfigService {
   }
 
   setFeature(feature: string, enabled: boolean) {
-    this.getFeature(feature).enabled = enabled;
+    const featureConfig = this.getFeature(feature);
+    if (featureConfig) {
+      featureConfig.enabled = enabled;
+    }
   }
 
   setFeatureByScope(

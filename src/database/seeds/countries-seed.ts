@@ -23,14 +23,21 @@ function sanitizeNumber(value: any) {
 
 export async function CountriesSeed(pool: DatabasePool) {
   try {
+    if (!process.env.GEO_DATA_ACCESS_TOKEN_GIT_HUB) {
+      console.error('Erreur: GEO_DATA_ACCESS_TOKEN_GIT_HUB est requis pour accéder au repository privé');
+      console.error('Ajoutez votre token GitHub dans le fichier .env ou comme variable d\'environnement');
+      console.error('Exemple: echo "GEO_DATA_ACCESS_TOKEN_GIT_HUB=your_token_here" > .env');
+      return;
+    }
+
+    const headers = {
+      Accept: 'application/vnd.github.v3.raw',
+      Authorization: `token ${process.env.GEO_DATA_ACCESS_TOKEN_GIT_HUB}`,
+    };
+
     const response = await axios.get(
       'https://api.github.com/repos/digitdor/geodata/contents/countries.json?ref=main',
-      {
-        headers: {
-          Authorization: `token ${process.env.GEO_DATA_ACCESS_TOKEN_GIT_HUB}`,
-          Accept: 'application/vnd.github.v3.raw',
-        },
-      },
+      { headers }
     );
 
     const countries = response.data;
@@ -113,7 +120,7 @@ export async function CountriesSeed(pool: DatabasePool) {
       }
     }
 
-    console.log('Seed terminé ✅');
+    console.log('Seed terminé');
   } catch (error: any) {
     console.error('Erreur lors du seed des pays :', error);
   }
