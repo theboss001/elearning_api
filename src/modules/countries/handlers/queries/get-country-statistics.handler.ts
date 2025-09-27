@@ -1,5 +1,5 @@
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
-import { GetCountryStatisticsQuery } from '@modules/countries';
+import { GetCountryStatisticsQuery } from '../../queries/get-country-statistics.query';
 import { CountriesRepository } from '@repositories/countries-repository';
 
 interface CountryStatistics {

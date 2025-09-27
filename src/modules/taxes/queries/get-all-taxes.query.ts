@@ -1,7 +1,7 @@
-import { TaxFilters } from '@repositories/taxes-repository/taxes-repository';
-import { PaginationOptions } from '@repositories/typeorm-repository';
+import { IQuery } from '@nestjs/cqrs';
+import { TaxFilters, PaginationOptions } from '@interfaces/queries';
 
-export class GetAllTaxesQuery {
+export class GetAllTaxesQuery implements IQuery {
   constructor(
     public readonly filters?: TaxFilters,
     public readonly pagination?: PaginationOptions,

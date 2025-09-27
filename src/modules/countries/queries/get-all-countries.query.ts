@@ -1,19 +1,7 @@
-export interface CountryFilters {
-  continent?: string;
-  region?: string;
-  currencyCode?: string;
-  isLandlocked?: boolean;
-  search?: string;
-}
+import { IQuery } from '@nestjs/cqrs';
+import { CountryFilters, PaginationOptions } from '@interfaces/queries';
 
-export interface PaginationOptions {
-  page?: number;
-  limit?: number;
-  orderBy?: string;
-  orderDirection?: 'ASC' | 'DESC';
-}
-
-export class GetAllCountriesQuery {
+export class GetAllCountriesQuery implements IQuery {
   constructor(
     public readonly filters?: CountryFilters,
     public readonly pagination?: PaginationOptions,

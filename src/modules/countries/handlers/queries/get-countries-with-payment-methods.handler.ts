@@ -1,5 +1,5 @@
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
-import { GetCountriesWithPaymentMethodsQuery } from '@modules/countries/queries';
+import { GetCountriesWithPaymentMethodsQuery } from '../../queries/get-countries-with-payment-methods.query';
 import { CountriesRepository } from '@repositories/countries-repository';
 import { PaginatedResult } from '@repositories/typeorm-repository';
 import { CountryEntity } from '@entities/index';

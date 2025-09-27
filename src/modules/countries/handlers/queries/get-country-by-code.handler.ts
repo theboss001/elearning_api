@@ -1,7 +1,7 @@
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
 import { CountryEntity } from '@entities/index';
 import { CountriesRepository } from '@repositories/countries-repository';
-import { GetCountryByCodeQuery } from '@modules/countries/queries';
+import { GetCountryByCodeQuery } from '../../queries/get-country-by-code.query';
 
 @QueryHandler(GetCountryByCodeQuery)
 export class GetCountryByCodeHandler

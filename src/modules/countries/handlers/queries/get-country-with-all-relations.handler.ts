@@ -1,5 +1,5 @@
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
-import { GetCountryWithAllRelationsQuery } from '@modules/countries';
+import { GetCountryWithAllRelationsQuery } from '../../queries/get-country-with-all-relations.query';
 import { CountriesRepository } from '@repositories/countries-repository';
 import { CountryEntity } from '@entities/index';
 

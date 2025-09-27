@@ -1,7 +1,7 @@
-import { PaymentMethodFilters } from '@repositories/payment-methods-repository/payment-methods-repository';
-import { PaginationOptions } from '@repositories/typeorm-repository';
+import { IQuery } from '@nestjs/cqrs';
+import { PaymentMethodFilters, PaginationOptions } from '@interfaces/queries';
 
-export class GetAllPaymentMethodsQuery {
+export class GetAllPaymentMethodsQuery implements IQuery {
   constructor(
     public readonly filters?: PaymentMethodFilters,
     public readonly pagination?: PaginationOptions,

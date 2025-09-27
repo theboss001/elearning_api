@@ -1,5 +1,5 @@
 import { TaxeEntity } from '@entities/taxe.entity';
-import { GetAllTaxesQuery } from '@modules/taxes/queries';
+import { GetAllTaxesQuery } from '../../queries/get-all-taxes.query';
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
 import { TaxesRepository } from '@repositories/taxes-repository';
 import { PaginatedResult } from '@repositories/typeorm-repository';
