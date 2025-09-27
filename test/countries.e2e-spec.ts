@@ -25,7 +25,7 @@ describe('Countries (e2e)', () => {
         .get('/countries')
         .query({ page: 1, limit: 10 })
         .expect(200)
-        .expect(res => {
+        .expect((res) => {
           expect(res.body).toHaveProperty('data');
           expect(res.body).toHaveProperty('total');
           expect(res.body).toHaveProperty('page', 1);
@@ -39,7 +39,7 @@ describe('Countries (e2e)', () => {
         .get('/countries')
         .query({ continent: 'Europe', page: 1, limit: 10 })
         .expect(200)
-        .expect(res => {
+        .expect((res) => {
           expect(res.body.data).toBeDefined();
           if (res.body.data.length > 0) {
             res.body.data.forEach((country: any) => {
@@ -54,7 +54,7 @@ describe('Countries (e2e)', () => {
         .get('/countries')
         .query({ currencyCode: 'EUR', page: 1, limit: 10 })
         .expect(200)
-        .expect(res => {
+        .expect((res) => {
           expect(res.body.data).toBeDefined();
           if (res.body.data.length > 0) {
             res.body.data.forEach((country: any) => {
@@ -69,7 +69,7 @@ describe('Countries (e2e)', () => {
         .get('/countries')
         .query({ isLandlocked: 'true', page: 1, limit: 10 })
         .expect(200)
-        .expect(res => {
+        .expect((res) => {
           expect(res.body.data).toBeDefined();
           if (res.body.data.length > 0) {
             res.body.data.forEach((country: any) => {
@@ -84,7 +84,7 @@ describe('Countries (e2e)', () => {
         .get('/countries')
         .query({ search: 'France', page: 1, limit: 10 })
         .expect(200)
-        .expect(res => {
+        .expect((res) => {
           expect(res.body.data).toBeDefined();
           if (res.body.data.length > 0) {
             const hasFrance = res.body.data.some((country: any) =>
@@ -109,7 +109,7 @@ describe('Countries (e2e)', () => {
         .get('/countries/search')
         .query({ q: 'France', limit: 5 })
         .expect(200)
-        .expect(res => {
+        .expect((res) => {
           expect(Array.isArray(res.body)).toBe(true);
           expect(res.body.length).toBeLessThanOrEqual(5);
           if (res.body.length > 0) {
@@ -127,7 +127,7 @@ describe('Countries (e2e)', () => {
       return request(app.getHttpServer())
         .get('/countries/search')
         .expect(200)
-        .expect(res => {
+        .expect((res) => {
           expect(res.body).toHaveProperty('error', 'Search term is required');
         });
     });
@@ -138,7 +138,7 @@ describe('Countries (e2e)', () => {
       return request(app.getHttpServer())
         .get('/countries/FR')
         .expect(200)
-        .expect(res => {
+        .expect((res) => {
           expect(res.body).toHaveProperty('code', 'FR');
           expect(res.body).toHaveProperty('name');
           expect(res.body).toHaveProperty('continent');
@@ -156,7 +156,7 @@ describe('Countries (e2e)', () => {
         .get('/countries/with-languages')
         .query({ page: 1, limit: 10 })
         .expect(200)
-        .expect(res => {
+        .expect((res) => {
           expect(res.body).toHaveProperty('data');
           expect(Array.isArray(res.body.data)).toBe(true);
         });
@@ -169,7 +169,7 @@ describe('Countries (e2e)', () => {
         .get('/countries/with-taxes')
         .query({ page: 1, limit: 10 })
         .expect(200)
-        .expect(res => {
+        .expect((res) => {
           expect(res.body).toHaveProperty('data');
           expect(Array.isArray(res.body.data)).toBe(true);
         });
@@ -182,7 +182,7 @@ describe('Countries (e2e)', () => {
         .get('/countries/with-payment-methods')
         .query({ page: 1, limit: 10 })
         .expect(200)
-        .expect(res => {
+        .expect((res) => {
           expect(res.body).toHaveProperty('data');
           expect(Array.isArray(res.body.data)).toBe(true);
         });
@@ -194,7 +194,7 @@ describe('Countries (e2e)', () => {
       return request(app.getHttpServer())
         .get('/countries/meta/statistics')
         .expect(200)
-        .expect(res => {
+        .expect((res) => {
           expect(res.body).toHaveProperty('total');
           expect(res.body).toHaveProperty('byContinent');
           expect(res.body).toHaveProperty('byRegion');
