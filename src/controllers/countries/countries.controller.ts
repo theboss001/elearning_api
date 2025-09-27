@@ -7,6 +7,7 @@ import {
   DefaultValuePipe,
   HttpException,
   HttpStatus,
+  ValidationPipe,
 } from '@nestjs/common';
 import {
   ApiTags,
@@ -23,6 +24,8 @@ import {
   PaginatedResponseDto,
   CountryStatisticsDto,
   CountryWithAllRelationsDto,
+  CountryFiltersDto,
+  PaginationDto,
 } from '@modules/countries/dto';
 import {
   GetAllCountriesQuery,
@@ -100,28 +103,9 @@ export class CountriesController {
     example: 'France',
   })
   async getAllCountries(
-    @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
-    @Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,
-    @Query('continent') continent?: string,
-    @Query('region') region?: string,
-    @Query('currencyCode') currencyCode?: string,
-    @Query('isLandlocked') isLandlocked?: string,
-    @Query('search') search?: string,
+    @Query(new ValidationPipe({ transform: true })) filters: CountryFiltersDto,
+    @Query(new ValidationPipe({ transform: true })) pagination: PaginationDto,
   ) {
-    const filters = {
-      continent,
-      region,
-      currencyCode,
-      isLandlocked:
-        isLandlocked === 'true'
-          ? true
-          : isLandlocked === 'false'
-            ? false
-            : undefined,
-      search,
-    };
-    const pagination = { page, limit };
-
     return await this.queryBus.execute(
       new GetAllCountriesQuery(filters, pagination),
     );
