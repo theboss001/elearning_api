@@ -1,0 +1,114 @@
+services:
+  postgres-test:
+    image: postgres:17-alpine
+    container_name: elearning_postgres_test
+    environment:
+      POSTGRES_DB: ${DATABASE_NAME}
+      POSTGRES_USER: ${DATABASE_USERNAME}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
+    ports:
+      - "${DATABASE_PORT}"
+    volumes:
+      - postgres_test_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DATABASE_USERNAME} -d ${DATABASE_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - test_network
+
+  redis-test:
+    image: redis:7-alpine
+    container_name: elearning_redis_test
+    ports:
+      - "${TEST_REDIS_PORT:-6380}:6379"
+    volumes:
+      - redis_test_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - test_network
+
+  # Test runner
+  test-runner:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: elearning_test_runner
+    env_file:
+      - .env.test
+    environment:
+      # Variables lues depuis .env.test
+      NODE_ENV: ${NODE_ENV}
+      APP_ENV: ${APP_ENV}
+      APP_PORT: ${APP_PORT}
+      APP_NAME: ${APP_NAME}
+      APP_DESCRIPTION: ${APP_DESCRIPTION}
+      APP_VERSION: ${APP_VERSION}
+      APP_AUTHOR: ${APP_AUTHOR}
+      APP_LICENSE: ${APP_LICENSE}
+      APP_COPYRIGHT: ${APP_COPYRIGHT}
+      APP_CONTACT: ${APP_CONTACT}
+      
+      # Database - Override
+      DATABASE_HOST: postgres
+      DATABASE_PORT: ${DATABASE_PORT}
+      DATABASE_USERNAME: ${DATABASE_USERNAME}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD}
+      DATABASE_NAME: ${DATABASE_NAME}
+      DATABASE_POOL_SIZE: ${DATABASE_POOL_SIZE}
+      DATABASE_MAX_CONNECTIONS: ${DATABASE_MAX_CONNECTIONS}
+      DATABASE_MIN_CONNECTIONS: ${DATABASE_MIN_CONNECTIONS:-1}
+      DATABASE_ACQUIRE_TIMEOUT: ${DATABASE_ACQUIRE_TIMEOUT:-30000}
+      DATABASE_IDLE_TIMEOUT: ${DATABASE_IDLE_TIMEOUT:-15000}
+      DATABASE_CONNECT_TIMEOUT: ${DATABASE_CONNECT_TIMEOUT:-15000}
+      DATABASE_QUERY_TIMEOUT: ${DATABASE_QUERY_TIMEOUT:-15000}
+      
+      # Redis - Override
+      REDIS_HOST: redis-test
+      REDIS_PORT: ${REDIS_PORT:-6379}
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+      REDIS_DB: ${REDIS_DB:-1}
+      
+      # Security
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN}
+      
+      # CORS
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3000}
+      CORS_METHODS: ${CORS_METHODS:-GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS}
+      CORS_CREDENTIALS: ${CORS_CREDENTIALS}
+      
+      # Swagger
+      SWAGGER_ENABLED: ${SWAGGER_ENABLED}
+      SWAGGER_PATH: ${SWAGGER_PATH}
+      SWAGGER_TITLE: ${SWAGGER_TITLE}
+      SWAGGER_DESCRIPTION: ${SWAGGER_DESCRIPTION}
+      SWAGGER_VERSION: ${SWAGGER_VERSION}
+      
+      # GitHub API
+      GEO_DATA_ACCESS_TOKEN_GIT_HUB: ${GEO_DATA_ACCESS_TOKEN_GIT_HUB}
+    volumes:
+      - .:/app
+      - /app/node_modules
+    depends_on:
+      postgres-test:
+        condition: service_healthy
+      redis-test:
+        condition: service_healthy
+    networks:
+      - network
+    command: ["npm", "run", "test:all"]
+    restart: "no"
+
+volumes:
+  postgres_test_data:
+  redis_test_data:
+
+networks:
+  test_network:
+    driver: bridge
