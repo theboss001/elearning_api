@@ -117,10 +117,15 @@ declare global {
     }
   }
 
-  const testUtils: {
-    createMockUser: () => any;
-    createMockCountry: () => any;
-    createMockPaymentMethod: () => any;
-    createMockTax: () => any;
-  };
+  // eslint-disable-next-line @typescript-eslint/no-namespace
+  namespace NodeJS {
+    interface Global {
+      testUtils: {
+        createMockUser: () => any;
+        createMockCountry: () => any;
+        createMockPaymentMethod: () => any;
+        createMockTax: () => any;
+      };
+    }
+  }
 }
