@@ -131,8 +131,8 @@ jobs:
 
       - name: Setup test database
         run: |
-          # Run seeder to populate the database
-          npm run seeder
+          # Run simple test seeder to populate the database with minimal test data
+          npm run seeder:test:simple
         env:
           # Application Configuration
           NODE_ENV: test
@@ -189,8 +189,7 @@ jobs:
           # Extra options
           DATABASE_EXTRA: '{"maxRetries":3,"sslmode":"disable"}'
           
-          # GitHub API (for seeder)
-          GEO_DATA_ACCESS_TOKEN_GIT_HUB: ""
+          GEO_DATA_ACCESS_TOKEN_GIT_HUB: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Run integration tests
         run: npm run test:e2e
