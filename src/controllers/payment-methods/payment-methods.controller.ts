@@ -262,7 +262,9 @@ export class PaymentMethodsController {
     description: 'Payment method not found',
   })
   async getPaymentMethodWithCountries(@Param('id') id: string) {
-    return await this.queryBus.execute(new GetPaymentMethodWithCountriesQuery(id));
+    return await this.queryBus.execute(
+      new GetPaymentMethodWithCountriesQuery(id),
+    );
   }
 
   /**
@@ -333,7 +335,12 @@ export class PaymentMethodsController {
     const filters = {
       provider: provider as any,
       type: type as any,
-      isActivated: isActivated === 'true' ? true : isActivated === 'false' ? false : undefined,
+      isActivated:
+        isActivated === 'true'
+          ? true
+          : isActivated === 'false'
+            ? false
+            : undefined,
       countryId,
       countryCode,
     };

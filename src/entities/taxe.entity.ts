@@ -16,7 +16,7 @@ export class TaxeEntity extends ApplicationEntity {
   @Column({ name: 'country_id', type: 'uuid' })
   countryId: string;
 
-  @ManyToOne(() => CountryEntity, (country) => country.taxes)
+  @ManyToOne(() => CountryEntity, country => country.taxes)
   @JoinColumn({
     name: 'country_id',
     foreignKeyConstraintName: 'FK_taxe_country',
@@ -24,7 +24,7 @@ export class TaxeEntity extends ApplicationEntity {
   })
   country: CountryEntity;
 
-  @OneToMany(() => CourseOrderEntity, (courseOrder) => courseOrder.taxe, {
+  @OneToMany(() => CourseOrderEntity, courseOrder => courseOrder.taxe, {
     nullable: true,
     onDelete: 'RESTRICT',
     onUpdate: 'NO ACTION',

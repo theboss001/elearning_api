@@ -18,7 +18,7 @@ afterAll(async () => {
 global.e2eUtils = {
   // API base URL for E2E tests
   baseUrl: 'http://localhost:3001',
-  
+
   // Common test data
   testData: {
     countries: {
@@ -58,7 +58,7 @@ global.e2eUtils = {
       },
     },
   },
-  
+
   // Helper functions
   helpers: {
     // Generate test data
@@ -71,7 +71,7 @@ global.e2eUtils = {
       isLandlocked: false,
       ...overrides,
     }),
-    
+
     // Wait for condition
     waitFor: async (condition: () => boolean, timeout = 5000) => {
       const start = Date.now();
@@ -81,7 +81,7 @@ global.e2eUtils = {
       }
       return false;
     },
-    
+
     // Clean up test data
     cleanup: async () => {
       // Add cleanup logic here
@@ -91,7 +91,7 @@ global.e2eUtils = {
 
 // Declare global types
 declare global {
-  var e2eUtils: {
+  const e2eUtils: {
     baseUrl: string;
     testData: {
       countries: {

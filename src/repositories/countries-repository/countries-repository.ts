@@ -147,7 +147,7 @@ export class CountriesRepository
       .orderBy('country.continent', 'ASC')
       .getRawMany();
 
-    return result.map((row) => row.continent);
+    return result.map(row => row.continent);
   }
 
   /**
@@ -161,7 +161,7 @@ export class CountriesRepository
       .orderBy('country.region', 'ASC')
       .getRawMany();
 
-    return result.map((row) => row.region);
+    return result.map(row => row.region);
   }
 
   /**
@@ -175,7 +175,7 @@ export class CountriesRepository
       .orderBy('country.currencyCode', 'ASC')
       .getRawMany();
 
-    return result.map((row) => row.currencyCode);
+    return result.map(row => row.currencyCode);
   }
 
   /**

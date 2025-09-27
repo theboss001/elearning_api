@@ -134,27 +134,25 @@ export class CountryEntity extends ApplicationEntity implements ICountry {
 
   @OneToMany(
     () => CountrySupportedLanguageEntity,
-    (countryLang) => countryLang.country,
+    countryLang => countryLang.country,
   )
   languages: CountrySupportedLanguageEntity[];
 
-  @OneToMany(() => UserEntity, (user) => user.country)
+  @OneToMany(() => UserEntity, user => user.country)
   users: UserEntity[];
 
-  @OneToMany(
-    () => CountryCourseEntity,
-    (countryCourse) => countryCourse.course,
-    { nullable: true },
-  )
+  @OneToMany(() => CountryCourseEntity, countryCourse => countryCourse.course, {
+    nullable: true,
+  })
   courses?: CountryCourseEntity[];
 
   @OneToMany(
     () => CountryPaymentMethodEntity,
-    (countryMethod) => countryMethod.paymentMethod,
+    countryMethod => countryMethod.paymentMethod,
   )
   paymentMethods: CountryPaymentMethodEntity[];
 
-  @OneToMany(() => TaxeEntity, (taxe) => taxe.country, {
+  @OneToMany(() => TaxeEntity, taxe => taxe.country, {
     onDelete: 'RESTRICT',
     onUpdate: 'NO ACTION',
   })

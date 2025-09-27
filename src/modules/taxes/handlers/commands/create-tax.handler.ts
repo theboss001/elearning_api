@@ -15,7 +15,7 @@ export class CreateTaxHandler implements ICommandHandler<CreateTaxCommand> {
     const { countryId, rate, validFrom, validTo } = command;
 
     // Use Unit of Work for transaction management
-    return await this.unitOfWork.executeInTransaction(async (manager) => {
+    return await this.unitOfWork.executeInTransaction(async _manager => {
       // Validate country exists before creating tax
       const countryExists = await this.taxesRepository.exists({ countryId });
       if (!countryExists) {

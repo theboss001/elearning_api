@@ -9,10 +9,10 @@ import {
 
 @Entity({ name: 'certificate', comment: 'Certificate attached to a course' })
 export class CertificateEntity extends ApplicationEntity {
-  @OneToMany(() => UserCertificateEntity, (certif) => certif.certificate)
+  @OneToMany(() => UserCertificateEntity, certif => certif.certificate)
   userCertificates: UserCertificateEntity[];
 
-  @OneToOne(() => UserCourseEntity, (userCourse) => userCourse.certificate)
+  @OneToOne(() => UserCourseEntity, userCourse => userCourse.certificate)
   course: UserCourseEntity;
 
   @Column({ nullable: false, type: 'text' })

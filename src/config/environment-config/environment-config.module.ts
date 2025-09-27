@@ -3,7 +3,6 @@ import { EnvironmentConfigService } from './environment-config.service';
 import { ConfigModule } from '@nestjs/config';
 import {
   ControllersType,
-  ExportsType,
   ImportsType,
   ProvidersType,
 } from '@app-types/app-modules';

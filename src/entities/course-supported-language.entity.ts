@@ -23,7 +23,7 @@ export class CourseSupportedLanguageEntity extends ApplicationEntity {
   @Column({ name: 'course_id', type: 'uuid', nullable: false })
   courseId: string;
 
-  @ManyToOne(() => CourseEntity, (course) => course.supportedLanguages)
+  @ManyToOne(() => CourseEntity, course => course.supportedLanguages)
   @JoinColumn({
     name: 'course_id',
     foreignKeyConstraintName: 'fk_course',
@@ -33,7 +33,7 @@ export class CourseSupportedLanguageEntity extends ApplicationEntity {
 
   @ManyToOne(
     () => SupportedLanguageEntity,
-    (supportedLanguage) => supportedLanguage.courses,
+    supportedLanguage => supportedLanguage.courses,
   )
   @JoinColumn({
     name: 'language_id',

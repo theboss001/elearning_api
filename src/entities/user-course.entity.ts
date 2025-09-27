@@ -13,13 +13,13 @@ export class UserCourseEntity extends ApplicationEntity {
   })
   certificateId?: string;
 
-  @OneToOne(() => CertificateEntity, (certif) => certif.course, {
+  @OneToOne(() => CertificateEntity, certif => certif.course, {
     nullable: true,
   })
   @JoinColumn({ name: 'certificate_id', referencedColumnName: 'id' })
   certificate?: CertificateEntity;
 
-  @ManyToOne(() => UserEntity, (user) => user.courses)
+  @ManyToOne(() => UserEntity, user => user.courses)
   @JoinColumn({
     name: 'user_id',
     foreignKeyConstraintName: 'FK_user',
@@ -27,7 +27,7 @@ export class UserCourseEntity extends ApplicationEntity {
   })
   user: UserEntity;
 
-  @ManyToOne(() => CourseEntity, (course) => course.userCourses)
+  @ManyToOne(() => CourseEntity, course => course.userCourses)
   @JoinColumn({
     name: 'course_id',
     foreignKeyConstraintName: 'FK_user_course',

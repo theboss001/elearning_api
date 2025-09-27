@@ -49,7 +49,7 @@ export class CourseOrderEntity extends ApplicationEntity {
   @Column({ name: 'order_date', type: 'timestamp' })
   orderDate: Date;
 
-  @ManyToOne(() => CourseEntity, (course) => course.orders)
+  @ManyToOne(() => CourseEntity, course => course.orders)
   @JoinColumn({
     name: 'course_id',
     foreignKeyConstraintName: 'FK_course_order',
@@ -57,7 +57,7 @@ export class CourseOrderEntity extends ApplicationEntity {
   })
   course: CourseEntity;
 
-  @ManyToOne(() => OrderEntity, (order) => order.items)
+  @ManyToOne(() => OrderEntity, order => order.items)
   @JoinColumn({
     name: 'order_id',
     foreignKeyConstraintName: 'FK_order_item',
@@ -65,7 +65,7 @@ export class CourseOrderEntity extends ApplicationEntity {
   })
   order: OrderEntity;
 
-  @ManyToOne(() => TaxeEntity, (taxe) => taxe.orders)
+  @ManyToOne(() => TaxeEntity, taxe => taxe.orders)
   @JoinColumn({
     name: 'taxe_id',
     foreignKeyConstraintName: 'FK_course_taxe',
@@ -73,7 +73,7 @@ export class CourseOrderEntity extends ApplicationEntity {
   })
   taxe: TaxeEntity;
 
-  @ManyToOne(() => DiscountEntity, (discount) => discount.orders)
+  @ManyToOne(() => DiscountEntity, discount => discount.orders)
   @JoinColumn({
     name: 'discount_id',
     foreignKeyConstraintName: 'FK_order_discount',
