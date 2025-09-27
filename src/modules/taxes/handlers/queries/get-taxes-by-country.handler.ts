@@ -1,7 +1,7 @@
+import { TaxeEntity } from '@entities/taxe.entity';
+import { GetTaxesByCountryQuery } from '../../queries/get-taxes-by-country.query';
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
-import { GetTaxesByCountryQuery } from '@modules/taxes/queries/get-taxes-by-country.query';
-import { TaxesRepository } from '@repositories/taxes-repository/taxes-repository';
-import { TaxeEntity } from '../../../../entities/taxe.entity';
+import { TaxesRepository } from '@repositories/taxes-repository';
 
 @QueryHandler(GetTaxesByCountryQuery)
 export class GetTaxesByCountryHandler

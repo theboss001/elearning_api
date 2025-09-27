@@ -1,3 +1,5 @@
-export class GetPaymentMethodsByCountryQuery {
+import { IQuery } from '@nestjs/cqrs';
+
+export class GetPaymentMethodsByCountryQuery implements IQuery {
   constructor(public readonly countryCode: string) {}
 }

@@ -1,7 +1,7 @@
+import { PaymentMethodEntity } from '@entities/payment-method.entity';
+import { GetPaymentMethodsByCountryQuery } from '../../queries/get-payment-methods-by-country.query';
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
-import { GetPaymentMethodsByCountryQuery } from '@modules/payment-methods/queries/get-payment-methods-by-country.query';
-import { PaymentMethodsRepository } from '@repositories/payment-methods-repository/payment-methods-repository';
-import { PaymentMethodEntity } from '../../../../entities/payment-method.entity';
+import { PaymentMethodsRepository } from '@repositories/payment-methods-repository';
 
 @QueryHandler(GetPaymentMethodsByCountryQuery)
 export class GetPaymentMethodsByCountryHandler

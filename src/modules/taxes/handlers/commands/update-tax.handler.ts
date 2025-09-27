@@ -1,7 +1,7 @@
+import { TaxeEntity } from '@entities/taxe.entity';
+import { UpdateTaxCommand } from '@modules/taxes/commands';
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
-import { UpdateTaxCommand } from '@modules/taxes/commands/update-tax.command';
-import { TaxesRepository } from '@repositories/taxes-repository/taxes-repository';
-import { TaxeEntity } from '../../../../entities/taxe.entity';
+import { TaxesRepository } from '@repositories/taxes-repository';
 
 @CommandHandler(UpdateTaxCommand)
 export class UpdateTaxHandler implements ICommandHandler<UpdateTaxCommand> {

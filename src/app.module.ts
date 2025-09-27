@@ -7,9 +7,9 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { DatabaseConfigService } from '@config/database-config/database-config.service';
 import { AppProvidersTokens } from '@utils/app-constants';
 import { DatabaseConfigModule } from '@config/database-config/database-config.module';
-import { CountriesModule } from './modules/countries/countries.module';
-import { TaxesModule } from './modules/taxes/taxes.module';
-import { PaymentMethodsModule } from './modules/payment-methods/payment-methods.module';
+import { CountriesModule } from '@modules/countries';
+import { PaymentMethodsModule } from '@modules/payment-methods';
+import { TaxesModule } from '@modules/taxes';
 
 @Module({
   imports: [

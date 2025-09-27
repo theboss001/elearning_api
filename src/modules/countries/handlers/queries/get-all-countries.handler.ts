@@ -1,6 +1,6 @@
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
-import { GetAllCountriesQuery } from '@modules/countries/queries/get-all-countries.query';
-import { CountriesRepository } from '@repositories/countries-repository/countries-repository';
+import { GetAllCountriesQuery } from '../../queries/get-all-countries.query';
+import { CountriesRepository } from '@repositories/countries-repository';
 import { CountryEntity } from '@entities/country.entity';
 import { PaginatedResult } from '@repositories/typeorm-repository';
 

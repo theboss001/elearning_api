@@ -1,6 +1,7 @@
-import { CountryFilters, PaginationOptions } from './get-all-countries.query';
+import { IQuery } from '@nestjs/cqrs';
+import { CountryFilters, PaginationOptions } from '@interfaces/queries';
 
-export class GetCountriesWithLanguagesQuery {
+export class GetCountriesWithLanguagesQuery implements IQuery {
   constructor(
     public readonly filters?: CountryFilters,
     public readonly pagination?: PaginationOptions,

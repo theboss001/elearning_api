@@ -16,13 +16,13 @@ export class PaymentMethodDto {
 
   @ApiProperty({
     description: 'Payment method type',
-    example: 'CARD',
+    example: 'Credit Card',
   })
   type: string;
 
   @ApiProperty({
     description: 'Payment method provider',
-    example: 'STRIPE',
+    example: 'Stripe',
   })
   provider: string;
 

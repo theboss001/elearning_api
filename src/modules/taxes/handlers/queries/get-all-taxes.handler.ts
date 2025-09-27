@@ -1,7 +1,7 @@
+import { TaxeEntity } from '@entities/taxe.entity';
+import { GetAllTaxesQuery } from '../../queries/get-all-taxes.query';
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
-import { GetAllTaxesQuery } from '@modules/taxes/queries/get-all-taxes.query';
-import { TaxesRepository } from '@repositories/taxes-repository/taxes-repository';
-import { TaxeEntity } from '../../../../entities/taxe.entity';
+import { TaxesRepository } from '@repositories/taxes-repository';
 import { PaginatedResult } from '@repositories/typeorm-repository';
 
 @QueryHandler(GetAllTaxesQuery)
