@@ -16,7 +16,7 @@ export class CourseSubtitleSupportedLanguageEntity extends ApplicationEntity {
   })
   isDefault: boolean;
 
-  @ManyToOne(() => CourseEntity, (course) => course.subtitles)
+  @ManyToOne(() => CourseEntity, course => course.subtitles)
   @JoinColumn({
     name: 'course_id',
     foreignKeyConstraintName: 'fk_course_subtitle',
@@ -25,7 +25,7 @@ export class CourseSubtitleSupportedLanguageEntity extends ApplicationEntity {
 
   @OneToOne(
     () => SupportedLanguageEntity,
-    (supportedLanguage) => supportedLanguage.sourceLang,
+    supportedLanguage => supportedLanguage.sourceLang,
   )
   @JoinColumn({
     name: 'source_language_id',
@@ -36,7 +36,7 @@ export class CourseSubtitleSupportedLanguageEntity extends ApplicationEntity {
 
   @ManyToOne(
     () => SupportedLanguageEntity,
-    (supportedLanguage) => supportedLanguage.targetLang,
+    supportedLanguage => supportedLanguage.targetLang,
   )
   @JoinColumn({
     name: 'target_language_id',

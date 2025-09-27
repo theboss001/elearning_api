@@ -1,8 +1,4 @@
-import {
-  ExportsType,
-  ImportsType,
-  ProvidersType,
-} from '@app-types/app-modules';
+import { ImportsType, ProvidersType } from '@app-types/app-modules';
 import { AppProvidersTokens } from '@utils/app-constants';
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';

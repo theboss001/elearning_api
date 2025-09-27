@@ -14,7 +14,7 @@ export class OrderEntity extends ApplicationEntity {
   @Column({ name: 'user_id', nullable: true, type: 'uuid' })
   userId: string;
 
-  @ManyToOne(() => UserEntity, (user) => user.orders)
+  @ManyToOne(() => UserEntity, user => user.orders)
   @JoinColumn({
     name: 'user_id',
     foreignKeyConstraintName: 'FK_user_order',
@@ -22,10 +22,10 @@ export class OrderEntity extends ApplicationEntity {
   })
   user: UserEntity;
 
-  @OneToMany(() => CourseOrderEntity, (courseOrder) => courseOrder.course)
+  @OneToMany(() => CourseOrderEntity, courseOrder => courseOrder.course)
   items: CourseOrderEntity[];
 
-  @OneToOne(() => PaymentEntity, (payment) => payment.order, {
+  @OneToOne(() => PaymentEntity, payment => payment.order, {
     nullable: true,
     onDelete: 'RESTRICT',
     onUpdate: 'CASCADE',
@@ -33,7 +33,7 @@ export class OrderEntity extends ApplicationEntity {
   })
   payment?: PaymentEntity;
 
-  @OneToOne(() => InvoiceEntity, (invoice) => invoice.order, {
+  @OneToOne(() => InvoiceEntity, invoice => invoice.order, {
     nullable: true,
     onDelete: 'RESTRICT',
     onUpdate: 'CASCADE',

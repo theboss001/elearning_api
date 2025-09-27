@@ -32,28 +32,26 @@ export class CourseEntity extends ApplicationEntity implements ICourse {
 
   @OneToMany(
     () => CourseSupportedLanguageEntity,
-    (supportedLanguage) => supportedLanguage.language,
+    supportedLanguage => supportedLanguage.language,
   )
   supportedLanguages: CourseSupportedLanguageEntity[];
 
   @OneToMany(
     () => CourseSubtitleSupportedLanguageEntity,
-    (subtitleSupportedLanguage) => subtitleSupportedLanguage.course,
+    subtitleSupportedLanguage => subtitleSupportedLanguage.course,
     { nullable: true },
   )
   subtitles: CourseSubtitleSupportedLanguageEntity[];
 
-  @OneToMany(
-    () => CountryCourseEntity,
-    (countryCourse) => countryCourse.course,
-    { nullable: true },
-  )
+  @OneToMany(() => CountryCourseEntity, countryCourse => countryCourse.course, {
+    nullable: true,
+  })
   countries: CourseEntity[];
 
-  @OneToMany(() => UserCourseEntity, (course) => course.userCourse)
+  @OneToMany(() => UserCourseEntity, course => course.userCourse)
   userCourses: UserCourseEntity[];
 
-  @OneToMany(() => CourseOrderEntity, (courseOrder) => courseOrder.order, {
+  @OneToMany(() => CourseOrderEntity, courseOrder => courseOrder.order, {
     onDelete: 'SET NULL',
     onUpdate: 'CASCADE',
     eager: true,

@@ -16,7 +16,7 @@ export class DiscountEntity extends ApplicationEntity {
   @Column({ type: 'decimal', precision: 4, default: 0.0 })
   rate: number;
 
-  @OneToMany(() => CourseOrderEntity, (order) => order.discount, {
+  @OneToMany(() => CourseOrderEntity, order => order.discount, {
     nullable: true,
     eager: true,
     onDelete: 'NO ACTION',

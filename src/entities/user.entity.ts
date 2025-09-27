@@ -43,10 +43,10 @@ export class UserEntity extends ApplicationEntity {
   })
   activationStatus: UserActivationStatusEnum;
 
-  @OneToMany(() => UserCertificateEntity, (uc) => uc.user)
+  @OneToMany(() => UserCertificateEntity, uc => uc.user)
   certificates: CertificateEntity[];
 
-  @ManyToOne(() => CountryEntity, (country) => country.users)
+  @ManyToOne(() => CountryEntity, country => country.users)
   @JoinColumn({
     name: 'country_id',
     foreignKeyConstraintName: 'fk_user_country',
@@ -54,12 +54,12 @@ export class UserEntity extends ApplicationEntity {
   })
   country: CountryEntity;
 
-  @OneToMany(() => UserCourseEntity, (userCourse) => userCourse.user, {
+  @OneToMany(() => UserCourseEntity, userCourse => userCourse.user, {
     nullable: true,
   })
   courses?: UserCourseEntity[];
 
-  @OneToMany(() => OrderEntity, (order) => order.user, {
+  @OneToMany(() => OrderEntity, order => order.user, {
     nullable: true,
     eager: true,
     onDelete: 'CASCADE',

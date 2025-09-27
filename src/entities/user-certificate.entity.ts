@@ -21,11 +21,11 @@ export class UserCertificateEntity extends ApplicationEntity {
   @Column({ name: 'delivered_at', nullable: true, type: 'timestamp' })
   deliveredAt?: Date;
 
-  @ManyToOne(() => UserEntity, (user) => user.certificates, { nullable: true })
+  @ManyToOne(() => UserEntity, user => user.certificates, { nullable: true })
   @JoinColumn({ name: 'user_id', referencedColumnName: 'id' })
   user: UserEntity;
 
-  @ManyToOne(() => CertificateEntity, (certif) => certif.userCertificates, {
+  @ManyToOne(() => CertificateEntity, certif => certif.userCertificates, {
     nullable: true,
   })
   @JoinColumn({ name: 'certificate_id', referencedColumnName: 'id' })

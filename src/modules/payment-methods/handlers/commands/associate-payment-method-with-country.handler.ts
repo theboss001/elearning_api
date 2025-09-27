@@ -19,7 +19,7 @@ export class AssociatePaymentMethodWithCountryHandler
     const { paymentMethodId, countryId } = command;
 
     // Use Unit of Work for transaction management
-    return await this.unitOfWork.executeInTransaction(async (manager) => {
+    return await this.unitOfWork.executeInTransaction(async _manager => {
       // Validate payment method exists
       const paymentMethodExists = await this.paymentMethodsRepository.exists({
         id: paymentMethodId,

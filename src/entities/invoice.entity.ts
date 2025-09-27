@@ -10,7 +10,7 @@ export class InvoiceEntity extends ApplicationEntity {
   @Index({ unique: true })
   reference: string;
 
-  @OneToOne(() => OrderEntity, (order) => order.invoice)
+  @OneToOne(() => OrderEntity, order => order.invoice)
   @JoinColumn({
     name: 'order_id',
     foreignKeyConstraintName: 'FK_order_invoice',

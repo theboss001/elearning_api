@@ -1,14 +1,9 @@
-import { Module } from '@nestjs/common';
+import { Module, ValidationPipe } from '@nestjs/common';
 import { AppConfigService } from './config.service';
 import { EnvironmentConfigModule } from './environment-config/environment-config.module';
 import { DatabaseConfigModule } from './database-config/database-config.module';
-import {
-  ImportsType,
-  ProvidersType,
-  ExportsType,
-} from '@app-types/app-modules';
+import { ImportsType, ProvidersType } from '@app-types/app-modules';
 import { APP_PIPE } from '@nestjs/core';
-import { ValidationPipe } from '@nestjs/common';
 import { AppProvidersTokens } from '@utils/app-constants';
 import { ConfigModule } from '@nestjs/config';
 import { environmentConfig } from './environment-config/environment.config';

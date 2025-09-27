@@ -16,7 +16,7 @@ export class GetCountryStatisticsHandler
 {
   constructor(private readonly countriesRepository: CountriesRepository) {}
 
-  async execute(query: GetCountryStatisticsQuery): Promise<CountryStatistics> {
+  async execute(_query: GetCountryStatisticsQuery): Promise<CountryStatistics> {
     return await this.countriesRepository.getCountryStatistics();
   }
 }

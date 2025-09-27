@@ -3,7 +3,6 @@ import { DatabaseConfigService } from './database-config.service';
 import { ConfigModule } from '@nestjs/config';
 import { databaseConfig } from './database.config';
 import {
-  ExportsType,
   ImportsType,
   ProvidersType,
   ControllersType,

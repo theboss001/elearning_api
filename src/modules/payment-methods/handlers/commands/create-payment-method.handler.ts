@@ -19,7 +19,7 @@ export class CreatePaymentMethodHandler
     const { provider, type, isActivated } = command;
 
     // Use Unit of Work for transaction management
-    return await this.unitOfWork.executeInTransaction(async (manager) => {
+    return await this.unitOfWork.executeInTransaction(async _manager => {
       // Check if payment method with same provider and type already exists
       const existingPaymentMethod = await this.paymentMethodsRepository.findOne(
         {

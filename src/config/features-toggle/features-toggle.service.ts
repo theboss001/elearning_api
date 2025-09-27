@@ -27,13 +27,13 @@ export class FeaturesToggleConfigService {
 
   getFeaturesByScope(scope: 'global' | 'local'): FeatureToggleConfig[] {
     return Object.values(this.featureBuilder).filter(
-      (feature) => feature.scope === scope,
+      feature => feature.scope === scope,
     );
   }
 
   getFeaturesByEnabled(enabled: boolean): FeatureToggleConfig[] {
     return Object.values(this.featureBuilder).filter(
-      (feature) => feature.enabled === enabled,
+      feature => feature.enabled === enabled,
     );
   }
 
@@ -42,7 +42,7 @@ export class FeaturesToggleConfigService {
     enabled: boolean,
   ): FeatureToggleConfig[] {
     return Object.values(this.featureBuilder).filter(
-      (feature) => feature.scope === scope && feature.enabled === enabled,
+      feature => feature.scope === scope && feature.enabled === enabled,
     );
   }
 
@@ -50,7 +50,7 @@ export class FeaturesToggleConfigService {
     state: 'beta' | 'stable' | 'deprecated',
   ): FeatureToggleConfig[] {
     return Object.values(this.featureBuilder).filter(
-      (feature) => feature.state === state,
+      feature => feature.state === state,
     );
   }
 

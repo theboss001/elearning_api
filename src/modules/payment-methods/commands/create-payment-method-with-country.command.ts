@@ -1,4 +1,7 @@
-import { PaymentMethodProvidersEnum, PaymentMethodTypeEnum } from '@enums/entites-enums/payment-method.enum';
+import {
+  PaymentMethodProvidersEnum,
+  PaymentMethodTypeEnum,
+} from '@enums/entites-enums/payment-method.enum';
 
 export class CreatePaymentMethodWithCountryCommand {
   constructor(

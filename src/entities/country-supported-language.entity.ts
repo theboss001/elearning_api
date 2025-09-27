@@ -19,7 +19,7 @@ export class CountrySupportedLanguageEntity
   @Column({ name: 'language_id', type: 'uuid' })
   languageId: string;
 
-  @ManyToOne(() => SupportedLanguageEntity, (lang) => lang.countries)
+  @ManyToOne(() => SupportedLanguageEntity, lang => lang.countries)
   @JoinColumn({
     name: 'language_id',
     referencedColumnName: 'id',
@@ -30,6 +30,6 @@ export class CountrySupportedLanguageEntity
     name: 'country_id',
     referencedColumnName: 'id',
   })
-  @ManyToOne(() => CountryEntity, (country) => country.languages)
+  @ManyToOne(() => CountryEntity, country => country.languages)
   country: CountryEntity;
 }

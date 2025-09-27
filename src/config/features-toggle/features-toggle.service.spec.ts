@@ -45,12 +45,12 @@ describe('FeaturesToggleConfigService', () => {
     configService.get.mockReturnValue(mockFeatureConfig);
 
     const feature = service.getFeature('feature1');
-    
+
     expect(feature).toBeDefined();
     expect(feature).toEqual(mockFeatureConfig);
     expect(configService.get).toHaveBeenCalledWith(
       'featuresToggle.features.feature1',
-      { infer: true }
+      { infer: true },
     );
   });
 
@@ -59,11 +59,11 @@ describe('FeaturesToggleConfigService', () => {
     configService.get.mockReturnValue(undefined);
 
     const feature = service.getFeature('nonexistent');
-    
+
     expect(feature).toBeUndefined();
     expect(configService.get).toHaveBeenCalledWith(
       'featuresToggle.features.nonexistent',
-      { infer: true }
+      { infer: true },
     );
   });
 
@@ -81,7 +81,7 @@ describe('FeaturesToggleConfigService', () => {
 
   it('should return all features', () => {
     configService.get.mockReturnValue(mockFeatureConfig);
-    
+
     service.getFeature('feature1');
     const features = service.getFeatures();
 
@@ -157,7 +157,7 @@ describe('FeaturesToggleConfigService', () => {
 
   it('should set feature enabled state', () => {
     configService.get.mockReturnValue(mockFeatureConfig);
-    
+
     service.getFeature('feature1');
     service.setFeature('feature1', false);
 
@@ -167,7 +167,7 @@ describe('FeaturesToggleConfigService', () => {
 
   it('should not throw error when setting feature that does not exist', () => {
     configService.get.mockReturnValue(undefined);
-    
+
     expect(() => {
       service.setFeature('nonexistent', true);
     }).not.toThrow();
@@ -175,7 +175,7 @@ describe('FeaturesToggleConfigService', () => {
 
   it('should delete feature', () => {
     configService.get.mockReturnValue(mockFeatureConfig);
-    
+
     service.getFeature('feature1');
     service.deleteFeature('feature1');
 

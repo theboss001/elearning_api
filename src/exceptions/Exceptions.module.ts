@@ -1,8 +1,4 @@
-import {
-  ExportsType,
-  ImportsType,
-  ProvidersType,
-} from '@app-types/app-modules';
+import { ImportsType, ProvidersType } from '@app-types/app-modules';
 import { Module } from '@nestjs/common';
 import { ExceptionsService } from './exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';

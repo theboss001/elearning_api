@@ -10,7 +10,7 @@ export class CountryPaymentMethodEntity extends ApplicationEntity {
   @Column({ name: 'country_id', type: 'uuid' })
   countryId: string;
 
-  @ManyToOne(() => PaymentMethodEntity, (methode) => methode.countries)
+  @ManyToOne(() => PaymentMethodEntity, methode => methode.countries)
   @JoinColumn({
     name: 'payment_method_id',
     referencedColumnName: 'id',
@@ -18,7 +18,7 @@ export class CountryPaymentMethodEntity extends ApplicationEntity {
   })
   paymentMethod: PaymentMethodEntity;
 
-  @ManyToOne(() => CountryEntity, (country) => country.paymentMethods)
+  @ManyToOne(() => CountryEntity, country => country.paymentMethods)
   @JoinColumn({
     name: 'country_id',
     referencedColumnName: 'id',

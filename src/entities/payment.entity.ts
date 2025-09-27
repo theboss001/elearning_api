@@ -20,7 +20,7 @@ export class PaymentEntity extends ApplicationEntity {
   @Column({ name: 'payment_method_id', type: 'uuid' })
   paymentMethodId: string;
 
-  @OneToOne(() => OrderEntity, (order) => order.payment)
+  @OneToOne(() => OrderEntity, order => order.payment)
   @JoinColumn({
     name: 'order_id',
     foreignKeyConstraintName: 'FK_order_payment',
@@ -28,10 +28,7 @@ export class PaymentEntity extends ApplicationEntity {
   })
   order: OrderEntity;
 
-  @ManyToOne(
-    () => PaymentMethodEntity,
-    (paymentMethod) => paymentMethod.payments,
-  )
+  @ManyToOne(() => PaymentMethodEntity, paymentMethod => paymentMethod.payments)
   @JoinColumn({
     name: 'payment_method_id',
     referencedColumnName: 'id',
