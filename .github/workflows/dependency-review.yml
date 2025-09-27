@@ -26,14 +26,17 @@ permissions:
 jobs:
   dependency-review:
     runs-on: ubuntu-latest
+    # Skip dependency review for private repos without Advanced Security
+    # To enable: 1) Enable GitHub Advanced Security, or 2) Make repo public, or 3) Remove this condition
+    if: false
     steps:
       - name: 'Checkout repository'
         uses: actions/checkout@v4
       - name: 'Dependency Review'
         uses: actions/dependency-review-action@v4
-        # Commonly enabled options, see https://github.com/actions/dependency-review-action#configuration-options for all available options.
+        # Configuration options: https://github.com/actions/dependency-review-action#configuration-options
         with:
           comment-summary-in-pr: always
-        #   fail-on-severity: moderate
-        #   deny-licenses: GPL-1.0-or-later, LGPL-2.0-or-later
-        #   retry-on-snapshot-warnings: true
+          fail-on-severity: moderate
+          # deny-licenses: GPL-1.0-or-later, LGPL-2.0-or-later
+          retry-on-snapshot-warnings: true
