@@ -91,26 +91,34 @@ global.e2eUtils = {
 
 // Declare global types
 declare global {
-  const e2eUtils: {
-    baseUrl: string;
-    testData: {
-      countries: {
-        valid: any;
-        invalid: any;
+  // eslint-disable-next-line @typescript-eslint/no-namespace
+  namespace NodeJS {
+    interface Global {
+      e2eUtils: {
+        baseUrl: string;
+        testData: {
+          countries: {
+            valid: any;
+            invalid: any;
+          };
+          paymentMethods: {
+            valid: any;
+            invalid: any;
+          };
+          taxes: {
+            valid: any;
+            invalid: any;
+          };
+        };
+        helpers: {
+          generateTestCountry: (overrides?: any) => any;
+          waitFor: (
+            condition: () => boolean,
+            timeout?: number,
+          ) => Promise<boolean>;
+          cleanup: () => Promise<void>;
+        };
       };
-      paymentMethods: {
-        valid: any;
-        invalid: any;
-      };
-      taxes: {
-        valid: any;
-        invalid: any;
-      };
-    };
-    helpers: {
-      generateTestCountry: (overrides?: any) => any;
-      waitFor: (condition: () => boolean, timeout?: number) => Promise<boolean>;
-      cleanup: () => Promise<void>;
-    };
-  };
+    }
+  }
 }
