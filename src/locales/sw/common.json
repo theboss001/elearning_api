@@ -1,0 +1,54 @@
+{
+  "welcome": "Karibu kwenye API ya E-Learning",
+  "hello": "Hujambo",
+  "goodbye": "Kwaheri",
+  "error": {
+    "notFound": "Rasilimali haijapatikana",
+    "badRequest": "Ombi sio sahihi",
+    "unauthorized": "Hauna ruhusa",
+    "forbidden": "Imepigwa marufuku",
+    "internalServerError": "Hitilafu ya ndani ya seva",
+    "validationFailed": "Uthibitishaji umeshindwa"
+  },
+  "success": {
+    "created": "Rasilimali imeundwa kwa mafanikio",
+    "updated": "Rasilimali imesasishwa kwa mafanikio",
+    "deleted": "Rasilimali imefutwa kwa mafanikio",
+    "retrieved": "Rasilimali imepatikana kwa mafanikio"
+  },
+  "validation": {
+    "required": "Sehemu hii inahitajika",
+    "invalid": "Thamani sio sahihi",
+    "tooShort": "Thamani ni fupi sana",
+    "tooLong": "Thamani ni ndefu sana",
+    "invalidEmail": "Muundo wa barua pepe sio sahihi",
+    "invalidUrl": "Muundo wa URL sio sahihi"
+  },
+  "pagination": {
+    "page": "Ukurasa",
+    "limit": "Kikomo",
+    "total": "Jumla",
+    "totalPages": "Jumla ya Kurasa"
+  },
+  "countries": {
+    "title": "Nchi",
+    "notFound": "Nchi haijapatikana",
+    "invalidCode": "Nambari ya nchi sio sahihi",
+    "statistics": "Takwimu za Nchi"
+  },
+  "languages": {
+    "title": "Lugha",
+    "notFound": "Lugha haijapatikana",
+    "invalidCode": "Nambari ya lugha sio sahihi"
+  },
+  "paymentMethods": {
+    "title": "Njia za Malipo",
+    "notFound": "Njia ya malipo haijapatikana",
+    "alreadyExists": "Njia ya malipo tayari ipo"
+  },
+  "taxes": {
+    "title": "Ushuru",
+    "notFound": "Ushuru haujapatikana",
+    "invalidRate": "Kiwango cha ushuru sio sahihi"
+  }
+}

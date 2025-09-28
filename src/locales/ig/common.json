@@ -1,0 +1,54 @@
+{
+  "welcome": "Nnọọ na E-Learning API",
+  "hello": "Kedu",
+  "goodbye": "Ka ọ dị",
+  "error": {
+    "notFound": "Achọtaghị ihe a",
+    "badRequest": "Arịrịọ na-ezighị ezi",
+    "unauthorized": "Enweghị ikike",
+    "forbidden": "Amachibidoro",
+    "internalServerError": "Njehie sava dị n'ime",
+    "validationFailed": "Nkwado dara"
+  },
+  "success": {
+    "created": "E mepụtara ihe a nke ọma",
+    "updated": "E melite ihe a nke ọma",
+    "deleted": "E hichapụrụ ihe a nke ọma",
+    "retrieved": "E nwetara ihe a nke ọma"
+  },
+  "validation": {
+    "required": "Ubi a chọrọ",
+    "invalid": "Uru na-ezighị ezi",
+    "tooShort": "Uru ahụ dị mkpụmkpụ nke ukwuu",
+    "tooLong": "Uru ahụ dị ogologo nke ukwuu",
+    "invalidEmail": "Ụdị email na-ezighị ezi",
+    "invalidUrl": "Ụdị URL na-ezighị ezi"
+  },
+  "pagination": {
+    "page": "Ibe",
+    "limit": "Oke",
+    "total": "Ngụkọta",
+    "totalPages": "Ngụkọta Ibe"
+  },
+  "countries": {
+    "title": "Mba",
+    "notFound": "Achọtaghị mba",
+    "invalidCode": "Koodu mba na-ezighị ezi",
+    "statistics": "Ọnụọgụ Mba"
+  },
+  "languages": {
+    "title": "Asụsụ",
+    "notFound": "Achọtaghị asụsụ",
+    "invalidCode": "Koodu asụsụ na-ezighị ezi"
+  },
+  "paymentMethods": {
+    "title": "Ụzọ Ịkwụ Ụgwọ",
+    "notFound": "Achọtaghị ụzọ ịkwụ ụgwọ",
+    "alreadyExists": "Ụzọ ịkwụ ụgwọ dị adị"
+  },
+  "taxes": {
+    "title": "Ụtụ",
+    "notFound": "Achọtaghị ụtụ",
+    "invalidRate": "Ọnụego ụtụ na-ezighị ezi"
+  }
+}

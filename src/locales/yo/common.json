@@ -1,0 +1,54 @@
+{
+  "welcome": "Kaabo si E-Learning API",
+  "hello": "Bawo",
+  "goodbye": "O daabo",
+  "error": {
+    "notFound": "Ako ri ohun ti a n wa",
+    "badRequest": "Ibeere ti ko tọ",
+    "unauthorized": "Ko ni aaye",
+    "forbidden": "Eti",
+    "internalServerError": "Aṣiṣe server inu",
+    "validationFailed": "Idaniloju kuna"
+  },
+  "success": {
+    "created": "A ṣẹda ohun ti a n wa ni aaye",
+    "updated": "A ṣe imudojuiwọn ohun ti a n wa ni aaye",
+    "deleted": "A pa ohun ti a n wa ni aaye",
+    "retrieved": "A gba ohun ti a n wa ni aaye"
+  },
+  "validation": {
+    "required": "Aaye yii nilo",
+    "invalid": "Oye ti ko tọ",
+    "tooShort": "Oye naa kere ju",
+    "tooLong": "Oye naa gun ju",
+    "invalidEmail": "Iru imeeli ti ko tọ",
+    "invalidUrl": "Iru URL ti ko tọ"
+  },
+  "pagination": {
+    "page": "Oju-iwe",
+    "limit": "Idiwon",
+    "total": "Lapapo",
+    "totalPages": "Lapapo Oju-iwe"
+  },
+  "countries": {
+    "title": "Orilẹ-ede",
+    "notFound": "A ko ri orilẹ-ede",
+    "invalidCode": "Koodu orilẹ-ede ti ko tọ",
+    "statistics": "Iṣiro Orilẹ-ede"
+  },
+  "languages": {
+    "title": "Ede",
+    "notFound": "A ko ri ede",
+    "invalidCode": "Koodu ede ti ko tọ"
+  },
+  "paymentMethods": {
+    "title": "Ona Isanwo",
+    "notFound": "A ko ri ona isanwo",
+    "alreadyExists": "Ona isanwo ti wa tẹlẹ"
+  },
+  "taxes": {
+    "title": "Owo-ori",
+    "notFound": "A ko ri owo-ori",
+    "invalidRate": "Iye owo-ori ti ko tọ"
+  }
+}

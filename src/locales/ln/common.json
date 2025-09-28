@@ -1,0 +1,72 @@
+{
+  "welcome": "Boyei na E-Learning API",
+  "hello": "Mbote",
+  "goodbye": "Tosala",
+  "error": {
+    "notFound": "Mokanda oyo ezali te",
+    "badRequest": "Kosenga mabe",
+    "unauthorized": "Kosenga mabe ya kotya",
+    "forbidden": "Kosenga mabe ya kotya",
+    "internalServerError": "Libunga ya serveur",
+    "validationFailed": "Kosenga mabe ya kotya",
+    "notAcceptable": "Kosenga mabe ya kotya",
+    "requestTimeout": "Kosenga mabe ya kotya",
+    "conflict": "Kosenga mabe ya kotya",
+    "gone": "Kosenga mabe ya kotya",
+    "httpVersionNotSupported": "Kosenga mabe ya kotya",
+    "payloadTooLarge": "Kosenga mabe ya kotya",
+    "unsupportedMediaType": "Kosenga mabe ya kotya",
+    "unprocessableEntity": "Kosenga mabe ya kotya",
+    "notImplemented": "Kosenga mabe ya kotya",
+    "methodNotAllowed": "Kosenga mabe ya kotya",
+    "badGateway": "Kosenga mabe ya kotya",
+    "serviceUnavailable": "Kosenga mabe ya kotya",
+    "gatewayTimeout": "Kosenga mabe ya kotya",
+    "preconditionFailed": "Kosenga mabe ya kotya",
+    "imATeapot": "Kosenga mabe ya kotya",
+    "databaseError": "Libunga ya base de données",
+    "networkError": "Libunga ya réseau",
+    "unknownError": "Libunga ya kosimba"
+  },
+  "success": {
+    "created": "Mokanda ekeli na nzela ya malamu",
+    "updated": "Mokanda esali malamu",
+    "deleted": "Mokanda esali malamu",
+    "retrieved": "Mokanda ezui na nzela ya malamu"
+  },
+  "validation": {
+    "required": "Eza malamu",
+    "invalid": "Eza malamu te",
+    "tooShort": "Eza malamu te",
+    "tooLong": "Eza malamu te",
+    "invalidEmail": "Eza malamu te",
+    "invalidUrl": "Eza malamu te"
+  },
+  "pagination": {
+    "page": "Mokanda",
+    "limit": "Mokanda",
+    "total": "Mokanda",
+    "totalPages": "Mokanda"
+  },
+  "countries": {
+    "title": "Bisika",
+    "notFound": "Esi te bisika",
+    "invalidCode": "Eza malamu te",
+    "statistics": "Mokanda ya bisika"
+  },
+  "languages": {
+    "title": "Lokota",
+    "notFound": "Esi te lokota",
+    "invalidCode": "Eza malamu te"
+  },
+  "paymentMethods": {
+    "title": "Mokanda ya kosala",
+    "notFound": "Esi te mokanda ya kosala",
+    "alreadyExists": "Mokanda ya kosala ezali"
+  },
+  "taxes": {
+    "title": "Mokanda ya kosala",
+    "notFound": "Esi te mokanda ya kosala",
+    "invalidRate": "Eza malamu te"
+  }
+}

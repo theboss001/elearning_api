@@ -2,11 +2,15 @@ import * as dotenv from 'dotenv';
 import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app.module';
+import * as cookieParser from 'cookie-parser';
 
 dotenv.config();
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+
+  // Enable cookie parser for language detection
+  app.use(cookieParser());
 
   // Swagger Configuration
   const config = new DocumentBuilder()
@@ -15,7 +19,9 @@ async function bootstrap() {
       'API for managing online learning data with CQRS architecture',
     )
     .setVersion('1.0')
+    .addTag('app', 'Application endpoints and i18n testing')
     .addTag('countries', 'Country and geographical data management')
+    .addTag('languages', 'Language management and i18n support')
     .addTag('users', 'User management')
     .addTag('courses', 'Course management')
     .addTag('certificates', 'Certificate management')

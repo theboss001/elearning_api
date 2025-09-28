@@ -1,0 +1,54 @@
+{
+  "welcome": "Willkommen zur E-Learning API",
+  "hello": "Hallo",
+  "goodbye": "Auf Wiedersehen",
+  "error": {
+    "notFound": "Ressource nicht gefunden",
+    "badRequest": "Ungültige Anfrage",
+    "unauthorized": "Nicht autorisiert",
+    "forbidden": "Verboten",
+    "internalServerError": "Interner Serverfehler",
+    "validationFailed": "Validierung fehlgeschlagen"
+  },
+  "success": {
+    "created": "Ressource erfolgreich erstellt",
+    "updated": "Ressource erfolgreich aktualisiert",
+    "deleted": "Ressource erfolgreich gelöscht",
+    "retrieved": "Ressource erfolgreich abgerufen"
+  },
+  "validation": {
+    "required": "Dieses Feld ist erforderlich",
+    "invalid": "Ungültiger Wert",
+    "tooShort": "Wert ist zu kurz",
+    "tooLong": "Wert ist zu lang",
+    "invalidEmail": "Ungültiges E-Mail-Format",
+    "invalidUrl": "Ungültiges URL-Format"
+  },
+  "pagination": {
+    "page": "Seite",
+    "limit": "Limit",
+    "total": "Gesamt",
+    "totalPages": "Gesamtseiten"
+  },
+  "countries": {
+    "title": "Länder",
+    "notFound": "Land nicht gefunden",
+    "invalidCode": "Ungültiger Ländercode",
+    "statistics": "Länderstatistiken"
+  },
+  "languages": {
+    "title": "Sprachen",
+    "notFound": "Sprache nicht gefunden",
+    "invalidCode": "Ungültiger Sprachcode"
+  },
+  "paymentMethods": {
+    "title": "Zahlungsmethoden",
+    "notFound": "Zahlungsmethode nicht gefunden",
+    "alreadyExists": "Zahlungsmethode existiert bereits"
+  },
+  "taxes": {
+    "title": "Steuern",
+    "notFound": "Steuer nicht gefunden",
+    "invalidRate": "Ungültiger Steuersatz"
+  }
+}

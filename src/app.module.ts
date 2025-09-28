@@ -1,6 +1,5 @@
 import { Module } from '@nestjs/common';
 import { CqrsModule } from '@nestjs/cqrs';
-import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AppConfigModule } from './config/config.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
@@ -10,11 +9,21 @@ import { DatabaseConfigModule } from '@config/database-config/database-config.mo
 import { CountriesModule } from '@modules/countries';
 import { PaymentMethodsModule } from '@modules/payment-methods';
 import { TaxesModule } from '@modules/taxes';
+import { AppController } from '@controllers/app';
+import { LanguagesController } from '@controllers/languages';
+import { I18nConfigModule } from '@config/i18n';
+import { I18nServiceModule } from '@services/i18n';
+import { ExceptionsModule } from '@exceptions/Exceptions.module';
+import { AppFiltersModule } from '@filters/filters.module';
 
 @Module({
   imports: [
     CqrsModule,
     AppConfigModule,
+    I18nConfigModule,
+    I18nServiceModule,
+    ExceptionsModule,
+    AppFiltersModule,
     TypeOrmModule.forRootAsync({
       imports: [DatabaseConfigModule],
       useFactory: (databaseConfigService: DatabaseConfigService) => {
@@ -26,7 +35,7 @@ import { TaxesModule } from '@modules/taxes';
     TaxesModule,
     PaymentMethodsModule,
   ],
-  controllers: [AppController],
+  controllers: [AppController, LanguagesController],
   providers: [AppService],
 })
 export class AppModule {}
