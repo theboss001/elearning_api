@@ -7,7 +7,6 @@ import {
   DefaultValuePipe,
   HttpException,
   HttpStatus,
-  ValidationPipe,
 } from '@nestjs/common';
 import {
   ApiTags,
@@ -25,8 +24,7 @@ import {
   PaginatedResponseDto,
   CountryStatisticsDto,
   CountryWithAllRelationsDto,
-  CountryFiltersDto,
-  PaginationDto,
+  CountryQueryDto,
 } from '@modules/countries/dto';
 import {
   GetAllCountriesQuery,
@@ -106,10 +104,11 @@ export class CountriesController {
     description: 'Text search',
     example: 'France',
   })
-  async getAllCountries(
-    @Query(new ValidationPipe({ transform: true })) filters: CountryFiltersDto,
-    @Query(new ValidationPipe({ transform: true })) pagination: PaginationDto,
-  ) {
+  async getAllCountries(@Query() query: CountryQueryDto) {
+    // Separate filters and pagination from the combined query
+    const { page, limit, orderBy, orderDirection, ...filters } = query;
+    const pagination = { page, limit, orderBy, orderDirection };
+
     return await this.queryBus.execute(
       new GetAllCountriesQuery(filters, pagination),
     );

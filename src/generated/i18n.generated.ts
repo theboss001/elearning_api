@@ -16,6 +16,24 @@ export type I18nTranslations = {
             "forbidden": string;
             "internalServerError": string;
             "validationFailed": string;
+            "notAcceptable": string;
+            "requestTimeout": string;
+            "conflict": string;
+            "gone": string;
+            "httpVersionNotSupported": string;
+            "payloadTooLarge": string;
+            "unsupportedMediaType": string;
+            "unprocessableEntity": string;
+            "notImplemented": string;
+            "methodNotAllowed": string;
+            "badGateway": string;
+            "serviceUnavailable": string;
+            "gatewayTimeout": string;
+            "preconditionFailed": string;
+            "imATeapot": string;
+            "databaseError": string;
+            "networkError": string;
+            "unknownError": string;
         };
         "success": {
             "created": string;

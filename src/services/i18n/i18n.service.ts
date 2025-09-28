@@ -1,11 +1,11 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import { I18nService } from 'nestjs-i18n';
 import { SupportedLanguageEntity } from '@entities/supported-language.entity';
 import { Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
-
 @Injectable()
 export class AppI18nService {
+  private readonly logger = new Logger(AppI18nService.name);
   constructor(
     private readonly i18n: I18nService,
     @InjectRepository(SupportedLanguageEntity)
@@ -31,7 +31,7 @@ export class AppI18nService {
         args,
       });
     } catch (error) {
-      console.warn(`Translation failed for key: ${key}`, error);
+      this.logger.warn(`Translation failed for key: ${key}`, error);
       return defaultValue || key;
     }
   }
@@ -69,7 +69,7 @@ export class AppI18nService {
    */
   async getAvailableLanguages(): Promise<string[]> {
     const languages = await this.getSupportedLanguages();
-    return languages.map((lang) => lang.iso6391);
+    return languages.map((lang) => lang.iso6391.trim());
   }
 
   /**
@@ -94,7 +94,10 @@ export class AppI18nService {
       // Fallback to default language
       return await this.translate(key, { lang: fallbackLang, args });
     } catch (error) {
-      console.warn(`Translation with fallback failed for key: ${key}`, error);
+      this.logger.warn(
+        `Translation with fallback failed for key: ${key}`,
+        error,
+      );
       return key;
     }
   }
@@ -114,6 +117,6 @@ export class AppI18nService {
   setLanguage(lang: string): void {
     // This would need to be implemented based on the request context
     // The language is already set by the middleware
-    console.log(`Language set to: ${lang}`);
+    this.logger.log(`Language set to: ${lang}`);
   }
 }

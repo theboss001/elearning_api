@@ -1,5 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { INestApplication } from '@nestjs/common';
+import { INestApplication, ValidationPipe } from '@nestjs/common';
 import * as request from 'supertest';
 import { AppModule } from '../src/app.module';
 
@@ -12,6 +12,19 @@ describe('I18n Simple (e2e)', () => {
     }).compile();
 
     app = moduleFixture.createNestApplication();
+
+    // Apply the same validation pipe as in main.ts
+    app.useGlobalPipes(
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+        forbidNonWhitelisted: true,
+        transformOptions: {
+          enableImplicitConversion: true,
+        },
+      }),
+    );
+
     await app.init();
   });
 
@@ -83,7 +96,7 @@ describe('I18n Simple (e2e)', () => {
       return request(app.getHttpServer())
         .get('/i18n-test')
         .expect(200)
-        .expect(res => {
+        .expect((res) => {
           expect(res.body.success).toBe(true);
           expect(res.body.language).toBe('en');
           expect(res.body.translations.welcome).toBe(
@@ -97,7 +110,7 @@ describe('I18n Simple (e2e)', () => {
       return request(app.getHttpServer())
         .get('/i18n-test?lang=fr')
         .expect(200)
-        .expect(res => {
+        .expect((res) => {
           expect(res.body.success).toBe(true);
           expect(res.body.language).toBe('fr');
           expect(res.body.translations.welcome).toBe(
@@ -111,7 +124,7 @@ describe('I18n Simple (e2e)', () => {
       return request(app.getHttpServer())
         .get('/i18n-test?lang=es')
         .expect(200)
-        .expect(res => {
+        .expect((res) => {
           expect(res.body.success).toBe(true);
           expect(res.body.language).toBe('es');
           expect(res.body.translations.welcome).toBe(
@@ -125,7 +138,7 @@ describe('I18n Simple (e2e)', () => {
       return request(app.getHttpServer())
         .get('/i18n-test?lang=de')
         .expect(200)
-        .expect(res => {
+        .expect((res) => {
           expect(res.body.success).toBe(true);
           expect(res.body.language).toBe('de');
           expect(res.body.translations.welcome).toBe(
@@ -139,7 +152,7 @@ describe('I18n Simple (e2e)', () => {
       return request(app.getHttpServer())
         .get('/i18n-test?lang=ar')
         .expect(200)
-        .expect(res => {
+        .expect((res) => {
           expect(res.body.success).toBe(true);
           expect(res.body.language).toBe('ar');
           expect(res.body.translations.welcome).toBe(
@@ -153,7 +166,7 @@ describe('I18n Simple (e2e)', () => {
       return request(app.getHttpServer())
         .get('/i18n-test?lang=sw')
         .expect(200)
-        .expect(res => {
+        .expect((res) => {
           expect(res.body.success).toBe(true);
           expect(res.body.language).toBe('sw');
           expect(res.body.translations.welcome).toBe(
@@ -167,7 +180,7 @@ describe('I18n Simple (e2e)', () => {
       return request(app.getHttpServer())
         .get('/i18n-test?lang=yo')
         .expect(200)
-        .expect(res => {
+        .expect((res) => {
           expect(res.body.success).toBe(true);
           expect(res.body.language).toBe('yo');
           expect(res.body.translations.welcome).toBe('Kaabo si E-Learning API');
@@ -189,7 +202,7 @@ describe('I18n Simple (e2e)', () => {
       return request(app.getHttpServer())
         .get('/i18n-test')
         .expect(200)
-        .expect(res => {
+        .expect((res) => {
           expect(res.body.success).toBe(true);
           expect(res.body.language).toBe('en');
           expect(res.body.translations.welcome).toBe(
@@ -203,7 +216,7 @@ describe('I18n Simple (e2e)', () => {
       return request(app.getHttpServer())
         .get('/i18n-test?lang=fr')
         .expect(200)
-        .expect(res => {
+        .expect((res) => {
           expect(res.body.success).toBe(true);
           expect(res.body.language).toBe('fr');
           expect(res.body.translations.welcome).toBe(
@@ -217,7 +230,7 @@ describe('I18n Simple (e2e)', () => {
       return request(app.getHttpServer())
         .get('/i18n-test?lang=es')
         .expect(200)
-        .expect(res => {
+        .expect((res) => {
           expect(res.body.success).toBe(true);
           expect(res.body.language).toBe('es');
           expect(res.body.translations.welcome).toBe(
@@ -231,7 +244,7 @@ describe('I18n Simple (e2e)', () => {
       return request(app.getHttpServer())
         .get('/i18n-test?lang=de')
         .expect(200)
-        .expect(res => {
+        .expect((res) => {
           expect(res.body.success).toBe(true);
           expect(res.body.language).toBe('de');
           expect(res.body.translations.welcome).toBe(
@@ -245,7 +258,7 @@ describe('I18n Simple (e2e)', () => {
       return request(app.getHttpServer())
         .get('/i18n-test?lang=ar')
         .expect(200)
-        .expect(res => {
+        .expect((res) => {
           expect(res.body.success).toBe(true);
           expect(res.body.language).toBe('ar');
           expect(res.body.translations.welcome).toBe(
@@ -259,7 +272,7 @@ describe('I18n Simple (e2e)', () => {
       return request(app.getHttpServer())
         .get('/i18n-test?lang=sw')
         .expect(200)
-        .expect(res => {
+        .expect((res) => {
           expect(res.body.success).toBe(true);
           expect(res.body.language).toBe('sw');
           expect(res.body.translations.welcome).toBe(
@@ -273,7 +286,7 @@ describe('I18n Simple (e2e)', () => {
       return request(app.getHttpServer())
         .get('/i18n-test?lang=yo')
         .expect(200)
-        .expect(res => {
+        .expect((res) => {
           expect(res.body.success).toBe(true);
           expect(res.body.language).toBe('yo');
           expect(res.body.translations.welcome).toBe('Kaabo si E-Learning API');
@@ -285,7 +298,7 @@ describe('I18n Simple (e2e)', () => {
       return request(app.getHttpServer())
         .get('/i18n-test?lang=ln')
         .expect(200)
-        .expect(res => {
+        .expect((res) => {
           expect(res.body.success).toBe(true);
           expect(res.body.language).toBe('ln');
           expect(res.body.translations.welcome).toBe('Boyei na E-Learning API');

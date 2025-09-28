@@ -1,6 +1,7 @@
 export * from './country-response.dto';
 export * from './country-filters.dto';
 export * from './pagination.dto';
+export * from './country-query.dto';
 export * from './paginated-response.dto';
 export * from './country-statistics.dto';
 export * from './country-with-languages.dto';

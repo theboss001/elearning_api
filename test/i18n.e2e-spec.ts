@@ -1,5 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { INestApplication } from '@nestjs/common';
+import { INestApplication, ValidationPipe } from '@nestjs/common';
 import * as request from 'supertest';
 import { AppModule } from '../src/app.module';
 
@@ -12,6 +12,19 @@ describe('I18n (e2e)', () => {
     }).compile();
 
     app = moduleFixture.createNestApplication();
+
+    // Apply the same validation pipe as in main.ts
+    app.useGlobalPipes(
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+        forbidNonWhitelisted: true,
+        transformOptions: {
+          enableImplicitConversion: true,
+        },
+      }),
+    );
+
     await app.init();
   });
 
@@ -57,7 +70,7 @@ describe('I18n (e2e)', () => {
       return request(app.getHttpServer())
         .get('/i18n-test')
         .expect(200)
-        .expect(res => {
+        .expect((res) => {
           expect(res.body.success).toBe(true);
           expect(res.body.language).toBe('en');
           expect(res.body.translations.welcome).toBe(
@@ -71,7 +84,7 @@ describe('I18n (e2e)', () => {
       return request(app.getHttpServer())
         .get('/i18n-test?lang=fr')
         .expect(200)
-        .expect(res => {
+        .expect((res) => {
           expect(res.body.success).toBe(true);
           expect(res.body.language).toBe('fr');
           expect(res.body.translations.welcome).toBe(
@@ -85,7 +98,7 @@ describe('I18n (e2e)', () => {
       return request(app.getHttpServer())
         .get('/i18n-test?lang=es')
         .expect(200)
-        .expect(res => {
+        .expect((res) => {
           expect(res.body.success).toBe(true);
           expect(res.body.language).toBe('es');
           expect(res.body.translations.welcome).toBe(
@@ -99,7 +112,7 @@ describe('I18n (e2e)', () => {
       return request(app.getHttpServer())
         .get('/i18n-test?lang=de')
         .expect(200)
-        .expect(res => {
+        .expect((res) => {
           expect(res.body.success).toBe(true);
           expect(res.body.language).toBe('de');
           expect(res.body.translations.welcome).toBe(
@@ -115,7 +128,7 @@ describe('I18n (e2e)', () => {
       return request(app.getHttpServer())
         .get('/languages')
         .expect(200)
-        .expect(res => {
+        .expect((res) => {
           expect(res.body.success).toBe(true);
           expect(Array.isArray(res.body.data)).toBe(true);
         });
@@ -125,7 +138,7 @@ describe('I18n (e2e)', () => {
       return request(app.getHttpServer())
         .get('/languages/available')
         .expect(200)
-        .expect(res => {
+        .expect((res) => {
           expect(res.body.success).toBe(true);
           expect(Array.isArray(res.body.data)).toBe(true);
           expect(res.body.data).toContain('en');
@@ -139,7 +152,7 @@ describe('I18n (e2e)', () => {
       return request(app.getHttpServer())
         .get('/languages/current')
         .expect(200)
-        .expect(res => {
+        .expect((res) => {
           expect(res.body.success).toBe(true);
           expect(res.body.data).toHaveProperty('currentLanguage');
           expect(res.body.data).toHaveProperty('requestedLanguage');

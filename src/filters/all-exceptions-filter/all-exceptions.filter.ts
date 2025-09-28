@@ -40,6 +40,6 @@ export class AllExceptionsFilter implements ExceptionFilter {
       timestamp: new Date().toISOString(),
       path: httpAdapter.getRequestUrl(context.getRequest()),
     };
-    httpAdapter.reply(context.getResponse(), responseBody);
+    httpAdapter.reply(context.getResponse(), responseBody, payload.status);
   }
 }
