@@ -9,18 +9,26 @@ import {
 
 @Entity({ name: 'certificate', comment: 'Certificate attached to a course' })
 export class CertificateEntity extends ApplicationEntity {
+  @Column({ nullable: false, type: 'text' })
+  signature: string;
+
+  @Column({
+    name: 'certificate_type_enum',
+    type: 'enum',
+    enum: CertificateTypeEnum,
+  })
+  type: CertificateTypeEnum;
+
+  @Column({
+    name: 'certificate_level_enum',
+    type: 'enum',
+    enum: CertificateLevelEnum,
+  })
+  level: CertificateLevelEnum;
+
   @OneToMany(() => UserCertificateEntity, certif => certif.certificate)
   userCertificates: UserCertificateEntity[];
 
   @OneToOne(() => UserCourseEntity, userCourse => userCourse.certificate)
   course: UserCourseEntity;
-
-  @Column({ nullable: false, type: 'text' })
-  signature: string;
-
-  @Column({ type: 'enum', enum: CertificateTypeEnum, nullable: false })
-  type: CertificateTypeEnum;
-
-  @Column({ type: 'enum', enum: CertificateLevelEnum, nullable: false })
-  level: CertificateLevelEnum;
 }

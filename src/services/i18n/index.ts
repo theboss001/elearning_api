@@ -1,3 +1,3 @@
-export * from './i18n.service';
-export * from './i18n.decorators';
-export * from './i18n.module';
+export * from './app-translation.service';
+export * from './app-translation.decorators';
+export * from './app-translation.module';

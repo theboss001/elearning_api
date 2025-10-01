@@ -190,6 +190,7 @@ export class DatabaseConfigService
       entities: [__dirname + '/../../entities/*.entity.{ts,js}'],
       subscribers: [__dirname + '/../../subscribers/*.subscriber.{ts,js}'],
       logging: this.getLogging(),
+      cache: false,
     };
 
     return dataSourceConfig;

@@ -7,12 +7,12 @@ import { DatabaseConfigService } from '@config/database-config/database-config.s
 import { AppProvidersTokens } from '@utils/app-constants';
 import { DatabaseConfigModule } from '@config/database-config/database-config.module';
 import { CountriesModule } from '@modules/countries';
+import { LanguagesModule } from '@modules/languages';
 import { PaymentMethodsModule } from '@modules/payment-methods';
 import { TaxesModule } from '@modules/taxes';
 import { AppController } from '@controllers/app';
-import { LanguagesController } from '@controllers/languages';
 import { I18nConfigModule } from '@config/i18n';
-import { I18nServiceModule } from '@services/i18n';
+import { AppTranslationModule } from '@services/i18n';
 import { ExceptionsModule } from '@exceptions/Exceptions.module';
 import { AppFiltersModule } from '@filters/filters.module';
 
@@ -21,7 +21,7 @@ import { AppFiltersModule } from '@filters/filters.module';
     CqrsModule,
     AppConfigModule,
     I18nConfigModule,
-    I18nServiceModule,
+    AppTranslationModule,
     ExceptionsModule,
     AppFiltersModule,
     TypeOrmModule.forRootAsync({
@@ -32,10 +32,11 @@ import { AppFiltersModule } from '@filters/filters.module';
       inject: [AppProvidersTokens.APP_DATABASE_CONFIG_SERVICE],
     }),
     CountriesModule,
+    LanguagesModule,
     TaxesModule,
     PaymentMethodsModule,
   ],
-  controllers: [AppController, LanguagesController],
+  controllers: [AppController],
   providers: [AppService],
 })
 export class AppModule {}

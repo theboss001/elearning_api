@@ -1,11 +1,11 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { AppI18nService } from './i18n.service';
+import { AppTranslationService } from './app-translation.service';
 import { I18nService } from 'nestjs-i18n';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { SupportedLanguageEntity } from '@entities/supported-language.entity';
 
 describe('AppI18nService', () => {
-  let service: AppI18nService;
+  let service: AppTranslationService;
 
   const mockLanguageRepository = {
     find: jest.fn(),
@@ -19,7 +19,7 @@ describe('AppI18nService', () => {
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       providers: [
-        AppI18nService,
+        AppTranslationService,
         {
           provide: I18nService,
           useValue: mockI18nService,
@@ -31,7 +31,7 @@ describe('AppI18nService', () => {
       ],
     }).compile();
 
-    service = module.get<AppI18nService>(AppI18nService);
+    service = module.get<AppTranslationService>(AppTranslationService);
   });
 
   afterEach(() => {
