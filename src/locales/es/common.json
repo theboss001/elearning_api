@@ -1,0 +1,54 @@
+{
+  "welcome": "Bienvenido a la API de E-Learning",
+  "hello": "Hola",
+  "goodbye": "Adiós",
+  "error": {
+    "notFound": "Recurso no encontrado",
+    "badRequest": "Solicitud incorrecta",
+    "unauthorized": "No autorizado",
+    "forbidden": "Prohibido",
+    "internalServerError": "Error interno del servidor",
+    "validationFailed": "Validación fallida"
+  },
+  "success": {
+    "created": "Recurso creado exitosamente",
+    "updated": "Recurso actualizado exitosamente",
+    "deleted": "Recurso eliminado exitosamente",
+    "retrieved": "Recurso recuperado exitosamente"
+  },
+  "validation": {
+    "required": "Este campo es obligatorio",
+    "invalid": "Valor inválido",
+    "tooShort": "El valor es muy corto",
+    "tooLong": "El valor es muy largo",
+    "invalidEmail": "Formato de email inválido",
+    "invalidUrl": "Formato de URL inválido"
+  },
+  "pagination": {
+    "page": "Página",
+    "limit": "Límite",
+    "total": "Total",
+    "totalPages": "Total de Páginas"
+  },
+  "countries": {
+    "title": "Países",
+    "notFound": "País no encontrado",
+    "invalidCode": "Código de país inválido",
+    "statistics": "Estadísticas del País"
+  },
+  "languages": {
+    "title": "Idiomas",
+    "notFound": "Idioma no encontrado",
+    "invalidCode": "Código de idioma inválido"
+  },
+  "paymentMethods": {
+    "title": "Métodos de Pago",
+    "notFound": "Método de pago no encontrado",
+    "alreadyExists": "Método de pago ya existe"
+  },
+  "taxes": {
+    "title": "Impuestos",
+    "notFound": "Impuesto no encontrado",
+    "invalidRate": "Tasa de impuesto inválida"
+  }
+}

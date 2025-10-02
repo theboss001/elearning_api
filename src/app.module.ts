@@ -1,6 +1,5 @@
 import { Module } from '@nestjs/common';
 import { CqrsModule } from '@nestjs/cqrs';
-import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AppConfigModule } from './config/config.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
@@ -8,13 +7,23 @@ import { DatabaseConfigService } from '@config/database-config/database-config.s
 import { AppProvidersTokens } from '@utils/app-constants';
 import { DatabaseConfigModule } from '@config/database-config/database-config.module';
 import { CountriesModule } from '@modules/countries';
+import { LanguagesModule } from '@modules/languages';
 import { PaymentMethodsModule } from '@modules/payment-methods';
 import { TaxesModule } from '@modules/taxes';
+import { AppController } from '@controllers/app';
+import { I18nConfigModule } from '@config/i18n';
+import { AppTranslationModule } from '@services/i18n';
+import { ExceptionsModule } from '@exceptions/Exceptions.module';
+import { AppFiltersModule } from '@filters/filters.module';
 
 @Module({
   imports: [
     CqrsModule,
     AppConfigModule,
+    I18nConfigModule,
+    AppTranslationModule,
+    ExceptionsModule,
+    AppFiltersModule,
     TypeOrmModule.forRootAsync({
       imports: [DatabaseConfigModule],
       useFactory: (databaseConfigService: DatabaseConfigService) => {
@@ -23,6 +32,7 @@ import { TaxesModule } from '@modules/taxes';
       inject: [AppProvidersTokens.APP_DATABASE_CONFIG_SERVICE],
     }),
     CountriesModule,
+    LanguagesModule,
     TaxesModule,
     PaymentMethodsModule,
   ],

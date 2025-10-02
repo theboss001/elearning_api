@@ -1,0 +1,54 @@
+{
+  "welcome": "Siyakwamukela ku-E-Learning API",
+  "hello": "Sawubona",
+  "goodbye": "Hamba kahle",
+  "error": {
+    "notFound": "Impahla ayitholakalanga",
+    "badRequest": "Isicelo esingalungile",
+    "unauthorized": "Awunamvume",
+    "forbidden": "Kuvinjelwe",
+    "internalServerError": "Iphutha laseva elingaphakathi",
+    "validationFailed": "Ukuqinisekisa kuhlulekile"
+  },
+  "success": {
+    "created": "Impahla idalwe ngempumelelo",
+    "updated": "Impahla ibuyekezwe ngempumelelo",
+    "deleted": "Impahla isusiwe ngempumelelo",
+    "retrieved": "Impahla itholwe ngempumelelo"
+  },
+  "validation": {
+    "required": "Leli gundane liyadingeka",
+    "invalid": "Inani elingalungile",
+    "tooShort": "Inani lifushane kakhulu",
+    "tooLong": "Inani lide kakhulu",
+    "invalidEmail": "Ifomethi ye-imeyili ingalungile",
+    "invalidUrl": "Ifomethi ye-URL ingalungile"
+  },
+  "pagination": {
+    "page": "Ikhasi",
+    "limit": "Umkhawulo",
+    "total": "Isamba",
+    "totalPages": "Isamba Samakhasi"
+  },
+  "countries": {
+    "title": "Amazwe",
+    "notFound": "Izwe alitholakalanga",
+    "invalidCode": "Ikhodi yezwe ingalungile",
+    "statistics": "Izibalo Zezwe"
+  },
+  "languages": {
+    "title": "Izilimi",
+    "notFound": "Ulimi alutholakalanga",
+    "invalidCode": "Ikhodi yolimi ingalungile"
+  },
+  "paymentMethods": {
+    "title": "Izindlela Zokukhokha",
+    "notFound": "Indlela yokukhokha ayitholakalanga",
+    "alreadyExists": "Indlela yokukhokha isivele ikhona"
+  },
+  "taxes": {
+    "title": "Intela",
+    "notFound": "Intela ayitholakalanga",
+    "invalidRate": "Izinga lentela alilungile"
+  }
+}

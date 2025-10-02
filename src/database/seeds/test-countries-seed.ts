@@ -120,6 +120,13 @@ export async function seedTestCountries(dataSource: DataSource): Promise<void> {
       iso6392: 'eng',
       iso6393: 'eng',
     },
+    {
+      name: 'Spanish',
+      nameLocal: 'español',
+      iso6391: 'es',
+      iso6392: 'spa',
+      iso6393: 'spa',
+    },
   ];
 
   // Insert countries

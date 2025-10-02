@@ -1,0 +1,54 @@
+{
+  "welcome": "Welkom by E-Learning API",
+  "hello": "Hallo",
+  "goodbye": "Totsiens",
+  "error": {
+    "notFound": "Hulpbron nie gevind nie",
+    "badRequest": "Slegte versoek",
+    "unauthorized": "Nie gemagtig nie",
+    "forbidden": "Verbode",
+    "internalServerError": "Interne bediener fout",
+    "validationFailed": "Validering het misluk"
+  },
+  "success": {
+    "created": "Hulpbron suksesvol geskep",
+    "updated": "Hulpbron suksesvol opdateer",
+    "deleted": "Hulpbron suksesvol geskrap",
+    "retrieved": "Hulpbron suksesvol verkry"
+  },
+  "validation": {
+    "required": "Hierdie veld word vereis",
+    "invalid": "Ongeldige waarde",
+    "tooShort": "Waarde is te kort",
+    "tooLong": "Waarde is te lank",
+    "invalidEmail": "Ongeldige e-pos formaat",
+    "invalidUrl": "Ongeldige URL formaat"
+  },
+  "pagination": {
+    "page": "Bladsy",
+    "limit": "Limiet",
+    "total": "Totaal",
+    "totalPages": "Totale Bladsye"
+  },
+  "countries": {
+    "title": "Lande",
+    "notFound": "Land nie gevind nie",
+    "invalidCode": "Ongeldige land kode",
+    "statistics": "Land Statistieke"
+  },
+  "languages": {
+    "title": "Tale",
+    "notFound": "Taal nie gevind nie",
+    "invalidCode": "Ongeldige taal kode"
+  },
+  "paymentMethods": {
+    "title": "Betalingsmetodes",
+    "notFound": "Betalingsmetode nie gevind nie",
+    "alreadyExists": "Betalingsmetode bestaan reeds"
+  },
+  "taxes": {
+    "title": "Belasting",
+    "notFound": "Belasting nie gevind nie",
+    "invalidRate": "Ongeldige belasting koers"
+  }
+}

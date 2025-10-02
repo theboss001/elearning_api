@@ -4,6 +4,7 @@ import {
   IsNumber,
   IsOptional,
   IsDateString,
+  IsUUID,
   Min,
   Max,
 } from 'class-validator';
@@ -11,9 +12,10 @@ import {
 export class CreateTaxDto {
   @ApiProperty({
     description: 'Country ID where the tax applies',
-    example: 'uuid',
+    example: 'e37f5124-7889-44e4-8f7d-2d3584b786b0',
   })
   @IsString()
+  @IsUUID(4, { message: 'Country ID must be a valid UUID' })
   countryId: string;
 
   @ApiProperty({

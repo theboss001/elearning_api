@@ -1,0 +1,54 @@
+{
+  "welcome": "Barka da zuwa E-Learning API",
+  "hello": "Sannu",
+  "goodbye": "Sai an jima",
+  "error": {
+    "notFound": "Ba a sami abu ba",
+    "badRequest": "Buƙata ba daidai ba",
+    "unauthorized": "Ba da izini",
+    "forbidden": "An haramta",
+    "internalServerError": "Kuskuren uwar garken ciki",
+    "validationFailed": "Tabbatarwa ta gaza"
+  },
+  "success": {
+    "created": "An ƙirƙiri abu cikin nasara",
+    "updated": "An sabunta abu cikin nasara",
+    "deleted": "An share abu cikin nasara",
+    "retrieved": "An samo abu cikin nasara"
+  },
+  "validation": {
+    "required": "Wannan filin yana buƙata",
+    "invalid": "Ƙimar da ba daidai ba",
+    "tooShort": "Ƙimar tana da gajarta",
+    "tooLong": "Ƙimar tana da tsayi",
+    "invalidEmail": "Tsarin imel ba daidai ba",
+    "invalidUrl": "Tsarin URL ba daidai ba"
+  },
+  "pagination": {
+    "page": "Shafi",
+    "limit": "Iyaka",
+    "total": "Jimlar",
+    "totalPages": "Jimlar Shafuka"
+  },
+  "countries": {
+    "title": "Ƙasashe",
+    "notFound": "Ba a sami ƙasa ba",
+    "invalidCode": "Lambar ƙasa ba daidai ba",
+    "statistics": "Kididdigar Ƙasa"
+  },
+  "languages": {
+    "title": "Harsuna",
+    "notFound": "Ba a sami harshe ba",
+    "invalidCode": "Lambar harshe ba daidai ba"
+  },
+  "paymentMethods": {
+    "title": "Hanyoyin Biya",
+    "notFound": "Ba a sami hanyar biya ba",
+    "alreadyExists": "Hanyar biya ta riga ta wanzu"
+  },
+  "taxes": {
+    "title": "Haraji",
+    "notFound": "Ba a sami haraji ba",
+    "invalidRate": "Adadin haraji ba daidai ba"
+  }
+}

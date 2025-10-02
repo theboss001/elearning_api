@@ -7,7 +7,6 @@ import {
   DefaultValuePipe,
   HttpException,
   HttpStatus,
-  ValidationPipe,
 } from '@nestjs/common';
 import {
   ApiTags,
@@ -19,13 +18,13 @@ import {
   ApiOkResponse,
 } from '@nestjs/swagger';
 import { QueryBus } from '@nestjs/cqrs';
+import { I18nService, I18nLang } from 'nestjs-i18n';
 import {
   CountryResponseDto,
   PaginatedResponseDto,
   CountryStatisticsDto,
   CountryWithAllRelationsDto,
-  CountryFiltersDto,
-  PaginationDto,
+  CountryQueryDto,
 } from '@modules/countries/dto';
 import {
   GetAllCountriesQuery,
@@ -41,7 +40,10 @@ import {
 @ApiTags('countries')
 @Controller('countries')
 export class CountriesController {
-  constructor(private readonly queryBus: QueryBus) {}
+  constructor(
+    private readonly queryBus: QueryBus,
+    private readonly i18nService: I18nService,
+  ) {}
 
   /**
    * Get all countries with optional filtering and pagination
@@ -102,10 +104,11 @@ export class CountriesController {
     description: 'Text search',
     example: 'France',
   })
-  async getAllCountries(
-    @Query(new ValidationPipe({ transform: true })) filters: CountryFiltersDto,
-    @Query(new ValidationPipe({ transform: true })) pagination: PaginationDto,
-  ) {
+  async getAllCountries(@Query() query: CountryQueryDto) {
+    // Separate filters and pagination from the combined query
+    const { page, limit, orderBy, orderDirection, ...filters } = query;
+    const pagination = { page, limit, orderBy, orderDirection };
+
     return await this.queryBus.execute(
       new GetAllCountriesQuery(filters, pagination),
     );
@@ -438,11 +441,17 @@ export class CountriesController {
   @ApiBadRequestResponse({
     description: 'Invalid country code',
   })
-  async getCountryByCode(@Param('code') code: string) {
+  async getCountryByCode(
+    @Param('code') code: string,
+    @I18nLang() lang: string,
+  ) {
     const result = await this.queryBus.execute(new GetCountryByCodeQuery(code));
 
     if (!result) {
-      throw new HttpException('Country not found', HttpStatus.NOT_FOUND);
+      const message = await this.i18nService.translate('countries.notFound', {
+        lang,
+      });
+      throw new HttpException(message, HttpStatus.NOT_FOUND);
     }
 
     return result;
@@ -473,13 +482,19 @@ export class CountriesController {
   @ApiBadRequestResponse({
     description: 'Invalid country code',
   })
-  async getCountryWithAllRelations(@Param('code') code: string) {
+  async getCountryWithAllRelations(
+    @Param('code') code: string,
+    @I18nLang() lang: string,
+  ) {
     const result = await this.queryBus.execute(
       new GetCountryWithAllRelationsQuery(code),
     );
 
     if (!result) {
-      throw new HttpException('Country not found', HttpStatus.NOT_FOUND);
+      const message = await this.i18nService.translate('countries.notFound', {
+        lang,
+      });
+      throw new HttpException(message, HttpStatus.NOT_FOUND);
     }
 
     return result;

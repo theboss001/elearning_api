@@ -23,143 +23,221 @@ import {
   GatewayTimeoutException,
   PreconditionFailedException,
 } from '@nestjs/common';
+import { I18nService } from 'nestjs-i18n';
 
 @Injectable()
 export class ExceptionsService implements IHandledExceptions {
-  BadRequestException(
+  constructor(private readonly i18nService?: I18nService) {}
+
+  private async translateMessage(
+    message: string | Record<string, any>,
+    lang?: string,
+  ): Promise<string | Record<string, any>> {
+    if (typeof message === 'string') {
+      // Check if message is a translation key (contains dots or starts with common.)
+      if (
+        (message.includes('.') || message.startsWith('common.')) &&
+        this.i18nService
+      ) {
+        try {
+          return await this.i18nService.translate(message, {
+            lang: lang || 'en',
+          });
+        } catch (error) {
+          // If translation fails, return the original message
+          return message;
+        }
+      }
+      return message;
+    }
+    return message;
+  }
+  async BadRequestException(
     message: string | Record<string, any>,
     options?: HttpExceptionOptions | string,
+    lang?: string,
   ) {
-    throw new BadRequestException(message, options);
+    const translatedMessage = await this.translateMessage(message, lang);
+    throw new BadRequestException(translatedMessage, options);
   }
 
-  UnauthorizedException(
+  async UnauthorizedException(
     message: string | Record<string, any>,
     options?: HttpExceptionOptions | string,
+    lang?: string,
   ) {
-    throw new UnauthorizedException(message, options);
+    const translatedMessage = await this.translateMessage(message, lang);
+    throw new UnauthorizedException(translatedMessage, options);
   }
 
-  NotFoundException(
+  async NotFoundException(
     message: string | Record<string, any>,
     options?: HttpExceptionOptions | string,
+    lang?: string,
   ) {
-    throw new NotFoundException(message, options);
+    const translatedMessage = await this.translateMessage(message, lang);
+    throw new NotFoundException(translatedMessage, options);
   }
 
-  ForbiddenException(
+  async ForbiddenException(
     message: string | Record<string, any>,
     options?: HttpExceptionOptions | string,
+    lang?: string,
   ) {
-    throw new ForbiddenException(message, options);
+    const translatedMessage = await this.translateMessage(message, lang);
+    throw new ForbiddenException(translatedMessage, options);
   }
 
-  NotAcceptableException(
+  async NotAcceptableException(
     message: string | Record<string, any>,
     options?: HttpExceptionOptions | string,
+    lang?: string,
   ) {
-    throw new NotAcceptableException(message, options);
+    const translatedMessage = await this.translateMessage(message, lang);
+    throw new NotAcceptableException(translatedMessage, options);
   }
 
-  RequestTimeoutException(
+  async RequestTimeoutException(
     message: string | Record<string, any>,
     options?: HttpExceptionOptions | string,
+    lang?: string,
   ) {
-    throw new RequestTimeoutException(message, options);
+    const translatedMessage = await this.translateMessage(message, lang);
+    throw new RequestTimeoutException(translatedMessage, options);
   }
 
-  ConflictException(
+  async ConflictException(
     message: string | Record<string, any>,
     options?: HttpExceptionOptions | string,
+    lang?: string,
   ) {
-    throw new ConflictException(message, options);
+    const translatedMessage = await this.translateMessage(message, lang);
+    throw new ConflictException(translatedMessage, options);
   }
 
-  GoneException(
+  async GoneException(
     message: string | Record<string, any>,
     options?: HttpExceptionOptions | string,
+    lang?: string,
   ) {
-    throw new GoneException(message, options);
+    const translatedMessage = await this.translateMessage(message, lang);
+    throw new GoneException(translatedMessage, options);
   }
 
-  HttpVersionNotSupportedException(
+  async HttpVersionNotSupportedException(
     message: string | Record<string, any>,
     options?: HttpExceptionOptions | string,
+    lang?: string,
   ) {
-    throw new HttpVersionNotSupportedException(message, options);
+    const translatedMessage = await this.translateMessage(message, lang);
+    throw new HttpVersionNotSupportedException(translatedMessage, options);
   }
 
-  PayloadTooLargeException(
+  async PayloadTooLargeException(
     message: string | Record<string, any>,
     options?: HttpExceptionOptions | string,
+    lang?: string,
   ) {
-    throw new PayloadTooLargeException(message, options);
+    const translatedMessage = await this.translateMessage(message, lang);
+    throw new PayloadTooLargeException(translatedMessage, options);
   }
 
-  UnsupportedMediaTypeException(
+  async UnsupportedMediaTypeException(
     message: string,
     options?: HttpExceptionOptions | string,
+    lang?: string,
   ) {
-    throw new UnsupportedMediaTypeException(message, options);
+    const translatedMessage = await this.translateMessage(message, lang);
+    throw new UnsupportedMediaTypeException(
+      translatedMessage as string,
+      options,
+    );
   }
 
-  UnprocessableEntityException(
+  async UnprocessableEntityException(
     message: string,
     options?: HttpExceptionOptions | string,
+    lang?: string,
   ) {
-    throw new UnprocessableEntityException(message, options);
+    const translatedMessage = await this.translateMessage(message, lang);
+    throw new UnprocessableEntityException(
+      translatedMessage as string,
+      options,
+    );
   }
 
-  InternalServerErrorException(
+  async InternalServerErrorException(
     message: string,
     options?: HttpExceptionOptions | string,
+    lang?: string,
   ) {
-    throw new InternalServerErrorException(message, options);
+    const translatedMessage = await this.translateMessage(message, lang);
+    throw new InternalServerErrorException(
+      translatedMessage as string,
+      options,
+    );
   }
 
-  NotImplementedException(
+  async NotImplementedException(
     message: string,
     options?: HttpExceptionOptions | string,
+    lang?: string,
   ) {
-    throw new NotImplementedException(message, options);
+    const translatedMessage = await this.translateMessage(message, lang);
+    throw new NotImplementedException(translatedMessage as string, options);
   }
 
-  ImATeapotException(message: string, options?: HttpExceptionOptions | string) {
-    throw new ImATeapotException(message, options);
-  }
-
-  MethodNotAllowedException(
+  async ImATeapotException(
     message: string,
     options?: HttpExceptionOptions | string,
+    lang?: string,
   ) {
-    throw new MethodNotAllowedException(message, options);
+    const translatedMessage = await this.translateMessage(message, lang);
+    throw new ImATeapotException(translatedMessage as string, options);
   }
 
-  BadGatewayException(
+  async MethodNotAllowedException(
     message: string,
     options?: HttpExceptionOptions | string,
+    lang?: string,
   ) {
-    throw new BadGatewayException(message, options);
+    const translatedMessage = await this.translateMessage(message, lang);
+    throw new MethodNotAllowedException(translatedMessage as string, options);
   }
 
-  ServiceUnavailableException(
+  async BadGatewayException(
     message: string,
     options?: HttpExceptionOptions | string,
+    lang?: string,
   ) {
-    throw new ServiceUnavailableException(message, options);
+    const translatedMessage = await this.translateMessage(message, lang);
+    throw new BadGatewayException(translatedMessage as string, options);
   }
 
-  GatewayTimeoutException(
+  async ServiceUnavailableException(
     message: string,
     options?: HttpExceptionOptions | string,
+    lang?: string,
   ) {
-    throw new GatewayTimeoutException(message, options);
+    const translatedMessage = await this.translateMessage(message, lang);
+    throw new ServiceUnavailableException(translatedMessage as string, options);
   }
 
-  PreconditionFailedException(
+  async GatewayTimeoutException(
     message: string,
     options?: HttpExceptionOptions | string,
+    lang?: string,
   ) {
-    throw new PreconditionFailedException(message, options);
+    const translatedMessage = await this.translateMessage(message, lang);
+    throw new GatewayTimeoutException(translatedMessage as string, options);
+  }
+
+  async PreconditionFailedException(
+    message: string,
+    options?: HttpExceptionOptions | string,
+    lang?: string,
+  ) {
+    const translatedMessage = await this.translateMessage(message, lang);
+    throw new PreconditionFailedException(translatedMessage as string, options);
   }
 }

@@ -10,6 +10,10 @@ async function runTestSeeder() {
     const app = await NestFactory.createApplicationContext(AppModule);
     const dataSource = app.get(DataSource);
 
+    // Ensure database is synchronized before seeding
+    console.log('Synchronizing database schema...');
+    await dataSource.synchronize();
+
     await seedTestCountries(dataSource);
 
     await app.close();

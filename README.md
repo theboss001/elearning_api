@@ -24,7 +24,20 @@
 
 ## Description
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+E-Learning API built with [NestJS](https://github.com/nestjs/nest) framework featuring comprehensive internationalization (i18n) support for 13 languages including 9 major African languages.
+
+### Features
+
+- **Multi-language Support**: 13 languages including English, French, Spanish, German, Arabic, Swahili, Amharic, Yoruba, Igbo, Hausa, Zulu, Afrikaans, and Lingala
+- **CQRS Architecture**: Command Query Responsibility Segregation pattern
+- **TypeORM Integration**: Database management with PostgreSQL
+- **Swagger Documentation**: Interactive API documentation
+- **Comprehensive Testing**: Unit and E2E tests
+- **Docker Support**: Containerized deployment
+
+### Documentation
+
+- [i18n Documentation](docs/I18N_DOCUMENTATION.md) - Complete internationalization guide
 
 ## Installation
 
