@@ -6,12 +6,10 @@ import { PaginatedResult } from '@repositories/typeorm-repository';
 
 @QueryHandler(GetAllTaxesQuery)
 export class GetAllTaxesHandler implements IQueryHandler<GetAllTaxesQuery> {
-  constructor(private readonly taxesRepository: TaxesRepository) {}
+	constructor(private readonly taxesRepository: TaxesRepository) {}
 
-  async execute(
-    query: GetAllTaxesQuery,
-  ): Promise<TaxeEntity[] | PaginatedResult<TaxeEntity>> {
-    const { filters, pagination } = query;
-    return await this.taxesRepository.getAllTaxes(filters, pagination);
-  }
+	async execute(query: GetAllTaxesQuery): Promise<TaxeEntity[] | PaginatedResult<TaxeEntity>> {
+		const { filters, pagination } = query;
+		return await this.taxesRepository.getAllTaxes(filters, pagination);
+	}
 }

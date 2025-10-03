@@ -5,41 +5,29 @@ import { PaymentMethodsRepository } from '@repositories/payment-methods-reposito
 import { UnitOfWorkService } from '@repositories/unit-of-work';
 
 @CommandHandler(CreatePaymentMethodCommand)
-export class CreatePaymentMethodHandler
-  implements ICommandHandler<CreatePaymentMethodCommand>
-{
-  constructor(
-    private readonly paymentMethodsRepository: PaymentMethodsRepository,
-    private readonly unitOfWork: UnitOfWorkService,
-  ) {}
+export class CreatePaymentMethodHandler implements ICommandHandler<CreatePaymentMethodCommand> {
+	constructor(
+		private readonly paymentMethodsRepository: PaymentMethodsRepository,
+		private readonly unitOfWork: UnitOfWorkService,
+	) {}
 
-  async execute(
-    command: CreatePaymentMethodCommand,
-  ): Promise<PaymentMethodEntity> {
-    const { provider, type, isActivated } = command;
+	async execute(command: CreatePaymentMethodCommand): Promise<PaymentMethodEntity> {
+		const { provider, type, isActivated } = command;
 
-    // Use Unit of Work for transaction management
-    return await this.unitOfWork.executeInTransaction(async _manager => {
-      // Check if payment method with same provider and type already exists
-      const existingPaymentMethod = await this.paymentMethodsRepository.findOne(
-        {
-          provider,
-          type,
-        } as any,
-      );
+		// Use Unit of Work for transaction management
+		return await this.unitOfWork.executeInTransaction(async _manager => {
+			// Check if payment method with same provider and type already exists
+			const existingPaymentMethod = await this.paymentMethodsRepository.findOne({
+				provider,
+				type,
+			} as any);
 
-      if (existingPaymentMethod) {
-        throw new Error(
-          `Payment method with provider ${provider} and type ${type} already exists`,
-        );
-      }
+			if (existingPaymentMethod) {
+				throw new Error(`Payment method with provider ${provider} and type ${type} already exists`);
+			}
 
-      // Create the payment method within the transaction
-      return await this.paymentMethodsRepository.createPaymentMethod(
-        provider,
-        type,
-        isActivated,
-      );
-    });
-  }
+			// Create the payment method within the transaction
+			return await this.paymentMethodsRepository.createPaymentMethod(provider, type, isActivated);
+		});
+	}
 }

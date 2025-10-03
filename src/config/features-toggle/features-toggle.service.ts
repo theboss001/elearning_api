@@ -1,102 +1,54 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import {
-  IFeaturesToggleConfig,
-  FeatureToggleConfig,
-} from '@interfaces/features-toggle';
+import { IFeaturesToggleConfig, FeatureToggleConfig, IFeaturesToggle } from '@interfaces/features-toggle';
+import { FeatureMap, Scope, State } from '@app-types/feature-toggle';
 
 export interface CompositeConfigServiceSchema extends IFeaturesToggleConfig {}
 
 @Injectable()
-export class FeaturesToggleConfigService {
-  private readonly featureBuilder: Record<string, FeatureToggleConfig> = {};
+export class FeaturesToggleConfigService implements IFeaturesToggle {
+	constructor(private readonly configService: ConfigService<CompositeConfigServiceSchema>) {}
+	getFeature(key: string): FeatureToggleConfig | undefined {
+		throw new Error('Method not implemented.');
+	}
 
-  constructor(
-    private readonly configService: ConfigService<CompositeConfigServiceSchema>,
-  ) {}
-  deleteFeatureByScope(feature: string, scope: 'global' | 'local'): void {
-    const featureConfig = this.getFeatureByScope(feature, scope);
-    if (featureConfig) {
-      delete this.featureBuilder[feature];
-    }
-  }
+	getFeatureByScope(key: string, scope: Scope): FeatureToggleConfig | null {
+		throw new Error('Method not implemented.');
+	}
 
-  getFeatures(): IFeaturesToggleConfig['features'] {
-    return this.featureBuilder;
-  }
+	setFeature(key: string, enabled: boolean): void {
+		throw new Error('Method not implemented.');
+	}
 
-  getFeaturesByScope(scope: 'global' | 'local'): FeatureToggleConfig[] {
-    return Object.values(this.featureBuilder).filter(
-      feature => feature.scope === scope,
-    );
-  }
+	setFeatureByScope(key: string, scope: Scope, enabled: boolean): void {
+		throw new Error('Method not implemented.');
+	}
 
-  getFeaturesByEnabled(enabled: boolean): FeatureToggleConfig[] {
-    return Object.values(this.featureBuilder).filter(
-      feature => feature.enabled === enabled,
-    );
-  }
+	deleteFeature(key: string): void {
+		throw new Error('Method not implemented.');
+	}
 
-  getFeaturesByScopeAndEnabled(
-    scope: 'global' | 'local',
-    enabled: boolean,
-  ): FeatureToggleConfig[] {
-    return Object.values(this.featureBuilder).filter(
-      feature => feature.scope === scope && feature.enabled === enabled,
-    );
-  }
+	deleteFeatureByScope(key: string, scope: Scope): void {
+		throw new Error('Method not implemented.');
+	}
 
-  getFeaturesByState(
-    state: 'beta' | 'stable' | 'deprecated',
-  ): FeatureToggleConfig[] {
-    return Object.values(this.featureBuilder).filter(
-      feature => feature.state === state,
-    );
-  }
+	getFeatures(): FeatureMap {
+		throw new Error('Method not implemented.');
+	}
 
-  getFeature(feature: string) {
-    if (!this.featureBuilder[feature]) {
-      this.featureBuilder[feature] =
-        this.configService.get<FeatureToggleConfig>(
-          `featuresToggle.features.${feature}`,
-          {
-            infer: true,
-          },
-        ) as FeatureToggleConfig;
-    }
-    return this.featureBuilder[feature];
-  }
+	getFeaturesByScope(scope: Scope): FeatureToggleConfig[] {
+		throw new Error('Method not implemented.');
+	}
 
-  getFeatureByScope(
-    feature: string,
-    scope: 'global' | 'local',
-  ): FeatureToggleConfig | null {
-    const featureConfig = this.getFeature(feature);
-    if (featureConfig && featureConfig.scope === scope) {
-      return featureConfig;
-    }
-    return null;
-  }
+	getFeaturesByEnabled(enabled: boolean): FeatureToggleConfig[] {
+		throw new Error('Method not implemented.');
+	}
 
-  setFeature(feature: string, enabled: boolean) {
-    const featureConfig = this.getFeature(feature);
-    if (featureConfig) {
-      featureConfig.enabled = enabled;
-    }
-  }
+	getFeaturesByScopeAndEnabled(scope: Scope, enabled: boolean): FeatureToggleConfig[] {
+		throw new Error('Method not implemented.');
+	}
 
-  setFeatureByScope(
-    feature: string,
-    scope: 'global' | 'local',
-    enabled: boolean,
-  ) {
-    const featureConfig = this.getFeatureByScope(feature, scope);
-    if (featureConfig) {
-      featureConfig.enabled = enabled;
-    }
-  }
-
-  deleteFeature(feature: string) {
-    delete this.featureBuilder[feature];
-  }
+	getFeaturesByState(state: State): FeatureToggleConfig[] {
+		throw new Error('Method not implemented.');
+	}
 }

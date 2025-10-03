@@ -4,137 +4,124 @@ import { IUnitOfWork } from './unit-of-work.interface';
 
 @Injectable()
 export class UnitOfWorkService implements IUnitOfWork {
-  private readonly logger = new Logger(UnitOfWorkService.name);
-  private queryRunner: QueryRunner | null = null;
+	private readonly logger = new Logger(UnitOfWorkService.name);
+	private queryRunner: QueryRunner | null = null;
 
-  constructor(private readonly dataSource: DataSource) {}
+	constructor(private readonly dataSource: DataSource) {}
 
-  /**
-   * Start a new transaction
-   */
-  async startTransaction(): Promise<void> {
-    try {
-      if (this.isInTransaction()) {
-        this.logger.warn(
-          'Transaction already started, ignoring startTransaction call',
-        );
-        return;
-      }
+	/**
+	 * Start a new transaction
+	 */
+	async startTransaction(): Promise<void> {
+		try {
+			if (this.isInTransaction()) {
+				this.logger.warn('Transaction already started, ignoring startTransaction call');
+				return;
+			}
 
-      this.queryRunner = this.dataSource.createQueryRunner();
-      await this.queryRunner.connect();
-      await this.queryRunner.startTransaction();
+			this.queryRunner = this.dataSource.createQueryRunner();
+			await this.queryRunner.connect();
+			await this.queryRunner.startTransaction();
 
-      this.logger.debug('Transaction started');
-    } catch (error) {
-      this.logger.error(
-        `Error starting transaction: ${error.message}`,
-        error.stack,
-      );
-      throw error;
-    }
-  }
+			this.logger.debug('Transaction started');
+		} catch (error) {
+			this.logger.error(`Error starting transaction: ${error.message}`, error.stack);
+			throw error;
+		}
+	}
 
-  /**
-   * Commit the current transaction
-   */
-  async commit(): Promise<void> {
-    try {
-      if (!this.isInTransaction()) {
-        this.logger.warn('No active transaction to commit');
-        return;
-      }
+	/**
+	 * Commit the current transaction
+	 */
+	async commit(): Promise<void> {
+		try {
+			if (!this.isInTransaction()) {
+				this.logger.warn('No active transaction to commit');
+				return;
+			}
 
-      await this.queryRunner!.commitTransaction();
-      await this.queryRunner!.release();
-      this.queryRunner = null;
+			await this.queryRunner!.commitTransaction();
+			await this.queryRunner!.release();
+			this.queryRunner = null;
 
-      this.logger.debug('Transaction committed');
-    } catch (error) {
-      this.logger.error(
-        `Error committing transaction: ${error.message}`,
-        error.stack,
-      );
-      throw error;
-    }
-  }
+			this.logger.debug('Transaction committed');
+		} catch (error) {
+			this.logger.error(`Error committing transaction: ${error.message}`, error.stack);
+			throw error;
+		}
+	}
 
-  /**
-   * Rollback the current transaction
-   */
-  async rollback(): Promise<void> {
-    try {
-      if (!this.isInTransaction()) {
-        this.logger.warn('No active transaction to rollback');
-        return;
-      }
+	/**
+	 * Rollback the current transaction
+	 */
+	async rollback(): Promise<void> {
+		try {
+			if (!this.isInTransaction()) {
+				this.logger.warn('No active transaction to rollback');
+				return;
+			}
 
-      await this.queryRunner!.rollbackTransaction();
-      await this.queryRunner!.release();
-      this.queryRunner = null;
+			await this.queryRunner!.rollbackTransaction();
+			await this.queryRunner!.release();
+			this.queryRunner = null;
 
-      this.logger.debug('Transaction rolled back');
-    } catch (error) {
-      this.logger.error(
-        `Error rolling back transaction: ${error.message}`,
-        error.stack,
-      );
-      throw error;
-    }
-  }
+			this.logger.debug('Transaction rolled back');
+		} catch (error) {
+			this.logger.error(`Error rolling back transaction: ${error.message}`, error.stack);
+			throw error;
+		}
+	}
 
-  /**
-   * Execute a function within a transaction
-   */
-  async executeInTransaction<T>(
-    fn: (manager: EntityManager) => Promise<T>,
-  ): Promise<T> {
-    const wasInTransaction = this.isInTransaction();
+	/**
+	 * Execute a function within a transaction
+	 */
+	async executeInTransaction<T>(fn: (manager: EntityManager) => Promise<T>): Promise<T> {
+		const wasInTransaction = this.isInTransaction();
 
-    try {
-      if (!wasInTransaction) {
-        await this.startTransaction();
-      }
+		try {
+			if (!wasInTransaction) {
+				await this.startTransaction();
+			}
 
-      const result = await fn(this.getManager());
+			const result = await fn(this.getManager());
 
-      if (!wasInTransaction) {
-        await this.commit();
-      }
+			if (!wasInTransaction) {
+				await this.commit();
+			}
 
-      return result;
-    } catch (error) {
-      if (!wasInTransaction) {
-        await this.rollback();
-      }
-      throw error;
-    }
-  }
+			return result;
+		} catch (error) {
+			if (!wasInTransaction) {
+				await this.rollback();
+			}
+			throw error;
+		}
+	}
 
-  /**
-   * Get the current entity manager
-   */
-  getManager(): EntityManager {
-    if (this.isInTransaction()) {
-      return this.queryRunner!.manager;
-    }
-    return this.dataSource.manager;
-  }
+	/**
+	 * Get the current entity manager
+	 */
+	getManager(): EntityManager {
+		if (this.isInTransaction()) {
+			return this.queryRunner!.manager;
+		}
+		return this.dataSource.manager;
+	}
 
-  /**
-   * Check if currently in a transaction
-   */
-  isInTransaction(): boolean {
-    return this.queryRunner !== null && this.queryRunner.isTransactionActive;
-  }
+	/**
+	 * Check if currently in a transaction
+	 */
+	isInTransaction(): boolean {
+		return this.queryRunner !== null && this.queryRunner.isTransactionActive;
+	}
 
-  /**
-   * Cleanup resources
-   */
-  async cleanup(): Promise<void> {
-    if (this.isInTransaction()) {
-      this.logger.warn('Cleaning up with active transaction, rolling back');
-      await this.rollback();
-    }
-  }
+	/**
+	 * Cleanup resources
+	 */
+	async cleanup(): Promise<void> {
+		if (this.isInTransaction()) {
+			this.logger.warn('Cleaning up with active transaction, rolling back');
+			await this.rollback();
+		}
+	}
 }

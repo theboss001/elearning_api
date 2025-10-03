@@ -1,70 +1,45 @@
+import { Scope, State, FeatureMap } from '@app-types/feature-toggle';
+
 export interface FeatureToggleConfig {
-  feature: string;
-  scope: 'global' | 'local';
-  enabled: boolean;
-  state: 'beta' | 'stable' | 'deprecated';
-  description?: string;
+	feature: string;
+	scope: Scope;
+	enabled: boolean;
+	state: State;
+	description?: string;
 }
 
-export interface IFeaturesToggleConfig<
-  T extends Record<string, FeatureToggleConfig> = Record<
-    string,
-    FeatureToggleConfig
-  >,
-> {
-  features: T;
+export interface IFeaturesToggleConfig {
+	features: FeatureMap;
 }
 
 export interface IFeaturesToggleValidationSchema {
-  FEATURES: Record<string, FeatureToggleConfig>;
-  SCOPE: 'global' | 'local';
-  ENABLED: boolean;
-  DESCRIPTION: string;
-  STATE: 'beta' | 'stable' | 'deprecated';
+	FEATURES: FeatureMap;
+	SCOPE: Scope;
+	ENABLED: boolean;
+	DESCRIPTION: string;
+	STATE: State;
 }
 
-export interface IFeaturesToggleConfigService<T extends IFeaturesToggleConfig> {
-  getFeature(feature: T['features']): T['features'][keyof T['features']];
+export interface IFeaturesToggle {
+	getFeature(key: string): FeatureToggleConfig | undefined;
 
-  getFeatureByScope(
-    feature: T['features'],
-    scope: T['features'][keyof T['features']]['scope'],
-  ): FeatureToggleConfig | null;
+	getFeatureByScope(key: string, scope: Scope): FeatureToggleConfig | null;
 
-  setFeature(
-    feature: T['features'],
-    enabled: T['features'][keyof T['features']]['enabled'],
-  ): void;
+	setFeature(key: string, enabled: boolean): void;
 
-  setFeatureByScope(
-    feature: T['features'],
-    scope: T['features'][keyof T['features']]['scope'],
-    enabled: T['features'][keyof T['features']]['enabled'],
-  ): void;
+	setFeatureByScope(key: string, scope: Scope, enabled: boolean): void;
 
-  deleteFeature(feature: T['features']): void;
+	deleteFeature(key: string): void;
 
-  deleteFeatureByScope(
-    feature: T['features'],
-    scope: T['features'][keyof T['features']]['scope'],
-  ): void;
+	deleteFeatureByScope(key: string, scope: Scope): void;
 
-  getFeatures(): T['features'];
+	getFeatures(): FeatureMap;
 
-  getFeaturesByScope(
-    scope: T['features'][keyof T['features']]['scope'],
-  ): FeatureToggleConfig[];
+	getFeaturesByScope(scope: Scope): FeatureToggleConfig[];
 
-  getFeaturesByEnabled(
-    enabled: T['features'][keyof T['features']]['enabled'],
-  ): FeatureToggleConfig[];
+	getFeaturesByEnabled(enabled: boolean): FeatureToggleConfig[];
 
-  getFeaturesByScopeAndEnabled(
-    scope: T['features'][keyof T['features']]['scope'],
-    enabled: T['features'][keyof T['features']]['enabled'],
-  ): FeatureToggleConfig[];
+	getFeaturesByScopeAndEnabled(scope: Scope, enabled: boolean): FeatureToggleConfig[];
 
-  getFeaturesByState(
-    state: T['features'][keyof T['features']]['state'],
-  ): FeatureToggleConfig[];
+	getFeaturesByState(state: State): FeatureToggleConfig[];
 }

@@ -6,32 +6,14 @@ import { CountriesRepository } from '@repositories/countries-repository';
 import { CountriesController } from '@controllers/countries';
 
 // Queries
-import {
-  GetAllCountriesHandler,
-  GetCountryByCodeHandler,
-  SearchCountriesHandler,
-  GetCountryStatisticsHandler,
-  GetCountriesWithLanguagesHandler,
-  GetCountriesWithTaxesHandler,
-  GetCountriesWithPaymentMethodsHandler,
-  GetCountryWithAllRelationsHandler,
-} from './handlers';
+import { GetAllCountriesHandler, GetCountryByCodeHandler, SearchCountriesHandler, GetCountryStatisticsHandler, GetCountriesWithLanguagesHandler, GetCountriesWithTaxesHandler, GetCountriesWithPaymentMethodsHandler, GetCountryWithAllRelationsHandler } from './handlers';
 
-const QueryHandlers = [
-  GetAllCountriesHandler,
-  GetCountryByCodeHandler,
-  SearchCountriesHandler,
-  GetCountryStatisticsHandler,
-  GetCountriesWithLanguagesHandler,
-  GetCountriesWithTaxesHandler,
-  GetCountriesWithPaymentMethodsHandler,
-  GetCountryWithAllRelationsHandler,
-];
+const QueryHandlers = [GetAllCountriesHandler, GetCountryByCodeHandler, SearchCountriesHandler, GetCountryStatisticsHandler, GetCountriesWithLanguagesHandler, GetCountriesWithTaxesHandler, GetCountriesWithPaymentMethodsHandler, GetCountryWithAllRelationsHandler];
 
 @Module({
-  imports: [CqrsModule, TypeOrmModule.forFeature([CountryEntity])],
-  controllers: [CountriesController],
-  providers: [CountriesRepository, ...QueryHandlers],
-  exports: [CountriesRepository],
+	imports: [CqrsModule, TypeOrmModule.forFeature([CountryEntity])],
+	controllers: [CountriesController],
+	providers: [CountriesRepository, ...QueryHandlers],
+	exports: [CountriesRepository],
 })
 export class CountriesModule {}

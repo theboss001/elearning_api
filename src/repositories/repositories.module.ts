@@ -5,21 +5,21 @@ import { CountryEntity } from '@entities/index';
 import { CountriesRepository } from './countries-repository';
 
 @Module({
-  imports: [
-    TypeOrmModule.forFeature([
-      CountryEntity,
-      // Add other entities here as needed
-    ]),
-  ],
-  providers: [
-    UnitOfWorkService,
-    CountriesRepository,
-    // Add other repositories here as needed
-  ],
-  exports: [
-    UnitOfWorkService,
-    CountriesRepository,
-    // Add other repositories here as needed
-  ],
+	imports: [
+		TypeOrmModule.forFeature([
+			CountryEntity,
+			// Add other entities here as needed
+		]),
+	],
+	providers: [
+		UnitOfWorkService,
+		CountriesRepository,
+		// Add other repositories here as needed
+	],
+	exports: [
+		UnitOfWorkService,
+		CountriesRepository,
+		// Add other repositories here as needed
+	],
 })
 export class RepositoriesModule {}

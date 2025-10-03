@@ -1,198 +1,208 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { TypeOrmModuleOptions } from '@nestjs/typeorm';
-import {
-  IDatabaseConfig,
-  IDatabaseConfigService,
-  IDatabaseValidationSchema,
-  LogLevel,
-} from '@interfaces/database-config';
+import { IDatabaseConfig, IDatabaseConfigService, IDatabaseValidationSchema, LogLevel } from '@interfaces/database-config';
 import { ConfigService } from '@nestjs/config';
 import { EnvironmentConfigService } from '@config/environment-config/environment-config.service';
 import { AppProvidersTokens } from '@utils/app-constants';
 
-export interface CompositeConfigServiceSchema
-  extends IDatabaseValidationSchema {}
+export interface CompositeConfigServiceSchema extends IDatabaseValidationSchema {}
 
 @Injectable()
-export class DatabaseConfigService
-  implements IDatabaseConfigService<IDatabaseConfig>
-{
-  private readonly slaves: Array<{
-    host: string;
-    port: number;
-    username: string;
-    password: string;
-    database: string;
-  }> = [];
+export class DatabaseConfigService implements IDatabaseConfigService<IDatabaseConfig> {
+	private readonly slaves: Array<{
+		host: string;
+		port: number;
+		username: string;
+		password: string;
+		database: string;
+	}> = [];
 
-  private readonly subscribers: Array<{
-    name: string;
-    path: string;
-  }> = [];
+	private readonly subscribers: Array<{
+		name: string;
+		path: string;
+	}> = [];
 
-  constructor(
-    private readonly configService: ConfigService<CompositeConfigServiceSchema>,
-    @Inject(AppProvidersTokens.APP_ENVIRONMENT_CONFIG_SERVICE)
-    private readonly environmentService: EnvironmentConfigService,
-  ) {}
-  getHost(): string {
-    return this.environmentService.getHost();
-  }
-  getPort(): number {
-    return this.environmentService.getPort();
-  }
-  getUsername(): string {
-    return this.environmentService.getUsername();
-  }
-  getPassword(): string {
-    return this.environmentService.getPassword();
-  }
-  getDatabase(): string {
-    return this.environmentService.getDatabase();
-  }
-  getSynchronize?(): boolean {
-    return this.environmentService.getNodeEnv() !== 'production' ? true : false;
-  }
-  getLogging?(): boolean | 'all' | LogLevel[] {
-    return this.environmentService.getNodeEnv() !== 'production'
-      ? 'all'
-      : ['error', 'log', 'warn', 'info'];
-  }
+	constructor(
+		private readonly configService: ConfigService<CompositeConfigServiceSchema>,
+		@Inject(AppProvidersTokens.APP_ENVIRONMENT_CONFIG_SERVICE)
+		private readonly environmentService: EnvironmentConfigService,
+	) {}
 
-  getSsl?():
-    | boolean
-    | {
-        rejectUnauthorized?: boolean;
-        ca?: string;
-        cert?: string;
-        key?: string;
-      } {
-    throw new Error('Method not implemented.');
-  }
-  getCharset?(): string {
-    throw new Error('Method not implemented.');
-  }
-  getTimezone?(): string {
-    throw new Error('Method not implemented.');
-  }
-  getCollation?(): string {
-    throw new Error('Method not implemented.');
-  }
-  getReplication?(): {
-    master: {
-      host: string;
-      port: number;
-      username: string;
-      password: string;
-      database: string;
-    };
-    slaves: {
-      host: string;
-      port: number;
-      username: string;
-      password: string;
-      database: string;
-    }[];
-  } {
-    throw new Error('Method not implemented.');
-  }
-  getMigrationsRun?(): boolean {
-    throw new Error('Method not implemented.');
-  }
-  getMigrationsTableName?(): string {
-    throw new Error('Method not implemented.');
-  }
-  getSubscribers?(): string[] {
-    throw new Error('Method not implemented.');
-  }
-  getNamingStrategy?() {
-    throw new Error('Method not implemented.');
-  }
-  getMetadataTableName?(): string {
-    throw new Error('Method not implemented.');
-  }
-  getExtra?() {
-    throw new Error('Method not implemented.');
-  }
-  getEntities?(): string[] {
-    throw new Error('Method not implemented.');
-  }
-  getMigrations?(): string[] {
-    throw new Error('Method not implemented.');
-  }
+	getHost(): string {
+		return this.environmentService.getHost();
+	}
 
-  getMinConnections?(): number {
-    return this.configService.get<number>(`database.minConnections`, {
-      infer: true,
-    });
-  }
+	getPort(): number {
+		return this.environmentService.getPort();
+	}
 
-  getAcquireTimeout?(): number {
-    return this.configService.get<number>(`database.acquireTimeout`, {
-      infer: true,
-    });
-  }
+	getUsername(): string {
+		return this.environmentService.getUsername();
+	}
 
-  getIdleTimeout?(): number {
-    return this.configService.get<number>(`database.idleTimeout`, {
-      infer: true,
-    });
-  }
+	getPassword(): string {
+		return this.environmentService.getPassword();
+	}
 
-  getConnectTimeout?(): number {
-    return this.configService.get<number>(`database.connectTimeout`, {
-      infer: true,
-    });
-  }
+	getDatabase(): string {
+		return this.environmentService.getDatabase();
+	}
 
-  getQueryTimeout?(): number {
-    return this.configService.get<number>(`database.queryTimeout`, {
-      infer: true,
-    });
-  }
+	getSynchronize?(): boolean {
+		return this.environmentService.getNodeEnv() !== 'production' ? true : false;
+	}
 
-  getCache?(): {
-    duration: number;
-    type: 'database' | 'redis' | 'memory';
-    options?: any;
-  } {
-    return this.configService.get<{
-      duration: number;
-      type: 'database' | 'redis' | 'memory';
-      options?: any;
-    }>(`database.cache`, {
-      infer: true,
-    });
-  }
-  getQueryCache?(): {
-    duration: number;
-    type: 'database' | 'redis' | 'memory';
-  } {
-    return this.configService.get<{
-      duration: number;
-      type: 'database' | 'redis' | 'memory';
-    }>(`database.queryCache`, {
-      infer: true,
-    });
-  }
+	getLogging?(): boolean | 'all' | LogLevel[] {
+		return this.environmentService.getNodeEnv() !== 'production' ? 'all' : ['error', 'log', 'warn', 'info'];
+	}
 
-  get typeOrmConfig(): TypeOrmModuleOptions {
-    const dataSourceConfig: TypeOrmModuleOptions = {
-      type: 'postgres',
-      host: this.getHost(),
-      port: this.getPort(),
-      database: this.getDatabase(),
-      username: this.getUsername(),
-      password: this.getPassword(),
-      synchronize: this.getSynchronize(),
-      autoLoadEntities: true,
-      migrations: [__dirname + '/../../migrations/**'],
-      entities: [__dirname + '/../../entities/*.entity.{ts,js}'],
-      subscribers: [__dirname + '/../../subscribers/*.subscriber.{ts,js}'],
-      logging: this.getLogging(),
-      cache: false,
-    };
+	getSsl?():
+		| boolean
+		| {
+				rejectUnauthorized?: boolean;
+				ca?: string;
+				cert?: string;
+				key?: string;
+		  } {
+		throw new Error('Method not implemented.');
+	}
 
-    return dataSourceConfig;
-  }
+	getCharset?(): string {
+		throw new Error('Method not implemented.');
+	}
+
+	getTimezone?(): string {
+		throw new Error('Method not implemented.');
+	}
+
+	getCollation?(): string {
+		throw new Error('Method not implemented.');
+	}
+
+	getReplication?(): {
+		master: {
+			host: string;
+			port: number;
+			username: string;
+			password: string;
+			database: string;
+		};
+		slaves: {
+			host: string;
+			port: number;
+			username: string;
+			password: string;
+			database: string;
+		}[];
+	} {
+		throw new Error('Method not implemented.');
+	}
+
+	getMigrationsRun?(): boolean {
+		throw new Error('Method not implemented.');
+	}
+
+	getMigrationsTableName?(): string {
+		throw new Error('Method not implemented.');
+	}
+
+	getSubscribers?(): string[] {
+		throw new Error('Method not implemented.');
+	}
+
+	getNamingStrategy?() {
+		throw new Error('Method not implemented.');
+	}
+
+	getMetadataTableName?(): string {
+		throw new Error('Method not implemented.');
+	}
+
+	getExtra?() {
+		throw new Error('Method not implemented.');
+	}
+
+	getEntities?(): string[] {
+		throw new Error('Method not implemented.');
+	}
+
+	getMigrations?(): string[] {
+		throw new Error('Method not implemented.');
+	}
+
+	getMinConnections?(): number {
+		return this.configService.get<number>(`database.minConnections`, {
+			infer: true,
+		});
+	}
+
+	getAcquireTimeout?(): number {
+		return this.configService.get<number>(`database.acquireTimeout`, {
+			infer: true,
+		});
+	}
+
+	getIdleTimeout?(): number {
+		return this.configService.get<number>(`database.idleTimeout`, {
+			infer: true,
+		});
+	}
+
+	getConnectTimeout?(): number {
+		return this.configService.get<number>(`database.connectTimeout`, {
+			infer: true,
+		});
+	}
+
+	getQueryTimeout?(): number {
+		return this.configService.get<number>(`database.queryTimeout`, {
+			infer: true,
+		});
+	}
+
+	getCache?(): {
+		duration: number;
+		type: 'database' | 'redis' | 'memory';
+		options?: any;
+	} {
+		return this.configService.get<{
+			duration: number;
+			type: 'database' | 'redis' | 'memory';
+			options?: any;
+		}>(`database.cache`, {
+			infer: true,
+		});
+	}
+
+	getQueryCache?(): {
+		duration: number;
+		type: 'database' | 'redis' | 'memory';
+	} {
+		return this.configService.get<{
+			duration: number;
+			type: 'database' | 'redis' | 'memory';
+		}>(`database.queryCache`, {
+			infer: true,
+		});
+	}
+
+	get typeOrmConfig(): TypeOrmModuleOptions {
+		const dataSourceConfig: TypeOrmModuleOptions = {
+			type: 'postgres',
+			host: this.getHost(),
+			port: this.getPort(),
+			database: this.getDatabase(),
+			username: this.getUsername(),
+			password: this.getPassword(),
+			synchronize: this.getSynchronize(),
+			autoLoadEntities: true,
+			migrations: [__dirname + '/../../migrations/**'],
+			entities: [__dirname + '/../../entities/*.entity.{ts,js}'],
+			subscribers: [__dirname + '/../../subscribers/*.subscriber.{ts,js}'],
+			logging: this.getLogging(),
+			cache: false,
+		};
+
+		return dataSourceConfig;
+	}
 }

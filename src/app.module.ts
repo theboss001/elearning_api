@@ -17,26 +17,26 @@ import { ExceptionsModule } from '@exceptions/Exceptions.module';
 import { AppFiltersModule } from '@filters/filters.module';
 
 @Module({
-  imports: [
-    CqrsModule,
-    AppConfigModule,
-    I18nConfigModule,
-    AppTranslationModule,
-    ExceptionsModule,
-    AppFiltersModule,
-    TypeOrmModule.forRootAsync({
-      imports: [DatabaseConfigModule],
-      useFactory: (databaseConfigService: DatabaseConfigService) => {
-        return databaseConfigService.typeOrmConfig;
-      },
-      inject: [AppProvidersTokens.APP_DATABASE_CONFIG_SERVICE],
-    }),
-    CountriesModule,
-    LanguagesModule,
-    TaxesModule,
-    PaymentMethodsModule,
-  ],
-  controllers: [AppController],
-  providers: [AppService],
+	imports: [
+		CqrsModule,
+		AppConfigModule,
+		I18nConfigModule,
+		AppTranslationModule,
+		ExceptionsModule,
+		AppFiltersModule,
+		TypeOrmModule.forRootAsync({
+			imports: [DatabaseConfigModule],
+			useFactory: (databaseConfigService: DatabaseConfigService) => {
+				return databaseConfigService.typeOrmConfig;
+			},
+			inject: [AppProvidersTokens.APP_DATABASE_CONFIG_SERVICE],
+		}),
+		CountriesModule,
+		LanguagesModule,
+		TaxesModule,
+		PaymentMethodsModule,
+	],
+	controllers: [AppController],
+	providers: [AppService],
 })
 export class AppModule {}

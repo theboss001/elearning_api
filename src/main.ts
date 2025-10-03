@@ -8,64 +8,60 @@ import * as cookieParser from 'cookie-parser';
 dotenv.config();
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+	const app = await NestFactory.create(AppModule);
 
-  // Enable cookie parser for language detection
-  app.use(cookieParser());
+	// Enable cookie parser for language detection
+	app.use(cookieParser());
 
-  // Global validation pipe
-  app.useGlobalPipes(
-    new ValidationPipe({
-      transform: true,
-      whitelist: true,
-      forbidNonWhitelisted: true,
-      transformOptions: {
-        enableImplicitConversion: true,
-      },
-    }),
-  );
+	// Global validation pipe
+	app.useGlobalPipes(
+		new ValidationPipe({
+			transform: true,
+			whitelist: true,
+			forbidNonWhitelisted: true,
+			transformOptions: {
+				enableImplicitConversion: true,
+			},
+		}),
+	);
 
-  // Swagger Configuration
-  const config = new DocumentBuilder()
-    .setTitle('E-Learning API')
-    .setDescription(
-      'API for managing online learning data with CQRS architecture',
-    )
-    .setVersion('1.0')
-    .addTag('app', 'Application endpoints and i18n testing')
-    .addTag('countries', 'Country and geographical data management')
-    .addTag('languages', 'Language management and i18n support')
-    .addTag('users', 'User management')
-    .addTag('courses', 'Course management')
-    .addTag('certificates', 'Certificate management')
-    .addServer('http://localhost:3000', 'Development server')
-    .addServer('https://api.elearning.com', 'Production server')
-    .build();
+	// Swagger Configuration
+	const config = new DocumentBuilder()
+		.setTitle('E-Learning API')
+		.setDescription('API for managing online learning data with CQRS architecture')
+		.setVersion('1.0')
+		.addTag('app', 'Application endpoints and i18n testing')
+		.addTag('countries', 'Country and geographical data management')
+		.addTag('languages', 'Language management and i18n support')
+		.addTag('users', 'User management')
+		.addTag('courses', 'Course management')
+		.addTag('certificates', 'Certificate management')
+		.addServer('http://localhost:3000', 'Development server')
+		.addServer('https://api.elearning.com', 'Production server')
+		.build();
 
-  const document = SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup('api/docs', app, document, {
-    swaggerOptions: {
-      persistAuthorization: true,
-      displayRequestDuration: true,
-      filter: true,
-      showExtensions: true,
-      showCommonExtensions: true,
-    },
-    customSiteTitle: 'E-Learning API Documentation',
-    customfavIcon: '/favicon.ico',
-    customCss: '.swagger-ui .topbar { display: none }',
-  });
+	const document = SwaggerModule.createDocument(app, config);
+	SwaggerModule.setup('api/docs', app, document, {
+		swaggerOptions: {
+			persistAuthorization: true,
+			displayRequestDuration: true,
+			filter: true,
+			showExtensions: true,
+			showCommonExtensions: true,
+		},
+		customSiteTitle: 'E-Learning API Documentation',
+		customfavIcon: '/favicon.ico',
+		customCss: '.swagger-ui .topbar { display: none }',
+	});
 
-  app.enableCors({
-    origin: true,
-    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
-    credentials: true,
-  });
+	app.enableCors({
+		origin: true,
+		methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
+		credentials: true,
+	});
 
-  await app.listen(3000);
-  console.log('🚀 Application started on http://localhost:3000');
-  console.log(
-    '📚 Swagger documentation available at http://localhost:3000/api/docs',
-  );
+	await app.listen(3000);
+	console.log('🚀 Application started on http://localhost:3000');
+	console.log('📚 Swagger documentation available at http://localhost:3000/api/docs');
 }
 bootstrap();

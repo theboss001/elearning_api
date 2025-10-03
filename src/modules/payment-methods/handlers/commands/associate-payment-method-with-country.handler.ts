@@ -5,46 +5,37 @@ import { UnitOfWorkService } from '@repositories/unit-of-work';
 import { AssociatePaymentMethodWithCountryCommand } from '@modules/payment-methods/commands';
 
 @CommandHandler(AssociatePaymentMethodWithCountryCommand)
-export class AssociatePaymentMethodWithCountryHandler
-  implements ICommandHandler<AssociatePaymentMethodWithCountryCommand>
-{
-  constructor(
-    private readonly paymentMethodsRepository: PaymentMethodsRepository,
-    private readonly unitOfWork: UnitOfWorkService,
-  ) {}
+export class AssociatePaymentMethodWithCountryHandler implements ICommandHandler<AssociatePaymentMethodWithCountryCommand> {
+	constructor(
+		private readonly paymentMethodsRepository: PaymentMethodsRepository,
+		private readonly unitOfWork: UnitOfWorkService,
+	) {}
 
-  async execute(
-    command: AssociatePaymentMethodWithCountryCommand,
-  ): Promise<CountryPaymentMethodEntity> {
-    const { paymentMethodId, countryId } = command;
+	async execute(command: AssociatePaymentMethodWithCountryCommand): Promise<CountryPaymentMethodEntity> {
+		const { paymentMethodId, countryId } = command;
 
-    // Use Unit of Work for transaction management
-    return await this.unitOfWork.executeInTransaction(async _manager => {
-      // Validate payment method exists
-      const paymentMethodExists = await this.paymentMethodsRepository.exists({
-        id: paymentMethodId,
-      });
-      if (!paymentMethodExists) {
-        throw new Error(`Payment method with ID ${paymentMethodId} not found`);
-      }
+		// Use Unit of Work for transaction management
+		return await this.unitOfWork.executeInTransaction(async _manager => {
+			// Validate payment method exists
+			const paymentMethodExists = await this.paymentMethodsRepository.exists({
+				id: paymentMethodId,
+			});
+			if (!paymentMethodExists) {
+				throw new Error(`Payment method with ID ${paymentMethodId} not found`);
+			}
 
-      // Check if association already exists
-      const existingAssociation = await this.paymentMethodsRepository.findOne({
-        paymentMethodId,
-        countryId,
-      } as any);
+			// Check if association already exists
+			const existingAssociation = await this.paymentMethodsRepository.findOne({
+				paymentMethodId,
+				countryId,
+			} as any);
 
-      if (existingAssociation) {
-        throw new Error(
-          `Payment method ${paymentMethodId} is already associated with country ${countryId}`,
-        );
-      }
+			if (existingAssociation) {
+				throw new Error(`Payment method ${paymentMethodId} is already associated with country ${countryId}`);
+			}
 
-      // Create the association within the transaction
-      return await this.paymentMethodsRepository.associatePaymentMethodWithCountry(
-        paymentMethodId,
-        countryId,
-      );
-    });
-  }
+			// Create the association within the transaction
+			return await this.paymentMethodsRepository.associatePaymentMethodWithCountry(paymentMethodId, countryId);
+		});
+	}
 }

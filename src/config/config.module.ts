@@ -12,41 +12,41 @@ import { featuresToggleConfig } from './features-toggle/features-toggle.config';
 import { FeaturesToggleModule } from './features-toggle/features-toggle.module';
 
 export const AppConfigModuleProviders: ProvidersType = [
-  {
-    provide: APP_PIPE,
-    useClass: ValidationPipe,
-  },
-  {
-    provide: AppProvidersTokens.APP_CONFIG_SERVICE,
-    useClass: AppConfigService,
-  },
+	{
+		provide: APP_PIPE,
+		useClass: ValidationPipe,
+	},
+	{
+		provide: AppProvidersTokens.APP_CONFIG_SERVICE,
+		useClass: AppConfigService,
+	},
 ];
 
 export const AppConfigModuleImports: ImportsType = [
-  EnvironmentConfigModule,
-  DatabaseConfigModule,
-  FeaturesToggleModule,
-  ConfigModule.forRoot({
-    isGlobal: true,
-    envFilePath: [`.env.${process.env.NODE_ENV || 'development'}`, '.env'],
-    cache: true,
-    validationOptions: {
-      allowUnknown: true,
-      abortEarly: true,
-    },
-    expandVariables: true,
-    ignoreEnvFile: false,
-    validatePredefined: false,
-    skipProcessEnv: false,
-    load: [environmentConfig, databaseConfig, featuresToggleConfig],
-  }),
+	EnvironmentConfigModule,
+	DatabaseConfigModule,
+	FeaturesToggleModule,
+	ConfigModule.forRoot({
+		isGlobal: true,
+		envFilePath: [`.env.${process.env.NODE_ENV || 'development'}`, '.env'],
+		cache: true,
+		validationOptions: {
+			allowUnknown: true,
+			abortEarly: true,
+		},
+		expandVariables: true,
+		ignoreEnvFile: false,
+		validatePredefined: false,
+		skipProcessEnv: false,
+		load: [environmentConfig, databaseConfig, featuresToggleConfig],
+	}),
 ];
 
 export const AppConfigModuleExports = [AppProvidersTokens.APP_CONFIG_SERVICE];
 
 @Module({
-  providers: [...AppConfigModuleProviders],
-  imports: [...AppConfigModuleImports],
-  exports: [...AppConfigModuleExports],
+	providers: [...AppConfigModuleProviders],
+	imports: [...AppConfigModuleImports],
+	exports: [...AppConfigModuleExports],
 })
 export class AppConfigModule {}

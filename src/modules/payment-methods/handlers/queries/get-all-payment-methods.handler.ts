@@ -5,20 +5,11 @@ import { PaymentMethodsRepository } from '@repositories/payment-methods-reposito
 import { PaginatedResult } from '@repositories/typeorm-repository';
 
 @QueryHandler(GetAllPaymentMethodsQuery)
-export class GetAllPaymentMethodsHandler
-  implements IQueryHandler<GetAllPaymentMethodsQuery>
-{
-  constructor(
-    private readonly paymentMethodsRepository: PaymentMethodsRepository,
-  ) {}
+export class GetAllPaymentMethodsHandler implements IQueryHandler<GetAllPaymentMethodsQuery> {
+	constructor(private readonly paymentMethodsRepository: PaymentMethodsRepository) {}
 
-  async execute(
-    query: GetAllPaymentMethodsQuery,
-  ): Promise<PaymentMethodEntity[] | PaginatedResult<PaymentMethodEntity>> {
-    const { filters, pagination } = query;
-    return await this.paymentMethodsRepository.getAllPaymentMethods(
-      filters,
-      pagination,
-    );
-  }
+	async execute(query: GetAllPaymentMethodsQuery): Promise<PaymentMethodEntity[] | PaginatedResult<PaymentMethodEntity>> {
+		const { filters, pagination } = query;
+		return await this.paymentMethodsRepository.getAllPaymentMethods(filters, pagination);
+	}
 }
