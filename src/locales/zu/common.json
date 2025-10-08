@@ -53,7 +53,7 @@
   },
   "features": {
     "title": "Izici",
-    "disabled": "Isici '{feature}' sikhutshaziwe njengamanje",
+    "disabled": "Isici '{feature}' sivuliwe njengamanje",
     "notAvailable": "Isici '{feature}' asitholakali",
     "scopeDenied": "Isici '{feature}' asitholakali ku-{scope} yakho",
     "stateInvalid": "Isici '{feature}' sisesimweni {state} futhi asikwazi ukusetshenziswa",
