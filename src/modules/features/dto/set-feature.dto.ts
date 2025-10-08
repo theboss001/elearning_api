@@ -26,10 +26,6 @@ export class SetFeatureDto {
 	enabled!: boolean;
 
 	@ApiProperty({ description: 'Optional description', required: false, maxLength: 500 })
-	@IsEnum(FeatureTypeEnum)
-	featureType!: FeatureType;
-
-	@ApiProperty({ description: 'Optional description', required: false, maxLength: 500 })
 	@IsOptional()
 	@IsString()
 	@Length(0, 500)
