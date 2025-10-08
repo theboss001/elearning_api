@@ -9,6 +9,7 @@ export * from './course.entity';
 export * from './course-order.entity';
 export * from './country-payment-method.entity';
 export * from './discount.entity';
+export * from './feature.entity';
 export * from './invoice.entity';
 export * from './supported-language.entity';
 export * from './order.entity';

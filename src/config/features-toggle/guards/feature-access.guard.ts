@@ -42,7 +42,10 @@ export class FeatureAccessGuard implements CanActivate {
 
 	async canActivate(context: ExecutionContext): Promise<boolean> {
 		// Get feature access configuration from decorator metadata
-		const featureConfig = this.reflector.getAllAndOverride<IFeatureAccessConfig>(FEATURE_ACCESS_KEY, [context.getHandler(), context.getClass()]);
+		const featureConfig = this.reflector.getAllAndOverride<IFeatureAccessConfig>(FEATURE_ACCESS_KEY, [
+			context.getHandler(),
+			context.getClass(),
+		]);
 
 		// If no feature access configuration, allow access
 		if (!featureConfig) {
@@ -110,7 +113,11 @@ export class FeatureAccessGuard implements CanActivate {
 	/**
 	 * Handle feature access denied with appropriate exception type
 	 */
-	private async handleFeatureAccessDenied(featureConfig: IFeatureAccessConfig, accessResult: IFeatureAccessResult, accessContext: IFeatureAccessContext): Promise<void> {
+	private async handleFeatureAccessDenied(
+		featureConfig: IFeatureAccessConfig,
+		accessResult: IFeatureAccessResult,
+		accessContext: IFeatureAccessContext,
+	): Promise<void> {
 		const lang = accessContext.metadata?.language as string;
 		const errorCode = accessResult.errorCode;
 
@@ -202,7 +209,13 @@ export class FeatureAccessGuard implements CanActivate {
 			case FeatureErrorCodes.FEATURE_COUNTRY_RESTRICTED:
 			case FeatureErrorCodes.FEATURE_REGION_RESTRICTED: {
 				const scope = errorCode === FeatureErrorCodes.FEATURE_COUNTRY_RESTRICTED ? 'country' : 'region';
-				await this.featureExceptions.FeatureScopeException(featureConfig.feature, scope, featureConfig.errorMessage || FeatureTranslationKeys[errorCode], undefined, lang);
+				await this.featureExceptions.FeatureScopeException(
+					featureConfig.feature,
+					scope,
+					featureConfig.errorMessage || FeatureTranslationKeys[errorCode],
+					undefined,
+					lang,
+				);
 				break;
 			}
 

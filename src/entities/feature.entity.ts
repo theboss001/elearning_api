@@ -4,7 +4,7 @@ import { Column, Entity, Index } from 'typeorm';
 
 @Entity({ name: 'feature', schema: 'config', comment: 'Feature toggles for application functionalities' })
 export class FeatureEntity extends ApplicationEntity {
-	@Column({ type: 'varying character' })
+	@Column({ type: 'varchar' })
 	@Index({ unique: true })
 	key: string;
 

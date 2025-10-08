@@ -50,7 +50,7 @@ export interface IFeaturesToggle {
 	 * Get a feature by its key.
 	 * @param key - The feature key.
 	 */
-	getFeature(key: string): IFeatureToggleConfig | undefined;
+	getFeature(key: string): Promise<IFeatureToggleConfig | undefined>;
 
 	/**
 	 * Set a feature's enabled state, scope, and state, and an optional description.
@@ -60,64 +60,64 @@ export interface IFeaturesToggle {
 	 * @param enabled - The enabled state to set.
 	 * @param description - An optional description for the feature.
 	 */
-	setFeature(key: string, scope: Scope, state: State, enabled: boolean, description?: string): void;
+	setFeature(key: string, scope: Scope, state: State, enabled: boolean, description?: string): Promise<void>;
 
 	/**
 	 * Delete a feature by its key.
 	 * @param key - The feature key.
 	 */
-	delete(key: string): void;
+	delete(key: string): Promise<void>;
 
 	/**
 	 * Update a feature by its key.
 	 * @param key - The feature key.
 	 * @param body - The updated feature configuration.
 	 */
-	update(key: string, body: Partial<IFeatureToggleConfig>): void;
+	update(key: string, body: Partial<IFeatureToggleConfig>): Promise<void>;
 
 	/**
 	 * Overloaded method to get features based on different criteria.
 	 */
-	getFeatures(): FeatureMap;
+	getFeatures(): Promise<FeatureMap>;
 
 	/**
 	 * Get features by scope.
 	 * @param scope - The scope to filter features by.
 	 */
-	getFeatures(scope: Scope): IFeatureToggleConfig[];
+	getFeatures(scope: Scope): Promise<IFeatureToggleConfig[]>;
 
 	/**
 	 * Get features by type.
 	 * @param type - The type to filter features by.
 	 */
-	getFeatures(type: FeatureType): IFeatureToggleConfig[];
+	getFeatures(type: FeatureType): Promise<IFeatureToggleConfig[]>;
 
 	/**
 	 * Get features by state.
 	 * @param state - The state to filter features by.
 	 */
-	getFeatures(state: State): IFeatureToggleConfig[];
+	getFeatures(state: State): Promise<IFeatureToggleConfig[]>;
 
 	/**
 	 * Get features by scope and enabled status.
 	 * @param scope - The scope to filter features by.
 	 * @param enabled - The enabled status to filter features by.
 	 */
-	getFeatures(scope: Scope, enabled: boolean): IFeatureToggleConfig[];
+	getFeatures(scope: Scope, enabled: boolean): Promise<IFeatureToggleConfig[]>;
 
 	/**
 	 * Get features by scope and state.
 	 * @param scope - The scope to filter features by.
 	 * @param state - The state to filter features by.
 	 */
-	getFeatures(scope: Scope, state: State): IFeatureToggleConfig[];
+	getFeatures(scope: Scope, state: State): Promise<IFeatureToggleConfig[]>;
 
 	/**
 	 * Get features by scope and type.
 	 * @param scope - The scope to filter features by.
 	 * @param type - The type to filter features by.
 	 */
-	getFeatures(scope: Scope, type: FeatureType): IFeatureToggleConfig[];
+	getFeatures(scope: Scope, type: FeatureType): Promise<IFeatureToggleConfig[]>;
 
 	/**
 	 * Get features by scope, enabled status, state, and type.
@@ -126,5 +126,5 @@ export interface IFeaturesToggle {
 	 * @param state - The state to filter features by.
 	 * @param type - The type to filter features by.
 	 */
-	getFeatures(scope: Scope, enabled: boolean, state: State, type: FeatureType): IFeatureToggleConfig[];
+	getFeatures(scope: Scope, enabled: boolean, state: State, type: FeatureType): Promise<IFeatureToggleConfig[]>;
 }
