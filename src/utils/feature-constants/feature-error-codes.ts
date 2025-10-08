@@ -41,17 +41,17 @@ export const FeatureExceptionTypes = {
  * Feature translation keys mapped to error codes
  */
 export const FeatureTranslationKeys = {
-	[FeatureErrorCodes.FEATURE_DISABLED]: 'features.disabled',
-	[FeatureErrorCodes.FEATURE_SCOPE_DENIED]: 'features.scopeDenied',
-	[FeatureErrorCodes.FEATURE_INVALID_STATE]: 'features.stateInvalid',
-	[FeatureErrorCodes.FEATURE_PERMISSION_DENIED]: 'features.permissionDenied',
-	[FeatureErrorCodes.FEATURE_VALIDATION_ERROR]: 'features.validationError',
-	[FeatureErrorCodes.FEATURE_CONFIGURATION_ERROR]: 'features.configurationError',
-	[FeatureErrorCodes.FEATURE_NOT_FOUND]: 'features.notFound',
-	[FeatureErrorCodes.FEATURE_TYPE_MISMATCH]: 'features.typeMismatch',
-	[FeatureErrorCodes.FEATURE_COUNTRY_RESTRICTED]: 'features.countryRestricted',
-	[FeatureErrorCodes.FEATURE_REGION_RESTRICTED]: 'features.regionRestricted',
-	[FeatureErrorCodes.FEATURE_USER_LEVEL_RESTRICTED]: 'features.userLevelRestricted',
+	[FeatureErrorCodes.FEATURE_DISABLED]: 'common.features.disabled',
+	[FeatureErrorCodes.FEATURE_SCOPE_DENIED]: 'common.features.scopeDenied',
+	[FeatureErrorCodes.FEATURE_INVALID_STATE]: 'common.features.stateInvalid',
+	[FeatureErrorCodes.FEATURE_PERMISSION_DENIED]: 'common.features.permissionDenied',
+	[FeatureErrorCodes.FEATURE_VALIDATION_ERROR]: 'common.features.validationError',
+	[FeatureErrorCodes.FEATURE_CONFIGURATION_ERROR]: 'common.features.configurationError',
+	[FeatureErrorCodes.FEATURE_NOT_FOUND]: 'common.features.notFound',
+	[FeatureErrorCodes.FEATURE_TYPE_MISMATCH]: 'common.features.typeMismatch',
+	[FeatureErrorCodes.FEATURE_COUNTRY_RESTRICTED]: 'common.features.countryRestricted',
+	[FeatureErrorCodes.FEATURE_REGION_RESTRICTED]: 'common.features.regionRestricted',
+	[FeatureErrorCodes.FEATURE_USER_LEVEL_RESTRICTED]: 'common.features.userLevelRestricted',
 } as const;
 
 /**

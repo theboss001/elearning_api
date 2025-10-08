@@ -3,7 +3,7 @@ import { validateDatabase } from './database-validation';
 import { validateFeaturesToggle } from './feature-validation';
 import { IAppEnvironment } from '@interfaces/app-environment';
 import { IDatabaseConfig } from '@interfaces/database-config';
-import { IFeaturesToggleConfig } from '@interfaces/features-toggle';
+import { IFeaturesToggleConfig } from '@interfaces/features';
 export * from './environment-validation';
 export * from './database-validation';
 export * from './feature-validation';

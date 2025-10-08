@@ -40,11 +40,19 @@ describe('I18n Simple (e2e)', () => {
 		});
 
 		it('should return welcome message in French when Accept-Language is fr', () => {
-			return request(app.getHttpServer()).get('/').set('Accept-Language', 'fr').expect(200).expect("Bienvenue dans l'API E-Learning");
+			return request(app.getHttpServer())
+				.get('/')
+				.set('Accept-Language', 'fr')
+				.expect(200)
+				.expect("Bienvenue dans l'API E-Learning");
 		});
 
 		it('should return welcome message in Spanish when Accept-Language is es', () => {
-			return request(app.getHttpServer()).get('/').set('Accept-Language', 'es').expect(200).expect('Bienvenido a la API de E-Learning');
+			return request(app.getHttpServer())
+				.get('/')
+				.set('Accept-Language', 'es')
+				.expect(200)
+				.expect('Bienvenido a la API de E-Learning');
 		});
 
 		it('should return welcome message in German when Accept-Language is de', () => {
@@ -52,11 +60,19 @@ describe('I18n Simple (e2e)', () => {
 		});
 
 		it('should return welcome message in Arabic when Accept-Language is ar', () => {
-			return request(app.getHttpServer()).get('/').set('Accept-Language', 'ar').expect(200).expect('مرحباً بك في واجهة برمجة التطبيقات للتعلم الإلكتروني');
+			return request(app.getHttpServer())
+				.get('/')
+				.set('Accept-Language', 'ar')
+				.expect(200)
+				.expect('مرحباً بك في واجهة برمجة التطبيقات للتعلم الإلكتروني');
 		});
 
 		it('should return welcome message in Swahili when Accept-Language is sw', () => {
-			return request(app.getHttpServer()).get('/').set('Accept-Language', 'sw').expect(200).expect('Karibu kwenye API ya E-Learning');
+			return request(app.getHttpServer())
+				.get('/')
+				.set('Accept-Language', 'sw')
+				.expect(200)
+				.expect('Karibu kwenye API ya E-Learning');
 		});
 
 		it('should return welcome message in Yoruba when Accept-Language is yo', () => {

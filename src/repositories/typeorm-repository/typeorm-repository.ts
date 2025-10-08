@@ -31,7 +31,9 @@ export abstract class TypeormRepository<T extends ApplicationEntity> {
 			const { page, limit, orderBy, orderDirection, ...findOptions } = options || {};
 
 			if (page && limit) {
-				const order: FindOptionsOrder<T> | undefined = orderBy ? ({ [orderBy]: orderDirection || 'ASC' } as FindOptionsOrder<T>) : undefined;
+				const order: FindOptionsOrder<T> | undefined = orderBy
+					? ({ [orderBy]: orderDirection || 'ASC' } as FindOptionsOrder<T>)
+					: undefined;
 
 				const [data, total] = await this.repository.findAndCount({
 					...findOptions,
@@ -49,7 +51,9 @@ export abstract class TypeormRepository<T extends ApplicationEntity> {
 				};
 			}
 
-			const order: FindOptionsOrder<T> | undefined = orderBy ? ({ [orderBy]: orderDirection || 'ASC' } as FindOptionsOrder<T>) : undefined;
+			const order: FindOptionsOrder<T> | undefined = orderBy
+				? ({ [orderBy]: orderDirection || 'ASC' } as FindOptionsOrder<T>)
+				: undefined;
 
 			return await this.repository.find({
 				...findOptions,

@@ -68,5 +68,25 @@
     "title": "الضرائب",
     "notFound": "الضريبة غير موجودة",
     "invalidRate": "معدل الضريبة غير صحيح"
+  },
+  "features": {
+    "title": "الميزات",
+    "disabled": "الميزة '{feature}' معطلة حالياً",
+    "notAvailable": "الميزة '{feature}' غير متاحة",
+    "scopeDenied": "الميزة '{feature}' غير متاحة في نطاقك {scope}",
+    "stateInvalid": "الميزة '{feature}' في حالة {state} ولا يمكن استخدامها",
+    "permissionDenied": "لا تملك الإذن للوصول إلى الميزة '{feature}'",
+    "validationError": "فشل التحقق للميزة '{feature}'",
+    "configurationError": "الميزة '{feature}' غير مُكوّنة بشكل صحيح",
+    "notFound": "الميزة '{feature}' غير موجودة",
+    "typeMismatch": "نوع الميزة '{feature}' غير متوافق مع هذه العملية",
+    "betaOnly": "الميزة '{feature}' متاحة في الإصدار التجريبي فقط",
+    "stableOnly": "الميزة '{feature}' متاحة في الإصدار المستقر فقط",
+    "deprecated": "الميزة '{feature}' قديمة",
+    "removed": "الميزة '{feature}' تمت إزالتها",
+    "experimental": "الميزة '{feature}' تجريبية وقد لا تعمل بشكل صحيح",
+    "countryRestricted": "الميزة '{feature}' غير متاحة في بلدك",
+    "regionRestricted": "الميزة '{feature}' غير متاحة في منطقتك",
+    "userLevelRestricted": "الميزة '{feature}' تتطلب مستوى مستخدم أعلى"
   }
 }

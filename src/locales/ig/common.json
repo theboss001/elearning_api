@@ -50,5 +50,25 @@
     "title": "Ụtụ",
     "notFound": "Achọtaghị ụtụ",
     "invalidRate": "Ọnụego ụtụ na-ezighị ezi"
+  },
+  "features": {
+    "title": "Njirimara",
+    "disabled": "Njirimara '{feature}' akwụsịla ugbu a",
+    "notAvailable": "Njirimara '{feature}' adịghị",
+    "scopeDenied": "Njirimara '{feature}' adịghị na {scope} gị",
+    "stateInvalid": "Njirimara '{feature}' nọ na steeti {state} ma a pụghị iji ya",
+    "permissionDenied": "Ị nweghị ikike ịnweta njirimara '{feature}'",
+    "validationError": "Nleba anya njirimara '{feature}' agaghị",
+    "configurationError": "Ejighị njirimara '{feature}' hazie nke ọma",
+    "notFound": "Achọtaghị njirimara '{feature}'",
+    "typeMismatch": "Ụdị njirimara '{feature}' adabaghị na ọrụ a",
+    "betaOnly": "Njirimara '{feature}' dị na beta naanị",
+    "stableOnly": "Njirimara '{feature}' dị na nsụgharị kwụsiri ike naanị",
+    "deprecated": "Njirimara '{feature}' akwụsịrị ọrụ",
+    "removed": "E wepụrụ njirimara '{feature}'",
+    "experimental": "Njirimara '{feature}' bụ nnwale ma nwere ike ọ gaghị arụ ọrụ nke ọma",
+    "countryRestricted": "Njirimara '{feature}' adịghị na mba gị",
+    "regionRestricted": "Njirimara '{feature}' adịghị na mpaghara gị",
+    "userLevelRestricted": "Njirimara '{feature}' chọrọ ogo onye ọrụ ka elu"
   }
 }

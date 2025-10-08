@@ -1,4 +1,4 @@
-import { IFeatureToggleConfig } from '@interfaces/features-toggle';
+import { IFeatureToggleConfig } from '@interfaces/features';
 
 /**
  * Feature toggle scope

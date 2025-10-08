@@ -35,7 +35,9 @@ export class CreatePaymentMethodWithCountryHandler implements ICommandHandler<Cr
 				} as any);
 
 				if (existingAssociation) {
-					throw new Error(`Payment method with provider ${provider} and type ${type} is already associated with country ${countryId}`);
+					throw new Error(
+						`Payment method with provider ${provider} and type ${type} is already associated with country ${countryId}`,
+					);
 				}
 			} else {
 				// Create new payment method

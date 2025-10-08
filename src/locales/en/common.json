@@ -78,6 +78,8 @@
 		"permissionDenied": "You don't have permission to access feature '{feature}'",
 		"validationError": "Feature '{feature}' validation failed",
 		"configurationError": "Feature '{feature}' is not properly configured",
+		"notFound": "Feature '{feature}' not found",
+		"typeMismatch": "Feature '{feature}' type is not compatible with this operation",
 		"betaOnly": "Feature '{feature}' is only available in beta",
 		"stableOnly": "Feature '{feature}' is only available in stable version",
 		"deprecated": "Feature '{feature}' has been deprecated",

@@ -1,7 +1,7 @@
 import { IQueryHandler, QueryHandler } from '@nestjs/cqrs';
 import { GetFeaturesQuery } from '../../queries/get-features.query';
 import { FeaturesRepository } from '@repositories/features-repository';
-import { IFeatureToggleConfig } from '@interfaces/features-toggle';
+import { IFeatureToggleConfig } from '@interfaces/features';
 import { Scope, State, FeatureType, FeatureMap } from '@app-types/feature-toggle';
 import { FeatureEntity } from '@entities/feature.entity';
 import { ScopeEnum, StateEnum, FeatureTypeEnum } from '@enums/entites-enums';
@@ -47,11 +47,15 @@ export class GetFeaturesHandler implements IQueryHandler<GetFeaturesQuery, Featu
 		}
 
 		if (scope && state) {
-			return (await this.featuresRepository.getFeaturesByScopeAndState(scope as ScopeEnum, state as StateEnum)).map(f => this.convert(f));
+			return (await this.featuresRepository.getFeaturesByScopeAndState(scope as ScopeEnum, state as StateEnum)).map(f =>
+				this.convert(f),
+			);
 		}
 
 		if (scope && type) {
-			return (await this.featuresRepository.getFeaturesByScopeAndType(scope as ScopeEnum, type as FeatureTypeEnum)).map(f => this.convert(f));
+			return (await this.featuresRepository.getFeaturesByScopeAndType(scope as ScopeEnum, type as FeatureTypeEnum)).map(f =>
+				this.convert(f),
+			);
 		}
 
 		if (scope) {

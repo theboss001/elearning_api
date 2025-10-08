@@ -1,5 +1,15 @@
 import { Controller, Get, Post, Delete, Param, Body, Query, ParseIntPipe, DefaultValuePipe } from '@nestjs/common';
-import { ApiTags, ApiOperation, ApiParam, ApiQuery, ApiBody, ApiBadRequestResponse, ApiNotFoundResponse, ApiOkResponse, ApiCreatedResponse } from '@nestjs/swagger';
+import {
+	ApiTags,
+	ApiOperation,
+	ApiParam,
+	ApiQuery,
+	ApiBody,
+	ApiBadRequestResponse,
+	ApiNotFoundResponse,
+	ApiOkResponse,
+	ApiCreatedResponse,
+} from '@nestjs/swagger';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { CreatePaymentMethodCommand } from '@modules/payment-methods/commands/create-payment-method.command';
 import { AssociatePaymentMethodWithCountryCommand } from '@modules/payment-methods/commands/associate-payment-method-with-country.command';

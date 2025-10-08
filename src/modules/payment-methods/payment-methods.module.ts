@@ -23,9 +23,19 @@ import { UnitOfWorkService } from '@repositories/unit-of-work';
 
 // Import the entities
 
-const CommandHandlers = [CreatePaymentMethodHandler, CreatePaymentMethodWithCountryHandler, AssociatePaymentMethodWithCountryHandler, RemovePaymentMethodFromCountryHandler];
+const CommandHandlers = [
+	CreatePaymentMethodHandler,
+	CreatePaymentMethodWithCountryHandler,
+	AssociatePaymentMethodWithCountryHandler,
+	RemovePaymentMethodFromCountryHandler,
+];
 
-const QueryHandlers = [GetAllPaymentMethodsHandler, GetPaymentMethodsByCountryHandler, GetPaymentMethodWithCountriesHandler, GetAllPaymentMethodsWithCountriesHandler];
+const QueryHandlers = [
+	GetAllPaymentMethodsHandler,
+	GetPaymentMethodsByCountryHandler,
+	GetPaymentMethodWithCountriesHandler,
+	GetAllPaymentMethodsWithCountriesHandler,
+];
 
 @Module({
 	imports: [CqrsModule, TypeOrmModule.forFeature([PaymentMethodEntity, CountryPaymentMethodEntity])],

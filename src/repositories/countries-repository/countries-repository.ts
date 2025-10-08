@@ -54,7 +54,10 @@ export class CountriesRepository extends TypeormRepository<CountryEntity> implem
 			}
 
 			if (filters.search) {
-				queryBuilder.andWhere('(country.name ILIKE :search OR country.nameLocal ILIKE :search OR country.code ILIKE :search)', { search: `%${filters.search}%` });
+				queryBuilder.andWhere(
+					'(country.name ILIKE :search OR country.nameLocal ILIKE :search OR country.code ILIKE :search)',
+					{ search: `%${filters.search}%` },
+				);
 			}
 		}
 
@@ -179,8 +182,14 @@ export class CountriesRepository extends TypeormRepository<CountryEntity> implem
 	/**
 	 * Get countries with supported languages
 	 */
-	async getCountriesWithLanguages(filters?: CountryFilters, pagination?: PaginationOptions): Promise<CountryEntity[] | PaginatedResult<CountryEntity>> {
-		const queryBuilder = this.countriesRepository.createQueryBuilder('country').leftJoinAndSelect('country.languages', 'countryLang').leftJoinAndSelect('countryLang.language', 'language');
+	async getCountriesWithLanguages(
+		filters?: CountryFilters,
+		pagination?: PaginationOptions,
+	): Promise<CountryEntity[] | PaginatedResult<CountryEntity>> {
+		const queryBuilder = this.countriesRepository
+			.createQueryBuilder('country')
+			.leftJoinAndSelect('country.languages', 'countryLang')
+			.leftJoinAndSelect('countryLang.language', 'language');
 
 		if (filters) {
 			if (filters.continent) {
@@ -208,7 +217,10 @@ export class CountriesRepository extends TypeormRepository<CountryEntity> implem
 			}
 
 			if (filters.search) {
-				queryBuilder.andWhere('(country.name ILIKE :search OR country.nameLocal ILIKE :search OR country.code ILIKE :search)', { search: `%${filters.search}%` });
+				queryBuilder.andWhere(
+					'(country.name ILIKE :search OR country.nameLocal ILIKE :search OR country.code ILIKE :search)',
+					{ search: `%${filters.search}%` },
+				);
 			}
 		}
 
@@ -236,7 +248,10 @@ export class CountriesRepository extends TypeormRepository<CountryEntity> implem
 	/**
 	 * Get countries with taxes
 	 */
-	async getCountriesWithTaxes(filters?: CountryFilters, pagination?: PaginationOptions): Promise<CountryEntity[] | PaginatedResult<CountryEntity>> {
+	async getCountriesWithTaxes(
+		filters?: CountryFilters,
+		pagination?: PaginationOptions,
+	): Promise<CountryEntity[] | PaginatedResult<CountryEntity>> {
 		const queryBuilder = this.countriesRepository.createQueryBuilder('country').leftJoinAndSelect('country.taxes', 'tax');
 
 		if (filters) {
@@ -265,7 +280,10 @@ export class CountriesRepository extends TypeormRepository<CountryEntity> implem
 			}
 
 			if (filters.search) {
-				queryBuilder.andWhere('(country.name ILIKE :search OR country.nameLocal ILIKE :search OR country.code ILIKE :search)', { search: `%${filters.search}%` });
+				queryBuilder.andWhere(
+					'(country.name ILIKE :search OR country.nameLocal ILIKE :search OR country.code ILIKE :search)',
+					{ search: `%${filters.search}%` },
+				);
 			}
 		}
 
@@ -293,7 +311,10 @@ export class CountriesRepository extends TypeormRepository<CountryEntity> implem
 	/**
 	 * Get countries with payment methods
 	 */
-	async getCountriesWithPaymentMethods(filters?: CountryFilters, pagination?: PaginationOptions): Promise<CountryEntity[] | PaginatedResult<CountryEntity>> {
+	async getCountriesWithPaymentMethods(
+		filters?: CountryFilters,
+		pagination?: PaginationOptions,
+	): Promise<CountryEntity[] | PaginatedResult<CountryEntity>> {
 		const queryBuilder = this.countriesRepository
 			.createQueryBuilder('country')
 			.leftJoinAndSelect('country.paymentMethods', 'countryPaymentMethod')
@@ -325,7 +346,10 @@ export class CountriesRepository extends TypeormRepository<CountryEntity> implem
 			}
 
 			if (filters.search) {
-				queryBuilder.andWhere('(country.name ILIKE :search OR country.nameLocal ILIKE :search OR country.code ILIKE :search)', { search: `%${filters.search}%` });
+				queryBuilder.andWhere(
+					'(country.name ILIKE :search OR country.nameLocal ILIKE :search OR country.code ILIKE :search)',
+					{ search: `%${filters.search}%` },
+				);
 			}
 		}
 

@@ -8,8 +8,6 @@ import { AppProvidersTokens } from '@utils/app-constants';
 import { ConfigModule } from '@nestjs/config';
 import { environmentConfig } from './environment-config/environment.config';
 import { databaseConfig } from './database-config/database.config';
-import { featuresToggleConfig } from './features-toggle/features-toggle.config';
-import { FeaturesToggleModule } from './features-toggle/features-toggle.module';
 
 export const AppConfigModuleProviders: ProvidersType = [
 	{
@@ -25,7 +23,6 @@ export const AppConfigModuleProviders: ProvidersType = [
 export const AppConfigModuleImports: ImportsType = [
 	EnvironmentConfigModule,
 	DatabaseConfigModule,
-	FeaturesToggleModule,
 	ConfigModule.forRoot({
 		isGlobal: true,
 		envFilePath: [`.env.${process.env.NODE_ENV || 'development'}`, '.env'],
@@ -38,7 +35,7 @@ export const AppConfigModuleImports: ImportsType = [
 		ignoreEnvFile: false,
 		validatePredefined: false,
 		skipProcessEnv: false,
-		load: [environmentConfig, databaseConfig, featuresToggleConfig],
+		load: [environmentConfig, databaseConfig],
 	}),
 ];
 

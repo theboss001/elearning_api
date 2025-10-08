@@ -50,5 +50,25 @@
     "title": "Ushuru",
     "notFound": "Ushuru haujapatikana",
     "invalidRate": "Kiwango cha ushuru sio sahihi"
+  },
+  "features": {
+    "title": "Vipengele",
+    "disabled": "Kipengele '{feature}' kimezimwa kwa sasa",
+    "notAvailable": "Kipengele '{feature}' hakipatikani",
+    "scopeDenied": "Kipengele '{feature}' hakipatikani katika {scope} yako",
+    "stateInvalid": "Kipengele '{feature}' kiko katika hali ya {state} na hakiwezi kutumika",
+    "permissionDenied": "Huna ruhusa ya kufikia kipengele '{feature}'",
+    "validationError": "Uthibitishaji wa kipengele '{feature}' umeshindwa",
+    "configurationError": "Kipengele '{feature}' hakijasetwa ipasavyo",
+    "notFound": "Kipengele '{feature}' hakijapatikana",
+    "typeMismatch": "Aina ya kipengele '{feature}' haipatani na operesheni hii",
+    "betaOnly": "Kipengele '{feature}' kinapatikana katika beta pekee",
+    "stableOnly": "Kipengele '{feature}' kinapatikana katika toleo thabiti pekee",
+    "deprecated": "Kipengele '{feature}' kimepitwa na wakati",
+    "removed": "Kipengele '{feature}' kimeondolewa",
+    "experimental": "Kipengele '{feature}' kiko katika majaribio na huenda kisifanye kazi ipasavyo",
+    "countryRestricted": "Kipengele '{feature}' hakipatikani katika nchi yako",
+    "regionRestricted": "Kipengele '{feature}' hakipatikani katika eneo lako",
+    "userLevelRestricted": "Kipengele '{feature}' kinahitaji kiwango cha juu cha mtumiaji"
   }
 }

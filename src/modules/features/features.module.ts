@@ -9,13 +9,18 @@ import { UpdateFeatureHandler } from './handlers/commands/update-feature.handler
 import { DeleteFeatureHandler } from './handlers/commands/delete-feature.handler';
 import { GetFeatureHandler } from './handlers/queries/get-feature.handler';
 import { GetFeaturesHandler } from './handlers/queries/get-features.handler';
+import { FeaturesController } from '@controllers/features/features.controller';
+import { ExceptionsModule } from '@exceptions/Exceptions.module';
+import { FeatureAccessGuard } from './guards/feature-access.guard';
+import { Reflector } from '@nestjs/core';
 
 const CommandHandlers = [SetFeatureHandler, UpdateFeatureHandler, DeleteFeatureHandler];
 const QueryHandlers = [GetFeatureHandler, GetFeaturesHandler];
 
 @Module({
-	imports: [CqrsModule, TypeOrmModule.forFeature([FeatureEntity])],
-	providers: [FeaturesRepository, UnitOfWorkService, ...CommandHandlers, ...QueryHandlers],
+	imports: [CqrsModule, TypeOrmModule.forFeature([FeatureEntity]), ExceptionsModule],
+	controllers: [FeaturesController],
+	providers: [FeaturesRepository, UnitOfWorkService, ...CommandHandlers, ...QueryHandlers, Reflector, FeatureAccessGuard],
 	exports: [FeaturesRepository],
 })
 export class FeaturesModule {}

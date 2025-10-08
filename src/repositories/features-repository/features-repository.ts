@@ -212,11 +212,26 @@ export class FeaturesRepository extends TypeormRepository<FeatureEntity> impleme
 	}> {
 		const total = await this.count();
 
-		const scopeStats = await this.featuresRepository.createQueryBuilder('feature').select('feature.scope', 'scope').addSelect('COUNT(*)', 'count').groupBy('feature.scope').getRawMany();
+		const scopeStats = await this.featuresRepository
+			.createQueryBuilder('feature')
+			.select('feature.scope', 'scope')
+			.addSelect('COUNT(*)', 'count')
+			.groupBy('feature.scope')
+			.getRawMany();
 
-		const stateStats = await this.featuresRepository.createQueryBuilder('feature').select('feature.state', 'state').addSelect('COUNT(*)', 'count').groupBy('feature.state').getRawMany();
+		const stateStats = await this.featuresRepository
+			.createQueryBuilder('feature')
+			.select('feature.state', 'state')
+			.addSelect('COUNT(*)', 'count')
+			.groupBy('feature.state')
+			.getRawMany();
 
-		const typeStats = await this.featuresRepository.createQueryBuilder('feature').select('feature.type', 'type').addSelect('COUNT(*)', 'count').groupBy('feature.type').getRawMany();
+		const typeStats = await this.featuresRepository
+			.createQueryBuilder('feature')
+			.select('feature.type', 'type')
+			.addSelect('COUNT(*)', 'count')
+			.groupBy('feature.type')
+			.getRawMany();
 
 		const enabledCount = await this.count({ enabled: true } as FindOptionsWhere<FeatureEntity>);
 		const disabledCount = total - enabledCount;

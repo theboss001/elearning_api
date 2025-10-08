@@ -121,7 +121,11 @@ describe('Countries (e2e)', () => {
 					expect(Array.isArray(res.body)).toBe(true);
 					expect(res.body.length).toBeLessThanOrEqual(5);
 					if (res.body.length > 0) {
-						const hasFrance = res.body.some((country: any) => country.name.toLowerCase().includes('france') || country.code.toLowerCase().includes('france'));
+						const hasFrance = res.body.some(
+							(country: any) =>
+								country.name.toLowerCase().includes('france') ||
+								country.code.toLowerCase().includes('france'),
+						);
 						expect(hasFrance).toBe(true);
 					}
 				});

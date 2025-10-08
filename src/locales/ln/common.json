@@ -68,5 +68,25 @@
     "title": "Mokanda ya kosala",
     "notFound": "Esi te mokanda ya kosala",
     "invalidRate": "Eza malamu te"
+  },
+  "features": {
+    "title": "Makala",
+    "disabled": "Makala '{feature}' ekangami sik'oyo",
+    "notAvailable": "Makala '{feature}' ezali te",
+    "scopeDenied": "Makala '{feature}' ezali te na {scope} na yo",
+    "stateInvalid": "Makala '{feature}' ezali na etat {state} mpe ekoki te kosalelama",
+    "permissionDenied": "Ozali na ndingisa te ya kokota na makala '{feature}'",
+    "validationError": "Kokanga makala '{feature}' ebungi",
+    "configurationError": "Makala '{feature}' etongami malamu te",
+    "notFound": "Makala '{feature}' emonani te",
+    "typeMismatch": "Lolenge ya makala '{feature}' ekokani te na mosala oyo",
+    "betaOnly": "Makala '{feature}' ezali kaka na beta",
+    "stableOnly": "Makala '{feature}' ezali kaka na version ya mobulu te",
+    "deprecated": "Makala '{feature}' esili ntango",
+    "removed": "Makala '{feature}' elongolami",
+    "experimental": "Makala '{feature}' ezali ya kosolola mpe ekoki kosala malamu te",
+    "countryRestricted": "Makala '{feature}' ezali te na mboka na yo",
+    "regionRestricted": "Makala '{feature}' ezali te na etuka na yo",
+    "userLevelRestricted": "Makala '{feature}' esɛngi etape ya mosaleli ya likolo"
   }
 }

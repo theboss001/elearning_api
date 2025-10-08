@@ -376,7 +376,10 @@ describe('CountriesRepository', () => {
 			const result = await repository.searchCountries('United');
 
 			expect(result).toEqual(mockCountries);
-			expect(mockQueryBuilder.where).toHaveBeenCalledWith('(country.name ILIKE :search OR country.nameLocal ILIKE :search OR country.code ILIKE :search)', { search: '%United%' });
+			expect(mockQueryBuilder.where).toHaveBeenCalledWith(
+				'(country.name ILIKE :search OR country.nameLocal ILIKE :search OR country.code ILIKE :search)',
+				{ search: '%United%' },
+			);
 		});
 
 		it('should limit search results', async () => {
@@ -427,7 +430,9 @@ describe('CountriesRepository', () => {
 				getRawMany: jest.fn().mockResolvedValue(mockRegionStats),
 			};
 
-			mockRepository.createQueryBuilder.mockReturnValueOnce(continentQueryBuilder as any).mockReturnValueOnce(regionQueryBuilder as any);
+			mockRepository.createQueryBuilder
+				.mockReturnValueOnce(continentQueryBuilder as any)
+				.mockReturnValueOnce(regionQueryBuilder as any);
 
 			mockRepository.count.mockResolvedValueOnce(25).mockResolvedValueOnce(5);
 

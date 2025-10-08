@@ -38,11 +38,19 @@ describe('I18n (e2e)', () => {
 		});
 
 		it('should return welcome message in French when Accept-Language is fr', () => {
-			return request(app.getHttpServer()).get('/').set('Accept-Language', 'fr').expect(200).expect("Bienvenue dans l'API E-Learning");
+			return request(app.getHttpServer())
+				.get('/')
+				.set('Accept-Language', 'fr')
+				.expect(200)
+				.expect("Bienvenue dans l'API E-Learning");
 		});
 
 		it('should return welcome message in Spanish when Accept-Language is es', () => {
-			return request(app.getHttpServer()).get('/').set('Accept-Language', 'es').expect(200).expect('Bienvenido a la API de E-Learning');
+			return request(app.getHttpServer())
+				.get('/')
+				.set('Accept-Language', 'es')
+				.expect(200)
+				.expect('Bienvenido a la API de E-Learning');
 		});
 
 		it('should return welcome message in German when Accept-Language is de', () => {

@@ -1,6 +1,6 @@
 import { plainToInstance } from 'class-transformer';
 import { validateSync, IsBoolean, IsNotEmpty } from 'class-validator';
-import { IFeaturesToggleValidationSchema } from '@interfaces/features-toggle';
+import { IFeaturesToggleValidationSchema } from '@interfaces/features';
 
 class FeaturesToggleConfig {
 	@IsBoolean()

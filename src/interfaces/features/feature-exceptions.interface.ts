@@ -11,7 +11,7 @@ export interface IFeatureExceptions {
 	 * @param options - Additional exception options
 	 * @param lang - Language for translation
 	 */
-	FeatureDisabledException(featureKey: string, message: string, options?: HttpExceptionOptions | string, lang?: string): Promise<void>;
+	featureDisabledException(featureKey: string, message: string, options?: HttpExceptionOptions | string, lang?: string): Promise<void>;
 
 	/**
 	 * Throw when a feature is not available in the user's scope (country, region, etc.)
@@ -21,7 +21,13 @@ export interface IFeatureExceptions {
 	 * @param options - Additional exception options
 	 * @param lang - Language for translation
 	 */
-	FeatureScopeException(featureKey: string, scope: string, message: string, options?: HttpExceptionOptions | string, lang?: string): Promise<void>;
+	featureScopeException(
+		featureKey: string,
+		scope: string,
+		message: string,
+		options?: HttpExceptionOptions | string,
+		lang?: string,
+	): Promise<void>;
 
 	/**
 	 * Throw when a feature is in an invalid state (deprecated, removed, etc.)
@@ -31,7 +37,13 @@ export interface IFeatureExceptions {
 	 * @param options - Additional exception options
 	 * @param lang - Language for translation
 	 */
-	FeatureStateException(featureKey: string, currentState: string, message: string, options?: HttpExceptionOptions | string, lang?: string): Promise<void>;
+	featureStateException(
+		featureKey: string,
+		currentState: string,
+		message: string,
+		options?: HttpExceptionOptions | string,
+		lang?: string,
+	): Promise<void>;
 
 	/**
 	 * Throw when user doesn't have permission to access a feature
@@ -41,7 +53,13 @@ export interface IFeatureExceptions {
 	 * @param options - Additional exception options
 	 * @param lang - Language for translation
 	 */
-	FeaturePermissionException(featureKey: string, requiredPermission: string, message: string, options?: HttpExceptionOptions | string, lang?: string): Promise<void>;
+	featurePermissionException(
+		featureKey: string,
+		requiredPermission: string,
+		message: string,
+		options?: HttpExceptionOptions | string,
+		lang?: string,
+	): Promise<void>;
 
 	/**
 	 * Throw when feature validation fails due to system error
@@ -50,7 +68,7 @@ export interface IFeatureExceptions {
 	 * @param options - Additional exception options
 	 * @param lang - Language for translation
 	 */
-	FeatureValidationException(featureKey: string, message: string, options?: HttpExceptionOptions | string, lang?: string): Promise<void>;
+	featureValidationException(featureKey: string, message: string, options?: HttpExceptionOptions | string, lang?: string): Promise<void>;
 
 	/**
 	 * Throw when feature configuration is invalid or missing
@@ -59,5 +77,7 @@ export interface IFeatureExceptions {
 	 * @param options - Additional exception options
 	 * @param lang - Language for translation
 	 */
-	FeatureConfigurationException(featureKey: string, message: string, options?: HttpExceptionOptions | string, lang?: string): Promise<void>;
+	featureConfigurationException(featureKey: string, message: string, options?: HttpExceptionOptions | string, lang?: string): Promise<void>;
+
+	featureNotFoundException(featureKey: string, message: string, options?: HttpExceptionOptions | string, lang?: string): Promise<void>;
 }

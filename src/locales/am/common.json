@@ -50,5 +50,25 @@
     "title": "ግብሮች",
     "notFound": "ግብር አልተገኘም",
     "invalidRate": "የግብር መጠን የተሳሳተ"
+  },
+  "features": {
+    "title": "ባህሪዎች",
+    "disabled": "ባህሪ '{feature}' በአሁኑ ጊዜ ተሰናክሏል",
+    "notAvailable": "ባህሪ '{feature}' አይገኝም",
+    "scopeDenied": "ባህሪ '{feature}' በ {scope} አይገኝም",
+    "stateInvalid": "ባህሪ '{feature}' በ {state} ሁኔታ ስለሆነ ሊጠቀም አይችልም",
+    "permissionDenied": "ለባህሪ '{feature}' መዳረስ ፈቃድ የለዎትም",
+    "validationError": "የባህሪ '{feature}' ማረጋገጥ ተሳክቶ አልተጠናቀቀም",
+    "configurationError": "ባህሪ '{feature}' በትክክል አልተዋቀረም",
+    "notFound": "ባህሪ '{feature}' አልተገኘም",
+    "typeMismatch": "የባህሪ '{feature}' አይነት ከዚህ አፈጻጸም ጋር አይጣጣም",
+    "betaOnly": "ባህሪ '{feature}' በቤታ ብቻ ይገኛል",
+    "stableOnly": "ባህሪ '{feature}' በመደበኛ ስሪት ብቻ ይገኛል",
+    "deprecated": "ባህሪ '{feature}' አረጋገጠ",
+    "removed": "ባህሪ '{feature}' ተወግዷል",
+    "experimental": "ባህሪ '{feature}' ሙከራ ላይ ነው እና ሊሰራ አይችልም",
+    "countryRestricted": "ባህሪ '{feature}' በእርስዎ አገር አይገኝም",
+    "regionRestricted": "ባህሪ '{feature}' በእርስዎ ክልል አይገኝም",
+    "userLevelRestricted": "ባህሪ '{feature}' ከፍተኛ የተጠቃሚ ደረጃ ይፈልጋል"
   }
 }

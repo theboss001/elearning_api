@@ -52,7 +52,10 @@ export class TaxesRepository extends TypeormRepository<TaxeEntity> implements IB
 			if (filters.isActive !== undefined) {
 				const now = new Date();
 				if (filters.isActive) {
-					queryBuilder.andWhere('(tax.validFrom IS NULL OR tax.validFrom <= :now) AND (tax.validTo IS NULL OR tax.validTo >= :now)', { now });
+					queryBuilder.andWhere(
+						'(tax.validFrom IS NULL OR tax.validFrom <= :now) AND (tax.validTo IS NULL OR tax.validTo >= :now)',
+						{ now },
+					);
 				} else {
 					queryBuilder.andWhere('(tax.validFrom > :now OR tax.validTo < :now)', { now });
 				}

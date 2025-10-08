@@ -10,6 +10,7 @@ import { CountriesModule } from '@modules/countries';
 import { LanguagesModule } from '@modules/languages';
 import { PaymentMethodsModule } from '@modules/payment-methods';
 import { TaxesModule } from '@modules/taxes';
+import { FeaturesModule } from '@modules/features/features.module';
 import { AppController } from '@controllers/app';
 import { I18nConfigModule } from '@config/i18n';
 import { AppTranslationModule } from '@services/i18n';
@@ -35,6 +36,7 @@ import { AppFiltersModule } from '@filters/filters.module';
 		LanguagesModule,
 		TaxesModule,
 		PaymentMethodsModule,
+		FeaturesModule,
 	],
 	controllers: [AppController],
 	providers: [AppService],

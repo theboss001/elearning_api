@@ -1,72 +1,92 @@
 {
-  "welcome": "Bienvenue dans l'API E-Learning",
-  "hello": "Bonjour",
-  "goodbye": "Au revoir",
-  "error": {
-    "notFound": "Ressource non trouvée",
-    "badRequest": "Mauvaise requête",
-    "unauthorized": "Accès non autorisé",
-    "forbidden": "Accès interdit",
-    "internalServerError": "Erreur interne du serveur",
-    "validationFailed": "Échec de la validation",
-    "notAcceptable": "Requête non acceptable",
-    "requestTimeout": "Délai d'attente de la requête",
-    "conflict": "Conflit de ressource",
-    "gone": "Ressource plus disponible",
-    "httpVersionNotSupported": "Version HTTP non supportée",
-    "payloadTooLarge": "Charge utile trop volumineuse",
-    "unsupportedMediaType": "Type de média non supporté",
-    "unprocessableEntity": "Entité non traitable",
-    "notImplemented": "Non implémenté",
-    "methodNotAllowed": "Méthode non autorisée",
-    "badGateway": "Mauvaise passerelle",
-    "serviceUnavailable": "Service indisponible",
-    "gatewayTimeout": "Délai d'attente de la passerelle",
-    "preconditionFailed": "Précondition échouée",
-    "imATeapot": "Je suis une théière",
-    "databaseError": "Erreur de base de données",
-    "networkError": "Erreur réseau",
-    "unknownError": "Erreur inconnue survenue"
-  },
-  "success": {
-    "created": "Ressource créée avec succès",
-    "updated": "Ressource mise à jour avec succès",
-    "deleted": "Ressource supprimée avec succès",
-    "retrieved": "Ressource récupérée avec succès"
-  },
-  "validation": {
-    "required": "Ce champ est obligatoire",
-    "invalid": "Valeur invalide",
-    "tooShort": "La valeur est trop courte",
-    "tooLong": "La valeur est trop longue",
-    "invalidEmail": "Format d'email invalide",
-    "invalidUrl": "Format d'URL invalide"
-  },
-  "pagination": {
-    "page": "Page",
-    "limit": "Limite",
-    "total": "Total",
-    "totalPages": "Total des Pages"
-  },
-  "countries": {
-    "title": "Pays",
-    "notFound": "Pays non trouvé",
-    "invalidCode": "Code pays invalide",
-    "statistics": "Statistiques du Pays"
-  },
-  "languages": {
-    "title": "Langues",
-    "notFound": "Langue non trouvée",
-    "invalidCode": "Code langue invalide"
-  },
-  "paymentMethods": {
-    "title": "Méthodes de Paiement",
-    "notFound": "Méthode de paiement non trouvée",
-    "alreadyExists": "Méthode de paiement déjà existante"
-  },
-  "taxes": {
-    "title": "Taxes",
-    "notFound": "Taxe non trouvée",
-    "invalidRate": "Taux de taxe invalide"
-  }
+	"welcome": "Bienvenue dans l'API E-Learning",
+	"hello": "Bonjour",
+	"goodbye": "Au revoir",
+	"error": {
+		"notFound": "Ressource non trouvée",
+		"badRequest": "Mauvaise requête",
+		"unauthorized": "Accès non autorisé",
+		"forbidden": "Accès interdit",
+		"internalServerError": "Erreur interne du serveur",
+		"validationFailed": "Échec de la validation",
+		"notAcceptable": "Requête non acceptable",
+		"requestTimeout": "Délai d'attente de la requête",
+		"conflict": "Conflit de ressource",
+		"gone": "Ressource plus disponible",
+		"httpVersionNotSupported": "Version HTTP non supportée",
+		"payloadTooLarge": "Charge utile trop volumineuse",
+		"unsupportedMediaType": "Type de média non supporté",
+		"unprocessableEntity": "Entité non traitable",
+		"notImplemented": "Non implémenté",
+		"methodNotAllowed": "Méthode non autorisée",
+		"badGateway": "Mauvaise passerelle",
+		"serviceUnavailable": "Service indisponible",
+		"gatewayTimeout": "Délai d'attente de la passerelle",
+		"preconditionFailed": "Précondition échouée",
+		"imATeapot": "Je suis une théière",
+		"databaseError": "Erreur de base de données",
+		"networkError": "Erreur réseau",
+		"unknownError": "Erreur inconnue survenue"
+	},
+	"success": {
+		"created": "Ressource créée avec succès",
+		"updated": "Ressource mise à jour avec succès",
+		"deleted": "Ressource supprimée avec succès",
+		"retrieved": "Ressource récupérée avec succès"
+	},
+	"validation": {
+		"required": "Ce champ est obligatoire",
+		"invalid": "Valeur invalide",
+		"tooShort": "La valeur est trop courte",
+		"tooLong": "La valeur est trop longue",
+		"invalidEmail": "Format d'email invalide",
+		"invalidUrl": "Format d'URL invalide"
+	},
+	"pagination": {
+		"page": "Page",
+		"limit": "Limite",
+		"total": "Total",
+		"totalPages": "Total des Pages"
+	},
+	"countries": {
+		"title": "Pays",
+		"notFound": "Pays non trouvé",
+		"invalidCode": "Code pays invalide",
+		"statistics": "Statistiques du Pays"
+	},
+	"languages": {
+		"title": "Langues",
+		"notFound": "Langue non trouvée",
+		"invalidCode": "Code langue invalide"
+	},
+	"paymentMethods": {
+		"title": "Méthodes de Paiement",
+		"notFound": "Méthode de paiement non trouvée",
+		"alreadyExists": "Méthode de paiement déjà existante"
+	},
+	"taxes": {
+		"title": "Taxes",
+		"notFound": "Taxe non trouvée",
+		"invalidRate": "Taux de taxe invalide"
+	},
+	"features": {
+		"title": "Fonctionnalités",
+		"disabled": "La fonctionnalité '{feature}' est actuellement désactivée",
+		"notAvailable": "La fonctionnalité '{feature}' n'est pas disponible",
+		"scopeDenied": "La fonctionnalité '{feature}' n'est pas disponible dans votre {scope}",
+		"stateInvalid": "La fonctionnalité '{feature}' est à l'état {state} et ne peut pas être utilisée",
+		"permissionDenied": "Vous n'avez pas la permission d'accéder à la fonctionnalité '{feature}'",
+		"validationError": "La validation de la fonctionnalité '{feature}' a échoué",
+		"configurationError": "La fonctionnalité '{feature}' n'est pas correctement configurée",
+		"notFound": "La fonctionnalité '{feature}' est introuvable",
+		"typeMismatch": "Le type de la fonctionnalité '{feature}' n'est pas compatible avec cette opération",
+		"betaOnly": "La fonctionnalité '{feature}' est uniquement disponible en bêta",
+		"stableOnly": "La fonctionnalité '{feature}' est uniquement disponible en version stable",
+		"deprecated": "La fonctionnalité '{feature}' est obsolète",
+		"removed": "La fonctionnalité '{feature}' a été supprimée",
+		"experimental": "La fonctionnalité '{feature}' est expérimentale et peut ne pas fonctionner correctement",
+		"countryRestricted": "La fonctionnalité '{feature}' n'est pas disponible dans votre pays",
+		"regionRestricted": "La fonctionnalité '{feature}' n'est pas disponible dans votre région",
+		"userLevelRestricted": "La fonctionnalité '{feature}' nécessite un niveau utilisateur plus élevé"
+	}
 }

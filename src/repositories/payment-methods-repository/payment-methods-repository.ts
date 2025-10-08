@@ -30,7 +30,10 @@ export class PaymentMethodsRepository extends TypeormRepository<PaymentMethodEnt
 	/**
 	 * Get all payment methods with optional filtering and pagination
 	 */
-	async getAllPaymentMethods(filters?: PaymentMethodFilters, pagination?: PaginationOptions): Promise<PaymentMethodEntity[] | PaginatedResult<PaymentMethodEntity>> {
+	async getAllPaymentMethods(
+		filters?: PaymentMethodFilters,
+		pagination?: PaginationOptions,
+	): Promise<PaymentMethodEntity[] | PaginatedResult<PaymentMethodEntity>> {
 		const queryBuilder = this.paymentMethodsRepository
 			.createQueryBuilder('paymentMethod')
 			.leftJoinAndSelect('paymentMethod.countries', 'countryPaymentMethod')
@@ -108,7 +111,11 @@ export class PaymentMethodsRepository extends TypeormRepository<PaymentMethodEnt
 	/**
 	 * Create a new payment method
 	 */
-	async createPaymentMethod(provider: PaymentMethodProvidersEnum, type: PaymentMethodTypeEnum, isActivated: boolean = true): Promise<PaymentMethodEntity> {
+	async createPaymentMethod(
+		provider: PaymentMethodProvidersEnum,
+		type: PaymentMethodTypeEnum,
+		isActivated: boolean = true,
+	): Promise<PaymentMethodEntity> {
 		const paymentMethod = this.paymentMethodsRepository.create({
 			provider,
 			type,

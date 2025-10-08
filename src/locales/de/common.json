@@ -1,54 +1,74 @@
 {
-  "welcome": "Willkommen zur E-Learning API",
-  "hello": "Hallo",
-  "goodbye": "Auf Wiedersehen",
-  "error": {
-    "notFound": "Ressource nicht gefunden",
-    "badRequest": "Ungültige Anfrage",
-    "unauthorized": "Nicht autorisiert",
-    "forbidden": "Verboten",
-    "internalServerError": "Interner Serverfehler",
-    "validationFailed": "Validierung fehlgeschlagen"
-  },
-  "success": {
-    "created": "Ressource erfolgreich erstellt",
-    "updated": "Ressource erfolgreich aktualisiert",
-    "deleted": "Ressource erfolgreich gelöscht",
-    "retrieved": "Ressource erfolgreich abgerufen"
-  },
-  "validation": {
-    "required": "Dieses Feld ist erforderlich",
-    "invalid": "Ungültiger Wert",
-    "tooShort": "Wert ist zu kurz",
-    "tooLong": "Wert ist zu lang",
-    "invalidEmail": "Ungültiges E-Mail-Format",
-    "invalidUrl": "Ungültiges URL-Format"
-  },
-  "pagination": {
-    "page": "Seite",
-    "limit": "Limit",
-    "total": "Gesamt",
-    "totalPages": "Gesamtseiten"
-  },
-  "countries": {
-    "title": "Länder",
-    "notFound": "Land nicht gefunden",
-    "invalidCode": "Ungültiger Ländercode",
-    "statistics": "Länderstatistiken"
-  },
-  "languages": {
-    "title": "Sprachen",
-    "notFound": "Sprache nicht gefunden",
-    "invalidCode": "Ungültiger Sprachcode"
-  },
-  "paymentMethods": {
-    "title": "Zahlungsmethoden",
-    "notFound": "Zahlungsmethode nicht gefunden",
-    "alreadyExists": "Zahlungsmethode existiert bereits"
-  },
-  "taxes": {
-    "title": "Steuern",
-    "notFound": "Steuer nicht gefunden",
-    "invalidRate": "Ungültiger Steuersatz"
-  }
+	"welcome": "Willkommen zur E-Learning API",
+	"hello": "Hallo",
+	"goodbye": "Auf Wiedersehen",
+	"error": {
+		"notFound": "Ressource nicht gefunden",
+		"badRequest": "Ungültige Anfrage",
+		"unauthorized": "Nicht autorisiert",
+		"forbidden": "Verboten",
+		"internalServerError": "Interner Serverfehler",
+		"validationFailed": "Validierung fehlgeschlagen"
+	},
+	"success": {
+		"created": "Ressource erfolgreich erstellt",
+		"updated": "Ressource erfolgreich aktualisiert",
+		"deleted": "Ressource erfolgreich gelöscht",
+		"retrieved": "Ressource erfolgreich abgerufen"
+	},
+	"validation": {
+		"required": "Dieses Feld ist erforderlich",
+		"invalid": "Ungültiger Wert",
+		"tooShort": "Wert ist zu kurz",
+		"tooLong": "Wert ist zu lang",
+		"invalidEmail": "Ungültiges E-Mail-Format",
+		"invalidUrl": "Ungültiges URL-Format"
+	},
+	"pagination": {
+		"page": "Seite",
+		"limit": "Limit",
+		"total": "Gesamt",
+		"totalPages": "Gesamtseiten"
+	},
+	"countries": {
+		"title": "Länder",
+		"notFound": "Land nicht gefunden",
+		"invalidCode": "Ungültiger Ländercode",
+		"statistics": "Länderstatistiken"
+	},
+	"languages": {
+		"title": "Sprachen",
+		"notFound": "Sprache nicht gefunden",
+		"invalidCode": "Ungültiger Sprachcode"
+	},
+	"paymentMethods": {
+		"title": "Zahlungsmethoden",
+		"notFound": "Zahlungsmethode nicht gefunden",
+		"alreadyExists": "Zahlungsmethode existiert bereits"
+	},
+	"taxes": {
+		"title": "Steuern",
+		"notFound": "Steuer nicht gefunden",
+		"invalidRate": "Ungültiger Steuersatz"
+	},
+	"features": {
+		"title": "Funktionen",
+		"disabled": "Die Funktion '{feature}' ist derzeit deaktiviert",
+		"notAvailable": "Die Funktion '{feature}' ist nicht verfügbar",
+		"scopeDenied": "Die Funktion '{feature}' ist in Ihrem {scope} nicht verfügbar",
+		"stateInvalid": "Die Funktion '{feature}' befindet sich im Zustand {state} und kann nicht verwendet werden",
+		"permissionDenied": "Sie haben keine Berechtigung, auf die Funktion '{feature}' zuzugreifen",
+		"validationError": "Die Validierung der Funktion '{feature}' ist fehlgeschlagen",
+		"configurationError": "Die Funktion '{feature}' ist nicht korrekt konfiguriert",
+		"notFound": "Funktion '{feature}' wurde nicht gefunden",
+		"typeMismatch": "Der Typ der Funktion '{feature}' ist mit dieser Operation nicht kompatibel",
+		"betaOnly": "Die Funktion '{feature}' ist nur in der Beta verfügbar",
+		"stableOnly": "Die Funktion '{feature}' ist nur in der stabilen Version verfügbar",
+		"deprecated": "Die Funktion '{feature}' ist veraltet",
+		"removed": "Die Funktion '{feature}' wurde entfernt",
+		"experimental": "Die Funktion '{feature}' ist experimentell und funktioniert möglicherweise nicht richtig",
+		"countryRestricted": "Die Funktion '{feature}' ist in Ihrem Land nicht verfügbar",
+		"regionRestricted": "Die Funktion '{feature}' ist in Ihrer Region nicht verfügbar",
+		"userLevelRestricted": "Die Funktion '{feature}' erfordert eine höhere Benutzerstufe"
+	}
 }
