@@ -84,7 +84,13 @@ export class TaxesController {
 		description: 'Filter by active status',
 		example: true,
 	})
-	async getAllTaxes(@Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number, @Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number, @Query('countryCode') countryCode?: string, @Query('rate') rate?: string, @Query('isActive') isActive?: string) {
+	async getAllTaxes(
+		@Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
+		@Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,
+		@Query('countryCode') countryCode?: string,
+		@Query('rate') rate?: string,
+		@Query('isActive') isActive?: string,
+	) {
 		const filters = {
 			countryCode,
 			rate: rate ? parseFloat(rate) : undefined,

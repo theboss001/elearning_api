@@ -124,7 +124,12 @@ export class CountriesRepository extends TypeormRepository<CountryEntity> implem
 	 * Get all unique continents
 	 */
 	async getContinents(): Promise<string[]> {
-		const result = await this.countriesRepository.createQueryBuilder('country').select('DISTINCT country.continent', 'continent').where('country.continent IS NOT NULL').orderBy('country.continent', 'ASC').getRawMany();
+		const result = await this.countriesRepository
+			.createQueryBuilder('country')
+			.select('DISTINCT country.continent', 'continent')
+			.where('country.continent IS NOT NULL')
+			.orderBy('country.continent', 'ASC')
+			.getRawMany();
 
 		return result.map(row => row.continent);
 	}
@@ -133,7 +138,12 @@ export class CountriesRepository extends TypeormRepository<CountryEntity> implem
 	 * Get all unique regions
 	 */
 	async getRegions(): Promise<string[]> {
-		const result = await this.countriesRepository.createQueryBuilder('country').select('DISTINCT country.region', 'region').where('country.region IS NOT NULL').orderBy('country.region', 'ASC').getRawMany();
+		const result = await this.countriesRepository
+			.createQueryBuilder('country')
+			.select('DISTINCT country.region', 'region')
+			.where('country.region IS NOT NULL')
+			.orderBy('country.region', 'ASC')
+			.getRawMany();
 
 		return result.map(row => row.region);
 	}
@@ -142,7 +152,12 @@ export class CountriesRepository extends TypeormRepository<CountryEntity> implem
 	 * Get all unique currency codes
 	 */
 	async getCurrencyCodes(): Promise<string[]> {
-		const result = await this.countriesRepository.createQueryBuilder('country').select('DISTINCT country.currencyCode', 'currencyCode').where('country.currencyCode IS NOT NULL').orderBy('country.currencyCode', 'ASC').getRawMany();
+		const result = await this.countriesRepository
+			.createQueryBuilder('country')
+			.select('DISTINCT country.currencyCode', 'currencyCode')
+			.where('country.currencyCode IS NOT NULL')
+			.orderBy('country.currencyCode', 'ASC')
+			.getRawMany();
 
 		return result.map(row => row.currencyCode);
 	}
@@ -153,7 +168,9 @@ export class CountriesRepository extends TypeormRepository<CountryEntity> implem
 	async searchCountries(searchTerm: string, limit: number = 10): Promise<CountryEntity[]> {
 		return await this.countriesRepository
 			.createQueryBuilder('country')
-			.where('(country.name ILIKE :search OR country.nameLocal ILIKE :search OR country.code ILIKE :search)', { search: `%${searchTerm}%` })
+			.where('(country.name ILIKE :search OR country.nameLocal ILIKE :search OR country.code ILIKE :search)', {
+				search: `%${searchTerm}%`,
+			})
 			.orderBy('country.name', 'ASC')
 			.limit(limit)
 			.getMany();
@@ -277,7 +294,10 @@ export class CountriesRepository extends TypeormRepository<CountryEntity> implem
 	 * Get countries with payment methods
 	 */
 	async getCountriesWithPaymentMethods(filters?: CountryFilters, pagination?: PaginationOptions): Promise<CountryEntity[] | PaginatedResult<CountryEntity>> {
-		const queryBuilder = this.countriesRepository.createQueryBuilder('country').leftJoinAndSelect('country.paymentMethods', 'countryPaymentMethod').leftJoinAndSelect('countryPaymentMethod.paymentMethod', 'paymentMethod');
+		const queryBuilder = this.countriesRepository
+			.createQueryBuilder('country')
+			.leftJoinAndSelect('country.paymentMethods', 'countryPaymentMethod')
+			.leftJoinAndSelect('countryPaymentMethod.paymentMethod', 'paymentMethod');
 
 		if (filters) {
 			if (filters.continent) {
@@ -352,9 +372,21 @@ export class CountriesRepository extends TypeormRepository<CountryEntity> implem
 	}> {
 		const total = await this.count();
 
-		const continentStats = await this.countriesRepository.createQueryBuilder('country').select('country.continent', 'continent').addSelect('COUNT(*)', 'count').where('country.continent IS NOT NULL').groupBy('country.continent').getRawMany();
+		const continentStats = await this.countriesRepository
+			.createQueryBuilder('country')
+			.select('country.continent', 'continent')
+			.addSelect('COUNT(*)', 'count')
+			.where('country.continent IS NOT NULL')
+			.groupBy('country.continent')
+			.getRawMany();
 
-		const regionStats = await this.countriesRepository.createQueryBuilder('country').select('country.region', 'region').addSelect('COUNT(*)', 'count').where('country.region IS NOT NULL').groupBy('country.region').getRawMany();
+		const regionStats = await this.countriesRepository
+			.createQueryBuilder('country')
+			.select('country.region', 'region')
+			.addSelect('COUNT(*)', 'count')
+			.where('country.region IS NOT NULL')
+			.groupBy('country.region')
+			.getRawMany();
 
 		const landlockedCount = await this.count({
 			isLandlocked: true,

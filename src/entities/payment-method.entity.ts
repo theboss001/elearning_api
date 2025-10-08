@@ -17,7 +17,11 @@ export class PaymentMethodEntity extends ApplicationEntity {
 	@Column({ name: 'is_activated', type: 'boolean', default: false })
 	isActivated: boolean;
 
-	@OneToMany(() => CountryPaymentMethodEntity, countryMethodes => countryMethodes.paymentMethod, { nullable: false, onDelete: 'RESTRICT', onUpdate: 'NO ACTION' })
+	@OneToMany(() => CountryPaymentMethodEntity, countryMethodes => countryMethodes.paymentMethod, {
+		nullable: false,
+		onDelete: 'RESTRICT',
+		onUpdate: 'NO ACTION',
+	})
 	countries: CountryPaymentMethodEntity[];
 
 	@OneToMany(() => PaymentEntity, payment => payment.paymentMethod, {

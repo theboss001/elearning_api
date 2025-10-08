@@ -3,7 +3,16 @@ import { ApiTags, ApiOperation, ApiParam, ApiQuery, ApiBadRequestResponse, ApiNo
 import { QueryBus } from '@nestjs/cqrs';
 import { I18nService, I18nLang } from 'nestjs-i18n';
 import { CountryResponseDto, PaginatedResponseDto, CountryStatisticsDto, CountryWithAllRelationsDto, CountryQueryDto } from '@modules/countries/dto';
-import { GetAllCountriesQuery, SearchCountriesQuery, GetCountriesWithLanguagesQuery, GetCountriesWithTaxesQuery, GetCountriesWithPaymentMethodsQuery, GetCountryWithAllRelationsQuery, GetCountryByCodeQuery, GetCountryStatisticsQuery } from '@modules/countries';
+import {
+	GetAllCountriesQuery,
+	SearchCountriesQuery,
+	GetCountriesWithLanguagesQuery,
+	GetCountriesWithTaxesQuery,
+	GetCountriesWithPaymentMethodsQuery,
+	GetCountryWithAllRelationsQuery,
+	GetCountryByCodeQuery,
+	GetCountryStatisticsQuery,
+} from '@modules/countries';
 
 @ApiTags('countries')
 @Controller('countries')

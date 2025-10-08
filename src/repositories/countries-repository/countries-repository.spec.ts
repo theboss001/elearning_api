@@ -43,7 +43,9 @@ class MockCountriesRepository {
 		}
 
 		if (filters?.search) {
-			queryBuilder.andWhere('(country.name ILIKE :search OR country.nameLocal ILIKE :search OR country.code ILIKE :search)', { search: `%${filters.search}%` });
+			queryBuilder.andWhere('(country.name ILIKE :search OR country.nameLocal ILIKE :search OR country.code ILIKE :search)', {
+				search: `%${filters.search}%`,
+			});
 		}
 
 		if (pagination?.page && pagination?.limit) {
@@ -63,19 +65,34 @@ class MockCountriesRepository {
 	}
 
 	async getContinents() {
-		const result = await this.repository.createQueryBuilder('country').select('DISTINCT country.continent', 'continent').where('country.continent IS NOT NULL').orderBy('country.continent', 'ASC').getRawMany();
+		const result = await this.repository
+			.createQueryBuilder('country')
+			.select('DISTINCT country.continent', 'continent')
+			.where('country.continent IS NOT NULL')
+			.orderBy('country.continent', 'ASC')
+			.getRawMany();
 
 		return result.map(row => row.continent);
 	}
 
 	async getRegions() {
-		const result = await this.repository.createQueryBuilder('country').select('DISTINCT country.region', 'region').where('country.region IS NOT NULL').orderBy('country.region', 'ASC').getRawMany();
+		const result = await this.repository
+			.createQueryBuilder('country')
+			.select('DISTINCT country.region', 'region')
+			.where('country.region IS NOT NULL')
+			.orderBy('country.region', 'ASC')
+			.getRawMany();
 
 		return result.map(row => row.region);
 	}
 
 	async getCurrencyCodes() {
-		const result = await this.repository.createQueryBuilder('country').select('DISTINCT country.currencyCode', 'currencyCode').where('country.currencyCode IS NOT NULL').orderBy('country.currencyCode', 'ASC').getRawMany();
+		const result = await this.repository
+			.createQueryBuilder('country')
+			.select('DISTINCT country.currencyCode', 'currencyCode')
+			.where('country.currencyCode IS NOT NULL')
+			.orderBy('country.currencyCode', 'ASC')
+			.getRawMany();
 
 		return result.map(row => row.currencyCode);
 	}
@@ -83,7 +100,9 @@ class MockCountriesRepository {
 	async searchCountries(searchTerm: string, limit: number = 10) {
 		return await this.repository
 			.createQueryBuilder('country')
-			.where('(country.name ILIKE :search OR country.nameLocal ILIKE :search OR country.code ILIKE :search)', { search: `%${searchTerm}%` })
+			.where('(country.name ILIKE :search OR country.nameLocal ILIKE :search OR country.code ILIKE :search)', {
+				search: `%${searchTerm}%`,
+			})
 			.orderBy('country.name', 'ASC')
 			.limit(limit)
 			.getMany();
@@ -92,9 +111,23 @@ class MockCountriesRepository {
 	async getCountryStatistics() {
 		const total = await this.repository.count();
 
-		const continentStats = await this.repository.createQueryBuilder('country').select('country.continent', 'continent').addSelect('COUNT(*)', 'count').where('country.continent IS NOT NULL').groupBy('country.continent').orderBy('count', 'DESC').getRawMany();
+		const continentStats = await this.repository
+			.createQueryBuilder('country')
+			.select('country.continent', 'continent')
+			.addSelect('COUNT(*)', 'count')
+			.where('country.continent IS NOT NULL')
+			.groupBy('country.continent')
+			.orderBy('count', 'DESC')
+			.getRawMany();
 
-		const regionStats = await this.repository.createQueryBuilder('country').select('country.region', 'region').addSelect('COUNT(*)', 'count').where('country.region IS NOT NULL').groupBy('country.region').orderBy('count', 'DESC').getRawMany();
+		const regionStats = await this.repository
+			.createQueryBuilder('country')
+			.select('country.region', 'region')
+			.addSelect('COUNT(*)', 'count')
+			.where('country.region IS NOT NULL')
+			.groupBy('country.region')
+			.orderBy('count', 'DESC')
+			.getRawMany();
 
 		const landlockedCount = await this.repository.count({
 			where: { isLandlocked: true },

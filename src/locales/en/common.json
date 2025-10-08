@@ -1,72 +1,90 @@
 {
-  "welcome": "Welcome to E-Learning API",
-  "hello": "Hello",
-  "goodbye": "Goodbye",
-  "error": {
-    "notFound": "Resource not found",
-    "badRequest": "Bad request",
-    "unauthorized": "Unauthorized access",
-    "forbidden": "Access forbidden",
-    "internalServerError": "Internal server error",
-    "validationFailed": "Validation failed",
-    "notAcceptable": "Request not acceptable",
-    "requestTimeout": "Request timeout",
-    "conflict": "Resource conflict",
-    "gone": "Resource no longer available",
-    "httpVersionNotSupported": "HTTP version not supported",
-    "payloadTooLarge": "Payload too large",
-    "unsupportedMediaType": "Unsupported media type",
-    "unprocessableEntity": "Unprocessable entity",
-    "notImplemented": "Not implemented",
-    "methodNotAllowed": "Method not allowed",
-    "badGateway": "Bad gateway",
-    "serviceUnavailable": "Service unavailable",
-    "gatewayTimeout": "Gateway timeout",
-    "preconditionFailed": "Precondition failed",
-    "imATeapot": "I'm a teapot",
-    "databaseError": "Database error",
-    "networkError": "Network error",
-    "unknownError": "Unknown error occurred"
-  },
-  "success": {
-    "created": "Resource created successfully",
-    "updated": "Resource updated successfully",
-    "deleted": "Resource deleted successfully",
-    "retrieved": "Resource retrieved successfully"
-  },
-  "validation": {
-    "required": "This field is required",
-    "invalid": "Invalid value",
-    "tooShort": "Value is too short",
-    "tooLong": "Value is too long",
-    "invalidEmail": "Invalid email format",
-    "invalidUrl": "Invalid URL format"
-  },
-  "pagination": {
-    "page": "Page",
-    "limit": "Limit",
-    "total": "Total",
-    "totalPages": "Total Pages"
-  },
-  "countries": {
-    "title": "Countries",
-    "notFound": "Country not found",
-    "invalidCode": "Invalid country code",
-    "statistics": "Country Statistics"
-  },
-  "languages": {
-    "title": "Languages",
-    "notFound": "Language not found",
-    "invalidCode": "Invalid language code"
-  },
-  "paymentMethods": {
-    "title": "Payment Methods",
-    "notFound": "Payment method not found",
-    "alreadyExists": "Payment method already exists"
-  },
-  "taxes": {
-    "title": "Taxes",
-    "notFound": "Tax not found",
-    "invalidRate": "Invalid tax rate"
-  }
+	"welcome": "Welcome to E-Learning API",
+	"hello": "Hello",
+	"goodbye": "Goodbye",
+	"error": {
+		"notFound": "Resource not found",
+		"badRequest": "Bad request",
+		"unauthorized": "Unauthorized access",
+		"forbidden": "Access forbidden",
+		"internalServerError": "Internal server error",
+		"validationFailed": "Validation failed",
+		"notAcceptable": "Request not acceptable",
+		"requestTimeout": "Request timeout",
+		"conflict": "Resource conflict",
+		"gone": "Resource no longer available",
+		"httpVersionNotSupported": "HTTP version not supported",
+		"payloadTooLarge": "Payload too large",
+		"unsupportedMediaType": "Unsupported media type",
+		"unprocessableEntity": "Unprocessable entity",
+		"notImplemented": "Not implemented",
+		"methodNotAllowed": "Method not allowed",
+		"badGateway": "Bad gateway",
+		"serviceUnavailable": "Service unavailable",
+		"gatewayTimeout": "Gateway timeout",
+		"preconditionFailed": "Precondition failed",
+		"imATeapot": "I'm a teapot",
+		"databaseError": "Database error",
+		"networkError": "Network error",
+		"unknownError": "Unknown error occurred"
+	},
+	"success": {
+		"created": "Resource created successfully",
+		"updated": "Resource updated successfully",
+		"deleted": "Resource deleted successfully",
+		"retrieved": "Resource retrieved successfully"
+	},
+	"validation": {
+		"required": "This field is required",
+		"invalid": "Invalid value",
+		"tooShort": "Value is too short",
+		"tooLong": "Value is too long",
+		"invalidEmail": "Invalid email format",
+		"invalidUrl": "Invalid URL format"
+	},
+	"pagination": {
+		"page": "Page",
+		"limit": "Limit",
+		"total": "Total",
+		"totalPages": "Total Pages"
+	},
+	"countries": {
+		"title": "Countries",
+		"notFound": "Country not found",
+		"invalidCode": "Invalid country code",
+		"statistics": "Country Statistics"
+	},
+	"languages": {
+		"title": "Languages",
+		"notFound": "Language not found",
+		"invalidCode": "Invalid language code"
+	},
+	"paymentMethods": {
+		"title": "Payment Methods",
+		"notFound": "Payment method not found",
+		"alreadyExists": "Payment method already exists"
+	},
+	"taxes": {
+		"title": "Taxes",
+		"notFound": "Tax not found",
+		"invalidRate": "Invalid tax rate"
+	},
+	"features": {
+		"title": "Features",
+		"disabled": "Feature '{feature}' is currently disabled",
+		"notAvailable": "Feature '{feature}' is not available",
+		"scopeDenied": "Feature '{feature}' is not available in your {scope}",
+		"stateInvalid": "Feature '{feature}' is in {state} state and cannot be accessed",
+		"permissionDenied": "You don't have permission to access feature '{feature}'",
+		"validationError": "Feature '{feature}' validation failed",
+		"configurationError": "Feature '{feature}' is not properly configured",
+		"betaOnly": "Feature '{feature}' is only available in beta",
+		"stableOnly": "Feature '{feature}' is only available in stable version",
+		"deprecated": "Feature '{feature}' has been deprecated",
+		"removed": "Feature '{feature}' has been removed",
+		"experimental": "Feature '{feature}' is experimental and may not work properly",
+		"countryRestricted": "Feature '{feature}' is not available in your country",
+		"regionRestricted": "Feature '{feature}' is not available in your region",
+		"userLevelRestricted": "Feature '{feature}' requires higher user level access"
+	}
 }

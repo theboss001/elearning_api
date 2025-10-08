@@ -143,7 +143,12 @@ export class LanguagesService {
 	 */
 	private async getSupportedLanguages(): Promise<SupportedLanguageEntity[]> {
 		// Get distinct languages by ISO code to avoid duplicates from multiple countries
-		return await this.languageRepository.createQueryBuilder('language').select(['language.id', 'language.name', 'language.nameLocal', 'language.iso6391', 'language.iso6392', 'language.iso6393']).distinctOn(['language.iso6391']).orderBy('language.iso6391', 'ASC').getMany();
+		return await this.languageRepository
+			.createQueryBuilder('language')
+			.select(['language.id', 'language.name', 'language.nameLocal', 'language.iso6391', 'language.iso6392', 'language.iso6393'])
+			.distinctOn(['language.iso6391'])
+			.orderBy('language.iso6391', 'ASC')
+			.getMany();
 	}
 
 	/**

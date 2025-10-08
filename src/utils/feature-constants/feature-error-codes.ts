@@ -1,0 +1,84 @@
+/**
+ * Feature error codes for consistent error handling
+ */
+export const FeatureErrorCodes = {
+	FEATURE_DISABLED: 'FEATURE_DISABLED',
+	FEATURE_SCOPE_DENIED: 'FEATURE_SCOPE_DENIED',
+	FEATURE_INVALID_STATE: 'FEATURE_INVALID_STATE',
+	FEATURE_PERMISSION_DENIED: 'FEATURE_PERMISSION_DENIED',
+	FEATURE_VALIDATION_ERROR: 'FEATURE_VALIDATION_ERROR',
+	FEATURE_CONFIGURATION_ERROR: 'FEATURE_CONFIGURATION_ERROR',
+	FEATURE_NOT_FOUND: 'FEATURE_NOT_FOUND',
+	FEATURE_TYPE_MISMATCH: 'FEATURE_TYPE_MISMATCH',
+	FEATURE_COUNTRY_RESTRICTED: 'FEATURE_COUNTRY_RESTRICTED',
+	FEATURE_REGION_RESTRICTED: 'FEATURE_REGION_RESTRICTED',
+	FEATURE_USER_LEVEL_RESTRICTED: 'FEATURE_USER_LEVEL_RESTRICTED',
+} as const;
+
+/**
+ * Feature error code type for type safety
+ */
+export type FeatureErrorCode = (typeof FeatureErrorCodes)[keyof typeof FeatureErrorCodes];
+
+/**
+ * Feature exception types mapped to error codes
+ */
+export const FeatureExceptionTypes = {
+	[FeatureErrorCodes.FEATURE_DISABLED]: 'FeatureDisabledException',
+	[FeatureErrorCodes.FEATURE_SCOPE_DENIED]: 'FeatureScopeException',
+	[FeatureErrorCodes.FEATURE_INVALID_STATE]: 'FeatureStateException',
+	[FeatureErrorCodes.FEATURE_PERMISSION_DENIED]: 'FeaturePermissionException',
+	[FeatureErrorCodes.FEATURE_VALIDATION_ERROR]: 'FeatureValidationException',
+	[FeatureErrorCodes.FEATURE_CONFIGURATION_ERROR]: 'FeatureConfigurationException',
+	[FeatureErrorCodes.FEATURE_NOT_FOUND]: 'FeatureNotFoundException',
+	[FeatureErrorCodes.FEATURE_TYPE_MISMATCH]: 'FeatureTypeMismatchException',
+	[FeatureErrorCodes.FEATURE_COUNTRY_RESTRICTED]: 'FeatureScopeException',
+	[FeatureErrorCodes.FEATURE_REGION_RESTRICTED]: 'FeatureScopeException',
+	[FeatureErrorCodes.FEATURE_USER_LEVEL_RESTRICTED]: 'FeaturePermissionException',
+} as const;
+
+/**
+ * Feature translation keys mapped to error codes
+ */
+export const FeatureTranslationKeys = {
+	[FeatureErrorCodes.FEATURE_DISABLED]: 'features.disabled',
+	[FeatureErrorCodes.FEATURE_SCOPE_DENIED]: 'features.scopeDenied',
+	[FeatureErrorCodes.FEATURE_INVALID_STATE]: 'features.stateInvalid',
+	[FeatureErrorCodes.FEATURE_PERMISSION_DENIED]: 'features.permissionDenied',
+	[FeatureErrorCodes.FEATURE_VALIDATION_ERROR]: 'features.validationError',
+	[FeatureErrorCodes.FEATURE_CONFIGURATION_ERROR]: 'features.configurationError',
+	[FeatureErrorCodes.FEATURE_NOT_FOUND]: 'features.notFound',
+	[FeatureErrorCodes.FEATURE_TYPE_MISMATCH]: 'features.typeMismatch',
+	[FeatureErrorCodes.FEATURE_COUNTRY_RESTRICTED]: 'features.countryRestricted',
+	[FeatureErrorCodes.FEATURE_REGION_RESTRICTED]: 'features.regionRestricted',
+	[FeatureErrorCodes.FEATURE_USER_LEVEL_RESTRICTED]: 'features.userLevelRestricted',
+} as const;
+
+/**
+ * Feature error severity levels
+ */
+export const FeatureErrorSeverity = {
+	LOW: 'low',
+	MEDIUM: 'medium',
+	HIGH: 'high',
+	CRITICAL: 'critical',
+} as const;
+
+export type FeatureErrorSeverityLevel = (typeof FeatureErrorSeverity)[keyof typeof FeatureErrorSeverity];
+
+/**
+ * Error severity mapping for different error codes
+ */
+export const FeatureErrorSeverityMap = {
+	[FeatureErrorCodes.FEATURE_DISABLED]: FeatureErrorSeverity.MEDIUM,
+	[FeatureErrorCodes.FEATURE_SCOPE_DENIED]: FeatureErrorSeverity.MEDIUM,
+	[FeatureErrorCodes.FEATURE_INVALID_STATE]: FeatureErrorSeverity.HIGH,
+	[FeatureErrorCodes.FEATURE_PERMISSION_DENIED]: FeatureErrorSeverity.HIGH,
+	[FeatureErrorCodes.FEATURE_VALIDATION_ERROR]: FeatureErrorSeverity.CRITICAL,
+	[FeatureErrorCodes.FEATURE_CONFIGURATION_ERROR]: FeatureErrorSeverity.CRITICAL,
+	[FeatureErrorCodes.FEATURE_NOT_FOUND]: FeatureErrorSeverity.MEDIUM,
+	[FeatureErrorCodes.FEATURE_TYPE_MISMATCH]: FeatureErrorSeverity.MEDIUM,
+	[FeatureErrorCodes.FEATURE_COUNTRY_RESTRICTED]: FeatureErrorSeverity.LOW,
+	[FeatureErrorCodes.FEATURE_REGION_RESTRICTED]: FeatureErrorSeverity.LOW,
+	[FeatureErrorCodes.FEATURE_USER_LEVEL_RESTRICTED]: FeatureErrorSeverity.MEDIUM,
+} as const;

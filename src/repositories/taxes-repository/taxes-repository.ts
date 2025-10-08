@@ -84,7 +84,12 @@ export class TaxesRepository extends TypeormRepository<TaxeEntity> implements IB
 	 * Get taxes by country code
 	 */
 	async getTaxesByCountryCode(countryCode: string): Promise<TaxeEntity[]> {
-		return await this.taxesRepository.createQueryBuilder('tax').leftJoinAndSelect('tax.country', 'country').where('country.code = :countryCode', { countryCode }).orderBy('tax.rate', 'ASC').getMany();
+		return await this.taxesRepository
+			.createQueryBuilder('tax')
+			.leftJoinAndSelect('tax.country', 'country')
+			.where('country.code = :countryCode', { countryCode })
+			.orderBy('tax.rate', 'ASC')
+			.getMany();
 	}
 
 	/**
