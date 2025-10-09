@@ -1,4 +1,4 @@
-import { I18nOptions, I18nJsonLoader, AcceptLanguageResolver, QueryResolver, CookieResolver } from 'nestjs-i18n';
+import { I18nOptions, I18nJsonLoader, AcceptLanguageResolver, QueryResolver, CookieResolver, HeaderResolver } from 'nestjs-i18n';
 import { join } from 'path';
 
 export const i18nConfig: I18nOptions = {
@@ -9,6 +9,11 @@ export const i18nConfig: I18nOptions = {
 		watch: true,
 	},
 	typesOutputPath: join(__dirname, '../../generated/i18n.generated.ts'),
-	resolvers: [AcceptLanguageResolver, QueryResolver, CookieResolver],
-	logging: process.env.NODE_ENV === 'development',
+	resolvers: [
+		AcceptLanguageResolver,
+		{ use: QueryResolver, options: ['lang'] },
+		{ use: CookieResolver, options: ['lang'] },
+		{ use: HeaderResolver, options: ['lang'] },
+	],
+	logging: process.env.NODE_ENV === 'development' || process.env.NODE_ENV === 'test',
 };

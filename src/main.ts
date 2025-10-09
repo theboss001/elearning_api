@@ -4,6 +4,7 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { ValidationPipe } from '@nestjs/common';
 import { AppModule } from './app.module';
 import * as cookieParser from 'cookie-parser';
+import { I18nValidationExceptionFilter, I18nValidationPipe } from 'nestjs-i18n';
 
 dotenv.config();
 
@@ -23,7 +24,10 @@ async function bootstrap() {
 				enableImplicitConversion: true,
 			},
 		}),
+		new I18nValidationPipe(),
 	);
+
+	app.useGlobalFilters(new I18nValidationExceptionFilter());
 
 	// Swagger Configuration
 	const config = new DocumentBuilder()

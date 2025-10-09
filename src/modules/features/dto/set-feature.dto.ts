@@ -1,6 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsBoolean, IsEnum, IsOptional, IsString, Length } from 'class-validator';
-import { Scope, State, FeatureType } from '@app-types/feature-toggle';
 import { FeatureTypeEnum, ScopeEnum, StateEnum } from '@enums/entites-enums';
 
 export class SetFeatureDto {
@@ -11,11 +10,11 @@ export class SetFeatureDto {
 
 	@ApiProperty({ description: 'Feature scope', enum: ScopeEnum })
 	@IsEnum(ScopeEnum)
-	scope!: Scope;
+	scope!: ScopeEnum;
 
 	@ApiProperty({ description: 'Feature state', enum: StateEnum })
 	@IsEnum(StateEnum)
-	state!: State;
+	state!: StateEnum;
 
 	@ApiProperty({ description: 'Feature type', enum: FeatureTypeEnum })
 	@IsEnum(FeatureTypeEnum)

@@ -1,0 +1,18 @@
+import { createParamDecorator, ExecutionContext } from '@nestjs/common';
+
+/**
+ * Decorator to get the current language from request
+ */
+export const CurrentLanguage = createParamDecorator((data: unknown, ctx: ExecutionContext): string => {
+	const request = ctx.switchToHttp().getRequest();
+	//extract lang directly from the request object.
+	const requestLang = request?.lang;
+	//retrieve lang from the cookie
+	const cookieLang = request?.cookies['lang'] || request?.signedCookies['lang'];
+	//retrieve lang from the header
+	const headerLang = request?.headers['accept-language'].split(',')[0];
+	//retrieve lang from the query
+	const queryLang = request?.query?.lang;
+	//default to 'en' if no lang is found
+	return (requestLang || cookieLang || headerLang || queryLang || 'en').slice(0, 2).toLowerCase();
+});
