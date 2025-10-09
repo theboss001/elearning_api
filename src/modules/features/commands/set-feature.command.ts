@@ -7,5 +7,6 @@ export class SetFeatureCommand {
 		public readonly state: State,
 		public readonly enabled: boolean,
 		public readonly description?: string,
+		public readonly lang?: string,
 	) {}
 }

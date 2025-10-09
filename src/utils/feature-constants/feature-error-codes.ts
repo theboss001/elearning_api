@@ -13,6 +13,8 @@ export const FeatureErrorCodes = {
 	FEATURE_COUNTRY_RESTRICTED: 'FEATURE_COUNTRY_RESTRICTED',
 	FEATURE_REGION_RESTRICTED: 'FEATURE_REGION_RESTRICTED',
 	FEATURE_USER_LEVEL_RESTRICTED: 'FEATURE_USER_LEVEL_RESTRICTED',
+	NO_FEATURES_DEFINED: 'NO_FEATURES_DEFINED',
+	FEATURE_ALREADY_EXISTS: 'FEATURE_ALREADY_EXISTS',
 } as const;
 
 /**
@@ -31,10 +33,12 @@ export const FeatureExceptionTypes = {
 	[FeatureErrorCodes.FEATURE_VALIDATION_ERROR]: 'FeatureValidationException',
 	[FeatureErrorCodes.FEATURE_CONFIGURATION_ERROR]: 'FeatureConfigurationException',
 	[FeatureErrorCodes.FEATURE_NOT_FOUND]: 'FeatureNotFoundException',
+	[FeatureErrorCodes.NO_FEATURES_DEFINED]: 'NoFeaturesDefinedException',
 	[FeatureErrorCodes.FEATURE_TYPE_MISMATCH]: 'FeatureTypeMismatchException',
 	[FeatureErrorCodes.FEATURE_COUNTRY_RESTRICTED]: 'FeatureScopeException',
 	[FeatureErrorCodes.FEATURE_REGION_RESTRICTED]: 'FeatureScopeException',
 	[FeatureErrorCodes.FEATURE_USER_LEVEL_RESTRICTED]: 'FeaturePermissionException',
+	[FeatureErrorCodes.FEATURE_ALREADY_EXISTS]: 'FeatureAlreadyExistsException',
 } as const;
 
 /**
@@ -48,10 +52,12 @@ export const FeatureTranslationKeys = {
 	[FeatureErrorCodes.FEATURE_VALIDATION_ERROR]: 'common.features.validationError',
 	[FeatureErrorCodes.FEATURE_CONFIGURATION_ERROR]: 'common.features.configurationError',
 	[FeatureErrorCodes.FEATURE_NOT_FOUND]: 'common.features.notFound',
+	[FeatureErrorCodes.NO_FEATURES_DEFINED]: 'common.features.noFeaturesDefined',
 	[FeatureErrorCodes.FEATURE_TYPE_MISMATCH]: 'common.features.typeMismatch',
 	[FeatureErrorCodes.FEATURE_COUNTRY_RESTRICTED]: 'common.features.countryRestricted',
 	[FeatureErrorCodes.FEATURE_REGION_RESTRICTED]: 'common.features.regionRestricted',
 	[FeatureErrorCodes.FEATURE_USER_LEVEL_RESTRICTED]: 'common.features.userLevelRestricted',
+	[FeatureErrorCodes.FEATURE_ALREADY_EXISTS]: 'common.features.alreadyExists',
 } as const;
 
 /**
@@ -77,8 +83,10 @@ export const FeatureErrorSeverityMap = {
 	[FeatureErrorCodes.FEATURE_VALIDATION_ERROR]: FeatureErrorSeverity.CRITICAL,
 	[FeatureErrorCodes.FEATURE_CONFIGURATION_ERROR]: FeatureErrorSeverity.CRITICAL,
 	[FeatureErrorCodes.FEATURE_NOT_FOUND]: FeatureErrorSeverity.MEDIUM,
+	[FeatureErrorCodes.NO_FEATURES_DEFINED]: FeatureErrorSeverity.LOW,
 	[FeatureErrorCodes.FEATURE_TYPE_MISMATCH]: FeatureErrorSeverity.MEDIUM,
 	[FeatureErrorCodes.FEATURE_COUNTRY_RESTRICTED]: FeatureErrorSeverity.LOW,
 	[FeatureErrorCodes.FEATURE_REGION_RESTRICTED]: FeatureErrorSeverity.LOW,
 	[FeatureErrorCodes.FEATURE_USER_LEVEL_RESTRICTED]: FeatureErrorSeverity.MEDIUM,
+	[FeatureErrorCodes.FEATURE_ALREADY_EXISTS]: FeatureErrorSeverity.HIGH,
 } as const;

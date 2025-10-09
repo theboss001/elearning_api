@@ -61,6 +61,7 @@
     "validationError": "የባህሪ '{feature}' ማረጋገጥ ተሳክቶ አልተጠናቀቀም",
     "configurationError": "ባህሪ '{feature}' በትክክል አልተዋቀረም",
     "notFound": "ባህሪ '{feature}' አልተገኘም",
+    "noFeaturesDefined": "ምንም ባህሪዎች አልተወሰኑም",
     "typeMismatch": "የባህሪ '{feature}' አይነት ከዚህ አፈጻጸም ጋር አይጣጣም",
     "betaOnly": "ባህሪ '{feature}' በቤታ ብቻ ይገኛል",
     "stableOnly": "ባህሪ '{feature}' በመደበኛ ስሪት ብቻ ይገኛል",
@@ -69,6 +70,7 @@
     "experimental": "ባህሪ '{feature}' ሙከራ ላይ ነው እና ሊሰራ አይችልም",
     "countryRestricted": "ባህሪ '{feature}' በእርስዎ አገር አይገኝም",
     "regionRestricted": "ባህሪ '{feature}' በእርስዎ ክልል አይገኝም",
-    "userLevelRestricted": "ባህሪ '{feature}' ከፍተኛ የተጠቃሚ ደረጃ ይፈልጋል"
+    "userLevelRestricted": "ባህሪ '{feature}' ከፍተኛ የተጠቃሚ ደረጃ ይፈልጋል",
+    "alreadyExists": "ባህሪ '{feature}' አስቀድሞ አለ"
   }
 }

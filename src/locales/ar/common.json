@@ -79,6 +79,7 @@
     "validationError": "فشل التحقق للميزة '{feature}'",
     "configurationError": "الميزة '{feature}' غير مُكوّنة بشكل صحيح",
     "notFound": "الميزة '{feature}' غير موجودة",
+    "noFeaturesDefined": "لا توجد ميزات معرفة",
     "typeMismatch": "نوع الميزة '{feature}' غير متوافق مع هذه العملية",
     "betaOnly": "الميزة '{feature}' متاحة في الإصدار التجريبي فقط",
     "stableOnly": "الميزة '{feature}' متاحة في الإصدار المستقر فقط",
@@ -87,6 +88,7 @@
     "experimental": "الميزة '{feature}' تجريبية وقد لا تعمل بشكل صحيح",
     "countryRestricted": "الميزة '{feature}' غير متاحة في بلدك",
     "regionRestricted": "الميزة '{feature}' غير متاحة في منطقتك",
-    "userLevelRestricted": "الميزة '{feature}' تتطلب مستوى مستخدم أعلى"
+    "userLevelRestricted": "الميزة '{feature}' تتطلب مستوى مستخدم أعلى",
+    "alreadyExists": "الميزة '{feature}' موجودة بالفعل"
   }
 }

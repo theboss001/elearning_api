@@ -6,5 +6,6 @@ export class GetFeaturesQuery {
 		public readonly enabled?: boolean,
 		public readonly state?: State,
 		public readonly type?: FeatureType,
+		public readonly lang?: string,
 	) {}
 }

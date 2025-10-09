@@ -61,6 +61,7 @@
     "validationError": "Tabbatarwar fasalin '{feature}' ta gaza",
     "configurationError": "Fasalin '{feature}' ba a saita shi daidai ba",
     "notFound": "Ba a sami fasalin '{feature}' ba",
+    "noFeaturesDefined": "Babu fasali da aka ayyana",
     "typeMismatch": "Nau'in fasalin '{feature}' bai dace da wannan aiki ba",
     "betaOnly": "Fasalin '{feature}' yana samuwa a beta kawai",
     "stableOnly": "Fasalin '{feature}' yana samuwa a sigar kwari kawai",
@@ -69,6 +70,7 @@
     "experimental": "Fasalin '{feature}' gwaji ne kuma yana iya kasa aiki daidai",
     "countryRestricted": "Fasalin '{feature}' ba ya samuwa a ƙasarku",
     "regionRestricted": "Fasalin '{feature}' ba ya samuwa a yankinku",
-    "userLevelRestricted": "Fasalin '{feature}' yana buƙatar matakin mai amfani mafi girma"
+    "userLevelRestricted": "Fasalin '{feature}' yana buƙatar matakin mai amfani mafi girma",
+    "alreadyExists": "Fasalin '{feature}' tuni yana wanzu"
   }
 }

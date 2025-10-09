@@ -61,6 +61,7 @@
     "validationError": "Uthibitishaji wa kipengele '{feature}' umeshindwa",
     "configurationError": "Kipengele '{feature}' hakijasetwa ipasavyo",
     "notFound": "Kipengele '{feature}' hakijapatikana",
+    "noFeaturesDefined": "Hakuna vipengele vilivyotajwa",
     "typeMismatch": "Aina ya kipengele '{feature}' haipatani na operesheni hii",
     "betaOnly": "Kipengele '{feature}' kinapatikana katika beta pekee",
     "stableOnly": "Kipengele '{feature}' kinapatikana katika toleo thabiti pekee",
@@ -69,6 +70,7 @@
     "experimental": "Kipengele '{feature}' kiko katika majaribio na huenda kisifanye kazi ipasavyo",
     "countryRestricted": "Kipengele '{feature}' hakipatikani katika nchi yako",
     "regionRestricted": "Kipengele '{feature}' hakipatikani katika eneo lako",
-    "userLevelRestricted": "Kipengele '{feature}' kinahitaji kiwango cha juu cha mtumiaji"
+    "userLevelRestricted": "Kipengele '{feature}' kinahitaji kiwango cha juu cha mtumiaji",
+    "alreadyExists": "Kipengele '{feature}' tayari kipo"
   }
 }

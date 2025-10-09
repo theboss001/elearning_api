@@ -61,6 +61,7 @@
     "validationError": "Nleba anya njirimara '{feature}' agaghị",
     "configurationError": "Ejighị njirimara '{feature}' hazie nke ọma",
     "notFound": "Achọtaghị njirimara '{feature}'",
+    "noFeaturesDefined": "Enweghị njirimara akọwapụtara",
     "typeMismatch": "Ụdị njirimara '{feature}' adabaghị na ọrụ a",
     "betaOnly": "Njirimara '{feature}' dị na beta naanị",
     "stableOnly": "Njirimara '{feature}' dị na nsụgharị kwụsiri ike naanị",
@@ -69,6 +70,7 @@
     "experimental": "Njirimara '{feature}' bụ nnwale ma nwere ike ọ gaghị arụ ọrụ nke ọma",
     "countryRestricted": "Njirimara '{feature}' adịghị na mba gị",
     "regionRestricted": "Njirimara '{feature}' adịghị na mpaghara gị",
-    "userLevelRestricted": "Njirimara '{feature}' chọrọ ogo onye ọrụ ka elu"
+    "userLevelRestricted": "Njirimara '{feature}' chọrọ ogo onye ọrụ ka elu",
+    "alreadyExists": "Njirimara '{feature}' adịla"
   }
 }

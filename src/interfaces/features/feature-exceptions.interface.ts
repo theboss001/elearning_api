@@ -5,6 +5,23 @@ import { HttpExceptionOptions } from '@nestjs/common';
  */
 export interface IFeatureExceptions {
 	/**
+	 * Throw when no features are found in the system
+	 * @param message - The message to be translated or used as is<
+	 * @param options - Optons to be passed to the exception
+	 * @param lang - language to translate the message into
+	 */
+	noFeaturesDefinedException(message?: string, options?: HttpExceptionOptions | string, lang?: string): Promise<void>;
+
+	/**
+	 * Throw when a specific feature is not found
+	 * @param featureKey - The requested feature key
+	 * @param message - The message to be translated or used as is
+	 * @param options - the option to be passed to the exception
+	 * @param lang - language to translate the message into
+	 */
+	featureNotFoundException(featureKey: string, message: string, options?: HttpExceptionOptions | string, lang?: string): Promise<void>;
+
+	/**
 	 * Throw when a feature is disabled or not available
 	 * @param featureKey - The feature that was accessed
 	 * @param message - Translation key or custom message
@@ -79,5 +96,12 @@ export interface IFeatureExceptions {
 	 */
 	featureConfigurationException(featureKey: string, message: string, options?: HttpExceptionOptions | string, lang?: string): Promise<void>;
 
-	featureNotFoundException(featureKey: string, message: string, options?: HttpExceptionOptions | string, lang?: string): Promise<void>;
+	/**
+	 * Throw when trying to create a feature that already exists
+	 * @param featureKey - The feature key that already exists
+	 * @param message - The message to be translated or used as is
+	 * @param options - The options to be passed to the exception
+	 * @param lang - Language for translation
+	 */
+	featureAlreadyExistsException(featureKey: string, message?: string, options?: HttpExceptionOptions | string, lang?: string): Promise<void>;
 }

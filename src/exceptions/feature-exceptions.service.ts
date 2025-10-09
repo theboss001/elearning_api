@@ -1,4 +1,12 @@
-import { Injectable, ForbiddenException, NotFoundException, BadRequestException, UnauthorizedException } from '@nestjs/common';
+import {
+	Injectable,
+	ForbiddenException,
+	NotFoundException,
+	BadRequestException,
+	UnauthorizedException,
+	HttpExceptionOptions,
+	ConflictException,
+} from '@nestjs/common';
 import { I18nService } from 'nestjs-i18n';
 import { FeatureErrorCodes, FeatureTranslationKeys } from '@utils/feature-constants';
 import { IFeatureExceptions } from '@interfaces/features';
@@ -91,5 +99,23 @@ export class FeatureExceptionsService implements IFeatureExceptions {
 		const translationKey = message || FeatureTranslationKeys[FeatureErrorCodes.FEATURE_NOT_FOUND];
 		const translated = await this.translate(translationKey, { feature: featureKey }, lang);
 		throw new NotFoundException(translated, options);
+	}
+
+	async noFeaturesDefinedException(message?: string, options?: HttpExceptionOptions | string, lang?: string): Promise<void> {
+		const translationKey = message || FeatureTranslationKeys[FeatureErrorCodes.NO_FEATURES_DEFINED];
+		const translated = await this.translate(translationKey, {}, lang);
+
+		throw new NotFoundException(translated, options);
+	}
+
+	async featureAlreadyExistsException(
+		featureKey: string,
+		message?: string,
+		options?: HttpExceptionOptions | string,
+		lang?: string,
+	): Promise<void> {
+		const translationKey = message || FeatureTranslationKeys[FeatureErrorCodes.FEATURE_ALREADY_EXISTS];
+		const translated = await this.translate(translationKey, { feature: featureKey }, lang);
+		throw new ConflictException(translated, options);
 	}
 }

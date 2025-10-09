@@ -61,6 +61,7 @@
 		"validationError": "La validación de la función '{feature}' falló",
 		"configurationError": "La función '{feature}' no está configurada correctamente",
 		"notFound": "No se encontró la función '{feature}'",
+		"noFeaturesDefined": "No hay funciones definidas",
 		"typeMismatch": "El tipo de la función '{feature}' no es compatible con esta operación",
 		"betaOnly": "La función '{feature}' solo está disponible en beta",
 		"stableOnly": "La función '{feature}' solo está disponible en versión estable",
@@ -69,6 +70,7 @@
 		"experimental": "La función '{feature}' es experimental y puede no funcionar correctamente",
 		"countryRestricted": "La función '{feature}' no está disponible en su país",
 		"regionRestricted": "La función '{feature}' no está disponible en su región",
-		"userLevelRestricted": "La función '{feature}' requiere un nivel de usuario superior"
+		"userLevelRestricted": "La función '{feature}' requiere un nivel de usuario superior",
+		"alreadyExists": "La función '{feature}' ya existe"
 	}
 }

@@ -61,6 +61,7 @@
     "validationError": "Ukuqinisekisa kwesici '{feature}' kwehlulekile",
     "configurationError": "Isici '{feature}' asihlelwanga kahle",
     "notFound": "Isici '{feature}' asitholakali",
+    "noFeaturesDefined": "Azikho izici ezichaziwe",
     "typeMismatch": "Uhlobo lwesici '{feature}' aluvumelani nalolu hlelo",
     "betaOnly": "Isici '{feature}' sitholakala kuphela ku-beta",
     "stableOnly": "Isici '{feature}' sitholakala kuphela enguqulweni ezinzile",
@@ -69,6 +70,7 @@
     "experimental": "Isici '{feature}' siyalingwa futhi singase singasebenzi kahle",
     "countryRestricted": "Isici '{feature}' asitholakali ezweni lakho",
     "regionRestricted": "Isici '{feature}' asitholakali esifundeni sakho",
-    "userLevelRestricted": "Isici '{feature}' sidinga izinga lomsebenzisi eliphezulu"
+    "userLevelRestricted": "Isici '{feature}' sidinga izinga lomsebenzisi eliphezulu",
+    "alreadyExists": "Isici '{feature}' sesivele sikhona"
   }
 }

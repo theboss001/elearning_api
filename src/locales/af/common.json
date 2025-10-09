@@ -61,6 +61,7 @@
     "validationError": "Validering van kenmerk '{feature}' het misluk",
     "configurationError": "Kenmerk '{feature}' is nie korrek gekonfigureer nie",
     "notFound": "Kenmerk '{feature}' nie gevind nie",
+    "noFeaturesDefined": "Geen kenmerke gedefinieer nie",
     "typeMismatch": "Tipe van kenmerk '{feature}' is nie versoenbaar met hierdie operasie nie",
     "betaOnly": "Kenmerk '{feature}' is slegs beskikbaar in beta",
     "stableOnly": "Kenmerk '{feature}' is slegs beskikbaar in stabiele weergawe",
@@ -69,6 +70,7 @@
     "experimental": "Kenmerk '{feature}' is eksperimenteel en werk moontlik nie korrek nie",
     "countryRestricted": "Kenmerk '{feature}' is nie beskikbaar in u land nie",
     "regionRestricted": "Kenmerk '{feature}' is nie beskikbaar in u streek nie",
-    "userLevelRestricted": "Kenmerk '{feature}' vereis 'n hoër gebruikersvlak"
+    "userLevelRestricted": "Kenmerk '{feature}' vereis 'n hoër gebruikersvlak",
+    "alreadyExists": "Kenmerk '{feature}' bestaan reeds"
   }
 }

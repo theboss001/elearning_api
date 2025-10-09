@@ -79,6 +79,7 @@
 		"validationError": "Feature '{feature}' validation failed",
 		"configurationError": "Feature '{feature}' is not properly configured",
 		"notFound": "Feature '{feature}' not found",
+		"noFeaturesDefined": "No features defined",
 		"typeMismatch": "Feature '{feature}' type is not compatible with this operation",
 		"betaOnly": "Feature '{feature}' is only available in beta",
 		"stableOnly": "Feature '{feature}' is only available in stable version",
@@ -87,6 +88,7 @@
 		"experimental": "Feature '{feature}' is experimental and may not work properly",
 		"countryRestricted": "Feature '{feature}' is not available in your country",
 		"regionRestricted": "Feature '{feature}' is not available in your region",
-		"userLevelRestricted": "Feature '{feature}' requires higher user level access"
+		"userLevelRestricted": "Feature '{feature}' requires higher user level access",
+		"alreadyExists": "Feature '{feature}' already exists"
 	}
 }
