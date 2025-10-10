@@ -71,6 +71,7 @@
     "countryRestricted": "ባህሪ '{feature}' በእርስዎ አገር አይገኝም",
     "regionRestricted": "ባህሪ '{feature}' በእርስዎ ክልል አይገኝም",
     "userLevelRestricted": "ባህሪ '{feature}' ከፍተኛ የተጠቃሚ ደረጃ ይፈልጋል",
-    "alreadyExists": "ባህሪ '{feature}' አስቀድሞ አለ"
+    "alreadyExists": "ባህሪ '{feature}' አስቀድሞ አለ",
+    "invalidKeyFormat": "የባህሪ ቁልፍ '{feature}' ቅርጸት የተሳሳተ ነው"
   }
 }

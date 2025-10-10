@@ -89,6 +89,7 @@
     "countryRestricted": "الميزة '{feature}' غير متاحة في بلدك",
     "regionRestricted": "الميزة '{feature}' غير متاحة في منطقتك",
     "userLevelRestricted": "الميزة '{feature}' تتطلب مستوى مستخدم أعلى",
-    "alreadyExists": "الميزة '{feature}' موجودة بالفعل"
+    "alreadyExists": "الميزة '{feature}' موجودة بالفعل",
+    "invalidKeyFormat": "تنسيق مفتاح الميزة '{feature}' غير صحيح"
   }
 }

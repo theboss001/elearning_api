@@ -89,6 +89,7 @@
 		"countryRestricted": "La fonctionnalité '{feature}' n'est pas disponible dans votre pays",
 		"regionRestricted": "La fonctionnalité '{feature}' n'est pas disponible dans votre région",
 		"userLevelRestricted": "La fonctionnalité '{feature}' nécessite un niveau utilisateur plus élevé",
-		"alreadyExists": "La fonctionnalité '{feature}' existe déjà"
+		"alreadyExists": "La fonctionnalité '{feature}' existe déjà",
+		"invalidKeyFormat": "Le format de la clé de la fonctionnalité '{feature}' est invalide"
 	}
 }

@@ -71,6 +71,7 @@
     "countryRestricted": "Njirimara '{feature}' adịghị na mba gị",
     "regionRestricted": "Njirimara '{feature}' adịghị na mpaghara gị",
     "userLevelRestricted": "Njirimara '{feature}' chọrọ ogo onye ọrụ ka elu",
-    "alreadyExists": "Njirimara '{feature}' adịla"
+    "alreadyExists": "Njirimara '{feature}' adịla",
+    "invalidKeyFormat": "Ụdị igodo njirimara '{feature}' na-ezighị ezi"
   }
 }

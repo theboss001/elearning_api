@@ -10,5 +10,6 @@ export class UpdateFeatureCommand {
 			enabled: boolean;
 			description: string;
 		}>,
+		public readonly lang?: string,
 	) {}
 }

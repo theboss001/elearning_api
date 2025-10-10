@@ -71,6 +71,7 @@
     "countryRestricted": "Kenmerk '{feature}' is nie beskikbaar in u land nie",
     "regionRestricted": "Kenmerk '{feature}' is nie beskikbaar in u streek nie",
     "userLevelRestricted": "Kenmerk '{feature}' vereis 'n hoër gebruikersvlak",
-    "alreadyExists": "Kenmerk '{feature}' bestaan reeds"
+    "alreadyExists": "Kenmerk '{feature}' bestaan reeds",
+    "invalidKeyFormat": "Die formaat van die kenmerk sleutel '{feature}' is ongeldig"
   }
 }

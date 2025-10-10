@@ -71,6 +71,7 @@
     "countryRestricted": "Isici '{feature}' asitholakali ezweni lakho",
     "regionRestricted": "Isici '{feature}' asitholakali esifundeni sakho",
     "userLevelRestricted": "Isici '{feature}' sidinga izinga lomsebenzisi eliphezulu",
-    "alreadyExists": "Isici '{feature}' sesivele sikhona"
+    "alreadyExists": "Isici '{feature}' sesivele sikhona",
+    "invalidKeyFormat": "Ifomethi yesihluthulelo sesici '{feature}' ayilungile"
   }
 }

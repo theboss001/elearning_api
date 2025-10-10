@@ -104,4 +104,6 @@ export interface IFeatureExceptions {
 	 * @param lang - Language for translation
 	 */
 	featureAlreadyExistsException(featureKey: string, message?: string, options?: HttpExceptionOptions | string, lang?: string): Promise<void>;
+
+	invalidKeyFormat(featureKey: string, message?: string, options?: HttpExceptionOptions | string, lang?: string): Promise<void>;
 }

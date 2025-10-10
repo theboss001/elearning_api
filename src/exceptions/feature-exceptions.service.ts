@@ -118,4 +118,10 @@ export class FeatureExceptionsService implements IFeatureExceptions {
 		const translated = await this.translate(translationKey, { feature: featureKey }, lang);
 		throw new ConflictException(translated, options);
 	}
+
+	async invalidKeyFormat(featureKey: string, message?: string, options?: HttpExceptionOptions | string, lang?: string): Promise<void> {
+		const translationKey = message || FeatureTranslationKeys[FeatureErrorCodes.INVALID_KEY_FORMAT];
+		const translated = await this.translate(translationKey, { feature: featureKey }, lang);
+		throw new BadRequestException(translated, options);
+	}
 }

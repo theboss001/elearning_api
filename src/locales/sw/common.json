@@ -71,6 +71,7 @@
     "countryRestricted": "Kipengele '{feature}' hakipatikani katika nchi yako",
     "regionRestricted": "Kipengele '{feature}' hakipatikani katika eneo lako",
     "userLevelRestricted": "Kipengele '{feature}' kinahitaji kiwango cha juu cha mtumiaji",
-    "alreadyExists": "Kipengele '{feature}' tayari kipo"
+    "alreadyExists": "Kipengele '{feature}' tayari kipo",
+    "invalidKeyFormat": "Muundo wa ufunguo wa kipengele '{feature}' sio sahihi"
   }
 }

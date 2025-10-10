@@ -71,6 +71,7 @@
     "countryRestricted": "Ẹya '{feature}' ko si ni orile-ede rẹ",
     "regionRestricted": "Ẹya '{feature}' ko si ni agbegbe rẹ",
     "userLevelRestricted": "Ẹya '{feature}' nilo ipele olumulo ti o ga ju",
-    "alreadyExists": "Ẹya '{feature}' ti wa tẹlẹ"
+    "alreadyExists": "Ẹya '{feature}' ti wa tẹlẹ",
+    "invalidKeyFormat": "Iru bọtini ẹya '{feature}' ko tọ"
   }
 }

@@ -71,6 +71,7 @@
     "countryRestricted": "Fasalin '{feature}' ba ya samuwa a ƙasarku",
     "regionRestricted": "Fasalin '{feature}' ba ya samuwa a yankinku",
     "userLevelRestricted": "Fasalin '{feature}' yana buƙatar matakin mai amfani mafi girma",
-    "alreadyExists": "Fasalin '{feature}' tuni yana wanzu"
+    "alreadyExists": "Fasalin '{feature}' tuni yana wanzu",
+    "invalidKeyFormat": "Tsarin maɓallin fasalin '{feature}' ba daidai ba ne"
   }
 }

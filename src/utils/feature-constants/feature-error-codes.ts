@@ -15,6 +15,7 @@ export const FeatureErrorCodes = {
 	FEATURE_USER_LEVEL_RESTRICTED: 'FEATURE_USER_LEVEL_RESTRICTED',
 	NO_FEATURES_DEFINED: 'NO_FEATURES_DEFINED',
 	FEATURE_ALREADY_EXISTS: 'FEATURE_ALREADY_EXISTS',
+	INVALID_KEY_FORMAT: 'INVALID_KEY_FORMAT',
 } as const;
 
 /**
@@ -39,6 +40,7 @@ export const FeatureExceptionTypes = {
 	[FeatureErrorCodes.FEATURE_REGION_RESTRICTED]: 'FeatureScopeException',
 	[FeatureErrorCodes.FEATURE_USER_LEVEL_RESTRICTED]: 'FeaturePermissionException',
 	[FeatureErrorCodes.FEATURE_ALREADY_EXISTS]: 'FeatureAlreadyExistsException',
+	[FeatureErrorCodes.INVALID_KEY_FORMAT]: 'InvalidKeyFormatException',
 } as const;
 
 /**
@@ -58,6 +60,7 @@ export const FeatureTranslationKeys = {
 	[FeatureErrorCodes.FEATURE_REGION_RESTRICTED]: 'common.features.regionRestricted',
 	[FeatureErrorCodes.FEATURE_USER_LEVEL_RESTRICTED]: 'common.features.userLevelRestricted',
 	[FeatureErrorCodes.FEATURE_ALREADY_EXISTS]: 'common.features.alreadyExists',
+	[FeatureErrorCodes.INVALID_KEY_FORMAT]: 'common.features.invalidKeyFormat',
 } as const;
 
 /**
@@ -89,4 +92,5 @@ export const FeatureErrorSeverityMap = {
 	[FeatureErrorCodes.FEATURE_REGION_RESTRICTED]: FeatureErrorSeverity.LOW,
 	[FeatureErrorCodes.FEATURE_USER_LEVEL_RESTRICTED]: FeatureErrorSeverity.MEDIUM,
 	[FeatureErrorCodes.FEATURE_ALREADY_EXISTS]: FeatureErrorSeverity.HIGH,
+	[FeatureErrorCodes.INVALID_KEY_FORMAT]: FeatureErrorSeverity.MEDIUM,
 } as const;

@@ -89,6 +89,7 @@
 		"countryRestricted": "Feature '{feature}' is not available in your country",
 		"regionRestricted": "Feature '{feature}' is not available in your region",
 		"userLevelRestricted": "Feature '{feature}' requires higher user level access",
-		"alreadyExists": "Feature '{feature}' already exists"
+		"alreadyExists": "Feature '{feature}' already exists",
+		"invalidKeyFormat": "Feature '{feature}' key format is invalid"
 	}
 }

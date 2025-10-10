@@ -1,10 +1,13 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsBoolean, IsEnum, IsOptional, IsString, Length } from 'class-validator';
+import { IsBoolean, IsEnum, IsOptional, IsString, Length, Matches } from 'class-validator';
 import { FeatureTypeEnum, ScopeEnum, StateEnum } from '@enums/entites-enums';
+import { FEATURE_KEY_FORMAT } from '@utils/feature-constants';
 
 export class SetFeatureDto {
 	@ApiProperty({ description: 'Unique feature key', example: 'payments.card.enable' })
-	@IsString()
+	@Matches(FEATURE_KEY_FORMAT, {
+		message: 'Invalid feature key format',
+	})
 	@Length(1, 255)
 	key!: string;
 

@@ -89,6 +89,7 @@
     "countryRestricted": "Makala '{feature}' ezali te na mboka na yo",
     "regionRestricted": "Makala '{feature}' ezali te na etuka na yo",
     "userLevelRestricted": "Makala '{feature}' esɛngi etape ya mosaleli ya likolo",
-    "alreadyExists": "Makala '{feature}' ezali"
+    "alreadyExists": "Makala '{feature}' ezali",
+    "invalidKeyFormat": "Lolenge ya motuya ya makala '{feature}' eza malamu te"
   }
 }
