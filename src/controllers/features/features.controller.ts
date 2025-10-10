@@ -105,7 +105,7 @@ export class FeaturesController {
 	@ApiParam({ name: 'key', description: 'Feature key' })
 	@ApiParam({ name: 'lang', required: false, description: 'Language code for localization (e.g., en, fr)' })
 	@ApiOperation({ summary: 'Delete feature', description: 'Deletes a feature toggle by key' })
-	async deleteFeature(@Param('key') key: string): Promise<void> {
-		await this.commandBus.execute(new DeleteFeatureCommand(key));
+	async deleteFeature(@Param('key') key: string, @CurrentLanguage() lang?: string): Promise<void> {
+		await this.commandBus.execute(new DeleteFeatureCommand(key, lang));
 	}
 }
