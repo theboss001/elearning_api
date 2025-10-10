@@ -73,10 +73,11 @@ export class UnitOfWorkService implements IUnitOfWork {
 	}
 
 	/**
-	 * Execute a function within a transaction
+	 * Execute a function within a transaction, ensuring commit/rollback and logging time
 	 */
 	async executeInTransaction<T>(fn: (manager: EntityManager) => Promise<T>): Promise<T> {
 		const wasInTransaction = this.isInTransaction();
+		const start = Date.now();
 
 		try {
 			if (!wasInTransaction) {
@@ -89,11 +90,17 @@ export class UnitOfWorkService implements IUnitOfWork {
 				await this.commit();
 			}
 
+			const end = Date.now();
+			this.logger.debug(`Transaction executed successfully in ${end - start}ms`);
+
 			return result;
 		} catch (error) {
 			if (!wasInTransaction) {
 				await this.rollback();
 			}
+
+			const end = Date.now();
+			this.logger.error(`Transaction failed after ${end - start}ms: ${error.message}`, error.stack);
 			throw error;
 		}
 	}
@@ -116,7 +123,7 @@ export class UnitOfWorkService implements IUnitOfWork {
 	}
 
 	/**
-	 * Cleanup resources
+	 * Cleanup resources safely
 	 */
 	async cleanup(): Promise<void> {
 		if (this.isInTransaction()) {
