@@ -45,7 +45,11 @@
 	"paymentMethods": {
 		"title": "Zahlungsmethoden",
 		"notFound": "Zahlungsmethode nicht gefunden",
+		"notFoundMethods": "Keine Zahlungsmethoden gefunden",
+		"notFoundForCountry": "Keine Zahlungsmethoden für dieses Land gefunden",
 		"alreadyExists": "Zahlungsmethode existiert bereits",
+		"alreadyAssociated": "Die Zahlungsmethode ist bereits mit diesem Land verbunden",
+		"associationNotFound": "Die Zahlungsmethode ist nicht mit diesem Land verbunden",
 		"notFoundId": "Zahlungsmethode mit ID ${paymentMethodId} nicht gefunden",
 		"missingProviderOrType": "Zahlungsmethode Anbieter und Typ sind erforderlich"
 	},

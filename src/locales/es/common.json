@@ -45,7 +45,10 @@
 		"title": "Métodos de Pago",
 		"notFound": "Método de pago no encontrado",
 		"notFoundMethods": "No se encontraron métodos de pago",
+		"notFoundForCountry": "No se encontraron métodos de pago para este país",
 		"alreadyExists": "Método de pago ya existe",
+		"alreadyAssociated": "El método de pago ya está asociado con este país",
+		"associationNotFound": "El método de pago no está asociado con este país",
 		"notFoundId": "Método de pago con ID ${paymentMethodId} no encontrado",
 		"missingProviderOrType": "El proveedor y tipo de método de pago son obligatorios"
 	},

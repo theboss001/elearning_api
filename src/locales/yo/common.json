@@ -45,7 +45,10 @@
     "title": "Ona Isanwo",
     "notFound": "A ko ri ona isanwo",
     "notFoundMethods": "A ko ri awọn ona isanwo",
+    "notFoundForCountry": "A ko ri awọn ona isanwo fun orilẹ-ede yii",
     "alreadyExists": "Ona isanwo ti wa tẹlẹ",
+    "alreadyAssociated": "Ona isanwo ti ni asopọ pẹlu orilẹ-ede yii tẹlẹ",
+    "associationNotFound": "Ona isanwo ko ni asopọ pẹlu orilẹ-ede yii",
     "notFoundId": "A ko ri ona isanwo pẹlu ID ${paymentMethodId}",
     "missingProviderOrType": "Olupese ati iru ona isanwo jẹ dandan"
   },

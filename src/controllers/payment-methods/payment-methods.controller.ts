@@ -147,8 +147,8 @@ export class PaymentMethodsController {
 	@ApiNotFoundResponse({
 		description: 'Country not found',
 	})
-	async getPaymentMethodsByCountry(@Param('countryCode') countryCode: string) {
-		return await this.queryBus.execute(new GetPaymentMethodsByCountryQuery(countryCode));
+	async getPaymentMethodsByCountry(@Param('countryCode') countryCode: string, @CurrentLanguage() lang?: string) {
+		return await this.queryBus.execute(new GetPaymentMethodsByCountryQuery(countryCode, lang));
 	}
 
 	/**
@@ -170,9 +170,9 @@ export class PaymentMethodsController {
 	@ApiBadRequestResponse({
 		description: 'Invalid association data',
 	})
-	async associatePaymentMethodWithCountry(@Body() associateDto: AssociatePaymentMethodWithCountryDto) {
+	async associatePaymentMethodWithCountry(@Body() associateDto: AssociatePaymentMethodWithCountryDto, @CurrentLanguage() lang?: string) {
 		const { paymentMethodId, countryId } = associateDto;
-		return await this.commandBus.execute(new AssociatePaymentMethodWithCountryCommand(paymentMethodId, countryId));
+		return await this.commandBus.execute(new AssociatePaymentMethodWithCountryCommand(paymentMethodId, countryId, lang));
 	}
 
 	/**
@@ -200,8 +200,12 @@ export class PaymentMethodsController {
 	@ApiNotFoundResponse({
 		description: 'Association not found',
 	})
-	async removePaymentMethodFromCountry(@Param('paymentMethodId') paymentMethodId: string, @Param('countryId') countryId: string) {
-		await this.commandBus.execute(new RemovePaymentMethodFromCountryCommand(paymentMethodId, countryId));
+	async removePaymentMethodFromCountry(
+		@Param('paymentMethodId') paymentMethodId: string,
+		@Param('countryId') countryId: string,
+		@CurrentLanguage() lang?: string,
+	) {
+		await this.commandBus.execute(new RemovePaymentMethodFromCountryCommand(paymentMethodId, countryId, lang));
 		return { message: 'Payment method removed from country successfully' };
 	}
 
@@ -226,8 +230,8 @@ export class PaymentMethodsController {
 	@ApiNotFoundResponse({
 		description: 'Payment method not found',
 	})
-	async getPaymentMethodWithCountries(@Param('id') id: string) {
-		return await this.queryBus.execute(new GetPaymentMethodWithCountriesQuery(id));
+	async getPaymentMethodWithCountries(@Param('id') id: string, @CurrentLanguage() lang?: string) {
+		return await this.queryBus.execute(new GetPaymentMethodWithCountriesQuery(id, lang));
 	}
 
 	/**
@@ -293,16 +297,17 @@ export class PaymentMethodsController {
 		@Query('isActivated') isActivated?: string,
 		@Query('countryId') countryId?: string,
 		@Query('countryCode') countryCode?: string,
+		@CurrentLanguage() lang?: string,
 	) {
 		const filters = {
-			provider: provider as any,
-			type: type as any,
+			provider: provider as PaymentMethodProvidersEnum,
+			type: type as PaymentMethodTypeEnum,
 			isActivated: isActivated === 'true' ? true : isActivated === 'false' ? false : undefined,
 			countryId,
 			countryCode,
 		};
 		const pagination = { page, limit };
 
-		return await this.queryBus.execute(new GetAllPaymentMethodsWithCountriesQuery(filters, pagination));
+		return await this.queryBus.execute(new GetAllPaymentMethodsWithCountriesQuery(filters, pagination, lang));
 	}
 }

@@ -46,6 +46,9 @@
     "notFound": "Ba a sami hanyar biya ba",
     "alreadyExists": "Hanyar biya ta riga ta wanzu",
     "notFoundMethods": "Ba a sami hanyoyin biya ba",
+    "notFoundForCountry": "Ba a sami hanyoyin biya don wannan ƙasa ba",
+    "alreadyAssociated": "Hanyar biya ta riga ta haɗu da wannan ƙasa",
+    "associationNotFound": "Hanyar biya ba ta haɗu da wannan ƙasa ba",
     "notFoundId": "Ba a sami hanyar biya mai ID ${paymentMethodId} ba",
     "missingProviderOrType": "Ana buƙatar mai ba da hanyar biya da nau'in"
   },

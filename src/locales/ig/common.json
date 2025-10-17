@@ -1,80 +1,83 @@
 {
-  "welcome": "Nnọọ na E-Learning API",
-  "hello": "Kedu",
-  "goodbye": "Ka ọ dị",
-  "error": {
-    "notFound": "Achọtaghị ihe a",
-    "badRequest": "Arịrịọ na-ezighị ezi",
-    "unauthorized": "Enweghị ikike",
-    "forbidden": "Amachibidoro",
-    "internalServerError": "Njehie sava dị n'ime",
-    "validationFailed": "Nkwado dara"
-  },
-  "success": {
-    "created": "E mepụtara ihe a nke ọma",
-    "updated": "E melite ihe a nke ọma",
-    "deleted": "E hichapụrụ ihe a nke ọma",
-    "retrieved": "E nwetara ihe a nke ọma"
-  },
-  "validation": {
-    "required": "Ubi a chọrọ",
-    "invalid": "Uru na-ezighị ezi",
-    "tooShort": "Uru ahụ dị mkpụmkpụ nke ukwuu",
-    "tooLong": "Uru ahụ dị ogologo nke ukwuu",
-    "invalidEmail": "Ụdị email na-ezighị ezi",
-    "invalidUrl": "Ụdị URL na-ezighị ezi"
-  },
-  "pagination": {
-    "page": "Ibe",
-    "limit": "Oke",
-    "total": "Ngụkọta",
-    "totalPages": "Ngụkọta Ibe"
-  },
-  "countries": {
-    "title": "Mba",
-    "notFound": "Achọtaghị mba",
-    "invalidCode": "Koodu mba na-ezighị ezi",
-    "statistics": "Ọnụọgụ Mba"
-  },
-  "languages": {
-    "title": "Asụsụ",
-    "notFound": "Achọtaghị asụsụ",
-    "invalidCode": "Koodu asụsụ na-ezighị ezi"
-  },
-  "paymentMethods": {
-    "title": "Ụzọ Ịkwụ Ụgwọ",
-    "notFound": "Achọtaghị ụzọ ịkwụ ụgwọ",
-    "notFoundMethods": "Enweghị ụzọ ịkwụ ụgwọ achọtara",
-    "alreadyExists": "Ụzọ ịkwụ ụgwọ dị adị",
-    "notFoundId": "Achọtaghị ụzọ ịkwụ ụgwọ nwere ID ${paymentMethodId}",
-    "missingProviderOrType": "A chọrọ onye na-eweta ụzọ ịkwụ ụgwọ na ụdị ya"
-  },
-  "taxes": {
-    "title": "Ụtụ",
-    "notFound": "Achọtaghị ụtụ",
-    "invalidRate": "Ọnụego ụtụ na-ezighị ezi"
-  },
-  "features": {
-    "title": "Njirimara",
-    "disabled": "Njirimara '{feature}' akwụsịla ugbu a",
-    "notAvailable": "Njirimara '{feature}' adịghị",
-    "scopeDenied": "Njirimara '{feature}' adịghị na {scope} gị",
-    "stateInvalid": "Njirimara '{feature}' nọ na steeti {state} ma a pụghị iji ya",
-    "permissionDenied": "Ị nweghị ikike ịnweta njirimara '{feature}'",
-    "validationError": "Nleba anya njirimara '{feature}' agaghị",
-    "configurationError": "Ejighị njirimara '{feature}' hazie nke ọma",
-    "notFound": "Achọtaghị njirimara '{feature}'",
-    "noFeaturesDefined": "Enweghị njirimara akọwapụtara",
-    "typeMismatch": "Ụdị njirimara '{feature}' adabaghị na ọrụ a",
-    "betaOnly": "Njirimara '{feature}' dị na beta naanị",
-    "stableOnly": "Njirimara '{feature}' dị na nsụgharị kwụsiri ike naanị",
-    "deprecated": "Njirimara '{feature}' akwụsịrị ọrụ",
-    "removed": "E wepụrụ njirimara '{feature}'",
-    "experimental": "Njirimara '{feature}' bụ nnwale ma nwere ike ọ gaghị arụ ọrụ nke ọma",
-    "countryRestricted": "Njirimara '{feature}' adịghị na mba gị",
-    "regionRestricted": "Njirimara '{feature}' adịghị na mpaghara gị",
-    "userLevelRestricted": "Njirimara '{feature}' chọrọ ogo onye ọrụ ka elu",
-    "alreadyExists": "Njirimara '{feature}' adịla",
-    "invalidKeyFormat": "Ụdị igodo njirimara '{feature}' na-ezighị ezi"
-  }
+	"welcome": "Nnọọ na E-Learning API",
+	"hello": "Kedu",
+	"goodbye": "Ka ọ dị",
+	"error": {
+		"notFound": "Achọtaghị ihe a",
+		"badRequest": "Arịrịọ na-ezighị ezi",
+		"unauthorized": "Enweghị ikike",
+		"forbidden": "Amachibidoro",
+		"internalServerError": "Njehie sava dị n'ime",
+		"validationFailed": "Nkwado dara"
+	},
+	"success": {
+		"created": "E mepụtara ihe a nke ọma",
+		"updated": "E melite ihe a nke ọma",
+		"deleted": "E hichapụrụ ihe a nke ọma",
+		"retrieved": "E nwetara ihe a nke ọma"
+	},
+	"validation": {
+		"required": "Ubi a chọrọ",
+		"invalid": "Uru na-ezighị ezi",
+		"tooShort": "Uru ahụ dị mkpụmkpụ nke ukwuu",
+		"tooLong": "Uru ahụ dị ogologo nke ukwuu",
+		"invalidEmail": "Ụdị email na-ezighị ezi",
+		"invalidUrl": "Ụdị URL na-ezighị ezi"
+	},
+	"pagination": {
+		"page": "Ibe",
+		"limit": "Oke",
+		"total": "Ngụkọta",
+		"totalPages": "Ngụkọta Ibe"
+	},
+	"countries": {
+		"title": "Mba",
+		"notFound": "Achọtaghị mba",
+		"invalidCode": "Koodu mba na-ezighị ezi",
+		"statistics": "Ọnụọgụ Mba"
+	},
+	"languages": {
+		"title": "Asụsụ",
+		"notFound": "Achọtaghị asụsụ",
+		"invalidCode": "Koodu asụsụ na-ezighị ezi"
+	},
+	"paymentMethods": {
+		"title": "Ụzọ Ịkwụ Ụgwọ",
+		"notFound": "Achọtaghị ụzọ ịkwụ ụgwọ",
+		"notFoundMethods": "Enweghị ụzọ ịkwụ ụgwọ achọtara",
+		"notFoundForCountry": "Enweghị ụzọ ịkwụ ụgwọ achọtara maka obodo a",
+		"alreadyExists": "Ụzọ ịkwụ ụgwọ dị adị",
+		"alreadyAssociated": "Ụzọ ịkwụ ụgwọ ejikọtalarị na obodo a",
+		"associationNotFound": "Ụzọ ịkwụ ụgwọ ejikọtaghị na obodo a",
+		"notFoundId": "Achọtaghị ụzọ ịkwụ ụgwọ nwere ID ${paymentMethodId}",
+		"missingProviderOrType": "A chọrọ onye na-eweta ụzọ ịkwụ ụgwọ na ụdị ya"
+	},
+	"taxes": {
+		"title": "Ụtụ",
+		"notFound": "Achọtaghị ụtụ",
+		"invalidRate": "Ọnụego ụtụ na-ezighị ezi"
+	},
+	"features": {
+		"title": "Njirimara",
+		"disabled": "Njirimara '{feature}' akwụsịla ugbu a",
+		"notAvailable": "Njirimara '{feature}' adịghị",
+		"scopeDenied": "Njirimara '{feature}' adịghị na {scope} gị",
+		"stateInvalid": "Njirimara '{feature}' nọ na steeti {state} ma a pụghị iji ya",
+		"permissionDenied": "Ị nweghị ikike ịnweta njirimara '{feature}'",
+		"validationError": "Nleba anya njirimara '{feature}' agaghị",
+		"configurationError": "Ejighị njirimara '{feature}' hazie nke ọma",
+		"notFound": "Achọtaghị njirimara '{feature}'",
+		"noFeaturesDefined": "Enweghị njirimara akọwapụtara",
+		"typeMismatch": "Ụdị njirimara '{feature}' adabaghị na ọrụ a",
+		"betaOnly": "Njirimara '{feature}' dị na beta naanị",
+		"stableOnly": "Njirimara '{feature}' dị na nsụgharị kwụsiri ike naanị",
+		"deprecated": "Njirimara '{feature}' akwụsịrị ọrụ",
+		"removed": "E wepụrụ njirimara '{feature}'",
+		"experimental": "Njirimara '{feature}' bụ nnwale ma nwere ike ọ gaghị arụ ọrụ nke ọma",
+		"countryRestricted": "Njirimara '{feature}' adịghị na mba gị",
+		"regionRestricted": "Njirimara '{feature}' adịghị na mpaghara gị",
+		"userLevelRestricted": "Njirimara '{feature}' chọrọ ogo onye ọrụ ka elu",
+		"alreadyExists": "Njirimara '{feature}' adịla",
+		"invalidKeyFormat": "Ụdị igodo njirimara '{feature}' na-ezighị ezi"
+	}
 }
