@@ -44,7 +44,10 @@
   "paymentMethods": {
     "title": "የመክፈያ ዘዴዎች",
     "notFound": "የመክፈያ ዘዴ አልተገኘም",
-    "alreadyExists": "የመክፈያ ዘዴ አስቀድሞ አለ"
+    "notFoundMethods": "የመክፈያ ዘዴዎች አልተገኙም",
+    "alreadyExists": "የመክፈያ ዘዴ አስቀድሞ አለ",
+    "missingProviderOrType": "የመክፈያ ዘዴ አቅራቢና አይነት ያስፈልጋል",
+    "notFoundId": "የመክፈያ ዘዴ ከመለያ ${paymentMethodId} አልተገኘም"
   },
   "taxes": {
     "title": "ግብሮች",

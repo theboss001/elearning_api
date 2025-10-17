@@ -33,6 +33,7 @@
 	"countries": {
 		"title": "Länder",
 		"notFound": "Land nicht gefunden",
+		"notFoundMethods": "Keine Zahlungsarten gefunden",
 		"invalidCode": "Ungültiger Ländercode",
 		"statistics": "Länderstatistiken"
 	},
@@ -45,7 +46,8 @@
 		"title": "Zahlungsmethoden",
 		"notFound": "Zahlungsmethode nicht gefunden",
 		"alreadyExists": "Zahlungsmethode existiert bereits",
-		"notFoundId": "Zahlungsmethode mit ID ${paymentMethodId} nicht gefunden"
+		"notFoundId": "Zahlungsmethode mit ID ${paymentMethodId} nicht gefunden",
+		"missingProviderOrType": "Zahlungsmethode Anbieter und Typ sind erforderlich"
 	},
 	"taxes": {
 		"title": "Steuern",

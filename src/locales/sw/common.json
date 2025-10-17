@@ -44,8 +44,10 @@
   "paymentMethods": {
     "title": "Njia za Malipo",
     "notFound": "Njia ya malipo haijapatikana",
+    "notFoundMethods": "Hakuna njia za malipo zilizopatikana",
     "alreadyExists": "Njia ya malipo tayari ipo",
-    "notFoundId": "Njia ya malipo yenye ID ${paymentMethodId} haijapatikana"
+    "notFoundId": "Njia ya malipo yenye ID ${paymentMethodId} haijapatikana",
+    "missingProviderOrType": "Mtoa huduma na aina ya njia ya malipo vinahitajika"
   },
   "taxes": {
     "title": "Ushuru",

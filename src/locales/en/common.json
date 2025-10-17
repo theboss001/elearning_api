@@ -62,8 +62,10 @@
 	"paymentMethods": {
 		"title": "Payment Methods",
 		"notFound": "Payment method not found",
+		"notFoundMethods": "No payment methods found",
 		"alreadyExists": "Payment method already exists",
-		"notFoundId": "Payment method with ID ${paymentMethodId} not found"
+		"notFoundId": "Payment method with ID ${paymentMethodId} not found",
+		"missingProviderOrType": "Payment method provider and type are required"
 	},
 	"taxes": {
 		"title": "Taxes",

@@ -61,9 +61,11 @@
 	},
 	"paymentMethods": {
 		"title": "Méthodes de Paiement",
-		"notFound": "Méthode de paiement non trouvée",
-		"alreadyExists": "Méthode de paiement déjà existante",
-		"notFoundId": "Méthode de paiement avec ID ${paymentMethodId} non trouvée"
+		"notFound": "La méthode de paiement est introuvable",
+		"notFoundMethods": "Aucune méthode de paiement trouvée",
+		"alreadyExists": "La méthode de paiement existe déjà",
+		"notFoundId": "Méthode de paiement avec ID ${paymentMethodId} non trouvée",
+		"missingProviderOrType": "Le fournisseur et le type de méthode de paiement sont requis"
 	},
 	"taxes": {
 		"title": "Taxes",

@@ -20,6 +20,7 @@ import { GetPaymentMethodWithCountriesQuery } from '@modules/payment-methods/que
 import { GetAllPaymentMethodsWithCountriesQuery } from '@modules/payment-methods/queries/get-all-payment-methods-with-countries.query';
 import { CreatePaymentMethodDto, AssociatePaymentMethodWithCountryDto, PaymentMethodResponseDto } from '@modules/payment-methods/dto';
 import { CurrentLanguage } from 'src/decorators';
+import { PaymentMethodProvidersEnum, PaymentMethodTypeEnum } from '@enums/entites-enums';
 
 @ApiTags('payment-methods')
 @Controller('payment-methods')
@@ -31,9 +32,9 @@ export class PaymentMethodsController {
 
 	/**
 	 * Create a new payment method
-	 * POST /payment-methods
+	 * POST /payment-methods/create
 	 */
-	@Post()
+	@Post('/create')
 	@ApiOperation({
 		summary: 'Create a new payment method',
 		description: 'Creates a new payment method',
@@ -49,8 +50,9 @@ export class PaymentMethodsController {
 	@ApiBadRequestResponse({
 		description: 'Invalid payment method data',
 	})
-	async createPaymentMethod(@Body() createPaymentMethodDto: CreatePaymentMethodDto, @CurrentLanguage() lang?: string) {
-		const { provider, type, isActivated } = createPaymentMethodDto;
+	async createPaymentMethod(@Body() body: CreatePaymentMethodDto, @CurrentLanguage() lang?: string) {
+		const { provider, type, isActivated = false } = body;
+
 		return await this.commandBus.execute(new CreatePaymentMethodCommand(provider, type, isActivated, lang));
 	}
 
@@ -106,20 +108,22 @@ export class PaymentMethodsController {
 	async getAllPaymentMethods(
 		@Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
 		@Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,
-		@Query('provider') provider?: string,
-		@Query('type') type?: string,
+		@Query('provider') provider?: PaymentMethodProvidersEnum,
+		@Query('type') type?: PaymentMethodTypeEnum,
 		@Query('isActivated') isActivated?: string,
 		@Query('countryCode') countryCode?: string,
+		@CurrentLanguage() lang?: string,
 	) {
 		const filters = {
-			provider: provider as any,
-			type: type as any,
+			provider: provider,
+			type: type,
 			isActivated: isActivated === 'true' ? true : isActivated === 'false' ? false : undefined,
 			countryCode,
 		};
+
 		const pagination = { page, limit };
 
-		return await this.queryBus.execute(new GetAllPaymentMethodsQuery(filters, pagination));
+		return await this.queryBus.execute(new GetAllPaymentMethodsQuery(filters, pagination, lang));
 	}
 
 	/**

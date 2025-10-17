@@ -44,8 +44,10 @@
   "paymentMethods": {
     "title": "Izindlela Zokukhokha",
     "notFound": "Indlela yokukhokha ayitholakalanga",
+    "notFoundMethods": "Azikho izindlela zokukhokha ezitholakalayo",
     "alreadyExists": "Indlela yokukhokha isivele ikhona",
-    "notFoundId": "Indlela yokukhokha enama-ID ${paymentMethodId} ayitholakalanga"
+    "notFoundId": "Indlela yokukhokha enama-ID ${paymentMethodId} ayitholakalanga",
+    "missingProviderOrType": "Umhlinzeki wendlela yokukhokha nohlobo kuyadingeka"
   },
   "taxes": {
     "title": "Intela",

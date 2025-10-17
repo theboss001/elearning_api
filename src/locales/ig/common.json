@@ -44,8 +44,10 @@
   "paymentMethods": {
     "title": "Ụzọ Ịkwụ Ụgwọ",
     "notFound": "Achọtaghị ụzọ ịkwụ ụgwọ",
+    "notFoundMethods": "Enweghị ụzọ ịkwụ ụgwọ achọtara",
     "alreadyExists": "Ụzọ ịkwụ ụgwọ dị adị",
-    "notFoundId": "Achọtaghị ụzọ ịkwụ ụgwọ nwere ID ${paymentMethodId}"
+    "notFoundId": "Achọtaghị ụzọ ịkwụ ụgwọ nwere ID ${paymentMethodId}",
+    "missingProviderOrType": "A chọrọ onye na-eweta ụzọ ịkwụ ụgwọ na ụdị ya"
   },
   "taxes": {
     "title": "Ụtụ",
