@@ -62,7 +62,8 @@
   "paymentMethods": {
     "title": "Mokanda ya kosala",
     "notFound": "Esi te mokanda ya kosala",
-    "alreadyExists": "Mokanda ya kosala ezali"
+    "alreadyExists": "Mokanda ya kosala ezali",
+    "notFoundId": "Esi te mokanda ya kosala na ID ${paymentMethodId}"
   },
   "taxes": {
     "title": "Mokanda ya kosala",

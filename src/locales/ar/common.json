@@ -62,7 +62,8 @@
   "paymentMethods": {
     "title": "طرق الدفع",
     "notFound": "طريقة الدفع غير موجودة",
-    "alreadyExists": "طريقة الدفع موجودة بالفعل"
+    "alreadyExists": "طريقة الدفع موجودة بالفعل",
+    "notFoundId": "طريقة الدفع ذات المعرف ${paymentMethodId} غير موجودة"
   },
   "taxes": {
     "title": "الضرائب",

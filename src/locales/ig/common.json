@@ -44,7 +44,8 @@
   "paymentMethods": {
     "title": "Ụzọ Ịkwụ Ụgwọ",
     "notFound": "Achọtaghị ụzọ ịkwụ ụgwọ",
-    "alreadyExists": "Ụzọ ịkwụ ụgwọ dị adị"
+    "alreadyExists": "Ụzọ ịkwụ ụgwọ dị adị",
+    "notFoundId": "Achọtaghị ụzọ ịkwụ ụgwọ nwere ID ${paymentMethodId}"
   },
   "taxes": {
     "title": "Ụtụ",

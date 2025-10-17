@@ -44,7 +44,8 @@
 	"paymentMethods": {
 		"title": "Métodos de Pago",
 		"notFound": "Método de pago no encontrado",
-		"alreadyExists": "Método de pago ya existe"
+		"alreadyExists": "Método de pago ya existe",
+		"notFoundId": "Método de pago con ID ${paymentMethodId} no encontrado"
 	},
 	"taxes": {
 		"title": "Impuestos",

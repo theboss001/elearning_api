@@ -52,13 +52,6 @@ export class CountriesRepository extends TypeormRepository<CountryEntity> implem
 					isLandlocked: filters.isLandlocked,
 				});
 			}
-
-			if (filters.search) {
-				queryBuilder.andWhere(
-					'(country.name ILIKE :search OR country.nameLocal ILIKE :search OR country.code ILIKE :search)',
-					{ search: `%${filters.search}%` },
-				);
-			}
 		}
 
 		// Apply ordering

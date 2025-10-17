@@ -44,7 +44,8 @@
   "paymentMethods": {
     "title": "Njia za Malipo",
     "notFound": "Njia ya malipo haijapatikana",
-    "alreadyExists": "Njia ya malipo tayari ipo"
+    "alreadyExists": "Njia ya malipo tayari ipo",
+    "notFoundId": "Njia ya malipo yenye ID ${paymentMethodId} haijapatikana"
   },
   "taxes": {
     "title": "Ushuru",

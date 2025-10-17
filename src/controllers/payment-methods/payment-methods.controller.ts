@@ -19,6 +19,7 @@ import { GetPaymentMethodsByCountryQuery } from '@modules/payment-methods/querie
 import { GetPaymentMethodWithCountriesQuery } from '@modules/payment-methods/queries/get-payment-method-with-countries.query';
 import { GetAllPaymentMethodsWithCountriesQuery } from '@modules/payment-methods/queries/get-all-payment-methods-with-countries.query';
 import { CreatePaymentMethodDto, AssociatePaymentMethodWithCountryDto, PaymentMethodResponseDto } from '@modules/payment-methods/dto';
+import { CurrentLanguage } from 'src/decorators';
 
 @ApiTags('payment-methods')
 @Controller('payment-methods')
@@ -48,9 +49,9 @@ export class PaymentMethodsController {
 	@ApiBadRequestResponse({
 		description: 'Invalid payment method data',
 	})
-	async createPaymentMethod(@Body() createPaymentMethodDto: CreatePaymentMethodDto) {
+	async createPaymentMethod(@Body() createPaymentMethodDto: CreatePaymentMethodDto, @CurrentLanguage() lang?: string) {
 		const { provider, type, isActivated } = createPaymentMethodDto;
-		return await this.commandBus.execute(new CreatePaymentMethodCommand(provider, type, isActivated));
+		return await this.commandBus.execute(new CreatePaymentMethodCommand(provider, type, isActivated, lang));
 	}
 
 	/**

@@ -5,5 +5,6 @@ export class CreatePaymentMethodCommand {
 		public readonly provider: PaymentMethodProvidersEnum,
 		public readonly type: PaymentMethodTypeEnum,
 		public readonly isActivated: boolean = true,
+		public readonly lang?: string,
 	) {}
 }

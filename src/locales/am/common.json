@@ -72,6 +72,7 @@
     "regionRestricted": "ባህሪ '{feature}' በእርስዎ ክልል አይገኝም",
     "userLevelRestricted": "ባህሪ '{feature}' ከፍተኛ የተጠቃሚ ደረጃ ይፈልጋል",
     "alreadyExists": "ባህሪ '{feature}' አስቀድሞ አለ",
-    "invalidKeyFormat": "የባህሪ ቁልፍ '{feature}' ቅርጸት የተሳሳተ ነው"
+    "invalidKeyFormat": "የባህሪ ቁልፍ '{feature}' ቅርጸት የተሳሳተ ነው",
+    "notFoundId": "ባህሪ '{feature}' ከአሁኑ ጊዜ ወዲያ አልተገኘም"
   }
 }

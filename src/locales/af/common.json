@@ -42,9 +42,10 @@
     "invalidCode": "Ongeldige taal kode"
   },
   "paymentMethods": {
-    "title": "Betalingsmetodes",
-    "notFound": "Betalingsmetode nie gevind nie",
-    "alreadyExists": "Betalingsmetode bestaan reeds"
+		"title": "Betalingsmetodes",
+		"notFound": "Betalingsmetode nie gevind nie",
+		"alreadyExists": "Betalingsmetode bestaan reeds",
+		"notFoundId": "Betalingsmetode met ID ${paymentMethodId} nie gevind nie"
   },
   "taxes": {
     "title": "Belasting",

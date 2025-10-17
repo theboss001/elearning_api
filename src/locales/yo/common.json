@@ -44,7 +44,8 @@
   "paymentMethods": {
     "title": "Ona Isanwo",
     "notFound": "A ko ri ona isanwo",
-    "alreadyExists": "Ona isanwo ti wa tẹlẹ"
+    "alreadyExists": "Ona isanwo ti wa tẹlẹ",
+    "notFoundId": "A ko ri ona isanwo pẹlu ID ${paymentMethodId}"
   },
   "taxes": {
     "title": "Owo-ori",

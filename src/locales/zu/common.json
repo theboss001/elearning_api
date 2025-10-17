@@ -44,7 +44,8 @@
   "paymentMethods": {
     "title": "Izindlela Zokukhokha",
     "notFound": "Indlela yokukhokha ayitholakalanga",
-    "alreadyExists": "Indlela yokukhokha isivele ikhona"
+    "alreadyExists": "Indlela yokukhokha isivele ikhona",
+    "notFoundId": "Indlela yokukhokha enama-ID ${paymentMethodId} ayitholakalanga"
   },
   "taxes": {
     "title": "Intela",

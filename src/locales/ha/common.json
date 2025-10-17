@@ -44,7 +44,8 @@
   "paymentMethods": {
     "title": "Hanyoyin Biya",
     "notFound": "Ba a sami hanyar biya ba",
-    "alreadyExists": "Hanyar biya ta riga ta wanzu"
+    "alreadyExists": "Hanyar biya ta riga ta wanzu",
+    "notFoundId": "Ba a sami hanyar biya mai ID ${paymentMethodId} ba"
   },
   "taxes": {
     "title": "Haraji",
