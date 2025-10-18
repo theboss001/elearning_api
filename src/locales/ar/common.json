@@ -62,11 +62,41 @@
   "paymentMethods": {
     "title": "طرق الدفع",
     "notFound": "طريقة الدفع غير موجودة",
-    "alreadyExists": "طريقة الدفع موجودة بالفعل"
+    "notFoundMethods": "لم يتم العثور على طرق دفع",
+    "notFoundForCountry": "لم يتم العثور على طرق دفع لهذا البلد",
+    "alreadyExists": "طريقة الدفع موجودة بالفعل",
+    "alreadyAssociated": "طريقة الدفع مرتبطة بالفعل بهذا البلد",
+    "associationNotFound": "طريقة الدفع غير مرتبطة بهذا البلد",
+    "associationRemoved": "تم إزالة طريقة الدفع من البلد بنجاح",
+    "notFoundId": "طريقة الدفع ذات المعرف ${paymentMethodId} غير موجودة",
+    "missingProviderOrType": "مزود وطريقة الدفع مطلوبان"
   },
   "taxes": {
     "title": "الضرائب",
     "notFound": "الضريبة غير موجودة",
     "invalidRate": "معدل الضريبة غير صحيح"
+  },
+  "features": {
+    "title": "الميزات",
+    "disabled": "الميزة '{feature}' معطلة حالياً",
+    "notAvailable": "الميزة '{feature}' غير متاحة",
+    "scopeDenied": "الميزة '{feature}' غير متاحة في نطاقك {scope}",
+    "stateInvalid": "الميزة '{feature}' في حالة {state} ولا يمكن استخدامها",
+    "permissionDenied": "لا تملك الإذن للوصول إلى الميزة '{feature}'",
+    "validationError": "فشل التحقق للميزة '{feature}'",
+    "configurationError": "الميزة '{feature}' غير مُكوّنة بشكل صحيح",
+    "notFound": "الميزة '{feature}' غير موجودة",
+    "noFeaturesDefined": "لا توجد ميزات معرفة",
+    "typeMismatch": "نوع الميزة '{feature}' غير متوافق مع هذه العملية",
+    "betaOnly": "الميزة '{feature}' متاحة في الإصدار التجريبي فقط",
+    "stableOnly": "الميزة '{feature}' متاحة في الإصدار المستقر فقط",
+    "deprecated": "الميزة '{feature}' قديمة",
+    "removed": "الميزة '{feature}' تمت إزالتها",
+    "experimental": "الميزة '{feature}' تجريبية وقد لا تعمل بشكل صحيح",
+    "countryRestricted": "الميزة '{feature}' غير متاحة في بلدك",
+    "regionRestricted": "الميزة '{feature}' غير متاحة في منطقتك",
+    "userLevelRestricted": "الميزة '{feature}' تتطلب مستوى مستخدم أعلى",
+    "alreadyExists": "الميزة '{feature}' موجودة بالفعل",
+    "invalidKeyFormat": "تنسيق مفتاح الميزة '{feature}' غير صحيح"
   }
 }

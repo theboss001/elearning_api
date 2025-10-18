@@ -44,11 +44,41 @@
   "paymentMethods": {
     "title": "Hanyoyin Biya",
     "notFound": "Ba a sami hanyar biya ba",
-    "alreadyExists": "Hanyar biya ta riga ta wanzu"
+    "alreadyExists": "Hanyar biya ta riga ta wanzu",
+    "notFoundMethods": "Ba a sami hanyoyin biya ba",
+    "notFoundForCountry": "Ba a sami hanyoyin biya don wannan ƙasa ba",
+    "alreadyAssociated": "Hanyar biya ta riga ta haɗu da wannan ƙasa",
+    "associationNotFound": "Hanyar biya ba ta haɗu da wannan ƙasa ba",
+    "associationRemoved": "An cire hanyar biya daga ƙasa cikin nasara",
+    "notFoundId": "Ba a sami hanyar biya mai ID ${paymentMethodId} ba",
+    "missingProviderOrType": "Ana buƙatar mai ba da hanyar biya da nau'in"
   },
   "taxes": {
     "title": "Haraji",
     "notFound": "Ba a sami haraji ba",
     "invalidRate": "Adadin haraji ba daidai ba"
+  },
+  "features": {
+    "title": "Fasali",
+    "disabled": "Fasalin '{feature}' a halin yanzu an kashe shi",
+    "notAvailable": "Fasalin '{feature}' ba ya samuwa",
+    "scopeDenied": "Fasalin '{feature}' ba ya samuwa a {scope} ɗinku",
+    "stateInvalid": "Fasalin '{feature}' yana cikin yanayin {state} kuma ba za a iya amfani da shi ba",
+    "permissionDenied": "Ba ku da izinin shiga fasalin '{feature}'",
+    "validationError": "Tabbatarwar fasalin '{feature}' ta gaza",
+    "configurationError": "Fasalin '{feature}' ba a saita shi daidai ba",
+    "notFound": "Ba a sami fasalin '{feature}' ba",
+    "noFeaturesDefined": "Babu fasali da aka ayyana",
+    "typeMismatch": "Nau'in fasalin '{feature}' bai dace da wannan aiki ba",
+    "betaOnly": "Fasalin '{feature}' yana samuwa a beta kawai",
+    "stableOnly": "Fasalin '{feature}' yana samuwa a sigar kwari kawai",
+    "deprecated": "An tsufa fasalin '{feature}'",
+    "removed": "An cire fasalin '{feature}'",
+    "experimental": "Fasalin '{feature}' gwaji ne kuma yana iya kasa aiki daidai",
+    "countryRestricted": "Fasalin '{feature}' ba ya samuwa a ƙasarku",
+    "regionRestricted": "Fasalin '{feature}' ba ya samuwa a yankinku",
+    "userLevelRestricted": "Fasalin '{feature}' yana buƙatar matakin mai amfani mafi girma",
+    "alreadyExists": "Fasalin '{feature}' tuni yana wanzu",
+    "invalidKeyFormat": "Tsarin maɓallin fasalin '{feature}' ba daidai ba ne"
   }
 }

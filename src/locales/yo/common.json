@@ -44,11 +44,41 @@
   "paymentMethods": {
     "title": "Ona Isanwo",
     "notFound": "A ko ri ona isanwo",
-    "alreadyExists": "Ona isanwo ti wa tẹlẹ"
+    "notFoundMethods": "A ko ri awọn ona isanwo",
+    "notFoundForCountry": "A ko ri awọn ona isanwo fun orilẹ-ede yii",
+    "alreadyExists": "Ona isanwo ti wa tẹlẹ",
+    "alreadyAssociated": "Ona isanwo ti ni asopọ pẹlu orilẹ-ede yii tẹlẹ",
+    "associationNotFound": "Ona isanwo ko ni asopọ pẹlu orilẹ-ede yii",
+    "associationRemoved": "A ti yọ ona isanwo kuro ninu orilẹ-ede ni ifijišẹ",
+    "notFoundId": "A ko ri ona isanwo pẹlu ID ${paymentMethodId}",
+    "missingProviderOrType": "Olupese ati iru ona isanwo jẹ dandan"
   },
   "taxes": {
     "title": "Owo-ori",
     "notFound": "A ko ri owo-ori",
     "invalidRate": "Iye owo-ori ti ko tọ"
+  },
+  "features": {
+    "title": "Awọn ẹya",
+    "disabled": "Ẹya '{feature}' ti wa ni pipa lọwọlọwọ",
+    "notAvailable": "Ẹya '{feature}' ko si",
+    "scopeDenied": "Ẹya '{feature}' ko si ni {scope} rẹ",
+    "stateInvalid": "Ẹya '{feature}' wa ni ipo {state} ati pe ko le lo",
+    "permissionDenied": "O ko ni igbanilaaye lati wọle si ẹya '{feature}'",
+    "validationError": "Ìmúdájú ẹya '{feature}' kuna",
+    "configurationError": "Ẹya '{feature}' ko ṣeto daradara",
+    "notFound": "A ko ri ẹya '{feature}'",
+    "noFeaturesDefined": "Ko si awọn ẹya ti a ṣalaye",
+    "typeMismatch": "Iru ẹya '{feature}' ko ba iṣẹ yii mu",
+    "betaOnly": "Ẹya '{feature}' wa nikan ni beta",
+    "stableOnly": "Ẹya '{feature}' wa nikan ni ẹya iduroṣinṣin",
+    "deprecated": "Ẹya '{feature}' ti di atijo",
+    "removed": "A ti yọ ẹya '{feature}' kuro",
+    "experimental": "Ẹya '{feature}' jẹ idanwo o si le ma ṣiṣẹ daradara",
+    "countryRestricted": "Ẹya '{feature}' ko si ni orile-ede rẹ",
+    "regionRestricted": "Ẹya '{feature}' ko si ni agbegbe rẹ",
+    "userLevelRestricted": "Ẹya '{feature}' nilo ipele olumulo ti o ga ju",
+    "alreadyExists": "Ẹya '{feature}' ti wa tẹlẹ",
+    "invalidKeyFormat": "Iru bọtini ẹya '{feature}' ko tọ"
   }
 }

@@ -9,13 +9,13 @@ import { CountriesRepository } from '@repositories/countries-repository';
 import { UnitOfWorkService } from '@repositories/unit-of-work';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import {
-  //Commands
-  CreateTaxHandler,
-  UpdateTaxHandler,
-  DeleteTaxHandler,
-  //Queries
-  GetAllTaxesHandler,
-  GetTaxesByCountryHandler,
+	//Commands
+	CreateTaxHandler,
+	UpdateTaxHandler,
+	DeleteTaxHandler,
+	//Queries
+	GetAllTaxesHandler,
+	GetTaxesByCountryHandler,
 } from './handlers';
 
 // Import the TaxeEntity
@@ -25,16 +25,9 @@ const CommandHandlers = [CreateTaxHandler, UpdateTaxHandler, DeleteTaxHandler];
 const QueryHandlers = [GetAllTaxesHandler, GetTaxesByCountryHandler];
 
 @Module({
-  imports: [CqrsModule, TypeOrmModule.forFeature([TaxeEntity, CountryEntity])],
-  controllers: [TaxesController],
-  providers: [
-    TaxesRepository,
-    CountriesRepository,
-    UnitOfWorkService,
-    ExceptionsService,
-    ...CommandHandlers,
-    ...QueryHandlers,
-  ],
-  exports: [TaxesRepository],
+	imports: [CqrsModule, TypeOrmModule.forFeature([TaxeEntity, CountryEntity])],
+	controllers: [TaxesController],
+	providers: [TaxesRepository, CountriesRepository, UnitOfWorkService, ExceptionsService, ...CommandHandlers, ...QueryHandlers],
+	exports: [TaxesRepository],
 })
 export class TaxesModule {}

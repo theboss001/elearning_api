@@ -1,54 +1,84 @@
 {
-  "welcome": "Siyakwamukela ku-E-Learning API",
-  "hello": "Sawubona",
-  "goodbye": "Hamba kahle",
-  "error": {
-    "notFound": "Impahla ayitholakalanga",
-    "badRequest": "Isicelo esingalungile",
-    "unauthorized": "Awunamvume",
-    "forbidden": "Kuvinjelwe",
-    "internalServerError": "Iphutha laseva elingaphakathi",
-    "validationFailed": "Ukuqinisekisa kuhlulekile"
-  },
-  "success": {
-    "created": "Impahla idalwe ngempumelelo",
-    "updated": "Impahla ibuyekezwe ngempumelelo",
-    "deleted": "Impahla isusiwe ngempumelelo",
-    "retrieved": "Impahla itholwe ngempumelelo"
-  },
-  "validation": {
-    "required": "Leli gundane liyadingeka",
-    "invalid": "Inani elingalungile",
-    "tooShort": "Inani lifushane kakhulu",
-    "tooLong": "Inani lide kakhulu",
-    "invalidEmail": "Ifomethi ye-imeyili ingalungile",
-    "invalidUrl": "Ifomethi ye-URL ingalungile"
-  },
-  "pagination": {
-    "page": "Ikhasi",
-    "limit": "Umkhawulo",
-    "total": "Isamba",
-    "totalPages": "Isamba Samakhasi"
-  },
-  "countries": {
-    "title": "Amazwe",
-    "notFound": "Izwe alitholakalanga",
-    "invalidCode": "Ikhodi yezwe ingalungile",
-    "statistics": "Izibalo Zezwe"
-  },
-  "languages": {
-    "title": "Izilimi",
-    "notFound": "Ulimi alutholakalanga",
-    "invalidCode": "Ikhodi yolimi ingalungile"
-  },
-  "paymentMethods": {
-    "title": "Izindlela Zokukhokha",
-    "notFound": "Indlela yokukhokha ayitholakalanga",
-    "alreadyExists": "Indlela yokukhokha isivele ikhona"
-  },
-  "taxes": {
-    "title": "Intela",
-    "notFound": "Intela ayitholakalanga",
-    "invalidRate": "Izinga lentela alilungile"
-  }
+	"welcome": "Siyakwamukela ku-E-Learning API",
+	"hello": "Sawubona",
+	"goodbye": "Hamba kahle",
+	"error": {
+		"notFound": "Impahla ayitholakalanga",
+		"badRequest": "Isicelo esingalungile",
+		"unauthorized": "Awunamvume",
+		"forbidden": "Kuvinjelwe",
+		"internalServerError": "Iphutha laseva elingaphakathi",
+		"validationFailed": "Ukuqinisekisa kuhlulekile"
+	},
+	"success": {
+		"created": "Impahla idalwe ngempumelelo",
+		"updated": "Impahla ibuyekezwe ngempumelelo",
+		"deleted": "Impahla isusiwe ngempumelelo",
+		"retrieved": "Impahla itholwe ngempumelelo"
+	},
+	"validation": {
+		"required": "Leli gundane liyadingeka",
+		"invalid": "Inani elingalungile",
+		"tooShort": "Inani lifushane kakhulu",
+		"tooLong": "Inani lide kakhulu",
+		"invalidEmail": "Ifomethi ye-imeyili ingalungile",
+		"invalidUrl": "Ifomethi ye-URL ingalungile"
+	},
+	"pagination": {
+		"page": "Ikhasi",
+		"limit": "Umkhawulo",
+		"total": "Isamba",
+		"totalPages": "Isamba Samakhasi"
+	},
+	"countries": {
+		"title": "Amazwe",
+		"notFound": "Izwe alitholakalanga",
+		"invalidCode": "Ikhodi yezwe ingalungile",
+		"statistics": "Izibalo Zezwe"
+	},
+	"languages": {
+		"title": "Izilimi",
+		"notFound": "Ulimi alutholakalanga",
+		"invalidCode": "Ikhodi yolimi ingalungile"
+	},
+	"paymentMethods": {
+		"title": "Izindlela Zokukhokha",
+		"notFound": "Indlela yokukhokha ayitholakalanga",
+		"notFoundMethods": "Azikho izindlela zokukhokha ezitholakalayo",
+		"notFoundForCountry": "Azikho izindlela zokukhokha ezitholakalayo kuleli zwe",
+		"alreadyExists": "Indlela yokukhokha isivele ikhona",
+		"alreadyAssociated": "Indlela yokukhokha isivele ihlanganiswe naleli zwe",
+		"associationNotFound": "Indlela yokukhokha ayihlanganiswe naleli zwe",
+		"associationRemoved": "Indlela yokukhokha isusiwe ezweni ngempumelelo",
+		"notFoundId": "Indlela yokukhokha enama-ID ${paymentMethodId} ayitholakalanga",
+		"missingProviderOrType": "Umhlinzeki wendlela yokukhokha nohlobo kuyadingeka"
+	},
+	"taxes": {
+		"title": "Intela",
+		"notFound": "Intela ayitholakalanga",
+		"invalidRate": "Izinga lentela alilungile"
+	},
+	"features": {
+		"title": "Izici",
+		"disabled": "Isici '{feature}' sivuliwe njengamanje",
+		"notAvailable": "Isici '{feature}' asitholakali",
+		"scopeDenied": "Isici '{feature}' asitholakali ku-{scope} yakho",
+		"stateInvalid": "Isici '{feature}' sisesimweni {state} futhi asikwazi ukusetshenziswa",
+		"permissionDenied": "Awunayo imvume yokufinyelela isici '{feature}'",
+		"validationError": "Ukuqinisekisa kwesici '{feature}' kwehlulekile",
+		"configurationError": "Isici '{feature}' asihlelwanga kahle",
+		"notFound": "Isici '{feature}' asitholakali",
+		"noFeaturesDefined": "Azikho izici ezichaziwe",
+		"typeMismatch": "Uhlobo lwesici '{feature}' aluvumelani nalolu hlelo",
+		"betaOnly": "Isici '{feature}' sitholakala kuphela ku-beta",
+		"stableOnly": "Isici '{feature}' sitholakala kuphela enguqulweni ezinzile",
+		"deprecated": "Isici '{feature}' siphelelwe yisikhathi",
+		"removed": "Isici '{feature}' sisusiwe",
+		"experimental": "Isici '{feature}' siyalingwa futhi singase singasebenzi kahle",
+		"countryRestricted": "Isici '{feature}' asitholakali ezweni lakho",
+		"regionRestricted": "Isici '{feature}' asitholakali esifundeni sakho",
+		"userLevelRestricted": "Isici '{feature}' sidinga izinga lomsebenzisi eliphezulu",
+		"alreadyExists": "Isici '{feature}' sesivele sikhona",
+		"invalidKeyFormat": "Ifomethi yesihluthulelo sesici '{feature}' ayilungile"
+	}
 }

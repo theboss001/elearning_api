@@ -1,54 +1,84 @@
 {
-  "welcome": "Bienvenido a la API de E-Learning",
-  "hello": "Hola",
-  "goodbye": "Adiós",
-  "error": {
-    "notFound": "Recurso no encontrado",
-    "badRequest": "Solicitud incorrecta",
-    "unauthorized": "No autorizado",
-    "forbidden": "Prohibido",
-    "internalServerError": "Error interno del servidor",
-    "validationFailed": "Validación fallida"
-  },
-  "success": {
-    "created": "Recurso creado exitosamente",
-    "updated": "Recurso actualizado exitosamente",
-    "deleted": "Recurso eliminado exitosamente",
-    "retrieved": "Recurso recuperado exitosamente"
-  },
-  "validation": {
-    "required": "Este campo es obligatorio",
-    "invalid": "Valor inválido",
-    "tooShort": "El valor es muy corto",
-    "tooLong": "El valor es muy largo",
-    "invalidEmail": "Formato de email inválido",
-    "invalidUrl": "Formato de URL inválido"
-  },
-  "pagination": {
-    "page": "Página",
-    "limit": "Límite",
-    "total": "Total",
-    "totalPages": "Total de Páginas"
-  },
-  "countries": {
-    "title": "Países",
-    "notFound": "País no encontrado",
-    "invalidCode": "Código de país inválido",
-    "statistics": "Estadísticas del País"
-  },
-  "languages": {
-    "title": "Idiomas",
-    "notFound": "Idioma no encontrado",
-    "invalidCode": "Código de idioma inválido"
-  },
-  "paymentMethods": {
-    "title": "Métodos de Pago",
-    "notFound": "Método de pago no encontrado",
-    "alreadyExists": "Método de pago ya existe"
-  },
-  "taxes": {
-    "title": "Impuestos",
-    "notFound": "Impuesto no encontrado",
-    "invalidRate": "Tasa de impuesto inválida"
-  }
+	"welcome": "Bienvenido a la API de E-Learning",
+	"hello": "Hola",
+	"goodbye": "Adiós",
+	"error": {
+		"notFound": "Recurso no encontrado",
+		"badRequest": "Solicitud incorrecta",
+		"unauthorized": "No autorizado",
+		"forbidden": "Prohibido",
+		"internalServerError": "Error interno del servidor",
+		"validationFailed": "Validación fallida"
+	},
+	"success": {
+		"created": "Recurso creado exitosamente",
+		"updated": "Recurso actualizado exitosamente",
+		"deleted": "Recurso eliminado exitosamente",
+		"retrieved": "Recurso recuperado exitosamente"
+	},
+	"validation": {
+		"required": "Este campo es obligatorio",
+		"invalid": "Valor inválido",
+		"tooShort": "El valor es muy corto",
+		"tooLong": "El valor es muy largo",
+		"invalidEmail": "Formato de email inválido",
+		"invalidUrl": "Formato de URL inválido"
+	},
+	"pagination": {
+		"page": "Página",
+		"limit": "Límite",
+		"total": "Total",
+		"totalPages": "Total de Páginas"
+	},
+	"countries": {
+		"title": "Países",
+		"notFound": "País no encontrado",
+		"invalidCode": "Código de país inválido",
+		"statistics": "Estadísticas del País"
+	},
+	"languages": {
+		"title": "Idiomas",
+		"notFound": "Idioma no encontrado",
+		"invalidCode": "Código de idioma inválido"
+	},
+	"paymentMethods": {
+		"title": "Métodos de Pago",
+		"notFound": "Método de pago no encontrado",
+		"notFoundMethods": "No se encontraron métodos de pago",
+		"notFoundForCountry": "No se encontraron métodos de pago para este país",
+		"alreadyExists": "Método de pago ya existe",
+		"alreadyAssociated": "El método de pago ya está asociado con este país",
+		"associationNotFound": "El método de pago no está asociado con este país",
+		"associationRemoved": "Método de pago eliminado del país exitosamente",
+		"notFoundId": "Método de pago con ID ${paymentMethodId} no encontrado",
+		"missingProviderOrType": "El proveedor y tipo de método de pago son obligatorios"
+	},
+	"taxes": {
+		"title": "Impuestos",
+		"notFound": "Impuesto no encontrado",
+		"invalidRate": "Tasa de impuesto inválida"
+	},
+	"features": {
+		"title": "Funciones",
+		"disabled": "La función '{feature}' está deshabilitada actualmente",
+		"notAvailable": "La función '{feature}' no está disponible",
+		"scopeDenied": "La función '{feature}' no está disponible en su {scope}",
+		"stateInvalid": "La función '{feature}' está en estado {state} y no se puede acceder",
+		"permissionDenied": "No tiene permiso para acceder a la función '{feature}'",
+		"validationError": "La validación de la función '{feature}' falló",
+		"configurationError": "La función '{feature}' no está configurada correctamente",
+		"notFound": "No se encontró la función '{feature}'",
+		"noFeaturesDefined": "No hay funciones definidas",
+		"typeMismatch": "El tipo de la función '{feature}' no es compatible con esta operación",
+		"betaOnly": "La función '{feature}' solo está disponible en beta",
+		"stableOnly": "La función '{feature}' solo está disponible en versión estable",
+		"deprecated": "La función '{feature}' está obsoleta",
+		"removed": "La función '{feature}' ha sido eliminada",
+		"experimental": "La función '{feature}' es experimental y puede no funcionar correctamente",
+		"countryRestricted": "La función '{feature}' no está disponible en su país",
+		"regionRestricted": "La función '{feature}' no está disponible en su región",
+		"userLevelRestricted": "La función '{feature}' requiere un nivel de usuario superior",
+		"alreadyExists": "La función '{feature}' ya existe",
+		"invalidKeyFormat": "El formato de la clave de la función '{feature}' es inválido"
+	}
 }
