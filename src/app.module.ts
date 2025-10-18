@@ -16,9 +16,11 @@ import { I18nConfigModule } from '@config/i18n';
 import { AppTranslationModule } from '@services/i18n';
 import { ExceptionsModule } from '@exceptions/Exceptions.module';
 import { AppFiltersModule } from '@filters/filters.module';
+import { SentryModule } from '@sentry/nestjs/setup';
 
 @Module({
 	imports: [
+		SentryModule.forRoot(),
 		CqrsModule,
 		AppConfigModule,
 		I18nConfigModule,
