@@ -27,7 +27,7 @@ beforeAll(async () => {
 	} catch (error) {
 		// If schema creation fails, log but don't fail the tests
 		// (schema might already exist from global setup)
-		console.warn('Schema creation in setup-e2e failed:', error.message);
+		console.warn('Schema creation in setup-e2e failed:', error instanceof Error ? error.message : String(error));
 	}
 });
 
