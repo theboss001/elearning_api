@@ -27,7 +27,7 @@ updates:
     # Open pull requests for security updates immediately
     open-pull-requests-limit: 10
     assignees:
-      - "digitdor"
+      - "theboss001"
     commit-message:
       prefix: "chore"
       include: "scope"
