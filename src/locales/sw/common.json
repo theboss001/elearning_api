@@ -1,0 +1,84 @@
+{
+  "welcome": "Karibu kwenye API ya E-Learning",
+  "hello": "Hujambo",
+  "goodbye": "Kwaheri",
+  "error": {
+    "notFound": "Rasilimali haijapatikana",
+    "badRequest": "Ombi sio sahihi",
+    "unauthorized": "Hauna ruhusa",
+    "forbidden": "Imepigwa marufuku",
+    "internalServerError": "Hitilafu ya ndani ya seva",
+    "validationFailed": "Uthibitishaji umeshindwa"
+  },
+  "success": {
+    "created": "Rasilimali imeundwa kwa mafanikio",
+    "updated": "Rasilimali imesasishwa kwa mafanikio",
+    "deleted": "Rasilimali imefutwa kwa mafanikio",
+    "retrieved": "Rasilimali imepatikana kwa mafanikio"
+  },
+  "validation": {
+    "required": "Sehemu hii inahitajika",
+    "invalid": "Thamani sio sahihi",
+    "tooShort": "Thamani ni fupi sana",
+    "tooLong": "Thamani ni ndefu sana",
+    "invalidEmail": "Muundo wa barua pepe sio sahihi",
+    "invalidUrl": "Muundo wa URL sio sahihi"
+  },
+  "pagination": {
+    "page": "Ukurasa",
+    "limit": "Kikomo",
+    "total": "Jumla",
+    "totalPages": "Jumla ya Kurasa"
+  },
+  "countries": {
+    "title": "Nchi",
+    "notFound": "Nchi haijapatikana",
+    "invalidCode": "Nambari ya nchi sio sahihi",
+    "statistics": "Takwimu za Nchi"
+  },
+  "languages": {
+    "title": "Lugha",
+    "notFound": "Lugha haijapatikana",
+    "invalidCode": "Nambari ya lugha sio sahihi"
+  },
+  "paymentMethods": {
+    "title": "Njia za Malipo",
+    "notFound": "Njia ya malipo haijapatikana",
+    "notFoundMethods": "Hakuna njia za malipo zilizopatikana",
+    "notFoundForCountry": "Hakuna njia za malipo zilizopatikana kwa nchi hii",
+    "alreadyExists": "Njia ya malipo tayari ipo",
+    "alreadyAssociated": "Njia ya malipo tayari imehusishwa na nchi hii",
+    "associationNotFound": "Njia ya malipo haijahusishwa na nchi hii",
+    "associationRemoved": "Njia ya malipo imeondolewa kutoka nchi kwa mafanikio",
+    "notFoundId": "Njia ya malipo yenye ID ${paymentMethodId} haijapatikana",
+    "missingProviderOrType": "Mtoa huduma na aina ya njia ya malipo vinahitajika"
+  },
+  "taxes": {
+    "title": "Ushuru",
+    "notFound": "Ushuru haujapatikana",
+    "invalidRate": "Kiwango cha ushuru sio sahihi"
+  },
+  "features": {
+    "title": "Vipengele",
+    "disabled": "Kipengele '{feature}' kimezimwa kwa sasa",
+    "notAvailable": "Kipengele '{feature}' hakipatikani",
+    "scopeDenied": "Kipengele '{feature}' hakipatikani katika {scope} yako",
+    "stateInvalid": "Kipengele '{feature}' kiko katika hali ya {state} na hakiwezi kutumika",
+    "permissionDenied": "Huna ruhusa ya kufikia kipengele '{feature}'",
+    "validationError": "Uthibitishaji wa kipengele '{feature}' umeshindwa",
+    "configurationError": "Kipengele '{feature}' hakijasetwa ipasavyo",
+    "notFound": "Kipengele '{feature}' hakijapatikana",
+    "noFeaturesDefined": "Hakuna vipengele vilivyotajwa",
+    "typeMismatch": "Aina ya kipengele '{feature}' haipatani na operesheni hii",
+    "betaOnly": "Kipengele '{feature}' kinapatikana katika beta pekee",
+    "stableOnly": "Kipengele '{feature}' kinapatikana katika toleo thabiti pekee",
+    "deprecated": "Kipengele '{feature}' kimepitwa na wakati",
+    "removed": "Kipengele '{feature}' kimeondolewa",
+    "experimental": "Kipengele '{feature}' kiko katika majaribio na huenda kisifanye kazi ipasavyo",
+    "countryRestricted": "Kipengele '{feature}' hakipatikani katika nchi yako",
+    "regionRestricted": "Kipengele '{feature}' hakipatikani katika eneo lako",
+    "userLevelRestricted": "Kipengele '{feature}' kinahitaji kiwango cha juu cha mtumiaji",
+    "alreadyExists": "Kipengele '{feature}' tayari kipo",
+    "invalidKeyFormat": "Muundo wa ufunguo wa kipengele '{feature}' sio sahihi"
+  }
+}

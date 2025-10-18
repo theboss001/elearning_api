@@ -5,5 +5,42 @@
   "testRegex": ".e2e-spec.ts$",
   "transform": {
     "^.+\\.(t|j)s$": "ts-jest"
-  }
+  },
+  "setupFilesAfterEnv": ["<rootDir>/setup-e2e.ts"],
+  "testTimeout": 30000,
+  "verbose": true,
+  "collectCoverageFrom": [
+    "src/**/*.(t|j)s",
+    "!src/**/*.spec.ts",
+    "!src/**/*.e2e-spec.ts"
+  ],
+  "coverageDirectory": "../coverage-e2e",
+  "coverageReporters": [
+    "text",
+    "text-summary",
+    "html",
+    "lcov"
+  ],
+  "moduleNameMapper": {
+    "^@app-types/(.*)$": "<rootDir>/../src/types/$1",
+    "^@common/(.*)$": "<rootDir>/../src/common/$1",
+    "^@config/(.*)$": "<rootDir>/../src/config/$1",
+    "^@guards/(.*)$": "<rootDir>/../src/guards/$1",
+    "^@middlewares/(.*)$": "<rootDir>/../src/middlewares/$1",
+    "^@utils/(.*)$": "<rootDir>/../src/utils/$1",
+    "^@validators/(.*)$": "<rootDir>/../src/validators/$1",
+    "^@filters/(.*)$": "<rootDir>/../src/filters/$1",
+    "^@interfaces/(.*)$": "<rootDir>/../src/interfaces/$1",
+    "^@repositories/(.*)$": "<rootDir>/../src/repositories/$1",
+    "^@controllers/(.*)$": "<rootDir>/../src/controllers/$1",
+    "^@entities/(.*)$": "<rootDir>/../src/entities/$1",
+    "^@enums/(.*)$": "<rootDir>/../src/enums/$1",
+    "^@exceptions/(.*)$": "<rootDir>/../src/exceptions/$1",
+    "^@app/(.*)$": "<rootDir>/../src/app/$1",
+    "^@modules/(.*)$": "<rootDir>/../src/modules/$1",
+    "^@services/(.*)$": "<rootDir>/../src/services/$1"
+  },
+  "maxWorkers": 1,
+  "detectOpenHandles": true,
+  "forceExit": true
 }

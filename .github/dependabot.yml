@@ -1,0 +1,37 @@
+# Dependabot configuration for E-Learning API
+# This will automatically create pull requests to update dependencies
+# Documentation: https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+
+version: 2
+updates:
+  # Enable version updates for npm
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: Africa/Abidjan
+    # Allow updates to development dependencies
+    allow:
+      - dependency-type: "development"
+      - dependency-type: "production"
+    # Group minor and patch updates together
+    groups:
+      minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+    # Open pull requests for security updates immediately
+    open-pull-requests-limit: 10
+    assignees:
+      - "theboss001"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    labels:
+      - "dependencies"
+      - "automated"
+

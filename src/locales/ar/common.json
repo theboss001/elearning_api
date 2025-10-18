@@ -1,0 +1,102 @@
+{
+  "welcome": "مرحباً بك في واجهة برمجة التطبيقات للتعلم الإلكتروني",
+  "hello": "مرحباً",
+  "goodbye": "وداعاً",
+  "error": {
+    "notFound": "المورد غير موجود",
+    "badRequest": "طلب غير صحيح",
+    "unauthorized": "وصول غير مصرح به",
+    "forbidden": "وصول ممنوع",
+    "internalServerError": "خطأ داخلي في الخادم",
+    "validationFailed": "فشل في التحقق",
+    "notAcceptable": "طلب غير مقبول",
+    "requestTimeout": "انتهت مهلة الطلب",
+    "conflict": "تعارض في المورد",
+    "gone": "المورد لم يعد متاحاً",
+    "httpVersionNotSupported": "إصدار HTTP غير مدعوم",
+    "payloadTooLarge": "الحمولة كبيرة جداً",
+    "unsupportedMediaType": "نوع الوسائط غير مدعوم",
+    "unprocessableEntity": "كيان غير قابل للمعالجة",
+    "notImplemented": "غير مطبق",
+    "methodNotAllowed": "الطريقة غير مسموحة",
+    "badGateway": "بوابة سيئة",
+    "serviceUnavailable": "الخدمة غير متاحة",
+    "gatewayTimeout": "انتهت مهلة البوابة",
+    "preconditionFailed": "فشل الشرط المسبق",
+    "imATeapot": "أنا إبريق شاي",
+    "databaseError": "خطأ في قاعدة البيانات",
+    "networkError": "خطأ في الشبكة",
+    "unknownError": "حدث خطأ غير معروف"
+  },
+  "success": {
+    "created": "تم إنشاء المورد بنجاح",
+    "updated": "تم تحديث المورد بنجاح",
+    "deleted": "تم حذف المورد بنجاح",
+    "retrieved": "تم استرجاع المورد بنجاح"
+  },
+  "validation": {
+    "required": "هذا الحقل مطلوب",
+    "invalid": "قيمة غير صحيحة",
+    "tooShort": "القيمة قصيرة جداً",
+    "tooLong": "القيمة طويلة جداً",
+    "invalidEmail": "تنسيق البريد الإلكتروني غير صحيح",
+    "invalidUrl": "تنسيق الرابط غير صحيح"
+  },
+  "pagination": {
+    "page": "الصفحة",
+    "limit": "الحد",
+    "total": "المجموع",
+    "totalPages": "إجمالي الصفحات"
+  },
+  "countries": {
+    "title": "البلدان",
+    "notFound": "البلد غير موجود",
+    "invalidCode": "رمز البلد غير صحيح",
+    "statistics": "إحصائيات البلد"
+  },
+  "languages": {
+    "title": "اللغات",
+    "notFound": "اللغة غير موجودة",
+    "invalidCode": "رمز اللغة غير صحيح"
+  },
+  "paymentMethods": {
+    "title": "طرق الدفع",
+    "notFound": "طريقة الدفع غير موجودة",
+    "notFoundMethods": "لم يتم العثور على طرق دفع",
+    "notFoundForCountry": "لم يتم العثور على طرق دفع لهذا البلد",
+    "alreadyExists": "طريقة الدفع موجودة بالفعل",
+    "alreadyAssociated": "طريقة الدفع مرتبطة بالفعل بهذا البلد",
+    "associationNotFound": "طريقة الدفع غير مرتبطة بهذا البلد",
+    "associationRemoved": "تم إزالة طريقة الدفع من البلد بنجاح",
+    "notFoundId": "طريقة الدفع ذات المعرف ${paymentMethodId} غير موجودة",
+    "missingProviderOrType": "مزود وطريقة الدفع مطلوبان"
+  },
+  "taxes": {
+    "title": "الضرائب",
+    "notFound": "الضريبة غير موجودة",
+    "invalidRate": "معدل الضريبة غير صحيح"
+  },
+  "features": {
+    "title": "الميزات",
+    "disabled": "الميزة '{feature}' معطلة حالياً",
+    "notAvailable": "الميزة '{feature}' غير متاحة",
+    "scopeDenied": "الميزة '{feature}' غير متاحة في نطاقك {scope}",
+    "stateInvalid": "الميزة '{feature}' في حالة {state} ولا يمكن استخدامها",
+    "permissionDenied": "لا تملك الإذن للوصول إلى الميزة '{feature}'",
+    "validationError": "فشل التحقق للميزة '{feature}'",
+    "configurationError": "الميزة '{feature}' غير مُكوّنة بشكل صحيح",
+    "notFound": "الميزة '{feature}' غير موجودة",
+    "noFeaturesDefined": "لا توجد ميزات معرفة",
+    "typeMismatch": "نوع الميزة '{feature}' غير متوافق مع هذه العملية",
+    "betaOnly": "الميزة '{feature}' متاحة في الإصدار التجريبي فقط",
+    "stableOnly": "الميزة '{feature}' متاحة في الإصدار المستقر فقط",
+    "deprecated": "الميزة '{feature}' قديمة",
+    "removed": "الميزة '{feature}' تمت إزالتها",
+    "experimental": "الميزة '{feature}' تجريبية وقد لا تعمل بشكل صحيح",
+    "countryRestricted": "الميزة '{feature}' غير متاحة في بلدك",
+    "regionRestricted": "الميزة '{feature}' غير متاحة في منطقتك",
+    "userLevelRestricted": "الميزة '{feature}' تتطلب مستوى مستخدم أعلى",
+    "alreadyExists": "الميزة '{feature}' موجودة بالفعل",
+    "invalidKeyFormat": "تنسيق مفتاح الميزة '{feature}' غير صحيح"
+  }
+}

@@ -1,0 +1,268 @@
+name: Quality & Tests
+
+on:
+  push:
+    branches: [main, tests, staging, 'releases/*', 'bugs/*']
+  pull_request:
+    branches: [main, tests, staging]
+
+env:
+  NODE_VERSION: '20.x'
+
+jobs:
+  # Code Quality & Security
+  quality:
+    name: Code Quality & Security
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Verify ESLint packages
+        run: npm list @typescript-eslint/eslint-plugin @typescript-eslint/parser
+
+      - name: Lint code
+        run: npm run lint
+
+      - name: Format check
+        run: npm run format -- --check
+
+      - name: Security audit
+        run: npm audit --audit-level=moderate
+
+      - name: TypeScript check
+        run: npx tsc --noEmit
+
+  # Unit Tests
+  unit-tests:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+    needs: quality
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build application
+        run: npm run build
+
+      - name: Run unit tests
+        run: npm run test -- --coverage --watchAll=false
+
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v3
+        with:
+          file: ./coverage/lcov.info
+          flags: unittests
+          name: codecov-umbrella
+
+  # Integration Tests
+  integration-tests:
+    name: Integration Tests
+    runs-on: ubuntu-latest
+    needs: quality
+    
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: elearning_test
+          POSTGRES_USER: test_user
+          POSTGRES_PASSWORD: test_password
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build application
+        run: npm run build
+
+      - name: Wait for database to be ready
+        run: |
+          # Wait for PostgreSQL to be ready
+          until PGPASSWORD=$DATABASE_PASSWORD psql -h $DATABASE_HOST -U $DATABASE_USERNAME -d postgres -c '\q'; do
+            echo "Waiting for database to be ready..."
+            sleep 2
+          done
+          echo "Database is ready!"
+        env:
+          DATABASE_HOST: localhost
+          DATABASE_PORT: 5432
+          DATABASE_USERNAME: test_user
+          DATABASE_PASSWORD: test_password
+          DATABASE_NAME: elearning_test
+
+      - name: Setup test database
+        run: |
+          # Run simple test seeder to populate the database with minimal test data
+          npm run seeder:test:simple
+        env:
+          # Application Configuration
+          NODE_ENV: test
+          APP_ENV: test
+          APP_PORT: 3001
+          APP_NAME: "E-Learning API Test"
+          APP_DESCRIPTION: "E-Learning API Test Environment"
+          APP_VERSION: "1.0.0-test"
+          APP_AUTHOR: "Test Author"
+          APP_LICENSE: "MIT"
+          APP_COPYRIGHT: "2024 Test"
+          APP_CONTACT: "test@example.com"
+          
+          # Database Configuration
+          DATABASE_TYPE: postgres
+          DATABASE_HOST: localhost
+          DATABASE_PORT: 5432
+          DATABASE_USERNAME: test_user
+          DATABASE_PASSWORD: test_password
+          DATABASE_NAME: elearning_test
+          DATABASE_SYNCHRONIZE: "true"
+          DATABASE_LOGGING: "false"
+          DATABASE_DROP_SCHEMA: "true"
+          
+          # Database Connection Pool
+          DATABASE_POOL_SIZE: 5
+          DATABASE_MAX_CONNECTIONS: 10
+          DATABASE_MIN_CONNECTIONS: 1
+          DATABASE_ACQUIRE_TIMEOUT: 30000
+          DATABASE_IDLE_TIMEOUT: 10000
+          DATABASE_CONNECT_TIMEOUT: 10000
+          DATABASE_QUERY_TIMEOUT: 10000
+          
+          # SSL settings
+          DATABASE_SSL: "false"
+          
+          # Additional options
+          DATABASE_CHARSET: utf8
+          DATABASE_TIMEZONE: UTC
+          DATABASE_COLLATION: utf8_general_ci
+          
+          # Migration settings
+          DATABASE_MIGRATIONS_RUN: "false"
+          DATABASE_MIGRATIONS_TABLE_NAME: migrations
+          
+          # Naming strategy & metadata
+          DATABASE_NAMING_STRATEGY: default
+          DATABASE_METADATA_TABLE_NAME: orm_metadata
+          
+          # Query cache
+          DATABASE_QUERY_CACHE_DURATION: 300
+          DATABASE_QUERY_CACHE_TYPE: memory
+          
+          # Extra options
+          DATABASE_EXTRA: '{"maxRetries":3,"sslmode":"disable"}'
+          
+          GEO_DATA_ACCESS_TOKEN_GIT_HUB: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Run integration tests
+        run: npm run test:e2e
+        env:
+          # Application Configuration
+          NODE_ENV: test
+          APP_ENV: test
+          APP_PORT: 3001
+          APP_NAME: "E-Learning API Test"
+          APP_DESCRIPTION: "E-Learning API Test Environment"
+          APP_VERSION: "1.0.0-test"
+          APP_AUTHOR: "Test Author"
+          APP_LICENSE: "MIT"
+          APP_COPYRIGHT: "2024 Test"
+          APP_CONTACT: "test@example.com"
+          
+          # Database Configuration
+          DATABASE_TYPE: postgres
+          DATABASE_HOST: localhost
+          DATABASE_PORT: 5432
+          DATABASE_USERNAME: test_user
+          DATABASE_PASSWORD: test_password
+          DATABASE_NAME: elearning_test
+          DATABASE_SYNCHRONIZE: "true"
+          DATABASE_LOGGING: "false"
+          DATABASE_DROP_SCHEMA: "true"
+          
+          # Database Connection Pool
+          DATABASE_POOL_SIZE: 5
+          DATABASE_MAX_CONNECTIONS: 10
+          DATABASE_MIN_CONNECTIONS: 1
+          DATABASE_ACQUIRE_TIMEOUT: 30000
+          DATABASE_IDLE_TIMEOUT: 10000
+          DATABASE_CONNECT_TIMEOUT: 10000
+          DATABASE_QUERY_TIMEOUT: 10000
+          
+          # SSL settings
+          DATABASE_SSL: "false"
+          
+          # Additional options
+          DATABASE_CHARSET: utf8
+          DATABASE_TIMEZONE: UTC
+          DATABASE_COLLATION: utf8_general_ci
+          
+          # Migration settings
+          DATABASE_MIGRATIONS_RUN: "false"
+          DATABASE_MIGRATIONS_TABLE_NAME: migrations
+          
+          # Naming strategy & metadata
+          DATABASE_NAMING_STRATEGY: default
+          DATABASE_METADATA_TABLE_NAME: orm_metadata
+          
+          # Query cache
+          DATABASE_QUERY_CACHE_DURATION: 300
+          DATABASE_QUERY_CACHE_TYPE: memory
+          
+          # Extra options
+          DATABASE_EXTRA: '{"maxRetries":3,"sslmode":"disable"}'
+
+  # Notifications
+  notify:
+    name: Notifications
+    runs-on: ubuntu-latest
+    needs: [quality, unit-tests, integration-tests]
+    if: always()
+    
+    steps:
+      - name: Notify on success
+        if: ${{ needs.quality.result == 'success' && needs.unit-tests.result == 'success' && needs.integration-tests.result == 'success' }}
+        run: |
+          echo "All checks passed successfully!"
+
+      - name: Notify on failure
+        if: ${{ needs.quality.result == 'failure' || needs.unit-tests.result == 'failure' || needs.integration-tests.result == 'failure' }}
+        run: |
+          echo " Some checks failed. Please review the logs."

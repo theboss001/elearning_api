@@ -1,0 +1,85 @@
+{
+  "welcome": "ወደ E-Learning API እንኳን ደህና መጡ",
+  "hello": "ሰላም",
+  "goodbye": "ቻው",
+  "error": {
+    "notFound": "ሀብት አልተገኘም",
+    "badRequest": "የተሳሳተ ጥያቄ",
+    "unauthorized": "ማጽዳት የለም",
+    "forbidden": "እርም",
+    "internalServerError": "የውስጥ ሰርቨር ስህተት",
+    "validationFailed": "ማረጋገጫ አልተሳካም"
+  },
+  "success": {
+    "created": "ሀብት በተሳካ ሁኔታ ተፈጥሯል",
+    "updated": "ሀብት በተሳካ ሁኔታ ተዘመነ",
+    "deleted": "ሀብት በተሳካ ሁኔታ ተሰርዟል",
+    "retrieved": "ሀብት በተሳካ ሁኔታ ተገኝቷል"
+  },
+  "validation": {
+    "required": "ይህ መስክ ያስፈልጋል",
+    "invalid": "የተሳሳተ እሴት",
+    "tooShort": "እሴቱ በጣም አጫላሽ ነው",
+    "tooLong": "እሴቱ በጣም ረዥም ነው",
+    "invalidEmail": "የኢሜይል ቅርጸት የተሳሳተ",
+    "invalidUrl": "የURL ቅርጸት የተሳሳተ"
+  },
+  "pagination": {
+    "page": "ገጽ",
+    "limit": "ገደብ",
+    "total": "ጠቅላላ",
+    "totalPages": "ጠቅላላ ገጾች"
+  },
+  "countries": {
+    "title": "አገሮች",
+    "notFound": "አገር አልተገኘም",
+    "invalidCode": "የአገር ኮድ የተሳሳተ",
+    "statistics": "የአገር ስታቲስቲክስ"
+  },
+  "languages": {
+    "title": "ቋንቋዎች",
+    "notFound": "ቋንቋ አልተገኘም",
+    "invalidCode": "የቋንቋ ኮድ የተሳሳተ"
+  },
+  "paymentMethods": {
+    "title": "የመክፈያ ዘዴዎች",
+    "notFound": "የመክፈያ ዘዴ አልተገኘም",
+    "notFoundMethods": "የመክፈያ ዘዴዎች አልተገኙም",
+    "notFoundForCountry": "ለዚህ ሀገር የመክፈያ ዘዴዎች አልተገኙም",
+    "alreadyExists": "የመክፈያ ዘዴ አስቀድሞ አለ",
+    "alreadyAssociated": "የመክፈያ ዘዴ አስቀድሞ ከዚህ ሀገር ጋር ተያይዟል",
+    "associationNotFound": "የመክፈያ ዘዴ ከዚህ ሀገር ጋር አልተያያዘም",
+    "associationRemoved": "የመክፈያ ዘዴ ከሀገር በተሳካ ሁኔታ ተወግዷል",
+    "missingProviderOrType": "የመክፈያ ዘዴ አቅራቢና አይነት ያስፈልጋል",
+    "notFoundId": "የመክፈያ ዘዴ ከመለያ ${paymentMethodId} አልተገኘም"
+  },
+  "taxes": {
+    "title": "ግብሮች",
+    "notFound": "ግብር አልተገኘም",
+    "invalidRate": "የግብር መጠን የተሳሳተ"
+  },
+  "features": {
+    "title": "ባህሪዎች",
+    "disabled": "ባህሪ '{feature}' በአሁኑ ጊዜ ተሰናክሏል",
+    "notAvailable": "ባህሪ '{feature}' አይገኝም",
+    "scopeDenied": "ባህሪ '{feature}' በ {scope} አይገኝም",
+    "stateInvalid": "ባህሪ '{feature}' በ {state} ሁኔታ ስለሆነ ሊጠቀም አይችልም",
+    "permissionDenied": "ለባህሪ '{feature}' መዳረስ ፈቃድ የለዎትም",
+    "validationError": "የባህሪ '{feature}' ማረጋገጥ ተሳክቶ አልተጠናቀቀም",
+    "configurationError": "ባህሪ '{feature}' በትክክል አልተዋቀረም",
+    "notFound": "ባህሪ '{feature}' አልተገኘም",
+    "noFeaturesDefined": "ምንም ባህሪዎች አልተወሰኑም",
+    "typeMismatch": "የባህሪ '{feature}' አይነት ከዚህ አፈጻጸም ጋር አይጣጣም",
+    "betaOnly": "ባህሪ '{feature}' በቤታ ብቻ ይገኛል",
+    "stableOnly": "ባህሪ '{feature}' በመደበኛ ስሪት ብቻ ይገኛል",
+    "deprecated": "ባህሪ '{feature}' አረጋገጠ",
+    "removed": "ባህሪ '{feature}' ተወግዷል",
+    "experimental": "ባህሪ '{feature}' ሙከራ ላይ ነው እና ሊሰራ አይችልም",
+    "countryRestricted": "ባህሪ '{feature}' በእርስዎ አገር አይገኝም",
+    "regionRestricted": "ባህሪ '{feature}' በእርስዎ ክልል አይገኝም",
+    "userLevelRestricted": "ባህሪ '{feature}' ከፍተኛ የተጠቃሚ ደረጃ ይፈልጋል",
+    "alreadyExists": "ባህሪ '{feature}' አስቀድሞ አለ",
+    "invalidKeyFormat": "የባህሪ ቁልፍ '{feature}' ቅርጸት የተሳሳተ ነው",
+    "notFoundId": "ባህሪ '{feature}' ከአሁኑ ጊዜ ወዲያ አልተገኘም"
+  }
+}

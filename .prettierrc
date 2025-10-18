@@ -1,4 +1,15 @@
 {
-  "singleQuote": true,
-  "trailingComma": "all"
+	"semi": true,
+	"trailingComma": "all",
+	"singleQuote": true,
+	"printWidth": 150,
+	"tabWidth": 8,
+	"useTabs": true,
+	"bracketSpacing": true,
+	"bracketSameLine": false,
+	"arrowParens": "avoid",
+	"endOfLine": "lf",
+	"quoteProps": "as-needed",
+	"jsxSingleQuote": true,
+	"proseWrap": "preserve"
 }

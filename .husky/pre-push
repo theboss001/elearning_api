@@ -1,0 +1,9 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+echo " Running pre-push checks..."
+
+# Run all tests
+npm run test:all
+
+echo "Pre-push checks passed!"

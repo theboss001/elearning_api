@@ -1,0 +1,84 @@
+{
+	"welcome": "Welkom by E-Learning API",
+	"hello": "Hallo",
+	"goodbye": "Totsiens",
+	"error": {
+		"notFound": "Hulpbron nie gevind nie",
+		"badRequest": "Slegte versoek",
+		"unauthorized": "Nie gemagtig nie",
+		"forbidden": "Verbode",
+		"internalServerError": "Interne bediener fout",
+		"validationFailed": "Validering het misluk"
+	},
+	"success": {
+		"created": "Hulpbron suksesvol geskep",
+		"updated": "Hulpbron suksesvol opdateer",
+		"deleted": "Hulpbron suksesvol geskrap",
+		"retrieved": "Hulpbron suksesvol verkry"
+	},
+	"validation": {
+		"required": "Hierdie veld word vereis",
+		"invalid": "Ongeldige waarde",
+		"tooShort": "Waarde is te kort",
+		"tooLong": "Waarde is te lank",
+		"invalidEmail": "Ongeldige e-pos formaat",
+		"invalidUrl": "Ongeldige URL formaat"
+	},
+	"pagination": {
+		"page": "Bladsy",
+		"limit": "Limiet",
+		"total": "Totaal",
+		"totalPages": "Totale Bladsye"
+	},
+	"countries": {
+		"title": "Lande",
+		"notFound": "Land nie gevind nie",
+		"invalidCode": "Ongeldige land kode",
+		"statistics": "Land Statistieke"
+	},
+	"languages": {
+		"title": "Tale",
+		"notFound": "Taal nie gevind nie",
+		"invalidCode": "Ongeldige taal kode"
+	},
+	"paymentMethods": {
+		"title": "Betalingsmetodes",
+		"notFound": "Betalingsmetode nie gevind nie",
+		"notFoundMethods": "Geen betalingsmetodes gevind nie",
+		"notFoundForCountry": "Geen betalingsmetodes gevind vir hierdie land nie",
+		"alreadyExists": "Betalingsmetode bestaan reeds",
+		"alreadyAssociated": "Betalingsmetode is reeds geassosieer met hierdie land",
+		"associationNotFound": "Betalingsmetode is nie geassosieer met hierdie land nie",
+		"associationRemoved": "Betalingsmetode suksesvol van land verwyder",
+		"notFoundId": "Betalingsmetode met ID ${paymentMethodId} nie gevind nie",
+		"missingProviderOrType": "Betalingsmetode verskaffer en tipe is vereis"
+	},
+	"taxes": {
+		"title": "Belasting",
+		"notFound": "Belasting nie gevind nie",
+		"invalidRate": "Ongeldige belasting koers"
+	},
+	"features": {
+		"title": "Kenmerke",
+		"disabled": "Kenmerk '{feature}' is tans gedeaktiveer",
+		"notAvailable": "Kenmerk '{feature}' is nie beskikbaar nie",
+		"scopeDenied": "Kenmerk '{feature}' is nie beskikbaar in u {scope} nie",
+		"stateInvalid": "Kenmerk '{feature}' is in {state} toestand en kan nie gebruik word nie",
+		"permissionDenied": "U het nie toestemming om toegang tot kenmerk '{feature}' te kry nie",
+		"validationError": "Validering van kenmerk '{feature}' het misluk",
+		"configurationError": "Kenmerk '{feature}' is nie korrek gekonfigureer nie",
+		"notFound": "Kenmerk '{feature}' nie gevind nie",
+		"noFeaturesDefined": "Geen kenmerke gedefinieer nie",
+		"typeMismatch": "Tipe van kenmerk '{feature}' is nie versoenbaar met hierdie operasie nie",
+		"betaOnly": "Kenmerk '{feature}' is slegs beskikbaar in beta",
+		"stableOnly": "Kenmerk '{feature}' is slegs beskikbaar in stabiele weergawe",
+		"deprecated": "Kenmerk '{feature}' is verouderd",
+		"removed": "Kenmerk '{feature}' is verwyder",
+		"experimental": "Kenmerk '{feature}' is eksperimenteel en werk moontlik nie korrek nie",
+		"countryRestricted": "Kenmerk '{feature}' is nie beskikbaar in u land nie",
+		"regionRestricted": "Kenmerk '{feature}' is nie beskikbaar in u streek nie",
+		"userLevelRestricted": "Kenmerk '{feature}' vereis 'n hoër gebruikersvlak",
+		"alreadyExists": "Kenmerk '{feature}' bestaan reeds",
+		"invalidKeyFormat": "Die formaat van die kenmerk sleutel '{feature}' is ongeldig"
+	}
+}

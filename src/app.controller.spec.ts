@@ -1,22 +1,34 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { AppController } from './app.controller';
+import { AppController } from './controllers/app/app.controller';
 import { AppService } from './app.service';
+import { I18nService } from 'nestjs-i18n';
 
 describe('AppController', () => {
-  let appController: AppController;
+	let appController: AppController;
 
-  beforeEach(async () => {
-    const app: TestingModule = await Test.createTestingModule({
-      controllers: [AppController],
-      providers: [AppService],
-    }).compile();
+	beforeEach(async () => {
+		const mockI18nService = {
+			translate: jest.fn().mockResolvedValue('Welcome to E-Learning API'),
+		};
 
-    appController = app.get<AppController>(AppController);
-  });
+		const app: TestingModule = await Test.createTestingModule({
+			controllers: [AppController],
+			providers: [
+				AppService,
+				{
+					provide: I18nService,
+					useValue: mockI18nService,
+				},
+			],
+		}).compile();
 
-  describe('root', () => {
-    it('should return "Hello World!"', () => {
-      expect(appController.getHello()).toBe('Hello World!');
-    });
-  });
+		appController = app.get<AppController>(AppController);
+	});
+
+	describe('root', () => {
+		it('should return welcome message', async () => {
+			const result = await appController.getHello('en');
+			expect(result).toBe('Welcome to E-Learning API');
+		});
+	});
 });
