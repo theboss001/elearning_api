@@ -44,7 +44,14 @@
 	"paymentMethods": {
 		"title": "Zahlungsmethoden",
 		"notFound": "Zahlungsmethode nicht gefunden",
-		"alreadyExists": "Zahlungsmethode existiert bereits"
+		"notFoundMethods": "Keine Zahlungsmethoden gefunden",
+		"notFoundForCountry": "Keine Zahlungsmethoden für dieses Land gefunden",
+		"alreadyExists": "Zahlungsmethode existiert bereits",
+		"alreadyAssociated": "Die Zahlungsmethode ist bereits mit diesem Land verbunden",
+		"associationNotFound": "Die Zahlungsmethode ist nicht mit diesem Land verbunden",
+		"associationRemoved": "Zahlungsmethode erfolgreich aus dem Land entfernt",
+		"notFoundId": "Zahlungsmethode mit ID ${paymentMethodId} nicht gefunden",
+		"missingProviderOrType": "Zahlungsmethode Anbieter und Typ sind erforderlich"
 	},
 	"taxes": {
 		"title": "Steuern",

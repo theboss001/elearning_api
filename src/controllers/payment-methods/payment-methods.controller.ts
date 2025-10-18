@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Delete, Param, Body, Query, ParseIntPipe, DefaultValuePipe } from '@nestjs/common';
+import { Controller, Get, Post, Delete, Param, Body, Query, ParseIntPipe, DefaultValuePipe, ParseEnumPipe } from '@nestjs/common';
 import {
 	ApiTags,
 	ApiOperation,
@@ -19,6 +19,8 @@ import { GetPaymentMethodsByCountryQuery } from '@modules/payment-methods/querie
 import { GetPaymentMethodWithCountriesQuery } from '@modules/payment-methods/queries/get-payment-method-with-countries.query';
 import { GetAllPaymentMethodsWithCountriesQuery } from '@modules/payment-methods/queries/get-all-payment-methods-with-countries.query';
 import { CreatePaymentMethodDto, AssociatePaymentMethodWithCountryDto, PaymentMethodResponseDto } from '@modules/payment-methods/dto';
+import { CurrentLanguage } from 'src/decorators';
+import { PaymentMethodProvidersEnum, PaymentMethodTypeEnum } from '@enums/entites-enums';
 
 @ApiTags('payment-methods')
 @Controller('payment-methods')
@@ -30,9 +32,9 @@ export class PaymentMethodsController {
 
 	/**
 	 * Create a new payment method
-	 * POST /payment-methods
+	 * POST /payment-methods/create
 	 */
-	@Post()
+	@Post('/create')
 	@ApiOperation({
 		summary: 'Create a new payment method',
 		description: 'Creates a new payment method',
@@ -48,9 +50,10 @@ export class PaymentMethodsController {
 	@ApiBadRequestResponse({
 		description: 'Invalid payment method data',
 	})
-	async createPaymentMethod(@Body() createPaymentMethodDto: CreatePaymentMethodDto) {
-		const { provider, type, isActivated } = createPaymentMethodDto;
-		return await this.commandBus.execute(new CreatePaymentMethodCommand(provider, type, isActivated));
+	async createPaymentMethod(@Body() body: CreatePaymentMethodDto, @CurrentLanguage() lang?: string) {
+		const { provider, type, isActivated } = body;
+
+		return await this.commandBus.execute(new CreatePaymentMethodCommand(provider, type, isActivated, lang));
 	}
 
 	/**
@@ -105,20 +108,22 @@ export class PaymentMethodsController {
 	async getAllPaymentMethods(
 		@Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
 		@Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,
-		@Query('provider') provider?: string,
-		@Query('type') type?: string,
+		@Query('provider', new ParseEnumPipe(PaymentMethodProvidersEnum, { optional: true })) provider?: PaymentMethodProvidersEnum,
+		@Query('type', new ParseEnumPipe(PaymentMethodTypeEnum, { optional: true })) type?: PaymentMethodTypeEnum,
 		@Query('isActivated') isActivated?: string,
 		@Query('countryCode') countryCode?: string,
+		@CurrentLanguage() lang?: string,
 	) {
 		const filters = {
-			provider: provider as any,
-			type: type as any,
+			provider: provider,
+			type: type,
 			isActivated: isActivated === 'true' ? true : isActivated === 'false' ? false : undefined,
 			countryCode,
 		};
+
 		const pagination = { page, limit };
 
-		return await this.queryBus.execute(new GetAllPaymentMethodsQuery(filters, pagination));
+		return await this.queryBus.execute(new GetAllPaymentMethodsQuery(filters, pagination, lang));
 	}
 
 	/**
@@ -142,8 +147,8 @@ export class PaymentMethodsController {
 	@ApiNotFoundResponse({
 		description: 'Country not found',
 	})
-	async getPaymentMethodsByCountry(@Param('countryCode') countryCode: string) {
-		return await this.queryBus.execute(new GetPaymentMethodsByCountryQuery(countryCode));
+	async getPaymentMethodsByCountry(@Param('countryCode') countryCode: string, @CurrentLanguage() lang?: string) {
+		return await this.queryBus.execute(new GetPaymentMethodsByCountryQuery(countryCode, lang));
 	}
 
 	/**
@@ -165,9 +170,9 @@ export class PaymentMethodsController {
 	@ApiBadRequestResponse({
 		description: 'Invalid association data',
 	})
-	async associatePaymentMethodWithCountry(@Body() associateDto: AssociatePaymentMethodWithCountryDto) {
+	async associatePaymentMethodWithCountry(@Body() associateDto: AssociatePaymentMethodWithCountryDto, @CurrentLanguage() lang?: string) {
 		const { paymentMethodId, countryId } = associateDto;
-		return await this.commandBus.execute(new AssociatePaymentMethodWithCountryCommand(paymentMethodId, countryId));
+		return await this.commandBus.execute(new AssociatePaymentMethodWithCountryCommand(paymentMethodId, countryId, lang));
 	}
 
 	/**
@@ -195,9 +200,12 @@ export class PaymentMethodsController {
 	@ApiNotFoundResponse({
 		description: 'Association not found',
 	})
-	async removePaymentMethodFromCountry(@Param('paymentMethodId') paymentMethodId: string, @Param('countryId') countryId: string) {
-		await this.commandBus.execute(new RemovePaymentMethodFromCountryCommand(paymentMethodId, countryId));
-		return { message: 'Payment method removed from country successfully' };
+	async removePaymentMethodFromCountry(
+		@Param('paymentMethodId') paymentMethodId: string,
+		@Param('countryId') countryId: string,
+		@CurrentLanguage() lang?: string,
+	) {
+		return await this.commandBus.execute(new RemovePaymentMethodFromCountryCommand(paymentMethodId, countryId, lang));
 	}
 
 	/**
@@ -221,8 +229,8 @@ export class PaymentMethodsController {
 	@ApiNotFoundResponse({
 		description: 'Payment method not found',
 	})
-	async getPaymentMethodWithCountries(@Param('id') id: string) {
-		return await this.queryBus.execute(new GetPaymentMethodWithCountriesQuery(id));
+	async getPaymentMethodWithCountries(@Param('id') id: string, @CurrentLanguage() lang?: string) {
+		return await this.queryBus.execute(new GetPaymentMethodWithCountriesQuery(id, lang));
 	}
 
 	/**
@@ -288,16 +296,17 @@ export class PaymentMethodsController {
 		@Query('isActivated') isActivated?: string,
 		@Query('countryId') countryId?: string,
 		@Query('countryCode') countryCode?: string,
+		@CurrentLanguage() lang?: string,
 	) {
 		const filters = {
-			provider: provider as any,
-			type: type as any,
+			provider: provider as PaymentMethodProvidersEnum,
+			type: type as PaymentMethodTypeEnum,
 			isActivated: isActivated === 'true' ? true : isActivated === 'false' ? false : undefined,
 			countryId,
 			countryCode,
 		};
 		const pagination = { page, limit };
 
-		return await this.queryBus.execute(new GetAllPaymentMethodsWithCountriesQuery(filters, pagination));
+		return await this.queryBus.execute(new GetAllPaymentMethodsWithCountriesQuery(filters, pagination, lang));
 	}
 }

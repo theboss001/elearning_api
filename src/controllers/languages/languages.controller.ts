@@ -1,17 +1,12 @@
 import { Controller, Get, Param, Query } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiParam, ApiBadRequestResponse, ApiNotFoundResponse, ApiOkResponse } from '@nestjs/swagger';
-import { I18nService, I18n, I18nContext } from 'nestjs-i18n';
+import { I18n, I18nContext } from 'nestjs-i18n';
 import { LanguagesService } from '@modules/languages/languages.service';
-import { ExceptionsService } from '@exceptions/exceptions.service';
 
 @ApiTags('languages')
 @Controller('languages')
 export class LanguagesController {
-	constructor(
-		private readonly i18nService: I18nService,
-		private readonly languagesService: LanguagesService,
-		private readonly exceptionsService: ExceptionsService,
-	) {}
+	constructor(private readonly languagesService: LanguagesService) {}
 
 	/**
 	 * Get all supported languages

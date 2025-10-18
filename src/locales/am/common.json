@@ -44,7 +44,14 @@
   "paymentMethods": {
     "title": "የመክፈያ ዘዴዎች",
     "notFound": "የመክፈያ ዘዴ አልተገኘም",
-    "alreadyExists": "የመክፈያ ዘዴ አስቀድሞ አለ"
+    "notFoundMethods": "የመክፈያ ዘዴዎች አልተገኙም",
+    "notFoundForCountry": "ለዚህ ሀገር የመክፈያ ዘዴዎች አልተገኙም",
+    "alreadyExists": "የመክፈያ ዘዴ አስቀድሞ አለ",
+    "alreadyAssociated": "የመክፈያ ዘዴ አስቀድሞ ከዚህ ሀገር ጋር ተያይዟል",
+    "associationNotFound": "የመክፈያ ዘዴ ከዚህ ሀገር ጋር አልተያያዘም",
+    "associationRemoved": "የመክፈያ ዘዴ ከሀገር በተሳካ ሁኔታ ተወግዷል",
+    "missingProviderOrType": "የመክፈያ ዘዴ አቅራቢና አይነት ያስፈልጋል",
+    "notFoundId": "የመክፈያ ዘዴ ከመለያ ${paymentMethodId} አልተገኘም"
   },
   "taxes": {
     "title": "ግብሮች",
@@ -72,6 +79,7 @@
     "regionRestricted": "ባህሪ '{feature}' በእርስዎ ክልል አይገኝም",
     "userLevelRestricted": "ባህሪ '{feature}' ከፍተኛ የተጠቃሚ ደረጃ ይፈልጋል",
     "alreadyExists": "ባህሪ '{feature}' አስቀድሞ አለ",
-    "invalidKeyFormat": "የባህሪ ቁልፍ '{feature}' ቅርጸት የተሳሳተ ነው"
+    "invalidKeyFormat": "የባህሪ ቁልፍ '{feature}' ቅርጸት የተሳሳተ ነው",
+    "notFoundId": "ባህሪ '{feature}' ከአሁኑ ጊዜ ወዲያ አልተገኘም"
   }
 }

@@ -8,9 +8,9 @@ import { GetFeatureQuery } from '@modules/features/queries/get-feature.query';
 import { GetFeaturesQuery } from '@modules/features/queries/get-features.query';
 import { Scope, State, FeatureType, FeatureMap } from '@app-types/feature-toggle';
 import { SetFeatureDto } from '@modules/features/dto/set-feature.dto';
+import { UpdateFeatureDto } from '@modules/features';
 import { IFeatureToggleConfig } from '@interfaces/features';
 import { CurrentLanguage } from 'src/decorators';
-import { UpdateFeatureDto } from '@modules/features';
 
 @ApiTags('features')
 @Controller('features')

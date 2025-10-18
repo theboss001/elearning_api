@@ -6,5 +6,6 @@ export class CreatePaymentMethodWithCountryCommand {
 		public readonly type: PaymentMethodTypeEnum,
 		public readonly isActivated: boolean,
 		public readonly countryId: string,
+		public readonly lang?: string,
 	) {}
 }

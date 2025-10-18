@@ -20,6 +20,8 @@ import { PaymentMethodEntity } from '@entities/payment-method.entity';
 import { PaymentMethodsController } from '@controllers/payment-methods';
 import { PaymentMethodsRepository } from '@repositories/payment-methods-repository';
 import { UnitOfWorkService } from '@repositories/unit-of-work';
+import { ExceptionsModule } from '@exceptions/Exceptions.module';
+import { AppTranslationModule } from '@services/i18n';
 
 // Import the entities
 
@@ -38,7 +40,7 @@ const QueryHandlers = [
 ];
 
 @Module({
-	imports: [CqrsModule, TypeOrmModule.forFeature([PaymentMethodEntity, CountryPaymentMethodEntity])],
+	imports: [CqrsModule, TypeOrmModule.forFeature([PaymentMethodEntity, CountryPaymentMethodEntity]), ExceptionsModule, AppTranslationModule],
 	controllers: [PaymentMethodsController],
 	providers: [PaymentMethodsRepository, UnitOfWorkService, ...CommandHandlers, ...QueryHandlers],
 	exports: [PaymentMethodsRepository],

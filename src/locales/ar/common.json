@@ -62,7 +62,14 @@
   "paymentMethods": {
     "title": "طرق الدفع",
     "notFound": "طريقة الدفع غير موجودة",
-    "alreadyExists": "طريقة الدفع موجودة بالفعل"
+    "notFoundMethods": "لم يتم العثور على طرق دفع",
+    "notFoundForCountry": "لم يتم العثور على طرق دفع لهذا البلد",
+    "alreadyExists": "طريقة الدفع موجودة بالفعل",
+    "alreadyAssociated": "طريقة الدفع مرتبطة بالفعل بهذا البلد",
+    "associationNotFound": "طريقة الدفع غير مرتبطة بهذا البلد",
+    "associationRemoved": "تم إزالة طريقة الدفع من البلد بنجاح",
+    "notFoundId": "طريقة الدفع ذات المعرف ${paymentMethodId} غير موجودة",
+    "missingProviderOrType": "مزود وطريقة الدفع مطلوبان"
   },
   "taxes": {
     "title": "الضرائب",

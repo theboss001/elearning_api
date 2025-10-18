@@ -5,5 +5,6 @@ export class GetAllPaymentMethodsWithCountriesQuery implements IQuery {
 	constructor(
 		public readonly filters?: PaymentMethodFilters,
 		public readonly pagination?: PaginationOptions,
+		public readonly lang?: string,
 	) {}
 }

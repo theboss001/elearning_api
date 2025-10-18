@@ -9,13 +9,12 @@ const ExceptionsProviders: ProvidersType = [
 		provide: AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE,
 		useClass: ExceptionsService,
 	},
-	ExceptionsService,
 	FeatureExceptionsService,
 ];
 
 const ExceptionsImports: ImportsType = [];
 
-const ExceptionsExports = [AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE, ExceptionsService, FeatureExceptionsService];
+const ExceptionsExports = [AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE, FeatureExceptionsService];
 
 @Module({
 	imports: [...ExceptionsImports],

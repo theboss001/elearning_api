@@ -1,6 +1,6 @@
 export enum PaymentMethodProvidersEnum {
-	ORANGE_MONEY = 'orange Money',
-	MTN_MONE = 'MTN Money',
+	ORANGE_MONEY = 'Orange Money',
+	MTN_MONEY = 'MTN Money',
 	MOOV_MONEY = 'Moov Money',
 	WAVE = 'Wave',
 	STRIPE = 'Stripe',

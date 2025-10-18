@@ -74,12 +74,6 @@ export class CountriesController {
 		description: 'Filter by landlocked countries',
 		example: false,
 	})
-	@ApiQuery({
-		name: 'search',
-		required: false,
-		description: 'Text search',
-		example: 'France',
-	})
 	async getAllCountries(@Query() query: CountryQueryDto) {
 		// Separate filters and pagination from the combined query
 		const { page, limit, orderBy, orderDirection, ...filters } = query;

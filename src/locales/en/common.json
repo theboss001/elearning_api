@@ -62,7 +62,14 @@
 	"paymentMethods": {
 		"title": "Payment Methods",
 		"notFound": "Payment method not found",
-		"alreadyExists": "Payment method already exists"
+		"notFoundMethods": "No payment methods found",
+		"notFoundForCountry": "No payment methods found for this country",
+		"alreadyExists": "Payment method already exists",
+		"alreadyAssociated": "Payment method is already associated with this country",
+		"associationNotFound": "Payment method is not associated with this country",
+		"associationRemoved": "Payment method removed from country successfully",
+		"notFoundId": "Payment method with ID ${paymentMethodId} not found",
+		"missingProviderOrType": "Payment method provider and type are required"
 	},
 	"taxes": {
 		"title": "Taxes",
