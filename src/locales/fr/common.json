@@ -67,6 +67,7 @@
 		"alreadyExists": "La méthode de paiement existe déjà",
 		"alreadyAssociated": "La méthode de paiement est déjà associée à ce pays",
 		"associationNotFound": "La méthode de paiement n'est pas associée à ce pays",
+		"associationRemoved": "Méthode de paiement retirée du pays avec succès",
 		"notFoundId": "Méthode de paiement avec ID ${paymentMethodId} non trouvée",
 		"missingProviderOrType": "Le fournisseur et le type de méthode de paiement sont requis"
 	},

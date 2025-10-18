@@ -49,6 +49,7 @@
     "alreadyExists": "Ona isanwo ti wa tẹlẹ",
     "alreadyAssociated": "Ona isanwo ti ni asopọ pẹlu orilẹ-ede yii tẹlẹ",
     "associationNotFound": "Ona isanwo ko ni asopọ pẹlu orilẹ-ede yii",
+    "associationRemoved": "A ti yọ ona isanwo kuro ninu orilẹ-ede ni ifijišẹ",
     "notFoundId": "A ko ri ona isanwo pẹlu ID ${paymentMethodId}",
     "missingProviderOrType": "Olupese ati iru ona isanwo jẹ dandan"
   },

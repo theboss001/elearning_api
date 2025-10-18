@@ -49,6 +49,7 @@
     "alreadyExists": "የመክፈያ ዘዴ አስቀድሞ አለ",
     "alreadyAssociated": "የመክፈያ ዘዴ አስቀድሞ ከዚህ ሀገር ጋር ተያይዟል",
     "associationNotFound": "የመክፈያ ዘዴ ከዚህ ሀገር ጋር አልተያያዘም",
+    "associationRemoved": "የመክፈያ ዘዴ ከሀገር በተሳካ ሁኔታ ተወግዷል",
     "missingProviderOrType": "የመክፈያ ዘዴ አቅራቢና አይነት ያስፈልጋል",
     "notFoundId": "የመክፈያ ዘዴ ከመለያ ${paymentMethodId} አልተገኘም"
   },

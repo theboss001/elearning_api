@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Delete, Param, Body, Query, ParseIntPipe, DefaultValuePipe } from '@nestjs/common';
+import { Controller, Get, Post, Delete, Param, Body, Query, ParseIntPipe, DefaultValuePipe, ParseEnumPipe } from '@nestjs/common';
 import {
 	ApiTags,
 	ApiOperation,
@@ -51,7 +51,7 @@ export class PaymentMethodsController {
 		description: 'Invalid payment method data',
 	})
 	async createPaymentMethod(@Body() body: CreatePaymentMethodDto, @CurrentLanguage() lang?: string) {
-		const { provider, type, isActivated = false } = body;
+		const { provider, type, isActivated } = body;
 
 		return await this.commandBus.execute(new CreatePaymentMethodCommand(provider, type, isActivated, lang));
 	}
@@ -108,8 +108,8 @@ export class PaymentMethodsController {
 	async getAllPaymentMethods(
 		@Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
 		@Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,
-		@Query('provider') provider?: PaymentMethodProvidersEnum,
-		@Query('type') type?: PaymentMethodTypeEnum,
+		@Query('provider', new ParseEnumPipe(PaymentMethodProvidersEnum, { optional: true })) provider?: PaymentMethodProvidersEnum,
+		@Query('type', new ParseEnumPipe(PaymentMethodTypeEnum, { optional: true })) type?: PaymentMethodTypeEnum,
 		@Query('isActivated') isActivated?: string,
 		@Query('countryCode') countryCode?: string,
 		@CurrentLanguage() lang?: string,
@@ -205,8 +205,7 @@ export class PaymentMethodsController {
 		@Param('countryId') countryId: string,
 		@CurrentLanguage() lang?: string,
 	) {
-		await this.commandBus.execute(new RemovePaymentMethodFromCountryCommand(paymentMethodId, countryId, lang));
-		return { message: 'Payment method removed from country successfully' };
+		return await this.commandBus.execute(new RemovePaymentMethodFromCountryCommand(paymentMethodId, countryId, lang));
 	}
 
 	/**

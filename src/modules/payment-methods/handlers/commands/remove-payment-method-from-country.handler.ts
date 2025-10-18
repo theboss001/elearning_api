@@ -6,6 +6,7 @@ import { Inject, Logger } from '@nestjs/common';
 import { AppProvidersTokens } from '@utils/app-constants';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { CountryPaymentMethodEntity } from '@entities/country-payment-method.entity';
+import { AppTranslationService } from 'src/services/i18n/app-translation.service';
 
 @CommandHandler(RemovePaymentMethodFromCountryCommand)
 export class RemovePaymentMethodFromCountryHandler implements ICommandHandler<RemovePaymentMethodFromCountryCommand> {
@@ -15,12 +16,13 @@ export class RemovePaymentMethodFromCountryHandler implements ICommandHandler<Re
 		private readonly unitOfWork: UnitOfWorkService,
 		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
 		private readonly exceptionService: ExceptionsService,
+		private readonly translationService: AppTranslationService,
 	) {}
 
-	async execute(command: RemovePaymentMethodFromCountryCommand): Promise<void> {
+	async execute(command: RemovePaymentMethodFromCountryCommand): Promise<{ message: string }> {
 		const { paymentMethodId, countryId, lang } = command;
 
-		return await this.unitOfWork.executeInTransaction(async manager => {
+		await this.unitOfWork.executeInTransaction(async manager => {
 			// Validate payment method exists
 			this.logger.log(`Checking if payment method with ID ${paymentMethodId} exists`);
 			const paymentMethodExists = await this.paymentMethodsRepository.exists({
@@ -50,5 +52,9 @@ export class RemovePaymentMethodFromCountryHandler implements ICommandHandler<Re
 			await this.paymentMethodsRepository.removePaymentMethodFromCountry(paymentMethodId, countryId);
 			this.logger.log(`Successfully removed association between payment method ${paymentMethodId} and country ${countryId}`);
 		});
+
+		// Return translated success message
+		const message = await this.translationService.translate('common.paymentMethods.associationRemoved', { lang });
+		return { message };
 	}
 }

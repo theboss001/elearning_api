@@ -49,6 +49,7 @@
 		"alreadyExists": "Ụzọ ịkwụ ụgwọ dị adị",
 		"alreadyAssociated": "Ụzọ ịkwụ ụgwọ ejikọtalarị na obodo a",
 		"associationNotFound": "Ụzọ ịkwụ ụgwọ ejikọtaghị na obodo a",
+		"associationRemoved": "Ewepụrụ ụzọ ịkwụ ụgwọ n'obodo ahụ nke ọma",
 		"notFoundId": "Achọtaghị ụzọ ịkwụ ụgwọ nwere ID ${paymentMethodId}",
 		"missingProviderOrType": "A chọrọ onye na-eweta ụzọ ịkwụ ụgwọ na ụdị ya"
 	},

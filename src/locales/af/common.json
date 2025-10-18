@@ -49,6 +49,7 @@
 		"alreadyExists": "Betalingsmetode bestaan reeds",
 		"alreadyAssociated": "Betalingsmetode is reeds geassosieer met hierdie land",
 		"associationNotFound": "Betalingsmetode is nie geassosieer met hierdie land nie",
+		"associationRemoved": "Betalingsmetode suksesvol van land verwyder",
 		"notFoundId": "Betalingsmetode met ID ${paymentMethodId} nie gevind nie",
 		"missingProviderOrType": "Betalingsmetode verskaffer en tipe is vereis"
 	},

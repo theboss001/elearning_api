@@ -49,6 +49,7 @@
 		"alreadyExists": "Indlela yokukhokha isivele ikhona",
 		"alreadyAssociated": "Indlela yokukhokha isivele ihlanganiswe naleli zwe",
 		"associationNotFound": "Indlela yokukhokha ayihlanganiswe naleli zwe",
+		"associationRemoved": "Indlela yokukhokha isusiwe ezweni ngempumelelo",
 		"notFoundId": "Indlela yokukhokha enama-ID ${paymentMethodId} ayitholakalanga",
 		"missingProviderOrType": "Umhlinzeki wendlela yokukhokha nohlobo kuyadingeka"
 	},

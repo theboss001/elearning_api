@@ -49,6 +49,7 @@
     "alreadyExists": "Njia ya malipo tayari ipo",
     "alreadyAssociated": "Njia ya malipo tayari imehusishwa na nchi hii",
     "associationNotFound": "Njia ya malipo haijahusishwa na nchi hii",
+    "associationRemoved": "Njia ya malipo imeondolewa kutoka nchi kwa mafanikio",
     "notFoundId": "Njia ya malipo yenye ID ${paymentMethodId} haijapatikana",
     "missingProviderOrType": "Mtoa huduma na aina ya njia ya malipo vinahitajika"
   },

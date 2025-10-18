@@ -33,7 +33,6 @@
 	"countries": {
 		"title": "Länder",
 		"notFound": "Land nicht gefunden",
-		"notFoundMethods": "Keine Zahlungsarten gefunden",
 		"invalidCode": "Ungültiger Ländercode",
 		"statistics": "Länderstatistiken"
 	},
@@ -50,6 +49,7 @@
 		"alreadyExists": "Zahlungsmethode existiert bereits",
 		"alreadyAssociated": "Die Zahlungsmethode ist bereits mit diesem Land verbunden",
 		"associationNotFound": "Die Zahlungsmethode ist nicht mit diesem Land verbunden",
+		"associationRemoved": "Zahlungsmethode erfolgreich aus dem Land entfernt",
 		"notFoundId": "Zahlungsmethode mit ID ${paymentMethodId} nicht gefunden",
 		"missingProviderOrType": "Zahlungsmethode Anbieter und Typ sind erforderlich"
 	},

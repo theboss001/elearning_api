@@ -67,6 +67,7 @@
 		"alreadyExists": "Mokanda ya kosala ezali",
 		"alreadyAssociated": "Mokanda ya kosala ekangami na mboka oyo",
 		"associationNotFound": "Mokanda ya kosala ekangami te na mboka oyo",
+		"associationRemoved": "Mokanda ya kosala elongwi na mboka na bolamu",
 		"notFoundId": "Esi te mokanda ya kosala na ID ${paymentMethodId}",
 		"missingProviderOrType": "Esengeli kozala na moto mpe moko ya mokanda ya kosala"
 	},
