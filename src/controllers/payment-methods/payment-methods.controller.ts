@@ -19,7 +19,7 @@ import { GetPaymentMethodsByCountryQuery } from '@modules/payment-methods/querie
 import { GetPaymentMethodWithCountriesQuery } from '@modules/payment-methods/queries/get-payment-method-with-countries.query';
 import { GetAllPaymentMethodsWithCountriesQuery } from '@modules/payment-methods/queries/get-all-payment-methods-with-countries.query';
 import { CreatePaymentMethodDto, AssociatePaymentMethodWithCountryDto, PaymentMethodResponseDto } from '@modules/payment-methods/dto';
-import { CurrentLanguage } from 'src/decorators';
+import { CurrentLanguage } from '../../decorators';
 import { PaymentMethodProvidersEnum, PaymentMethodTypeEnum } from '@enums/entites-enums';
 
 @ApiTags('payment-methods')

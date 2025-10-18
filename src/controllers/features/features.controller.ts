@@ -10,7 +10,7 @@ import { Scope, State, FeatureType, FeatureMap } from '@app-types/feature-toggle
 import { SetFeatureDto } from '@modules/features/dto/set-feature.dto';
 import { UpdateFeatureDto } from '@modules/features';
 import { IFeatureToggleConfig } from '@interfaces/features';
-import { CurrentLanguage } from 'src/decorators';
+import { CurrentLanguage } from '../../decorators';
 
 @ApiTags('features')
 @Controller('features')
