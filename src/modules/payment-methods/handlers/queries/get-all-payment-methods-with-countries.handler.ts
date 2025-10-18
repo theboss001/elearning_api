@@ -24,7 +24,7 @@ export class GetAllPaymentMethodsWithCountriesHandler implements IQueryHandler<G
 		);
 		const paymentMethods = await this.paymentMethodsRepository.getAllPaymentMethods(filters, pagination);
 
-		if (!paymentMethods || (Array.isArray(paymentMethods) && paymentMethods.length === 0) || paymentMethods.length === 0) {
+		if (!paymentMethods || (Array.isArray(paymentMethods) && paymentMethods.length === 0)) {
 			this.logger.warn(
 				`No payment methods found with filters: ${JSON.stringify(filters)} and pagination: ${JSON.stringify(pagination)}`,
 			);
