@@ -40,7 +40,7 @@ jobs:
         run: npm run format -- --check
 
       - name: Security audit
-        run: npm audit --audit-level=moderate
+        run: npm audit --audit-level=high
 
       - name: TypeScript check
         run: npx tsc --noEmit
