@@ -14,13 +14,13 @@ Sentry.init({
 	// We recommend adjusting this value in production
 	// Learn more at
 	// https://docs.sentry.io/platforms/javascript/guides/nestjs/configuration/options/#tracesSampleRate
-	tracesSampleRate: 1.0,
+	tracesSampleRate: process.env.NODE_ENV === 'production' ? 0.1 : 1.0,
 	// Set profilesSampleRate to 1.0 to profile 100%
 	// of sampled transactions.
 	// This is relative to tracesSampleRate
 	// Learn more at
 	// https://docs.sentry.io/platforms/javascript/guides/nestjs/configuration/options/#profilesSampleRate
-	profilesSampleRate: 1.0,
+	profilesSampleRate: process.env.NODE_ENV === 'production' ? 0.1 : 1.0,
 
 	// Filter out specific exceptions if needed (optional)
 	beforeSend(event, hint) {

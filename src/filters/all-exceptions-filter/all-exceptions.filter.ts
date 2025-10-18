@@ -2,7 +2,18 @@ import { IErrorsResponseFormat } from '@interfaces/errors';
 import { ArgumentsHost, ExceptionFilter, Catch, HttpException, HttpStatus } from '@nestjs/common';
 import { HttpAdapterHost } from '@nestjs/core';
 import * as Sentry from '@sentry/nestjs';
+import { sanitizeHeaders, sanitizeBody } from '@utils/sanitize.util';
 
+/**
+ * Global exception filter that captures all exceptions and sends them to Sentry
+ * with sanitized context to prevent exposure of sensitive data.
+ *
+ * Security measures:
+ * - Redacts authorization tokens and API keys from headers
+ * - Removes passwords, secrets, and PII from request bodies
+ * - Recursively sanitizes nested objects and arrays
+ * - Maintains useful debugging context while protecting sensitive data
+ */
 @Catch()
 export class AllExceptionsFilter implements ExceptionFilter {
 	constructor(private readonly httpAdapterHost: HttpAdapterHost) {}
@@ -18,9 +29,9 @@ export class AllExceptionsFilter implements ExceptionFilter {
 			scope.setContext('http', {
 				method: request.method,
 				url: httpAdapter.getRequestUrl(request),
-				headers: request.headers,
+				headers: sanitizeHeaders(request.headers),
 				query: request.query,
-				body: request.body,
+				body: sanitizeBody(request.body),
 			});
 
 			// Add user context if available
