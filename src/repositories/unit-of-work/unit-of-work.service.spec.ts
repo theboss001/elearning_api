@@ -1,4 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
+import { Logger } from '@nestjs/common';
 import { DataSource } from 'typeorm';
 import { UnitOfWorkService } from './unit-of-work.service';
 
@@ -34,6 +35,12 @@ describe('UnitOfWorkService', () => {
 
 		service = module.get<UnitOfWorkService>(UnitOfWorkService);
 		mockDataSource = module.get(DataSource);
+
+		// Suppress logger output during tests
+		jest.spyOn(Logger.prototype, 'log').mockImplementation();
+		jest.spyOn(Logger.prototype, 'error').mockImplementation();
+		jest.spyOn(Logger.prototype, 'warn').mockImplementation();
+		jest.spyOn(Logger.prototype, 'debug').mockImplementation();
 	});
 
 	it('should be defined', () => {

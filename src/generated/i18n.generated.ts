@@ -69,7 +69,14 @@ export type I18nTranslations = {
         "paymentMethods": {
             "title": string;
             "notFound": string;
+            "notFoundMethods": string;
+            "notFoundForCountry": string;
             "alreadyExists": string;
+            "alreadyAssociated": string;
+            "associationNotFound": string;
+            "associationRemoved": string;
+            "notFoundId": string;
+            "missingProviderOrType": string;
         };
         "taxes": {
             "title": string;
@@ -85,6 +92,9 @@ export type I18nTranslations = {
             "permissionDenied": string;
             "validationError": string;
             "configurationError": string;
+            "notFound": string;
+            "noFeaturesDefined": string;
+            "typeMismatch": string;
             "betaOnly": string;
             "stableOnly": string;
             "deprecated": string;
@@ -93,6 +103,9 @@ export type I18nTranslations = {
             "countryRestricted": string;
             "regionRestricted": string;
             "userLevelRestricted": string;
+            "alreadyExists": string;
+            "invalidKeyFormat": string;
+            "notFoundId": string;
         };
     };
 };

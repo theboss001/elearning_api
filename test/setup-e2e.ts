@@ -1,6 +1,7 @@
 import 'reflect-metadata';
 import * as dotenv from 'dotenv';
 import * as path from 'path';
+import { Client } from 'pg';
 
 // Load test environment variables
 dotenv.config({ path: path.resolve(process.cwd(), '.env.test') });
@@ -9,6 +10,25 @@ dotenv.config({ path: path.resolve(process.cwd(), '.env.test') });
 beforeAll(async () => {
 	process.env.NODE_ENV = 'test';
 	process.env.APP_ENV = 'test';
+
+	// Ensure database schemas exist before tests run
+	try {
+		const client = new Client({
+			host: process.env.DATABASE_HOST || 'localhost',
+			port: parseInt(process.env.DATABASE_PORT || '5432'),
+			database: process.env.DATABASE_NAME || 'elearning_test',
+			user: process.env.DATABASE_USERNAME || 'postgres',
+			password: process.env.DATABASE_PASSWORD || 'postgres',
+		});
+
+		await client.connect();
+		await client.query('CREATE SCHEMA IF NOT EXISTS config');
+		await client.end();
+	} catch (error) {
+		// If schema creation fails, log but don't fail the tests
+		// (schema might already exist from global setup)
+		console.warn('Schema creation in setup-e2e failed:', error.message);
+	}
 });
 
 afterAll(async () => {
