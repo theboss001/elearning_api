@@ -6,7 +6,7 @@ import { Inject, Logger } from '@nestjs/common';
 import { AppProvidersTokens } from '@utils/app-constants';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { CountryPaymentMethodEntity } from '@entities/country-payment-method.entity';
-import { AppTranslationService } from 'src/services/i18n/app-translation.service';
+import { AppTranslationService } from '@services/i18n/app-translation.service';
 
 @CommandHandler(RemovePaymentMethodFromCountryCommand)
 export class RemovePaymentMethodFromCountryHandler implements ICommandHandler<RemovePaymentMethodFromCountryCommand> {
