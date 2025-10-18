@@ -2,13 +2,13 @@ import { SupportedLanguageEntity } from '@entities/supported-language.entity';
 import { CountryEntity } from '@entities/country.entity';
 
 export interface ICountrySupportedLanguage {
-  id: string;
+	id: string;
 
-  countryId: string;
+	countryId: string;
 
-  languageId: string;
+	languageId: string;
 
-  language: SupportedLanguageEntity;
+	language: SupportedLanguageEntity;
 
-  country: CountryEntity;
+	country: CountryEntity;
 }

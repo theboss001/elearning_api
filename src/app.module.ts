@@ -10,6 +10,7 @@ import { CountriesModule } from '@modules/countries';
 import { LanguagesModule } from '@modules/languages';
 import { PaymentMethodsModule } from '@modules/payment-methods';
 import { TaxesModule } from '@modules/taxes';
+import { FeaturesModule } from '@modules/features/features.module';
 import { AppController } from '@controllers/app';
 import { I18nConfigModule } from '@config/i18n';
 import { AppTranslationModule } from '@services/i18n';
@@ -17,26 +18,27 @@ import { ExceptionsModule } from '@exceptions/Exceptions.module';
 import { AppFiltersModule } from '@filters/filters.module';
 
 @Module({
-  imports: [
-    CqrsModule,
-    AppConfigModule,
-    I18nConfigModule,
-    AppTranslationModule,
-    ExceptionsModule,
-    AppFiltersModule,
-    TypeOrmModule.forRootAsync({
-      imports: [DatabaseConfigModule],
-      useFactory: (databaseConfigService: DatabaseConfigService) => {
-        return databaseConfigService.typeOrmConfig;
-      },
-      inject: [AppProvidersTokens.APP_DATABASE_CONFIG_SERVICE],
-    }),
-    CountriesModule,
-    LanguagesModule,
-    TaxesModule,
-    PaymentMethodsModule,
-  ],
-  controllers: [AppController],
-  providers: [AppService],
+	imports: [
+		CqrsModule,
+		AppConfigModule,
+		I18nConfigModule,
+		AppTranslationModule,
+		ExceptionsModule,
+		AppFiltersModule,
+		TypeOrmModule.forRootAsync({
+			imports: [DatabaseConfigModule],
+			useFactory: (databaseConfigService: DatabaseConfigService) => {
+				return databaseConfigService.typeOrmConfig;
+			},
+			inject: [AppProvidersTokens.APP_DATABASE_CONFIG_SERVICE],
+		}),
+		CountriesModule,
+		LanguagesModule,
+		TaxesModule,
+		PaymentMethodsModule,
+		FeaturesModule,
+	],
+	controllers: [AppController],
+	providers: [AppService],
 })
 export class AppModule {}

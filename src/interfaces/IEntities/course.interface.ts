@@ -2,19 +2,19 @@ import { CourseSubtitleSupportedLanguageEntity } from '@entities/course-subtitle
 import { CourseSupportedLanguageEntity } from '@entities/course-supported-language.entity';
 
 export interface ICourse {
-  id: string;
+	id: string;
 
-  duration: number;
+	duration: number;
 
-  description: string;
+	description: string;
 
-  name: string;
+	name: string;
 
-  supportedLanguageId: string;
+	supportedLanguageId: string;
 
-  subtitleLanguageId?: string;
+	subtitleLanguageId?: string;
 
-  supportedLanguages: CourseSupportedLanguageEntity[];
+	supportedLanguages: CourseSupportedLanguageEntity[];
 
-  subtitles?: CourseSubtitleSupportedLanguageEntity[];
+	subtitles?: CourseSubtitleSupportedLanguageEntity[];
 }

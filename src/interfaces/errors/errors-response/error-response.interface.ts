@@ -1,15 +1,15 @@
 export interface IErrorsResponseFormat {
-  /**
-   * Fallback response
-   */
-  response?: any;
-  /**
-   * Fallback description
-   */
-  description?: any;
-  status?: number;
-  /**
-   * Exception cause
-   */
-  cause?: any;
+	/**
+	 * Fallback response
+	 */
+	response?: any;
+	/**
+	 * Fallback description
+	 */
+	description?: any;
+	status?: number;
+	/**
+	 * Exception cause
+	 */
+	cause?: any;
 }

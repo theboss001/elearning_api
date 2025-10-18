@@ -8,45 +8,42 @@ import { AppProvidersTokens } from '@utils/app-constants';
 import { ConfigModule } from '@nestjs/config';
 import { environmentConfig } from './environment-config/environment.config';
 import { databaseConfig } from './database-config/database.config';
-import { featuresToggleConfig } from './features-toggle/features-toggle.config';
-import { FeaturesToggleModule } from './features-toggle/features-toggle.module';
 
 export const AppConfigModuleProviders: ProvidersType = [
-  {
-    provide: APP_PIPE,
-    useClass: ValidationPipe,
-  },
-  {
-    provide: AppProvidersTokens.APP_CONFIG_SERVICE,
-    useClass: AppConfigService,
-  },
+	{
+		provide: APP_PIPE,
+		useClass: ValidationPipe,
+	},
+	{
+		provide: AppProvidersTokens.APP_CONFIG_SERVICE,
+		useClass: AppConfigService,
+	},
 ];
 
 export const AppConfigModuleImports: ImportsType = [
-  EnvironmentConfigModule,
-  DatabaseConfigModule,
-  FeaturesToggleModule,
-  ConfigModule.forRoot({
-    isGlobal: true,
-    envFilePath: [`.env.${process.env.NODE_ENV || 'development'}`, '.env'],
-    cache: true,
-    validationOptions: {
-      allowUnknown: true,
-      abortEarly: true,
-    },
-    expandVariables: true,
-    ignoreEnvFile: false,
-    validatePredefined: false,
-    skipProcessEnv: false,
-    load: [environmentConfig, databaseConfig, featuresToggleConfig],
-  }),
+	EnvironmentConfigModule,
+	DatabaseConfigModule,
+	ConfigModule.forRoot({
+		isGlobal: true,
+		envFilePath: [`.env.${process.env.NODE_ENV || 'development'}`, '.env'],
+		cache: true,
+		validationOptions: {
+			allowUnknown: true,
+			abortEarly: true,
+		},
+		expandVariables: true,
+		ignoreEnvFile: false,
+		validatePredefined: false,
+		skipProcessEnv: false,
+		load: [environmentConfig, databaseConfig],
+	}),
 ];
 
 export const AppConfigModuleExports = [AppProvidersTokens.APP_CONFIG_SERVICE];
 
 @Module({
-  providers: [...AppConfigModuleProviders],
-  imports: [...AppConfigModuleImports],
-  exports: [...AppConfigModuleExports],
+	providers: [...AppConfigModuleProviders],
+	imports: [...AppConfigModuleImports],
+	exports: [...AppConfigModuleExports],
 })
 export class AppConfigModule {}

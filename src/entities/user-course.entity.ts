@@ -6,32 +6,32 @@ import { CourseEntity } from './course.entity';
 
 @Entity({ name: 'user_course', comment: 'selected course by user' })
 export class UserCourseEntity extends ApplicationEntity {
-  @Column({
-    name: 'certificate_id',
-    type: 'uuid',
-    nullable: true,
-  })
-  certificateId?: string;
+	@Column({
+		name: 'certificate_id',
+		type: 'uuid',
+		nullable: true,
+	})
+	certificateId?: string;
 
-  @OneToOne(() => CertificateEntity, certif => certif.course, {
-    nullable: true,
-  })
-  @JoinColumn({ name: 'certificate_id', referencedColumnName: 'id' })
-  certificate?: CertificateEntity;
+	@OneToOne(() => CertificateEntity, certif => certif.course, {
+		nullable: true,
+	})
+	@JoinColumn({ name: 'certificate_id', referencedColumnName: 'id' })
+	certificate?: CertificateEntity;
 
-  @ManyToOne(() => UserEntity, user => user.courses)
-  @JoinColumn({
-    name: 'user_id',
-    foreignKeyConstraintName: 'FK_user',
-    referencedColumnName: 'id',
-  })
-  user: UserEntity;
+	@ManyToOne(() => UserEntity, user => user.courses)
+	@JoinColumn({
+		name: 'user_id',
+		foreignKeyConstraintName: 'FK_user',
+		referencedColumnName: 'id',
+	})
+	user: UserEntity;
 
-  @ManyToOne(() => CourseEntity, course => course.userCourses)
-  @JoinColumn({
-    name: 'course_id',
-    foreignKeyConstraintName: 'FK_user_course',
-    referencedColumnName: 'id',
-  })
-  userCourse: CourseEntity;
+	@ManyToOne(() => CourseEntity, course => course.userCourses)
+	@JoinColumn({
+		name: 'course_id',
+		foreignKeyConstraintName: 'FK_user_course',
+		referencedColumnName: 'id',
+	})
+	userCourse: CourseEntity;
 }

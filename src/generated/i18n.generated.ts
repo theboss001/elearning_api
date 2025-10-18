@@ -76,6 +76,24 @@ export type I18nTranslations = {
             "notFound": string;
             "invalidRate": string;
         };
+        "features": {
+            "title": string;
+            "disabled": string;
+            "notAvailable": string;
+            "scopeDenied": string;
+            "stateInvalid": string;
+            "permissionDenied": string;
+            "validationError": string;
+            "configurationError": string;
+            "betaOnly": string;
+            "stableOnly": string;
+            "deprecated": string;
+            "removed": string;
+            "experimental": string;
+            "countryRestricted": string;
+            "regionRestricted": string;
+            "userLevelRestricted": string;
+        };
     };
 };
 /* prettier-ignore */

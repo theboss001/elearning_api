@@ -6,10 +6,10 @@ import { DatabasePool, sql } from 'slonik';
  * Converts undefined, null, or empty strings to null.
  */
 function sanitize(value: any) {
-  if (value === undefined || value === null || value === '') {
-    return null;
-  }
-  return value;
+	if (value === undefined || value === null || value === '') {
+		return null;
+	}
+	return value;
 }
 
 /**
@@ -17,50 +17,41 @@ function sanitize(value: any) {
  * Converts invalid numbers or empty strings to null.
  */
 function sanitizeNumber(value: any) {
-  const num = Number(value);
-  return isNaN(num) ? null : num;
+	const num = Number(value);
+	return isNaN(num) ? null : num;
 }
 
 export async function CountriesSeed(pool: DatabasePool) {
-  try {
-    if (!process.env.GEO_DATA_ACCESS_TOKEN_GIT_HUB) {
-      console.error(
-        'Erreur: GEO_DATA_ACCESS_TOKEN_GIT_HUB est requis pour accéder au repository privé',
-      );
-      console.error(
-        "Ajoutez votre token GitHub dans le fichier .env ou comme variable d'environnement",
-      );
-      console.error(
-        'Exemple: echo "GEO_DATA_ACCESS_TOKEN_GIT_HUB=your_token_here" > .env',
-      );
-      return;
-    }
+	try {
+		if (!process.env.GEO_DATA_ACCESS_TOKEN_GIT_HUB) {
+			console.error('Erreur: GEO_DATA_ACCESS_TOKEN_GIT_HUB est requis pour accéder au repository privé');
+			console.error("Ajoutez votre token GitHub dans le fichier .env ou comme variable d'environnement");
+			console.error('Exemple: echo "GEO_DATA_ACCESS_TOKEN_GIT_HUB=your_token_here" > .env');
+			return;
+		}
 
-    const headers = {
-      Accept: 'application/vnd.github.v3.raw',
-      Authorization: `token ${process.env.GEO_DATA_ACCESS_TOKEN_GIT_HUB}`,
-    };
+		const headers = {
+			Accept: 'application/vnd.github.v3.raw',
+			Authorization: `token ${process.env.GEO_DATA_ACCESS_TOKEN_GIT_HUB}`,
+		};
 
-    const response = await axios.get(
-      'https://api.github.com/repos/digitdor/geodata/contents/countries.json?ref=main',
-      { headers },
-    );
+		const response = await axios.get('https://api.github.com/repos/digitdor/geodata/contents/countries.json?ref=main', { headers });
 
-    const countries = response.data;
+		const countries = response.data;
 
-    if (!Array.isArray(countries) || countries.length === 0) {
-      console.log('Aucun pays trouvé. Seed annulé.');
-      return;
-    }
+		if (!Array.isArray(countries) || countries.length === 0) {
+			console.log('Aucun pays trouvé. Seed annulé.');
+			return;
+		}
 
-    console.log(`Début du seed des pays... Total: ${countries.length}`);
+		console.log(`Début du seed des pays... Total: ${countries.length}`);
 
-    await pool.query(sql.unsafe`DELETE FROM country;`);
-    await pool.query(sql.unsafe`DELETE FROM supported_language;`);
-    await pool.query(sql.unsafe`DELETE FROM country_supported_language;`);
+		await pool.query(sql.unsafe`DELETE FROM country;`);
+		await pool.query(sql.unsafe`DELETE FROM supported_language;`);
+		await pool.query(sql.unsafe`DELETE FROM country_supported_language;`);
 
-    for (const country of countries) {
-      const result = await pool.query(sql.unsafe`
+		for (const country of countries) {
+			const result = await pool.query(sql.unsafe`
         INSERT INTO country (
           name, name_local, code, area_sq_km, continent, region,
           capital_name, capital_latitude, capital_longitude,
@@ -98,14 +89,14 @@ export async function CountriesSeed(pool: DatabasePool) {
         ) RETURNING id;
       `);
 
-      const countryId = result.rows[0].id;
+			const countryId = result.rows[0].id;
 
-      for (const lang of country.languages ?? []) {
-        const isoCode = sanitize(lang.iso_639_1);
+			for (const lang of country.languages ?? []) {
+				const isoCode = sanitize(lang.iso_639_1);
 
-        if (!isoCode) continue;
+				if (!isoCode) continue;
 
-        const langResult = await pool.query(sql.unsafe`
+				const langResult = await pool.query(sql.unsafe`
           INSERT INTO supported_language (name, name_local, iso_639_1, iso_639_2, iso_639_3)
           VALUES (
           ${sanitize(lang.name)},
@@ -116,18 +107,18 @@ export async function CountriesSeed(pool: DatabasePool) {
           ) RETURNING id;
         `);
 
-        const langId = langResult.rows[0].id;
+				const langId = langResult.rows[0].id;
 
-        await pool.query(sql.unsafe`
+				await pool.query(sql.unsafe`
             INSERT INTO country_supported_language (country_id, language_id)
             VALUES (${countryId}, ${langId})
             ON CONFLICT (country_id, language_id) DO NOTHING;
           `);
-      }
-    }
+			}
+		}
 
-    console.log('Seed terminé');
-  } catch (error: any) {
-    console.error('Erreur lors du seed des pays :', error);
-  }
+		console.log('Seed terminé');
+	} catch (error: any) {
+		console.error('Erreur lors du seed des pays :', error);
+	}
 }

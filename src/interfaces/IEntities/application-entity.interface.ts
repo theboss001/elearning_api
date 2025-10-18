@@ -1,9 +1,9 @@
 export interface IApplicationEntity {
-  id: string;
+	id: string;
 
-  createAt: Date;
+	createAt: Date;
 
-  updatedAt?: Date;
+	updatedAt?: Date;
 
-  deletedAt?: Date;
+	deletedAt?: Date;
 }

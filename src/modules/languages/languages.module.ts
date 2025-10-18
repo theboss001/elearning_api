@@ -8,14 +8,9 @@ import { ExceptionsModule } from '@exceptions/Exceptions.module';
 import { AppTranslationModule } from '@services/i18n/app-translation.module';
 
 @Module({
-  imports: [
-    TypeOrmModule.forFeature([SupportedLanguageEntity]),
-    AppTranslationModule,
-    AppConfigModule,
-    ExceptionsModule,
-  ],
-  controllers: [LanguagesController],
-  providers: [LanguagesService],
-  exports: [LanguagesService],
+	imports: [TypeOrmModule.forFeature([SupportedLanguageEntity]), AppTranslationModule, AppConfigModule, ExceptionsModule],
+	controllers: [LanguagesController],
+	providers: [LanguagesService],
+	exports: [LanguagesService],
 })
 export class LanguagesModule {}

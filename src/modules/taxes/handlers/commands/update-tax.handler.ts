@@ -5,16 +5,16 @@ import { TaxesRepository } from '@repositories/taxes-repository';
 
 @CommandHandler(UpdateTaxCommand)
 export class UpdateTaxHandler implements ICommandHandler<UpdateTaxCommand> {
-  constructor(private readonly taxesRepository: TaxesRepository) {}
+	constructor(private readonly taxesRepository: TaxesRepository) {}
 
-  async execute(command: UpdateTaxCommand): Promise<TaxeEntity | null> {
-    const { id, rate, validFrom, validTo } = command;
+	async execute(command: UpdateTaxCommand): Promise<TaxeEntity | null> {
+		const { id, rate, validFrom, validTo } = command;
 
-    const updateData: Partial<TaxeEntity> = {};
-    if (rate !== undefined) updateData.rate = rate;
-    if (validFrom !== undefined) updateData.validFrom = validFrom;
-    if (validTo !== undefined) updateData.validTo = validTo;
+		const updateData: Partial<TaxeEntity> = {};
+		if (rate !== undefined) updateData.rate = rate;
+		if (validFrom !== undefined) updateData.validFrom = validFrom;
+		if (validTo !== undefined) updateData.validTo = validTo;
 
-    return await this.taxesRepository.updateById(id, updateData);
-  }
+		return await this.taxesRepository.updateById(id, updateData);
+	}
 }

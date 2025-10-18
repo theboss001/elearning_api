@@ -4,10 +4,10 @@ import { TaxesRepository } from '@repositories/taxes-repository';
 
 @CommandHandler(DeleteTaxCommand)
 export class DeleteTaxHandler implements ICommandHandler<DeleteTaxCommand> {
-  constructor(private readonly taxesRepository: TaxesRepository) {}
+	constructor(private readonly taxesRepository: TaxesRepository) {}
 
-  async execute(command: DeleteTaxCommand): Promise<void> {
-    const { id } = command;
-    await this.taxesRepository.deleteById(id);
-  }
+	async execute(command: DeleteTaxCommand): Promise<void> {
+		const { id } = command;
+		await this.taxesRepository.deleteById(id);
+	}
 }

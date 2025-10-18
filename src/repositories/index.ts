@@ -5,3 +5,4 @@ export * from './typeorm-repository';
 export * from './unit-of-work';
 export * from './base-repository';
 export * from './repositories.module';
+export * from './features-repository';
