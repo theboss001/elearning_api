@@ -14,7 +14,7 @@ import {
 	InstructorStatusEnum,
 	InstructorEducationLevelEnum,
 } from '@enums/entites-enums';
-import { DataSource } from 'typeorm';
+import { DataSource, EntityManager } from 'typeorm';
 
 @CommandHandler(CreateInstructorCommand)
 export class CreateInstructorHandler implements ICommandHandler<CreateInstructorCommand> {
@@ -76,8 +76,8 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 					);
 				}
 
-				// Generate unique instructor code
-				const instructorCode = await this.generateInstructorCode();
+				// Generate unique instructor code within transaction
+				const instructorCode = await this.generateInstructorCode(manager);
 
 				// Create instructor entity
 				// Note: Password will be automatically hashed by the entity @BeforeInsert hook
@@ -187,45 +187,54 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 	}
 
 	/**
-	 * Generate unique instructor code with retry logic to handle race conditions
-	 * Format: INST-YYYY-NNNN
+	 * Generate unique instructor code with cryptographically random component
+	 * Format: INST-YYYY-RRRR where RRRR is a random 4-digit number
+	 *
+	 * This approach avoids race conditions by using randomness instead of sequential counting.
+	 * The database unique constraint ensures no duplicates even under high concurrency.
+	 *
+	 * If random collision occurs (rare with 10,000 possibilities per year), we retry
+	 * up to maxRetries times before falling back to timestamp-based code.
+	 *
+	 * @param manager - EntityManager to use for database queries within transaction
+	 * @param maxRetries - Maximum number of retry attempts on collision
 	 */
-	private async generateInstructorCode(maxRetries = 5): Promise<string> {
+	private async generateInstructorCode(manager: EntityManager, maxRetries = 10): Promise<string> {
+		const year = new Date().getFullYear();
+
 		for (let attempt = 1; attempt <= maxRetries; attempt++) {
-			const year = new Date().getFullYear();
-
-			// Use database to get the next sequence number atomically
-			const result = await this.dataSource.query(
-				`
-				SELECT COALESCE(
-					MAX(CAST(SUBSTRING(instructor_code FROM 11) AS INTEGER)), 
-					0
-				) + 1 as next_number
-				FROM instructor
-				WHERE instructor_code LIKE $1
-			`,
-				[`INST-${year}-%`],
-			);
-
-			const nextNumber = result[0]?.next_number || 1;
-			const paddedNumber = String(nextNumber).padStart(4, '0');
+			// Generate cryptographically random 4-digit number (0000-9999)
+			const randomBytes = await import('crypto').then(crypto => crypto.randomBytes(2));
+			const randomNumber = randomBytes.readUInt16BE(0) % 10000;
+			const paddedNumber = String(randomNumber).padStart(4, '0');
 			const instructorCode = `INST-${year}-${paddedNumber}`;
 
-			// Verify uniqueness before returning
-			const existing = await this.instructorsRepository.findOne({
-				instructorCode,
+			// Check if this code already exists within the same transaction
+			const existing = await manager.getRepository(InstructorEntity).findOne({
+				where: { instructorCode },
 			});
 
 			if (!existing) {
+				this.logger.debug(`Generated instructor code: ${instructorCode} on attempt ${attempt}`);
 				return instructorCode;
 			}
 
-			this.logger.warn(`Instructor code ${instructorCode} collision on attempt ${attempt}`);
+			this.logger.warn(`Instructor code ${instructorCode} collision on attempt ${attempt}/${maxRetries} (rare event)`);
+
+			// Small delay before retry to reduce collision probability
+			if (attempt < maxRetries) {
+				await new Promise(resolve => setTimeout(resolve, 10 * attempt));
+			}
 		}
 
-		// Fallback: use UUID suffix if all retries fail
-		const year = new Date().getFullYear();
-		const timestamp = Date.now().toString().slice(-4);
-		return `INST-${year}-${timestamp}`;
+		// Fallback: use timestamp-based code (extremely rare to reach here)
+		const timestamp = Date.now().toString().slice(-6);
+		const fallbackCode = `INST-${year}-T${timestamp.slice(-4)}`;
+
+		this.logger.error(
+			`Failed to generate random instructor code after ${maxRetries} attempts. Using timestamp fallback: ${fallbackCode}`,
+		);
+
+		return fallbackCode;
 	}
 }

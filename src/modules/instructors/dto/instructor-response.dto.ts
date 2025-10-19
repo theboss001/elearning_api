@@ -189,7 +189,7 @@ export class InstructorResponseDto {
 		description: 'Record creation date',
 		example: '2023-01-01T12:00:00Z',
 	})
-	createAt: Date;
+	createdAt: Date;
 
 	@ApiPropertyOptional({
 		description: 'Record last update date',

@@ -28,7 +28,7 @@ export class PaginationDto {
 
 	@ApiPropertyOptional({
 		description: 'Field to order by',
-		example: 'createAt',
+		example: 'createdAt',
 	})
 	@IsOptional()
 	orderBy?: string;

@@ -26,8 +26,11 @@ export class UpdateInstructorHandler implements ICommandHandler<UpdateInstructor
 		this.logger.log(`Updating instructor: ${id}`);
 
 		return await this.unitOfWork.executeInTransaction(async manager => {
-			// Check if instructor exists
-			const instructor = await this.instructorsRepository.findById(id);
+			// Fetch instructor within transaction with languages relation
+			const instructor = await manager.findOne(InstructorEntity, {
+				where: { id },
+				relations: ['languages'],
+			});
 
 			if (!instructor) {
 				this.logger.warn(`Instructor ${id} not found`);

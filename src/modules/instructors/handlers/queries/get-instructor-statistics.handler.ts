@@ -5,6 +5,7 @@ import { Inject, Logger } from '@nestjs/common';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
 import { InstructorErrorCodes, InstructorTranslationKeys } from '@utils/instructor-constants';
+import { InstructorStatisticsDto } from '../../dto/instructor-statistics.dto';
 
 @QueryHandler(GetInstructorStatisticsQuery)
 export class GetInstructorStatisticsHandler implements IQueryHandler<GetInstructorStatisticsQuery> {
@@ -16,19 +17,37 @@ export class GetInstructorStatisticsHandler implements IQueryHandler<GetInstruct
 		private readonly exceptionService: ExceptionsService,
 	) {}
 
-	async execute(query: GetInstructorStatisticsQuery): Promise<Record<string, unknown>> {
+	async execute(query: GetInstructorStatisticsQuery): Promise<InstructorStatisticsDto> {
 		const { lang } = query;
 
 		this.logger.log(`Fetching instructor statistics.`);
 		const stats = await this.instructorsRepository.getInstructorStatistics();
+		
 		if (!stats) {
 			this.logger.warn(`No instructor statistics found.`);
 			await this.exceptionService.NotFoundException(
-				InstructorTranslationKeys[InstructorErrorCodes.INSTRUCTOR_NOT_FOUND],
+				InstructorTranslationKeys[InstructorErrorCodes.NO_INSTRUCTORS_FOUND],
 				null,
 				lang,
 			);
 		}
-		return stats;
+
+		// Map repository result to DTO structure
+		const mappedStats: InstructorStatisticsDto = {
+			totalInstructors: stats.total,
+			activeInstructors: stats.verified, // Active instructors are verified ones
+			verifiedInstructors: stats.verified,
+			pendingVerification: stats.pending,
+			featuredInstructors: stats.featured,
+			averageRating: stats.averageRating,
+			totalStudents: stats.totalStudents,
+			totalCourses: stats.totalCourses,
+			distributionByEducationLevel: stats.byEducationLevel,
+			distributionByCountry: stats.byCountry,
+			topExpertiseAreas: stats.byExpertiseArea,
+		};
+
+		this.logger.log(`Successfully fetched instructor statistics: ${stats.total} total instructors`);
+		return mappedStats;
 	}
 }

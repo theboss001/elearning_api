@@ -20,6 +20,11 @@ export class SearchInstructorsHandler implements IQueryHandler<SearchInstructors
 	async execute(query: SearchInstructorsQuery): Promise<InstructorEntity[]> {
 		const { searchTerm, limit, lang } = query;
 
+		if (!searchTerm) {
+			this.logger.error(`Search term is empty`);
+			await this.exceptionService.BadRequestException('Search term cannot be empty', null, lang);
+		}
+
 		this.logger.log(`Searching instructors with term: ${searchTerm}, limit: ${limit}`);
 		const instructors = await this.instructorsRepository.searchInstructors(searchTerm, limit);
 

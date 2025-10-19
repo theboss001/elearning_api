@@ -332,34 +332,38 @@ export class InstructorEntity extends ApplicationEntity implements IInstructor {
 	})
 	followers?: UserEntity[];
 
-	// Store the original password for comparison
-	private tempPassword?: string;
-
+	/**
+	 * Hash password before inserting or updating
+	 * This ensures passwords are never stored in plaintext
+	 */
 	@BeforeInsert()
 	@BeforeUpdate()
 	async hashPassword() {
-		// Only hash if password has changed
-		if (this.password && this.password !== this.tempPassword) {
+		// Only hash if password exists and is not already hashed
+		// Bcrypt hashes always start with '$2a$', '$2b$', or '$2y$'
+		if (this.password && !this.password.startsWith('$2')) {
 			const saltRounds = 10;
 			this.password = await bcrypt.hash(this.password, saltRounds);
 		}
 	}
 
+	/**
+	 * Set computed properties after loading from database
+	 */
 	@AfterLoad()
-	setFullName() {
+	setComputedProperties() {
+		// Set full name
 		this.fullName = `${this.firstName} ${this.lastName}`;
 
-		//count followers
+		// Count followers
 		if (this.followers) {
 			this.followersCount = this.followers.length;
 		}
-
-		// Store the current password for comparison
-		this.tempPassword = this.password;
 	}
 
 	/**
 	 * Compare plain text password with hashed password
+	 * Use this for authentication
 	 */
 	async comparePassword(plainPassword: string): Promise<boolean> {
 		return bcrypt.compare(plainPassword, this.password);

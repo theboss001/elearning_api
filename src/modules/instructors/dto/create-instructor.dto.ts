@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsString, IsEmail, IsEnum, IsArray, IsOptional, IsInt, IsBoolean, IsUUID, MinLength, MaxLength, Min, IsUrl } from 'class-validator';
-import { Transform, Type } from 'class-transformer';
+import { IsString, IsEmail, IsOptional, IsArray, IsEnum, IsUrl, Min, MaxLength, MinLength, IsUUID, IsBoolean, IsInt } from 'class-validator';
+import { Transform } from 'class-transformer';
 import { InstructorEducationLevelEnum, InstructorAvailabilityStatusEnum } from '@enums/entites-enums';
 
 export class CreateInstructorDto {

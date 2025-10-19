@@ -4,20 +4,8 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { TypeormRepository, PaginationOptions, PaginatedResult } from '@repositories/typeorm-repository';
 import { IBaseRepository } from '@repositories/base-repository/base-repository.interface';
-import { InstructorAvailabilityStatusEnum, InstructorVerificationStatusEnum, InstructorStatusEnum } from '@enums/entites-enums';
-
-export interface InstructorFilters {
-	countryId?: string;
-	expertiseArea?: string;
-	verificationStatus?: InstructorVerificationStatusEnum;
-	availabilityStatus?: InstructorAvailabilityStatusEnum;
-	status?: InstructorStatusEnum;
-	minExperienceYear?: number;
-	maxExperienceYear?: number;
-	minRating?: number;
-	featured?: boolean;
-	search?: string;
-}
+import { InstructorFilters } from '@interfaces/queries';
+import { InstructorVerificationStatusEnum } from '@enums/entites-enums';
 
 @Injectable()
 export class InstructorsRepository extends TypeormRepository<InstructorEntity> implements IBaseRepository<InstructorEntity> {
@@ -86,9 +74,21 @@ export class InstructorsRepository extends TypeormRepository<InstructorEntity> i
 				});
 			}
 
-			if (filters.featured !== undefined) {
+			if (filters.isFeatured !== undefined) {
 				queryBuilder.andWhere('instructor.featured = :featured', {
-					featured: filters.featured,
+					featured: filters.isFeatured,
+				});
+			}
+
+			if (filters.minStudents !== undefined) {
+				queryBuilder.andWhere('instructor.totalStudents >= :minStudents', {
+					minStudents: filters.minStudents,
+				});
+			}
+
+			if (filters.educationLevel) {
+				queryBuilder.andWhere('instructor.educationLevel = :educationLevel', {
+					educationLevel: filters.educationLevel,
 				});
 			}
 
@@ -293,8 +293,12 @@ export class InstructorsRepository extends TypeormRepository<InstructorEntity> i
 		rejected: number;
 		featured: number;
 		byCountry: Record<string, number>;
+		byEducationLevel: Record<string, number>;
+		byExpertiseArea: Record<string, number>;
 		averageRating: number;
 		totalRevenue: number;
+		totalStudents: number;
+		totalCourses: number;
 	}> {
 		const total = await this.count();
 
@@ -314,6 +318,7 @@ export class InstructorsRepository extends TypeormRepository<InstructorEntity> i
 			featured: true,
 		} as FindOptionsWhere<InstructorEntity>);
 
+		// Distribution by country
 		const countryStats = await this.instructorsRepository
 			.createQueryBuilder('instructor')
 			.leftJoin('instructor.country', 'country')
@@ -323,11 +328,33 @@ export class InstructorsRepository extends TypeormRepository<InstructorEntity> i
 			.groupBy('country.name')
 			.getRawMany();
 
-		const ratingStats = await this.instructorsRepository
+		// Distribution by education level
+		const educationStats = await this.instructorsRepository
+			.createQueryBuilder('instructor')
+			.select('instructor.educationLevel', 'educationLevel')
+			.addSelect('COUNT(*)', 'count')
+			.where('instructor.educationLevel IS NOT NULL')
+			.groupBy('instructor.educationLevel')
+			.getRawMany();
+
+		// Distribution by expertise area (top 10)
+		const expertiseStats = await this.instructorsRepository
+			.createQueryBuilder('instructor')
+			.select('instructor.expertiseArea', 'expertiseArea')
+			.addSelect('COUNT(*)', 'count')
+			.where('instructor.expertiseArea IS NOT NULL')
+			.groupBy('instructor.expertiseArea')
+			.orderBy('count', 'DESC')
+			.limit(10)
+			.getRawMany();
+
+		// Aggregate statistics
+		const aggregateStats = await this.instructorsRepository
 			.createQueryBuilder('instructor')
 			.select('AVG(instructor.averageCourseRating)', 'averageRating')
 			.addSelect('SUM(instructor.revenue)', 'totalRevenue')
-			.where('instructor.averageCourseRating IS NOT NULL')
+			.addSelect('SUM(instructor.totalStudents)', 'totalStudents')
+			.addSelect('SUM(instructor.totalCourses)', 'totalCourses')
 			.getRawOne();
 
 		return {
@@ -343,8 +370,24 @@ export class InstructorsRepository extends TypeormRepository<InstructorEntity> i
 				},
 				{} as Record<string, number>,
 			),
-			averageRating: parseFloat(ratingStats?.averageRating || '0'),
-			totalRevenue: parseFloat(ratingStats?.totalRevenue || '0'),
+			byEducationLevel: educationStats.reduce(
+				(acc, row) => {
+					acc[row.educationLevel] = parseInt(row.count);
+					return acc;
+				},
+				{} as Record<string, number>,
+			),
+			byExpertiseArea: expertiseStats.reduce(
+				(acc, row) => {
+					acc[row.expertiseArea] = parseInt(row.count);
+					return acc;
+				},
+				{} as Record<string, number>,
+			),
+			averageRating: parseFloat(aggregateStats?.averageRating || '0'),
+			totalRevenue: parseFloat(aggregateStats?.totalRevenue || '0'),
+			totalStudents: parseInt(aggregateStats?.totalStudents || '0'),
+			totalCourses: parseInt(aggregateStats?.totalCourses || '0'),
 		};
 	}
 

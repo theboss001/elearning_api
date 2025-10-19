@@ -136,9 +136,6 @@ export class InstructorsController {
 		@Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,
 		@CurrentLanguage() lang?: string,
 	) {
-		if (!searchTerm) {
-			return { error: 'Search term is required' };
-		}
 		return await this.queryBus.execute(new SearchInstructorsQuery(searchTerm, limit, lang));
 	}
 

@@ -8,6 +8,15 @@ import {
 	InstructorEducationLevelEnum,
 } from '@enums/entites-enums/instructor.enum';
 
+/**
+ * InstructorFiltersDto - API input validation layer
+ *
+ * This DTO implements the InstructorFilters interface from @interfaces/queries
+ * All properties must match the shared InstructorFilters interface to ensure
+ * consistency between API inputs, queries, and repository filters.
+ *
+ * @see InstructorFilters in src/interfaces/queries/instructor-queries.interface.ts
+ */
 export class InstructorFiltersDto {
 	@ApiPropertyOptional({
 		description: 'Filter by availability status',
@@ -96,6 +105,26 @@ export class InstructorFiltersDto {
 	@IsNumber()
 	@Min(0)
 	minStudents?: number;
+
+	@ApiPropertyOptional({
+		description: 'Filter by minimum years of experience',
+		example: 5,
+	})
+	@IsOptional()
+	@Type(() => Number)
+	@IsNumber()
+	@Min(0)
+	minExperienceYear?: number;
+
+	@ApiPropertyOptional({
+		description: 'Filter by maximum years of experience',
+		example: 20,
+	})
+	@IsOptional()
+	@Type(() => Number)
+	@IsNumber()
+	@Min(0)
+	maxExperienceYear?: number;
 
 	@ApiPropertyOptional({
 		description: 'Text search in instructor name, bio, or expertise',

@@ -24,7 +24,7 @@ export class GetPendingVerificationInstructorsHandler implements IQueryHandler<G
 		if (instructors.length === 0) {
 			this.logger.warn('No pending verification instructors found');
 			await this.exceptionService.NotFoundException(
-				InstructorTranslationKeys[InstructorErrorCodes.INSTRUCTOR_NOT_FOUND],
+				InstructorTranslationKeys[InstructorErrorCodes.NO_INSTRUCTORS_FOUND],
 				null,
 				lang,
 			);
