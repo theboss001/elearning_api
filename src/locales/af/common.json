@@ -80,5 +80,23 @@
 		"userLevelRestricted": "Kenmerk '{feature}' vereis 'n hoër gebruikersvlak",
 		"alreadyExists": "Kenmerk '{feature}' bestaan reeds",
 		"invalidKeyFormat": "Die formaat van die kenmerk sleutel '{feature}' is ongeldig"
+	},
+	"instructors": {
+		"title": "Instrukteurs",
+		"notFound": "Instrukteur nie gevind nie",
+		"codeNotFound": "Instrukteur met kode '{code}' nie gevind nie",
+		"alreadyExists": "Instrukteur bestaan reeds",
+		"codeAlreadyExists": "Instrukteur met kode '{code}' bestaan reeds",
+		"notVerified": "Instrukteur '{instructorCode}' is nie geverifieer nie",
+		"suspended": "Instrukteur '{instructorCode}' is tans geskors",
+		"banned": "Instrukteur '{instructorCode}' is verban",
+		"inactive": "Instrukteur '{instructorCode}' is onaktief",
+		"invalidCode": "Ongeldige instrukteur kode '{code}'",
+		"validationError": "Instrukteur validering het misluk",
+		"userAlreadyInstructor": "Gebruiker is reeds geregistreer as 'n instrukteur",
+		"invalidVerificationStatus": "Ongeldige verifikasie status '{status}'",
+		"invalidEducationLevel": "Ongeldige onderwys vlak '{level}'",
+		"minimumRatingNotMet": "Minimum gradering van {minimumRating} nie bereik nie. Huidige gradering: {currentRating}",
+		"noInstructorsFound": "Geen instrukteurs gevind nie"
 	}
 }

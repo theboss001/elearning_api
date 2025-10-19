@@ -1,0 +1,107 @@
+import { ApiPropertyOptional } from '@nestjs/swagger';
+import { IsString, IsOptional, IsBoolean, IsEnum, IsNumber, Min, Max } from 'class-validator';
+import { Transform, Type } from 'class-transformer';
+import {
+	InstructorAvailabilityStatusEnum,
+	InstructorVerificationStatusEnum,
+	InstructorStatusEnum,
+	InstructorEducationLevelEnum,
+} from '@enums/entites-enums/instructor.enum';
+
+export class InstructorFiltersDto {
+	@ApiPropertyOptional({
+		description: 'Filter by availability status',
+		enum: InstructorAvailabilityStatusEnum,
+		example: InstructorAvailabilityStatusEnum.ACTIVE,
+	})
+	@IsOptional()
+	@IsEnum(InstructorAvailabilityStatusEnum)
+	availabilityStatus?: InstructorAvailabilityStatusEnum;
+
+	@ApiPropertyOptional({
+		description: 'Filter by verification status',
+		enum: InstructorVerificationStatusEnum,
+		example: InstructorVerificationStatusEnum.VERIFIED,
+	})
+	@IsOptional()
+	@IsEnum(InstructorVerificationStatusEnum)
+	verificationStatus?: InstructorVerificationStatusEnum;
+
+	@ApiPropertyOptional({
+		description: 'Filter by instructor status',
+		enum: InstructorStatusEnum,
+		example: InstructorStatusEnum.ACTIVE,
+	})
+	@IsOptional()
+	@IsEnum(InstructorStatusEnum)
+	status?: InstructorStatusEnum;
+
+	@ApiPropertyOptional({
+		description: 'Filter by education level',
+		enum: InstructorEducationLevelEnum,
+		example: InstructorEducationLevelEnum.BACHELOR_DEGREE,
+	})
+	@IsOptional()
+	@IsEnum(InstructorEducationLevelEnum)
+	educationLevel?: InstructorEducationLevelEnum;
+
+	@ApiPropertyOptional({
+		description: 'Filter by country ID',
+		example: 'a1b2c3d4-e5f6-7890-1234-567890abcdef',
+	})
+	@IsOptional()
+	@IsString()
+	countryId?: string;
+
+	@ApiPropertyOptional({
+		description: 'Filter by expertise area',
+		example: 'Web Development',
+	})
+	@IsOptional()
+	@IsString()
+	expertiseArea?: string;
+
+	@ApiPropertyOptional({
+		description: 'Filter by featured instructors',
+		example: true,
+	})
+	@IsOptional()
+	@Transform(({ value }) => {
+		if (value === 'true') return true;
+		if (value === 'false') return false;
+		return value;
+	})
+	@IsBoolean()
+	isFeatured?: boolean;
+
+	@ApiPropertyOptional({
+		description: 'Filter by minimum average rating',
+		example: 4.0,
+		minimum: 0,
+		maximum: 5,
+	})
+	@IsOptional()
+	@Type(() => Number)
+	@IsNumber()
+	@Min(0)
+	@Max(5)
+	minRating?: number;
+
+	@ApiPropertyOptional({
+		description: 'Filter by minimum total students',
+		example: 100,
+	})
+	@IsOptional()
+	@Type(() => Number)
+	@IsNumber()
+	@Min(0)
+	minStudents?: number;
+
+	@ApiPropertyOptional({
+		description: 'Text search in instructor name, bio, or expertise',
+		example: 'John Doe',
+	})
+	@IsOptional()
+	@IsString()
+	search?: string;
+}

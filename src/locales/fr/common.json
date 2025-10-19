@@ -98,5 +98,23 @@
 		"userLevelRestricted": "La fonctionnalité '{feature}' nécessite un niveau utilisateur plus élevé",
 		"alreadyExists": "La fonctionnalité '{feature}' existe déjà",
 		"invalidKeyFormat": "Le format de la clé de la fonctionnalité '{feature}' est invalide"
+	},
+	"instructors": {
+		"title": "Instructeurs",
+		"notFound": "Instructeur non trouvé",
+		"codeNotFound": "Instructeur avec le code '{code}' non trouvé",
+		"alreadyExists": "L'instructeur existe déjà",
+		"codeAlreadyExists": "Instructeur avec le code '{code}' existe déjà",
+		"notVerified": "L'instructeur '{instructorCode}' n'est pas vérifié",
+		"suspended": "L'instructeur '{instructorCode}' est actuellement suspendu",
+		"banned": "L'instructeur '{instructorCode}' a été banni",
+		"inactive": "L'instructeur '{instructorCode}' est inactif",
+		"invalidCode": "Code d'instructeur invalide '{code}'",
+		"validationError": "Échec de la validation de l'instructeur",
+		"userAlreadyInstructor": "L'utilisateur est déjà enregistré en tant qu'instructeur",
+		"invalidVerificationStatus": "Statut de vérification invalide '{status}'",
+		"invalidEducationLevel": "Niveau d'éducation invalide '{level}'",
+		"minimumRatingNotMet": "La note minimale de {minimumRating} n'est pas atteinte. Note actuelle : {currentRating}",
+		"noInstructorsFound": "Aucun instructeur trouvé"
 	}
 }

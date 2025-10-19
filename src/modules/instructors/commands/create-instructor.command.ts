@@ -1,0 +1,27 @@
+export class CreateInstructorCommand {
+	constructor(
+		public readonly userId: string,
+		public readonly firstName: string,
+		public readonly lastName: string,
+		public readonly password: string,
+		public readonly profilePictureUrl: string,
+		public readonly expertiseArea: string,
+		public readonly specializations: string[],
+		public readonly countryId: string,
+		public readonly educationLevel: string,
+		public readonly certifications: string[],
+		public readonly experienceYear: number,
+		public readonly bio?: string,
+		public readonly timezone?: string,
+		public readonly teachingStyle?: string,
+		public readonly contentFormatPreferences?: string[],
+		public readonly contactEmail?: string,
+		public readonly website?: string,
+		public readonly socialLinks?: Record<string, string>,
+		public readonly languageIds?: string[],
+		public readonly availabilityStatus?: string,
+		public readonly featured?: boolean,
+		public readonly notes?: string,
+		public readonly lang?: string,
+	) {}
+}

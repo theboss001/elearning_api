@@ -6,7 +6,7 @@ export abstract class ApplicationEntity implements IApplicationEntity {
 	id: string;
 
 	@CreateDateColumn({ name: 'created_at', nullable: false })
-	createAt: Date;
+	createdAt: Date;
 
 	@UpdateDateColumn({ name: 'updated_at', nullable: true })
 	updatedAt?: Date;

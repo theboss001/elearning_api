@@ -80,5 +80,23 @@
 		"userLevelRestricted": "Isici '{feature}' sidinga izinga lomsebenzisi eliphezulu",
 		"alreadyExists": "Isici '{feature}' sesivele sikhona",
 		"invalidKeyFormat": "Ifomethi yesihluthulelo sesici '{feature}' ayilungile"
+	},
+	"instructors": {
+		"title": "Abafundisi",
+		"notFound": "Umfundisi akatholakalanga",
+		"codeNotFound": "Umfundisi onekhodi '{code}' akatholakalanga",
+		"alreadyExists": "Umfundisi usuvele ukhona",
+		"codeAlreadyExists": "Umfundisi onekhodi '{code}' usuvele ukhona",
+		"notVerified": "Umfundisi '{instructorCode}' akaqinisekisiwe",
+		"suspended": "Umfundisi '{instructorCode}' umiswe okwamanje",
+		"banned": "Umfundisi '{instructorCode}' uvinjelwe",
+		"inactive": "Umfundisi '{instructorCode}' akasebenzi",
+		"invalidCode": "Ikhodi yomfundisi engalungile '{code}'",
+		"validationError": "Ukuqinisekisa komfundisi kuhlulekile",
+		"userAlreadyInstructor": "Umsebenzisi usuvele ubhalisiwe njengomfundisi",
+		"invalidVerificationStatus": "Isimo sokuqinisekisa esingalungile '{status}'",
+		"invalidEducationLevel": "Izinga lemfundo elingalungile '{level}'",
+		"minimumRatingNotMet": "Isilinganiso esiphansi se-{minimumRating} asihlangabezani. Isilinganiso samanje: {currentRating}",
+		"noInstructorsFound": "Abakho abafundisi abatholiwe"
 	}
 }

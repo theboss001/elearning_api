@@ -6,6 +6,7 @@ import { CertificateEntity } from './certificate.entity';
 import { CountryEntity } from './country.entity';
 import { UserCourseEntity } from './user-course.entity';
 import { OrderEntity } from './order.entity';
+import { UserQuizEntity } from './user-quiz.entity';
 
 @Entity({ name: 'user', comment: 'Any user who use the plateform' })
 export class UserEntity extends ApplicationEntity {
@@ -63,4 +64,9 @@ export class UserEntity extends ApplicationEntity {
 		onUpdate: 'CASCADE',
 	})
 	orders?: OrderEntity[];
+
+	@OneToMany(() => UserQuizEntity, userQuiz => userQuiz.user, {
+		nullable: true,
+	})
+	quizResponses?: UserQuizEntity[];
 }

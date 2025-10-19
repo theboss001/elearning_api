@@ -1,11 +1,13 @@
 import { ApplicationEntity } from './application.entity';
 import { ICourse } from '@interfaces/index';
-import { Column, Entity, OneToMany } from 'typeorm';
+import { Column, Entity, OneToMany, ManyToOne, JoinColumn } from 'typeorm';
 import { CourseSupportedLanguageEntity } from './course-supported-language.entity';
 import { CourseSubtitleSupportedLanguageEntity } from './course-subtitle-supported-language.entity';
 import { CountryCourseEntity } from './country-course.entity';
 import { UserCourseEntity } from './user-course.entity';
 import { CourseOrderEntity } from './course-order.entity';
+import { InstructorEntity } from './instructor.entity';
+import { QuizEntity } from './quiz.entity';
 
 @Entity({
 	name: 'course',
@@ -30,6 +32,19 @@ export class CourseEntity extends ApplicationEntity implements ICourse {
 	@Column({ name: 'discount_id', nullable: true, type: 'uuid' })
 	discountId?: string;
 
+	@Column({ name: 'instructor_id', nullable: true, type: 'uuid' })
+	instructorId?: string;
+
+	@ManyToOne(() => InstructorEntity, instructor => instructor.courses, {
+		nullable: true,
+	})
+	@JoinColumn({
+		name: 'instructor_id',
+		foreignKeyConstraintName: 'fk_course_instructor',
+		referencedColumnName: 'id',
+	})
+	instructor?: InstructorEntity;
+
 	@OneToMany(() => CourseSupportedLanguageEntity, supportedLanguage => supportedLanguage.language)
 	supportedLanguages: CourseSupportedLanguageEntity[];
 
@@ -50,4 +65,9 @@ export class CourseEntity extends ApplicationEntity implements ICourse {
 		eager: true,
 	})
 	orders: CourseOrderEntity[];
+
+	@OneToMany(() => QuizEntity, quiz => quiz.course, {
+		nullable: true,
+	})
+	quizzes?: QuizEntity[];
 }

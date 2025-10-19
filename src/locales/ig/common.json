@@ -80,5 +80,23 @@
 		"userLevelRestricted": "Njirimara '{feature}' chọrọ ogo onye ọrụ ka elu",
 		"alreadyExists": "Njirimara '{feature}' adịla",
 		"invalidKeyFormat": "Ụdị igodo njirimara '{feature}' na-ezighị ezi"
+	},
+	"instructors": {
+		"title": "Instructors",
+		"notFound": "Instructor not found",
+		"codeNotFound": "Instructor with code '{code}' not found",
+		"alreadyExists": "Instructor already exists",
+		"codeAlreadyExists": "Instructor with code '{code}' already exists",
+		"notVerified": "Instructor '{instructorCode}' is not verified",
+		"suspended": "Instructor '{instructorCode}' is currently suspended",
+		"banned": "Instructor '{instructorCode}' has been banned",
+		"inactive": "Instructor '{instructorCode}' is inactive",
+		"invalidCode": "Invalid instructor code '{code}'",
+		"validationError": "Instructor validation failed",
+		"userAlreadyInstructor": "User is already registered as an instructor",
+		"invalidVerificationStatus": "Invalid verification status '{status}'",
+		"invalidEducationLevel": "Invalid education level '{level}'",
+		"minimumRatingNotMet": "Minimum rating of {minimumRating} not met. Current rating: {currentRating}",
+		"noInstructorsFound": "No instructors found"
 	}
 }

@@ -1,0 +1,193 @@
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsString, IsEmail, IsEnum, IsArray, IsOptional, IsInt, IsBoolean, IsUUID, MinLength, MaxLength, Min, IsUrl } from 'class-validator';
+import { InstructorEducationLevelEnum, InstructorAvailabilityStatusEnum } from '@enums/entites-enums';
+
+export class CreateInstructorDto {
+	@ApiProperty({
+		description: 'User ID to associate with the instructor',
+		example: 'a1b2c3d4-e5f6-7890-1234-567890abcdef',
+	})
+	@IsUUID()
+	userId: string;
+
+	@ApiProperty({
+		description: 'First name',
+		example: 'John',
+		minLength: 2,
+		maxLength: 100,
+	})
+	@IsString()
+	@MinLength(2)
+	@MaxLength(100)
+	firstName: string;
+
+	@ApiProperty({
+		description: 'Last name',
+		example: 'Doe',
+		minLength: 2,
+		maxLength: 100,
+	})
+	@IsString()
+	@MinLength(2)
+	@MaxLength(100)
+	lastName: string;
+
+	@ApiProperty({
+		description: 'Password',
+		example: 'SecureP@ssw0rd',
+		minLength: 8,
+	})
+	@IsString()
+	@MinLength(8)
+	password: string;
+
+	@ApiPropertyOptional({
+		description: 'Bio/description',
+		example: 'Experienced software engineer with 10+ years in web development',
+	})
+	@IsOptional()
+	@IsString()
+	bio?: string;
+
+	@ApiProperty({
+		description: 'Profile picture URL',
+		example: 'https://example.com/profile.jpg',
+	})
+	@IsUrl()
+	profilePictureUrl: string;
+
+	@ApiProperty({
+		description: 'Expertise area',
+		example: 'Web Development',
+		maxLength: 255,
+	})
+	@IsString()
+	@MaxLength(255)
+	expertiseArea: string;
+
+	@ApiProperty({
+		description: 'Specializations',
+		example: ['JavaScript', 'React', 'Node.js'],
+		type: [String],
+	})
+	@IsArray()
+	@IsString({ each: true })
+	specializations: string[];
+
+	@ApiProperty({
+		description: 'Country ID',
+		example: 'a1b2c3d4-e5f6-7890-1234-567890abcdef',
+	})
+	@IsUUID()
+	countryId: string;
+
+	@ApiProperty({
+		description: 'Education level',
+		enum: InstructorEducationLevelEnum,
+		example: InstructorEducationLevelEnum.BACHELOR_DEGREE,
+	})
+	@IsEnum(InstructorEducationLevelEnum)
+	educationLevel: InstructorEducationLevelEnum;
+
+	@ApiProperty({
+		description: 'Certifications',
+		example: ['AWS Certified', 'Google Cloud Professional'],
+		type: [String],
+	})
+	@IsArray()
+	@IsString({ each: true })
+	certifications: string[];
+
+	@ApiProperty({
+		description: 'Years of experience',
+		example: 5,
+		minimum: 0,
+	})
+	@IsInt()
+	@Min(0)
+	experienceYear: number;
+
+	@ApiPropertyOptional({
+		description: 'Timezone',
+		example: 'America/New_York',
+	})
+	@IsOptional()
+	@IsString()
+	timezone?: string;
+
+	@ApiPropertyOptional({
+		description: 'Teaching style',
+		example: 'Interactive and hands-on approach',
+	})
+	@IsOptional()
+	@IsString()
+	teachingStyle?: string;
+
+	@ApiPropertyOptional({
+		description: 'Content format preferences',
+		example: ['Video', 'Interactive', 'Text'],
+		type: [String],
+	})
+	@IsOptional()
+	@IsArray()
+	@IsString({ each: true })
+	contentFormatPreferences?: string[];
+
+	@ApiPropertyOptional({
+		description: 'Contact email',
+		example: 'instructor@example.com',
+	})
+	@IsOptional()
+	@IsEmail()
+	contactEmail?: string;
+
+	@ApiPropertyOptional({
+		description: 'Website URL',
+		example: 'https://johndoe.com',
+	})
+	@IsOptional()
+	@IsUrl()
+	website?: string;
+
+	@ApiPropertyOptional({
+		description: 'Social media links',
+		example: { twitter: 'https://twitter.com/johndoe', linkedin: 'https://linkedin.com/in/johndoe' },
+	})
+	@IsOptional()
+	socialLinks?: Record<string, string>;
+
+	@ApiPropertyOptional({
+		description: 'Language IDs',
+		example: ['a1b2c3d4-e5f6-7890-1234-567890abcdef'],
+		type: [String],
+	})
+	@IsOptional()
+	@IsArray()
+	@IsUUID('4', { each: true })
+	languageIds?: string[];
+
+	@ApiPropertyOptional({
+		description: 'Availability status',
+		enum: InstructorAvailabilityStatusEnum,
+		example: InstructorAvailabilityStatusEnum.ACTIVE,
+	})
+	@IsOptional()
+	@IsEnum(InstructorAvailabilityStatusEnum)
+	availabilityStatus?: InstructorAvailabilityStatusEnum;
+
+	@ApiPropertyOptional({
+		description: 'Featured status',
+		example: false,
+	})
+	@IsOptional()
+	@IsBoolean()
+	featured?: boolean;
+
+	@ApiPropertyOptional({
+		description: 'Notes',
+		example: 'Internal notes about the instructor',
+	})
+	@IsOptional()
+	@IsString()
+	notes?: string;
+}

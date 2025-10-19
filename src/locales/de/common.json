@@ -80,5 +80,23 @@
 		"userLevelRestricted": "Die Funktion '{feature}' erfordert eine höhere Benutzerstufe",
 		"alreadyExists": "Die Funktion '{feature}' existiert bereits",
 		"invalidKeyFormat": "Das Format des Funktionsschlüssels '{feature}' ist ungültig"
+	},
+	"instructors": {
+		"title": "Dozenten",
+		"notFound": "Dozent nicht gefunden",
+		"codeNotFound": "Dozent mit dem Code '{code}' nicht gefunden",
+		"alreadyExists": "Dozent existiert bereits",
+		"codeAlreadyExists": "Dozent mit dem Code '{code}' existiert bereits",
+		"notVerified": "Dozent '{instructorCode}' ist nicht verifiziert",
+		"suspended": "Dozent '{instructorCode}' ist derzeit gesperrt",
+		"banned": "Dozent '{instructorCode}' wurde gesperrt",
+		"inactive": "Dozent '{instructorCode}' ist inaktiv",
+		"invalidCode": "Ungültiger Dozentencode '{code}'",
+		"validationError": "Überprüfung des Dozenten ist fehlgeschlagen",
+		"userAlreadyInstructor": "Benutzer ist bereits als Dozent registriert",
+		"invalidVerificationStatus": "Ungültiger Verifizierungsstatus '{status}'",
+		"invalidEducationLevel": "Ungültiger Bildungsgrad '{level}'",
+		"minimumRatingNotMet": "Mindestbewertung von {minimumRating} nicht erreicht. Aktuelle Bewertung: {currentRating}",
+		"noInstructorsFound": "Keine Dozenten gefunden"
 	}
 }
