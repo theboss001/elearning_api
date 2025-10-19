@@ -1,5 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsString, IsEmail, IsEnum, IsArray, IsOptional, IsInt, IsBoolean, IsUUID, MinLength, MaxLength, Min, IsUrl } from 'class-validator';
+import { Transform, Type } from 'class-transformer';
 import { InstructorEducationLevelEnum, InstructorAvailabilityStatusEnum } from '@enums/entites-enums';
 
 export class CreateInstructorDto {
@@ -19,6 +20,7 @@ export class CreateInstructorDto {
 	@IsString()
 	@MinLength(2)
 	@MaxLength(100)
+	@Transform(({ value }) => value?.trim())
 	firstName: string;
 
 	@ApiProperty({
@@ -30,6 +32,7 @@ export class CreateInstructorDto {
 	@IsString()
 	@MinLength(2)
 	@MaxLength(100)
+	@Transform(({ value }) => value?.trim())
 	lastName: string;
 
 	@ApiProperty({
@@ -47,6 +50,7 @@ export class CreateInstructorDto {
 	})
 	@IsOptional()
 	@IsString()
+	@Transform(({ value }) => value?.trim())
 	bio?: string;
 
 	@ApiProperty({
@@ -63,6 +67,7 @@ export class CreateInstructorDto {
 	})
 	@IsString()
 	@MaxLength(255)
+	@Transform(({ value }) => value?.trim())
 	expertiseArea: string;
 
 	@ApiProperty({
@@ -72,6 +77,7 @@ export class CreateInstructorDto {
 	})
 	@IsArray()
 	@IsString({ each: true })
+	@Transform(({ value }) => (Array.isArray(value) ? value.map((v: string) => v?.trim()).filter(Boolean) : value))
 	specializations: string[];
 
 	@ApiProperty({
@@ -96,6 +102,7 @@ export class CreateInstructorDto {
 	})
 	@IsArray()
 	@IsString({ each: true })
+	@Transform(({ value }) => (Array.isArray(value) ? value.map((v: string) => v?.trim()).filter(Boolean) : value))
 	certifications: string[];
 
 	@ApiProperty({
@@ -113,6 +120,7 @@ export class CreateInstructorDto {
 	})
 	@IsOptional()
 	@IsString()
+	@Transform(({ value }) => value?.trim())
 	timezone?: string;
 
 	@ApiPropertyOptional({
@@ -121,6 +129,7 @@ export class CreateInstructorDto {
 	})
 	@IsOptional()
 	@IsString()
+	@Transform(({ value }) => value?.trim())
 	teachingStyle?: string;
 
 	@ApiPropertyOptional({
@@ -131,6 +140,7 @@ export class CreateInstructorDto {
 	@IsOptional()
 	@IsArray()
 	@IsString({ each: true })
+	@Transform(({ value }) => (Array.isArray(value) ? value.map((v: string) => v?.trim()).filter(Boolean) : value))
 	contentFormatPreferences?: string[];
 
 	@ApiPropertyOptional({
@@ -189,5 +199,6 @@ export class CreateInstructorDto {
 	})
 	@IsOptional()
 	@IsString()
+	@Transform(({ value }) => value?.trim())
 	notes?: string;
 }

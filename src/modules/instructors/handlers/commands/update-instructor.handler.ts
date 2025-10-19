@@ -7,6 +7,7 @@ import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
 import { InstructorErrorCodes, InstructorTranslationKeys } from '@utils/instructor-constants';
 import { InstructorEntity } from '@entities/instructor.entity';
+import { SupportedLanguageEntity } from '@entities/supported-language.entity';
 
 @CommandHandler(UpdateInstructorCommand)
 export class UpdateInstructorHandler implements ICommandHandler<UpdateInstructorCommand> {
@@ -42,26 +43,57 @@ export class UpdateInstructorHandler implements ICommandHandler<UpdateInstructor
 
 			// Update instructor fields
 			if (Object.keys(instructorUpdates).length > 0) {
+				// eslint-disable-next-line @typescript-eslint/no-explicit-any
 				await manager.update(InstructorEntity, id, instructorUpdates as any);
 			}
 
 			// Update languages if provided
 			if (languageIds !== undefined) {
-				// Remove existing language associations
+				// Validate that all language IDs exist
+				if (languageIds.length > 0) {
+					const languageRepo = manager.getRepository(SupportedLanguageEntity);
+					const existingLanguages = await languageRepo
+						.createQueryBuilder('lang')
+						.where('lang.id IN (:...languageIds)', { languageIds })
+						.getMany();
+
+					if (existingLanguages.length !== languageIds.length) {
+						const existingIds = existingLanguages.map(l => l.id);
+						const invalidIds = languageIds.filter(id => !existingIds.includes(id));
+						this.logger.warn(`Invalid language IDs: ${invalidIds.join(', ')}`);
+						await this.exceptionService.BadRequestException(
+							'common.validation.invalidLanguageIds',
+							`Invalid language IDs: ${invalidIds.join(', ')}`,
+							lang,
+						);
+					}
+				}
+
+				// Remove existing language associations and add new ones
 				await manager
 					.createQueryBuilder()
 					.relation(InstructorEntity, 'languages')
 					.of(id)
 					.addAndRemove(languageIds, instructor.languages?.map(l => l.id) || []);
 			}
-
 			this.logger.log(`Instructor ${id} updated successfully`);
 
 			// Return updated instructor with relations
-			return await manager.findOne(InstructorEntity, {
+			const updatedInstructor = await manager.findOne(InstructorEntity, {
 				where: { id },
 				relations: ['country', 'languages', 'user', 'badges'],
 			});
+
+			if (!updatedInstructor) {
+				this.logger.error(`Failed to retrieve updated instructor ${id}`);
+				await this.exceptionService.NotFoundException(
+					InstructorTranslationKeys[InstructorErrorCodes.INSTRUCTOR_NOT_FOUND],
+					undefined,
+					lang,
+				);
+			}
+
+			return updatedInstructor;
 		});
 	}
 }

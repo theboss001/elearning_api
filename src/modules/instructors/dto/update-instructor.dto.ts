@@ -15,6 +15,7 @@ import {
 	IsNumber,
 	Max,
 } from 'class-validator';
+import { Transform } from 'class-transformer';
 import {
 	InstructorEducationLevelEnum,
 	InstructorAvailabilityStatusEnum,
@@ -33,6 +34,7 @@ export class UpdateInstructorDto {
 	@IsString()
 	@MinLength(2)
 	@MaxLength(100)
+	@Transform(({ value }) => value?.trim())
 	firstName?: string;
 
 	@ApiPropertyOptional({
@@ -45,6 +47,7 @@ export class UpdateInstructorDto {
 	@IsString()
 	@MinLength(2)
 	@MaxLength(100)
+	@Transform(({ value }) => value?.trim())
 	lastName?: string;
 
 	@ApiPropertyOptional({
@@ -53,6 +56,7 @@ export class UpdateInstructorDto {
 	})
 	@IsOptional()
 	@IsString()
+	@Transform(({ value }) => value?.trim())
 	bio?: string;
 
 	@ApiPropertyOptional({
@@ -71,6 +75,7 @@ export class UpdateInstructorDto {
 	@IsOptional()
 	@IsString()
 	@MaxLength(255)
+	@Transform(({ value }) => value?.trim())
 	expertiseArea?: string;
 
 	@ApiPropertyOptional({
@@ -81,6 +86,7 @@ export class UpdateInstructorDto {
 	@IsOptional()
 	@IsArray()
 	@IsString({ each: true })
+	@Transform(({ value }) => (Array.isArray(value) ? value.map((v: string) => v?.trim()).filter(Boolean) : value))
 	specializations?: string[];
 
 	@ApiPropertyOptional({
@@ -108,6 +114,7 @@ export class UpdateInstructorDto {
 	@IsOptional()
 	@IsArray()
 	@IsString({ each: true })
+	@Transform(({ value }) => (Array.isArray(value) ? value.map((v: string) => v?.trim()).filter(Boolean) : value))
 	certifications?: string[];
 
 	@ApiPropertyOptional({
@@ -126,6 +133,7 @@ export class UpdateInstructorDto {
 	})
 	@IsOptional()
 	@IsString()
+	@Transform(({ value }) => value?.trim())
 	timezone?: string;
 
 	@ApiPropertyOptional({
@@ -134,6 +142,7 @@ export class UpdateInstructorDto {
 	})
 	@IsOptional()
 	@IsString()
+	@Transform(({ value }) => value?.trim())
 	teachingStyle?: string;
 
 	@ApiPropertyOptional({
@@ -144,6 +153,7 @@ export class UpdateInstructorDto {
 	@IsOptional()
 	@IsArray()
 	@IsString({ each: true })
+	@Transform(({ value }) => (Array.isArray(value) ? value.map((v: string) => v?.trim()).filter(Boolean) : value))
 	contentFormatPreferences?: string[];
 
 	@ApiPropertyOptional({
@@ -232,6 +242,7 @@ export class UpdateInstructorDto {
 	})
 	@IsOptional()
 	@IsString()
+	@Transform(({ value }) => value?.trim())
 	suspensionReason?: string;
 
 	@ApiPropertyOptional({
@@ -240,6 +251,7 @@ export class UpdateInstructorDto {
 	})
 	@IsOptional()
 	@IsString()
+	@Transform(({ value }) => value?.trim())
 	notes?: string;
 
 	@ApiPropertyOptional({

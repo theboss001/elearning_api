@@ -211,12 +211,12 @@ export class InstructorsRepository extends TypeormRepository<InstructorEntity> i
 	}
 
 	/**
-	 * Get instructor with full profile (all relations)
+	 * Get instructor with full profile (all relations) by instructor code
 	 */
-	async getInstructorFullProfile(id: string): Promise<InstructorEntity | null> {
+	async getInstructorFullProfile(instructorCode: string): Promise<InstructorEntity | null> {
 		return await this.instructorsRepository.findOne({
-			where: { id } as FindOptionsWhere<InstructorEntity>,
-			relations: ['country', 'languages', 'badges', 'courses', 'quizzes', 'students', 'followers'],
+			where: { instructorCode } as FindOptionsWhere<InstructorEntity>,
+			relations: ['country', 'languages', 'badges', 'courses', 'quizzes', 'students', 'followers', 'user'],
 		});
 	}
 

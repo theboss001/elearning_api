@@ -1,4 +1,4 @@
-import { Entity, Column, OneToOne, OneToMany, ManyToMany, JoinColumn, JoinTable, ManyToOne, AfterLoad } from 'typeorm';
+import { Entity, Column, OneToOne, OneToMany, ManyToMany, JoinColumn, JoinTable, ManyToOne, AfterLoad, BeforeInsert, BeforeUpdate } from 'typeorm';
 import { ApplicationEntity } from './application.entity';
 import {
 	InstructorAvailabilityStatusEnum,
@@ -13,6 +13,7 @@ import { SupportedLanguageEntity } from './supported-language.entity';
 import { BadgeEntity } from './badge.entity';
 import { QuizEntity } from './quiz.entity';
 import { IInstructor } from '@interfaces/index';
+import * as bcrypt from 'bcrypt';
 
 @Entity({
 	name: 'instructor',
@@ -331,6 +332,19 @@ export class InstructorEntity extends ApplicationEntity implements IInstructor {
 	})
 	followers?: UserEntity[];
 
+	// Store the original password for comparison
+	private tempPassword?: string;
+
+	@BeforeInsert()
+	@BeforeUpdate()
+	async hashPassword() {
+		// Only hash if password has changed
+		if (this.password && this.password !== this.tempPassword) {
+			const saltRounds = 10;
+			this.password = await bcrypt.hash(this.password, saltRounds);
+		}
+	}
+
 	@AfterLoad()
 	setFullName() {
 		this.fullName = `${this.firstName} ${this.lastName}`;
@@ -339,5 +353,15 @@ export class InstructorEntity extends ApplicationEntity implements IInstructor {
 		if (this.followers) {
 			this.followersCount = this.followers.length;
 		}
+
+		// Store the current password for comparison
+		this.tempPassword = this.password;
+	}
+
+	/**
+	 * Compare plain text password with hashed password
+	 */
+	async comparePassword(plainPassword: string): Promise<boolean> {
+		return bcrypt.compare(plainPassword, this.password);
 	}
 }
