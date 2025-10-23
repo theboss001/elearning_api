@@ -22,7 +22,9 @@
 		"tooShort": "Ƙimar tana da gajarta",
 		"tooLong": "Ƙimar tana da tsayi",
 		"invalidEmail": "Tsarin imel ba daidai ba",
-		"invalidUrl": "Tsarin URL ba daidai ba"
+		"invalidUrl": "Tsarin URL ba daidai ba",
+		"searchTermRequired": "Ana buƙatar kalmar bincike",
+		"invalidLanguageIds": "ID na harshe marasa inganci an bayar"
 	},
 	"pagination": {
 		"page": "Shafi",
@@ -97,6 +99,16 @@
     "invalidVerificationStatus": "Matsayin tabbatarwa '{status}' ba daidai ba",
     "invalidEducationLevel": "Matakin ilimi '{level}' ba daidai ba",
     "minimumRatingNotMet": "Ba a cimma mafi ƙarancin ƙima na {minimumRating} ba. Ƙimar yanzu: {currentRating}",
-    "noInstructorsFound": "Ba a sami malamai ba"
+    "noInstructorsFound": "Ba a sami malamai ba",
+    "alreadyFollowing": "Kana riga kana bin wannan malami",
+    "notFollowing": "Ba ka bin wannan malami ba",
+    "followSuccess": "Yanzu kana bin malamin cikin nasara",
+    "unfollowSuccess": "Ka daina bin malamin cikin nasara"
+  },
+  "user": {
+    "notFound": "Ba a sami mai amfani ba"
+  },
+  "country": {
+    "notFound": "Ba a sami ƙasa ba"
   }
 }

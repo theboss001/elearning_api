@@ -22,7 +22,9 @@
 		"tooShort": "Thamani ni fupi sana",
 		"tooLong": "Thamani ni ndefu sana",
 		"invalidEmail": "Muundo wa barua pepe sio sahihi",
-		"invalidUrl": "Muundo wa URL sio sahihi"
+		"invalidUrl": "Muundo wa URL sio sahihi",
+		"searchTermRequired": "Neno la utafutaji linahitajika",
+		"invalidLanguageIds": "Vitambulisho vya lugha vinavyotolewa sio sahihi"
 	},
 	"pagination": {
 		"page": "Ukurasa",
@@ -97,6 +99,16 @@
     "invalidVerificationStatus": "Hali ya uthibitishaji '{status}' sio sahihi",
     "invalidEducationLevel": "Kiwango cha elimu '{level}' sio sahihi",
     "minimumRatingNotMet": "Kiwango cha chini cha {minimumRating} hakijatimizwa. Kiwango cha sasa: {currentRating}",
-    "noInstructorsFound": "Hakuna waalimu waliopatikana"
+    "noInstructorsFound": "Hakuna waalimu waliopatikana",
+    "alreadyFollowing": "Tayari unafuata mwalimu huyu",
+    "notFollowing": "Hufuati mwalimu huyu",
+    "followSuccess": "Sasa unafuata mwalimu kwa mafanikio",
+    "unfollowSuccess": "Umeacha kufuata mwalimu kwa mafanikio"
+  },
+  "user": {
+    "notFound": "Mtumiaji hajapatikana"
+  },
+  "country": {
+    "notFound": "Nchi haijapatikana"
   }
 }

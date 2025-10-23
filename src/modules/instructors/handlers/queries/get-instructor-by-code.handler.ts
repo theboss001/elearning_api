@@ -20,19 +20,29 @@ export class GetInstructorByCodeHandler implements IQueryHandler<GetInstructorBy
 	async execute(query: GetInstructorByCodeQuery): Promise<InstructorEntity> {
 		const { instructorCode, lang } = query;
 
-		this.logger.log(`Retrieving instructor with code: ${instructorCode}`);
-		const instructor = await this.instructorsRepository.getInstructorByCode(instructorCode);
+		try {
+			this.logger.log(`Retrieving instructor with code: ${instructorCode}`);
+			const instructor = await this.instructorsRepository.getInstructorByCode(instructorCode);
 
-		if (!instructor) {
-			this.logger.warn(`Instructor with code ${instructorCode} not found`);
-			await this.exceptionService.NotFoundException(
-				InstructorTranslationKeys[InstructorErrorCodes.INSTRUCTOR_CODE_NOT_FOUND],
-				undefined,
+			if (!instructor) {
+				this.logger.warn(`Instructor with code ${instructorCode} not found`);
+				await this.exceptionService.NotFoundException(
+					InstructorTranslationKeys[InstructorErrorCodes.INSTRUCTOR_CODE_NOT_FOUND],
+					undefined,
+					lang,
+				);
+			}
+
+			this.logger.log(`Retrieved instructor with code: ${instructorCode} successfully`);
+			return instructor;
+		} catch (error) {
+			this.logger.error(`Error retrieving instructor with code ${instructorCode}: ${error.message}`, error.stack);
+			await this.exceptionService.InternalServerErrorException(
+				'common.error.internalServerError',
+				`Failed to retrieve instructor with code ${instructorCode}`,
 				lang,
 			);
+			throw error;
 		}
-
-		this.logger.log(`Retrieved instructor with code: ${instructorCode} successfully`);
-		return instructor;
 	}
 }

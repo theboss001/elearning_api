@@ -20,19 +20,29 @@ export class GetInstructorByIdHandler implements IQueryHandler<GetInstructorById
 	async execute(query: GetInstructorByIdQuery): Promise<InstructorEntity> {
 		const { id, lang } = query;
 
-		this.logger.log(`Retrieving instructor with ID: ${id}`);
-		const instructor = await this.instructorsRepository.findById(id);
+		try {
+			this.logger.log(`Retrieving instructor with ID: ${id}`);
+			const instructor = await this.instructorsRepository.findById(id);
 
-		if (!instructor) {
-			this.logger.warn(`Instructor with ID ${id} not found`);
-			await this.exceptionService.NotFoundException(
-				InstructorTranslationKeys[InstructorErrorCodes.INSTRUCTOR_NOT_FOUND],
-				undefined,
+			if (!instructor) {
+				this.logger.warn(`Instructor with ID ${id} not found`);
+				await this.exceptionService.NotFoundException(
+					InstructorTranslationKeys[InstructorErrorCodes.INSTRUCTOR_NOT_FOUND],
+					undefined,
+					lang,
+				);
+			}
+
+			this.logger.log(`Retrieved instructor with ID: ${id} successfully`);
+			return instructor;
+		} catch (error) {
+			this.logger.error(`Error retrieving instructor ${id}: ${error.message}`, error.stack);
+			await this.exceptionService.InternalServerErrorException(
+				'common.error.internalServerError',
+				`Failed to retrieve instructor with ID ${id}`,
 				lang,
 			);
+			throw error;
 		}
-
-		this.logger.log(`Retrieved instructor with ID: ${id} successfully`);
-		return instructor;
 	}
 }

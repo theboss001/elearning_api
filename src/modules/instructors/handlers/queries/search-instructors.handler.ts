@@ -5,7 +5,6 @@ import { InstructorsRepository } from '@repositories/instructors-repository';
 import { InstructorEntity } from '@entities/instructor.entity';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
-import { InstructorErrorCodes, InstructorTranslationKeys } from '@utils/instructor-constants';
 
 @QueryHandler(SearchInstructorsQuery)
 export class SearchInstructorsHandler implements IQueryHandler<SearchInstructorsQuery> {
@@ -22,21 +21,24 @@ export class SearchInstructorsHandler implements IQueryHandler<SearchInstructors
 
 		if (!searchTerm) {
 			this.logger.error(`Search term is empty`);
-			await this.exceptionService.BadRequestException('Search term cannot be empty', null, lang);
+			await this.exceptionService.BadRequestException('common.validation.searchTermRequired', 'Search term cannot be empty', lang);
 		}
 
-		this.logger.log(`Searching instructors with term: ${searchTerm}, limit: ${limit}`);
-		const instructors = await this.instructorsRepository.searchInstructors(searchTerm, limit);
+		try {
+			this.logger.log(`Searching instructors with term: ${searchTerm}, limit: ${limit}`);
+			const instructors = await this.instructorsRepository.searchInstructors(searchTerm, limit);
 
-		if (instructors.length === 0) {
-			this.logger.error(`No instructors found matching search term: ${searchTerm}`);
-			await this.exceptionService.NotFoundException(
-				InstructorTranslationKeys[InstructorErrorCodes.NO_INSTRUCTORS_FOUND],
-				null,
+			// Empty results are valid - return empty array, don't throw error
+			this.logger.log(`Found ${instructors.length} instructors matching term: ${searchTerm}`);
+			return instructors;
+		} catch (error) {
+			this.logger.error(`Error searching instructors: ${error.message}`, error.stack);
+			await this.exceptionService.InternalServerErrorException(
+				'common.error.internalServerError',
+				'Failed to search instructors',
 				lang,
 			);
+			throw error;
 		}
-		this.logger.log(`Found ${instructors.length} instructors matching term: ${searchTerm}`);
-		return instructors;
 	}
 }

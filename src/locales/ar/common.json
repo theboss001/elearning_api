@@ -40,7 +40,9 @@
 		"tooShort": "القيمة قصيرة جداً",
 		"tooLong": "القيمة طويلة جداً",
 		"invalidEmail": "تنسيق البريد الإلكتروني غير صحيح",
-		"invalidUrl": "تنسيق الرابط غير صحيح"
+		"invalidUrl": "تنسيق الرابط غير صحيح",
+		"searchTermRequired": "مصطلح البحث مطلوب",
+		"invalidLanguageIds": "معرفات اللغة المقدمة غير صحيحة"
 	},
 	"pagination": {
 		"page": "الصفحة",
@@ -115,6 +117,16 @@
     "invalidVerificationStatus": "حالة التوثيق '{status}' غير صحيحة",
     "invalidEducationLevel": "المستوى التعليمي '{level}' غير صحيح",
     "minimumRatingNotMet": "الحد الأدنى للتقييم {minimumRating} غير متحقق. التقييم الحالي: {currentRating}",
-    "noInstructorsFound": "لم يتم العثور على معلمين"
+    "noInstructorsFound": "لم يتم العثور على معلمين",
+    "alreadyFollowing": "أنت تتابع هذا المعلم بالفعل",
+    "notFollowing": "أنت لا تتابع هذا المعلم",
+    "followSuccess": "أصبحت تتابع المعلم بنجاح",
+    "unfollowSuccess": "توقفت عن متابعة المعلم بنجاح"
+  },
+  "user": {
+    "notFound": "المستخدم غير موجود"
+  },
+  "country": {
+    "notFound": "البلد غير موجود"
   }
 }

@@ -40,7 +40,9 @@
 		"tooShort": "Eza malamu te",
 		"tooLong": "Eza malamu te",
 		"invalidEmail": "Eza malamu te",
-		"invalidUrl": "Eza malamu te"
+		"invalidUrl": "Eza malamu te",
+		"searchTermRequired": "Liloba ya boluki esengeli",
+		"invalidLanguageIds": "ID ya malaka ezali malamu te"
 	},
 	"pagination": {
 		"page": "Mokanda",
@@ -115,6 +117,16 @@
 		"invalidVerificationStatus": "Etat ya kondima '{status}' eza malamu te",
 		"invalidEducationLevel": "Etape ya mateya '{level}' eza malamu te",
 		"minimumRatingNotMet": "Mokano ya nse ya {minimumRating} ekoki te. Mokano ya sik'oyo: {currentRating}",
-		"noInstructorsFound": "Balakisi bamonani te"
+		"noInstructorsFound": "Balakisi bamonani te",
+		"alreadyFollowing": "Ozali kolanda molakisi oyo",
+		"notFollowing": "Ozali kolanda molakisi oyo te",
+		"followSuccess": "Olandaki molakisi malamu",
+		"unfollowSuccess": "Otikaki kolanda molakisi malamu"
+	},
+	"user": {
+		"notFound": "Mosaleli amonani te"
+	},
+	"country": {
+		"notFound": "Mboka emonani te"
 	}
 }

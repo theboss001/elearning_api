@@ -22,7 +22,9 @@
 		"tooShort": "Waarde is te kort",
 		"tooLong": "Waarde is te lank",
 		"invalidEmail": "Ongeldige e-pos formaat",
-		"invalidUrl": "Ongeldige URL formaat"
+		"invalidUrl": "Ongeldige URL formaat",
+		"searchTermRequired": "Soekterm is vereis",
+		"invalidLanguageIds": "Ongeldige taal-ID's"
 	},
 	"pagination": {
 		"page": "Bladsy",
@@ -97,6 +99,16 @@
 		"invalidVerificationStatus": "Ongeldige verifikasie status '{status}'",
 		"invalidEducationLevel": "Ongeldige onderwys vlak '{level}'",
 		"minimumRatingNotMet": "Minimum gradering van {minimumRating} nie bereik nie. Huidige gradering: {currentRating}",
-		"noInstructorsFound": "Geen instrukteurs gevind nie"
+		"noInstructorsFound": "Geen instrukteurs gevind nie",
+		"alreadyFollowing": "Jy volg die instrukteur reeds",
+		"notFollowing": "Jy volg nie die instrukteur nie",
+		"followSuccess": "Jy volg die instrukteur suksesvol",
+		"unfollowSuccess": "Jy volg nie meer die instrukteur nie"
+	},
+	"user": {
+		"notFound": "Gebruiker nie gevind nie"
+	},
+	"country": {
+		"notFound": "Land nie gevind nie"
 	}
 }

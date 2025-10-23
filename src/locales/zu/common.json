@@ -22,7 +22,9 @@
 		"tooShort": "Inani lifushane kakhulu",
 		"tooLong": "Inani lide kakhulu",
 		"invalidEmail": "Ifomethi ye-imeyili ingalungile",
-		"invalidUrl": "Ifomethi ye-URL ingalungile"
+		"invalidUrl": "Ifomethi ye-URL ingalungile",
+		"searchTermRequired": "Igama lokusesha liyadingeka",
+		"invalidLanguageIds": "Ama-ID olimi angavumelekile anikeziwe"
 	},
 	"pagination": {
 		"page": "Ikhasi",
@@ -97,6 +99,16 @@
 		"invalidVerificationStatus": "Isimo sokuqinisekisa esingalungile '{status}'",
 		"invalidEducationLevel": "Izinga lemfundo elingalungile '{level}'",
 		"minimumRatingNotMet": "Isilinganiso esiphansi se-{minimumRating} asihlangabezani. Isilinganiso samanje: {currentRating}",
-		"noInstructorsFound": "Abakho abafundisi abatholiwe"
+		"noInstructorsFound": "Abakho abafundisi abatholiwe",
+		"alreadyFollowing": "Usuvele ulandela lo mfundisi",
+		"notFollowing": "Awulandeli lo mfundisi",
+		"followSuccess": "Ulandela lo mfundisi ngempumelelo",
+		"unfollowSuccess": "Awusalandeli lo mfundisi ngempumelelo"
+	},
+	"user": {
+		"notFound": "Umsebenzisi akatholakalanga"
+	},
+	"country": {
+		"notFound": "Izwe alifumanekanga"
 	}
 }

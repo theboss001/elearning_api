@@ -22,7 +22,9 @@
 		"tooShort": "Oye naa kere ju",
 		"tooLong": "Oye naa gun ju",
 		"invalidEmail": "Iru imeeli ti ko tọ",
-		"invalidUrl": "Iru URL ti ko tọ"
+		"invalidUrl": "Iru URL ti ko tọ",
+		"searchTermRequired": "Ọrọ wiwa nilo",
+		"invalidLanguageIds": "Awọn ID ede ti ko tọ ti a pese"
 	},
 	"pagination": {
 		"page": "Oju-iwe",
@@ -97,6 +99,16 @@
     "invalidVerificationStatus": "Ipo ijẹrisi '{status}' ti ko tọ",
     "invalidEducationLevel": "Ipele ẹkọ '{level}' ti ko tọ",
     "minimumRatingNotMet": "A ko ni ipele iye ti o kere ju {minimumRating}. Iye lọwọlọwọ: {currentRating}",
-    "noInstructorsFound": "A ko ri awọn olukọ"
+    "noInstructorsFound": "A ko ri awọn olukọ",
+    "alreadyFollowing": "O tẹle olukọ yii tẹlẹ",
+    "notFollowing": "O ko tẹle olukọ yii",
+    "followSuccess": "O ti tẹle olukọ yii ni aṣeyọri",
+    "unfollowSuccess": "O ti dẹkun itẹle olukọ yii ni aṣeyọri"
+  },
+  "user": {
+    "notFound": "A ko ri olumulo"
+  },
+  "country": {
+    "notFound": "A ko ri orilẹ-ede"
   }
 }

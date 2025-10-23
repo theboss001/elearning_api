@@ -7,7 +7,6 @@ import { isArray } from 'class-validator';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { Inject, Logger } from '@nestjs/common';
 import { AppProvidersTokens } from '@utils/app-constants';
-import { InstructorErrorCodes, InstructorTranslationKeys } from '@utils/instructor-constants';
 
 @QueryHandler(GetAllInstructorsQuery)
 export class GetAllInstructorsHandler implements IQueryHandler<GetAllInstructorsQuery> {
@@ -20,19 +19,25 @@ export class GetAllInstructorsHandler implements IQueryHandler<GetAllInstructors
 
 	async execute(query: GetAllInstructorsQuery): Promise<InstructorEntity[] | PaginatedResult<InstructorEntity>> {
 		const { filters, pagination, lang } = query;
+
 		this.logger.log(
 			`Executing GetAllInstructorsHandler with filters: ${JSON.stringify(filters)} and pagination: ${JSON.stringify(pagination)}`,
 		);
-		const instructors = await this.instructorsRepository.getAllInstructors(filters, pagination);
-		if (isArray(instructors) && instructors.length === 0) {
-			this.logger.error('No instructors found matching the provided filters.');
-			await this.exceptionService.NotFoundException(
-				InstructorTranslationKeys[InstructorErrorCodes.NO_INSTRUCTORS_FOUND],
-				null,
+
+		try {
+			const instructors = await this.instructorsRepository.getAllInstructors(filters, pagination);
+
+			// Empty results are valid - return empty array or empty paginated result
+			this.logger.log(`Found ${isArray(instructors) ? instructors.length : instructors.total} instructors.`);
+			return instructors;
+		} catch (error) {
+			this.logger.error(`Error fetching instructors: ${error.message}`, error.stack);
+			await this.exceptionService.InternalServerErrorException(
+				'common.error.internalServerError',
+				'Failed to fetch instructors',
 				lang,
 			);
+			throw error; // This line won't be reached due to exception service throwing
 		}
-		this.logger.log(`Found ${isArray(instructors) ? instructors.length : instructors.total} instructors.`);
-		return instructors;
 	}
 }

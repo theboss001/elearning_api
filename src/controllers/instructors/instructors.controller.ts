@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Put, Param, Query, Body, DefaultValuePipe, ParseIntPipe, HttpCode, HttpStatus } from '@nestjs/common';
+import { Controller, Get, Post, Put, Delete, Param, Query, Body, DefaultValuePipe, ParseIntPipe, HttpCode, HttpStatus } from '@nestjs/common';
 import {
 	ApiTags,
 	ApiOperation,
@@ -20,6 +20,7 @@ import {
 	InstructorQueryDto,
 	CreateInstructorDto,
 	UpdateInstructorDto,
+	FollowInstructorDto,
 } from '@modules/instructors/dto';
 import {
 	GetAllInstructorsQuery,
@@ -32,8 +33,14 @@ import {
 	GetInstructorStatisticsQuery,
 	GetInstructorsByCountryQuery,
 	GetPendingVerificationInstructorsQuery,
+	GetInstructorCoursesQuery,
+	GetInstructorStudentsQuery,
+	GetInstructorFollowersQuery,
+	GetInstructorsByLanguageQuery,
+	GetInstructorsByBadgeQuery,
+	GetInstructorsByExpertiseQuery,
 } from '@modules/instructors/queries';
-import { CreateInstructorCommand, UpdateInstructorCommand } from '@modules/instructors/commands';
+import { CreateInstructorCommand, UpdateInstructorCommand, FollowInstructorCommand, UnfollowInstructorCommand } from '@modules/instructors/commands';
 
 @ApiTags('instructors')
 @Controller('instructors')
@@ -262,6 +269,87 @@ export class InstructorsController {
 	}
 
 	/**
+	 * Get instructors by language
+	 * GET /instructors/language/:languageId
+	 */
+	@Get('language/:languageId')
+	@ApiOperation({
+		summary: 'Get instructors by language',
+		description: 'Retrieves instructors who teach in a specific language',
+	})
+	@ApiParam({
+		name: 'languageId',
+		description: 'Language UUID',
+		example: 'a1b2c3d4-e5f6-7890-1234-567890abcdef',
+	})
+	@ApiQuery({
+		name: 'page',
+		required: false,
+		description: 'Page number',
+		example: 1,
+	})
+	@ApiQuery({
+		name: 'limit',
+		required: false,
+		description: 'Number of items per page',
+		example: 10,
+	})
+	@ApiOkResponse({
+		description: 'Instructors retrieved successfully',
+	})
+	async getInstructorsByLanguage(
+		@Param('languageId') languageId: string,
+		@Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
+		@Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,
+		@CurrentLanguage() lang?: string,
+	) {
+		const pagination = { page, limit };
+		return await this.queryBus.execute(new GetInstructorsByLanguageQuery(languageId, pagination, lang));
+	}
+
+	/**
+	 * Get instructors by badge
+	 * GET /instructors/badge/:badgeId
+	 */
+	@Get('badge/:badgeId')
+	@ApiOperation({
+		summary: 'Get instructors by badge',
+		description: 'Retrieves instructors who have earned a specific badge',
+	})
+	@ApiParam({
+		name: 'badgeId',
+		description: 'Badge UUID',
+		example: 'a1b2c3d4-e5f6-7890-1234-567890abcdef',
+	})
+	@ApiOkResponse({
+		description: 'Instructors retrieved successfully',
+	})
+	async getInstructorsByBadge(@Param('badgeId') badgeId: string, @CurrentLanguage() lang?: string) {
+		return await this.queryBus.execute(new GetInstructorsByBadgeQuery(badgeId, lang));
+	}
+
+	/**
+	 * Get instructors by expertise area
+	 * GET /instructors/expertise/:area
+	 */
+	@Get('expertise/:area')
+	@ApiOperation({
+		summary: 'Get instructors by expertise',
+		description: 'Retrieves instructors with a specific expertise area',
+	})
+	@ApiParam({
+		name: 'area',
+		description: 'Expertise area',
+		example: 'Web Development',
+	})
+	@ApiOkResponse({
+		description: 'Instructors retrieved successfully',
+	})
+	async getInstructorsByExpertise(@Param('area') area: string, @CurrentLanguage() lang?: string) {
+		return await this.queryBus.execute(new GetInstructorsByExpertiseQuery(area, lang));
+	}
+
+	/**
 	 * Get instructor by code with full profile
 	 * GET /instructors/:code/full-profile
 	 */
@@ -378,7 +466,6 @@ export class InstructorsController {
 			createDto.socialLinks,
 			createDto.languageIds,
 			createDto.availabilityStatus,
-			createDto.featured,
 			createDto.notes,
 			lang,
 		);
@@ -413,6 +500,151 @@ export class InstructorsController {
 	})
 	async updateInstructor(@Param('id') id: string, @Body() updateDto: UpdateInstructorDto, @CurrentLanguage() lang?: string) {
 		const command = new UpdateInstructorCommand(id, updateDto, lang);
+		return await this.commandBus.execute(command);
+	}
+
+	/**
+	 * Get instructor courses
+	 * GET /instructors/:id/courses
+	 */
+	@Get(':id/courses')
+	@ApiOperation({
+		summary: 'Get instructor courses',
+		description: 'Retrieves all courses taught by a specific instructor',
+	})
+	@ApiParam({
+		name: 'id',
+		description: 'Instructor UUID',
+		example: 'a1b2c3d4-e5f6-7890-1234-567890abcdef',
+	})
+	@ApiOkResponse({
+		description: 'Instructor courses retrieved successfully',
+	})
+	@ApiNotFoundResponse({
+		description: 'Instructor not found',
+	})
+	async getInstructorCourses(@Param('id') id: string, @CurrentLanguage() lang?: string) {
+		return await this.queryBus.execute(new GetInstructorCoursesQuery(id, lang));
+	}
+
+	/**
+	 * Get instructor students
+	 * GET /instructors/:id/students
+	 */
+	@Get(':id/students')
+	@ApiOperation({
+		summary: 'Get instructor students',
+		description: 'Retrieves all students enrolled in instructor courses',
+	})
+	@ApiParam({
+		name: 'id',
+		description: 'Instructor UUID',
+		example: 'a1b2c3d4-e5f6-7890-1234-567890abcdef',
+	})
+	@ApiOkResponse({
+		description: 'Instructor students retrieved successfully',
+	})
+	@ApiNotFoundResponse({
+		description: 'Instructor not found',
+	})
+	async getInstructorStudents(@Param('id') id: string, @CurrentLanguage() lang?: string) {
+		return await this.queryBus.execute(new GetInstructorStudentsQuery(id, lang));
+	}
+
+	/**
+	 * Get instructor followers
+	 * GET /instructors/:id/followers
+	 */
+	@Get(':id/followers')
+	@ApiOperation({
+		summary: 'Get instructor followers',
+		description: 'Retrieves all users following this instructor',
+	})
+	@ApiParam({
+		name: 'id',
+		description: 'Instructor UUID',
+		example: 'a1b2c3d4-e5f6-7890-1234-567890abcdef',
+	})
+	@ApiOkResponse({
+		description: 'Instructor followers retrieved successfully',
+	})
+	@ApiNotFoundResponse({
+		description: 'Instructor not found',
+	})
+	async getInstructorFollowers(@Param('id') id: string, @CurrentLanguage() lang?: string) {
+		return await this.queryBus.execute(new GetInstructorFollowersQuery(id, lang));
+	}
+
+	/**
+	 * Follow an instructor
+	 * POST /instructors/:id/follow
+	 */
+	@Post(':id/follow')
+	@HttpCode(HttpStatus.OK)
+	@ApiOperation({
+		summary: 'Follow an instructor',
+		description: 'Allows a user to follow an instructor to receive updates and notifications',
+	})
+	@ApiParam({
+		name: 'id',
+		description: 'Instructor UUID',
+		example: 'a1b2c3d4-e5f6-7890-1234-567890abcdef',
+	})
+	@ApiOkResponse({
+		description: 'Successfully followed instructor',
+		schema: {
+			type: 'object',
+			properties: {
+				message: { type: 'string', example: 'Successfully followed instructor' },
+			},
+		},
+	})
+	@ApiBadRequestResponse({
+		description: 'Invalid request or user already following instructor',
+	})
+	@ApiNotFoundResponse({
+		description: 'Instructor or user not found',
+	})
+	@ApiConflictResponse({
+		description: 'User is already following this instructor',
+	})
+	async followInstructor(@Param('id') id: string, @Body() dto: FollowInstructorDto, @CurrentLanguage() lang?: string) {
+		const command = new FollowInstructorCommand(id, dto.userId, lang);
+		return await this.commandBus.execute(command);
+	}
+
+	/**
+	 * Unfollow an instructor
+	 * DELETE /instructors/:id/follow
+	 */
+	@Delete(':id/follow')
+	@HttpCode(HttpStatus.OK)
+	@ApiOperation({
+		summary: 'Unfollow an instructor',
+		description: 'Allows a user to stop following an instructor',
+	})
+	@ApiParam({
+		name: 'id',
+		description: 'Instructor UUID',
+		example: 'a1b2c3d4-e5f6-7890-1234-567890abcdef',
+	})
+	@ApiOkResponse({
+		description: 'Successfully unfollowed instructor',
+		schema: {
+			type: 'object',
+			properties: {
+				message: { type: 'string', example: 'Successfully unfollowed instructor' },
+			},
+		},
+	})
+	@ApiBadRequestResponse({
+		description: 'Invalid request or user is not following instructor',
+	})
+	@ApiNotFoundResponse({
+		description: 'Instructor or user not found',
+	})
+	async unfollowInstructor(@Param('id') id: string, @Body() dto: FollowInstructorDto, @CurrentLanguage() lang?: string) {
+		const command = new UnfollowInstructorCommand(id, dto.userId, lang);
 		return await this.commandBus.execute(command);
 	}
 }

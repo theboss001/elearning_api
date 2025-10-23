@@ -22,7 +22,9 @@
 		"tooShort": "Wert ist zu kurz",
 		"tooLong": "Wert ist zu lang",
 		"invalidEmail": "Ungültiges E-Mail-Format",
-		"invalidUrl": "Ungültiges URL-Format"
+		"invalidUrl": "Ungültiges URL-Format",
+		"searchTermRequired": "Suchbegriff ist erforderlich",
+		"invalidLanguageIds": "Ungültige Sprach-IDs angegeben"
 	},
 	"pagination": {
 		"page": "Seite",
@@ -97,6 +99,16 @@
 		"invalidVerificationStatus": "Ungültiger Verifizierungsstatus '{status}'",
 		"invalidEducationLevel": "Ungültiger Bildungsgrad '{level}'",
 		"minimumRatingNotMet": "Mindestbewertung von {minimumRating} nicht erreicht. Aktuelle Bewertung: {currentRating}",
-		"noInstructorsFound": "Keine Dozenten gefunden"
+		"noInstructorsFound": "Keine Dozenten gefunden",
+		"alreadyFollowing": "Sie folgen diesem Dozenten bereits",
+		"notFollowing": "Sie folgen diesem Dozenten nicht",
+		"followSuccess": "Sie folgen diesem Dozenten jetzt",
+		"unfollowSuccess": "Sie folgen diesem Dozenten nicht mehr"
+	},
+	"user": {
+		"notFound": "Benutzer nicht gefunden"
+	},
+	"country": {
+		"notFound": "Land nicht gefunden"
 	}
 }

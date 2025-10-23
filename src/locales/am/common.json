@@ -22,7 +22,9 @@
 		"tooShort": "እሴቱ በጣም አጫላሽ ነው",
 		"tooLong": "እሴቱ በጣም ረዥም ነው",
 		"invalidEmail": "የኢሜይል ቅርጸት የተሳሳተ",
-		"invalidUrl": "የURL ቅርጸት የተሳሳተ"
+		"invalidUrl": "የURL ቅርጸት የተሳሳተ",
+		"searchTermRequired": "የፍለጋ ቃል ያስፈልጋል",
+		"invalidLanguageIds": "የተሳሳቱ የቋንቋ መለያዎች ቀርበዋል"
 	},
 	"pagination": {
 		"page": "ገጽ",
@@ -98,6 +100,16 @@
     "invalidVerificationStatus": "የማረጋገጥ ሁኔታ '{status}' የተሳሳተ ነው",
     "invalidEducationLevel": "የትምህርት ደረጃ '{level}' የተሳሳተ ነው",
     "minimumRatingNotMet": "ዝቅተኛ ደረጃ {minimumRating} አልተሟላም። የአሁኑ ደረጃ: {currentRating}",
-    "noInstructorsFound": "ምንም አስተማሪዎች አልተገኙም"
+    "noInstructorsFound": "ምንም አስተማሪዎች አልተገኙም",
+    "alreadyFollowing": "አስቀድመው ይህን አስተማሪ እየተከተሉ ነው",
+    "notFollowing": "ይህን አስተማሪ አይከተሉም",
+    "followSuccess": "አስተማሪውን በተሳካ ሁኔታ ተከትለዋል",
+    "unfollowSuccess": "አስተማሪውን መከተል ማቆም በተሳካ ሁኔታ ተጠናቀቀ"
+  },
+  "user": {
+    "notFound": "ተጠቃሚ አልተገኘም"
+  },
+  "country": {
+    "notFound": "ሀገር አልተገኘም"
   }
 }

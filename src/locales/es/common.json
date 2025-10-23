@@ -22,7 +22,9 @@
 		"tooShort": "El valor es muy corto",
 		"tooLong": "El valor es muy largo",
 		"invalidEmail": "Formato de email inválido",
-		"invalidUrl": "Formato de URL inválido"
+		"invalidUrl": "Formato de URL inválido",
+		"searchTermRequired": "El término de búsqueda es obligatorio",
+		"invalidLanguageIds": "IDs de idioma inválidos proporcionados"
 	},
 	"pagination": {
 		"page": "Página",
@@ -97,6 +99,16 @@
 		"invalidVerificationStatus": "Estado de verificación inválido '{status}'",
 		"invalidEducationLevel": "Nivel educativo inválido '{level}'",
 		"minimumRatingNotMet": "No se cumple la calificación mínima de {minimumRating}. Calificación actual: {currentRating}",
-		"noInstructorsFound": "No se encontraron instructores"
+		"noInstructorsFound": "No se encontraron instructores",
+		"alreadyFollowing": "Ya estás siguiendo a este instructor",
+		"notFollowing": "No estás siguiendo a este instructor",
+		"followSuccess": "Ahora sigues a este instructor",
+		"unfollowSuccess": "Ya no sigues a este instructor"
+	},
+	"user": {
+		"notFound": "Usuario no encontrado"
+	},
+	"country": {
+		"notFound": "País no encontrado"
 	}
 }

@@ -15,4 +15,3 @@ export enum FulfillmentStatusEnum {
 	FULFILLED = 'fulfilled',
 	RETURNED = 'returned',
 }
-

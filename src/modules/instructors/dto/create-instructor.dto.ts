@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsString, IsEmail, IsOptional, IsArray, IsEnum, IsUrl, Min, MaxLength, MinLength, IsUUID, IsBoolean, IsInt } from 'class-validator';
+import { IsString, IsEmail, IsOptional, IsArray, IsEnum, IsUrl, Min, MaxLength, MinLength, IsUUID, IsInt } from 'class-validator';
 import { Transform } from 'class-transformer';
 import { InstructorEducationLevelEnum, InstructorAvailabilityStatusEnum } from '@enums/entites-enums';
 
@@ -185,13 +185,7 @@ export class CreateInstructorDto {
 	@IsEnum(InstructorAvailabilityStatusEnum)
 	availabilityStatus?: InstructorAvailabilityStatusEnum;
 
-	@ApiPropertyOptional({
-		description: 'Featured status',
-		example: false,
-	})
-	@IsOptional()
-	@IsBoolean()
-	featured?: boolean;
+	// 'featured' field removed - should only be set by admins through update endpoint
 
 	@ApiPropertyOptional({
 		description: 'Notes',

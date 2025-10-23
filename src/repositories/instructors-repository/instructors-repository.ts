@@ -1,11 +1,11 @@
-import { Repository, FindOptionsWhere } from 'typeorm';
+import { Repository, FindOptionsWhere, EntityManager } from 'typeorm';
 import { InstructorEntity } from '@entities/instructor.entity';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { TypeormRepository, PaginationOptions, PaginatedResult } from '@repositories/typeorm-repository';
 import { IBaseRepository } from '@repositories/base-repository/base-repository.interface';
 import { InstructorFilters } from '@interfaces/queries';
-import { InstructorVerificationStatusEnum } from '@enums/entites-enums';
+import { InstructorVerificationStatusEnum, InstructorStatusEnum } from '@enums/entites-enums';
 
 @Injectable()
 export class InstructorsRepository extends TypeormRepository<InstructorEntity> implements IBaseRepository<InstructorEntity> {
@@ -100,8 +100,15 @@ export class InstructorsRepository extends TypeormRepository<InstructorEntity> i
 			}
 		}
 
-		// Apply ordering
-		queryBuilder.orderBy('instructor.createdAt', 'DESC');
+		// Apply ordering - respect pagination parameters or use default
+		if (pagination?.orderBy) {
+			const direction = pagination.orderDirection || 'DESC';
+			// Map camelCase field names to database column names
+			const columnName = this.mapFieldToColumn(pagination.orderBy);
+			queryBuilder.orderBy(`instructor.${columnName}`, direction);
+		} else {
+			queryBuilder.orderBy('instructor.createdAt', 'DESC');
+		}
 
 		// Apply pagination
 		if (pagination?.page && pagination?.limit) {
@@ -288,6 +295,7 @@ export class InstructorsRepository extends TypeormRepository<InstructorEntity> i
 	 */
 	async getInstructorStatistics(): Promise<{
 		total: number;
+		active: number;
 		verified: number;
 		pending: number;
 		rejected: number;
@@ -301,6 +309,10 @@ export class InstructorsRepository extends TypeormRepository<InstructorEntity> i
 		totalCourses: number;
 	}> {
 		const total = await this.count();
+
+		const active = await this.count({
+			status: InstructorStatusEnum.ACTIVE,
+		} as FindOptionsWhere<InstructorEntity>);
 
 		const verified = await this.count({
 			verificationStatus: InstructorVerificationStatusEnum.VERIFIED,
@@ -359,6 +371,7 @@ export class InstructorsRepository extends TypeormRepository<InstructorEntity> i
 
 		return {
 			total,
+			active,
 			verified,
 			pending,
 			rejected,
@@ -478,5 +491,104 @@ export class InstructorsRepository extends TypeormRepository<InstructorEntity> i
 		// For now, return the monthly earnings as a placeholder
 		const instructor = await this.findById(id);
 		return instructor?.monthlyEarnings || 0;
+	}
+
+	/**
+	 * Find instructor with followers relation
+	 */
+	async findInstructorWithFollowers(id: string, manager?: EntityManager): Promise<InstructorEntity | null> {
+		const repo = manager ? manager.getRepository(InstructorEntity) : this.instructorsRepository;
+		return await repo.findOne({
+			where: { id },
+			relations: ['followers'],
+		});
+	}
+
+	/**
+	 * Check if a user is following an instructor
+	 */
+	async isUserFollowingInstructor(instructorId: string, userId: string, manager?: EntityManager): Promise<boolean> {
+		const instructor = await this.findInstructorWithFollowers(instructorId, manager);
+		if (!instructor) return false;
+		return instructor.followers?.some(follower => follower.id === userId) || false;
+	}
+
+	/**
+	 * Add a follower to an instructor
+	 */
+	async addFollowerToInstructor(instructorId: string, userId: string, manager?: EntityManager): Promise<void> {
+		const repo = manager || this.instructorsRepository;
+		await repo.createQueryBuilder().relation(InstructorEntity, 'followers').of(instructorId).add(userId);
+	}
+
+	/**
+	 * Remove a follower from an instructor
+	 */
+	async removeFollowerFromInstructor(instructorId: string, userId: string, manager?: EntityManager): Promise<void> {
+		const repo = manager || this.instructorsRepository;
+		await repo.createQueryBuilder().relation(InstructorEntity, 'followers').of(instructorId).remove(userId);
+	}
+
+	/**
+	 * Find user by ID
+	 */
+	async findUserById(id: string, manager?: EntityManager): Promise<unknown | null> {
+		const UserEntity = (await import('@entities/user.entity')).UserEntity;
+		const repo = manager ? manager.getRepository(UserEntity) : this.instructorsRepository.manager.getRepository(UserEntity);
+		return await repo.findOne({ where: { id } });
+	}
+
+	/**
+	 * Maps camelCase field names to database column names (snake_case)
+	 * 
+	 * @private
+	 * @param {string} field - The camelCase field name from the API
+	 * @returns {string} The corresponding database column name in snake_case
+	 * 
+	 * @example
+	 * ```typescript
+	 * this.mapFieldToColumn('averageRating') // returns 'averageCourseRating'
+	 * this.mapFieldToColumn('totalStudents') // returns 'totalStudents'
+	 * this.mapFieldToColumn('createdAt') // returns 'createdAt'
+	 * ```
+	 */
+	private mapFieldToColumn(field: string): string {
+		// Mapping of API field names to actual entity property names
+		const fieldMap: Record<string, string> = {
+			// Rating fields
+			averageRating: 'averageCourseRating',
+			rating: 'averageCourseRating',
+			
+			// Student fields
+			totalStudents: 'totalStudents',
+			students: 'totalStudents',
+			
+			// Course fields
+			totalCourses: 'totalCourses',
+			courses: 'totalCourses',
+			publishedCourses: 'publishedCourses',
+			
+			// Experience fields
+			experienceYear: 'experienceYear',
+			experience: 'experienceYear',
+			
+			// Dates
+			createdAt: 'createdAt',
+			updatedAt: 'updatedAt',
+			lastLoginAt: 'lastLoginAt',
+			
+			// Name fields
+			firstName: 'firstName',
+			lastName: 'lastName',
+			
+			// Other fields
+			revenue: 'revenue',
+			monthlyEarnings: 'monthlyEarnings',
+			responseRate: 'responseRate',
+			featured: 'featured',
+		};
+
+		// Return mapped column name or original field if no mapping exists
+		return fieldMap[field] || field;
 	}
 }

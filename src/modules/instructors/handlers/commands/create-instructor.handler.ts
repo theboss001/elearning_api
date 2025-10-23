@@ -8,6 +8,8 @@ import { AppProvidersTokens } from '@utils/app-constants';
 import { InstructorErrorCodes, InstructorTranslationKeys } from '@utils/instructor-constants';
 import { InstructorEntity } from '@entities/instructor.entity';
 import { SupportedLanguageEntity } from '@entities/supported-language.entity';
+import { UserEntity } from '@entities/user.entity';
+import { CountryEntity } from '@entities/country.entity';
 import {
 	InstructorAvailabilityStatusEnum,
 	InstructorVerificationStatusEnum,
@@ -50,7 +52,6 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 			socialLinks,
 			languageIds,
 			availabilityStatus,
-			featured,
 			notes,
 			lang,
 		} = command;
@@ -59,6 +60,24 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 
 		try {
 			return await this.unitOfWork.executeInTransaction(async manager => {
+				// Validate that the user exists
+				const user = await manager.findOne(UserEntity, { where: { id: userId } });
+				if (!user) {
+					this.logger.warn(`User ${userId} not found`);
+					await this.exceptionService.NotFoundException('user.notFound', `User with ID ${userId} does not exist`, lang);
+				}
+
+				// Validate that the country exists
+				const country = await manager.findOne(CountryEntity, { where: { id: countryId } });
+				if (!country) {
+					this.logger.warn(`Country ${countryId} not found`);
+					await this.exceptionService.NotFoundException(
+						'country.notFound',
+						`Country with ID ${countryId} does not exist`,
+						lang,
+					);
+				}
+
 				// Check if user already has an instructor profile
 				const userRepo = manager.getRepository(InstructorEntity);
 				const existingInstructor = await userRepo
@@ -106,7 +125,7 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 						InstructorAvailabilityStatusEnum.PENDING_VERIFICATION,
 					verificationStatus: InstructorVerificationStatusEnum.PENDING,
 					status: InstructorStatusEnum.ACTIVE,
-					featured: featured || false,
+					featured: false, // Always false on creation - only admins can feature instructors
 					notes,
 					totalCourses: 0,
 					publishedCourses: 0,
