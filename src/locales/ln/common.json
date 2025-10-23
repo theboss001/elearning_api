@@ -40,7 +40,9 @@
 		"tooShort": "Eza malamu te",
 		"tooLong": "Eza malamu te",
 		"invalidEmail": "Eza malamu te",
-		"invalidUrl": "Eza malamu te"
+		"invalidUrl": "Eza malamu te",
+		"searchTermRequired": "Liloba ya boluki esengeli",
+		"invalidLanguageIds": "ID ya malaka ezali malamu te"
 	},
 	"pagination": {
 		"page": "Mokanda",
@@ -98,5 +100,33 @@
 		"userLevelRestricted": "Makala '{feature}' esɛngi etape ya mosaleli ya likolo",
 		"alreadyExists": "Makala '{feature}' ezali",
 		"invalidKeyFormat": "Lolenge ya motuya ya makala '{feature}' eza malamu te"
+	},
+	"instructors": {
+		"title": "Balakisi",
+		"notFound": "Molakisi amonani te",
+		"codeNotFound": "Molakisi na code '{code}' amonani te",
+		"alreadyExists": "Molakisi azali",
+		"codeAlreadyExists": "Molakisi na code '{code}' azali",
+		"notVerified": "Molakisi '{instructorCode}' andimi te",
+		"suspended": "Molakisi '{instructorCode}' asimbi sik'oyo",
+		"banned": "Molakisi '{instructorCode}' aboma",
+		"inactive": "Molakisi '{instructorCode}' azali kosala te",
+		"invalidCode": "Code ya molakisi '{code}' eza malamu te",
+		"validationError": "Kokanga molakisi ebungi",
+		"userAlreadyInstructor": "Mosaleli azali molakisi",
+		"invalidVerificationStatus": "Etat ya kondima '{status}' eza malamu te",
+		"invalidEducationLevel": "Etape ya mateya '{level}' eza malamu te",
+		"minimumRatingNotMet": "Mokano ya nse ya {minimumRating} ekoki te. Mokano ya sik'oyo: {currentRating}",
+		"noInstructorsFound": "Balakisi bamonani te",
+		"alreadyFollowing": "Ozali kolanda molakisi oyo",
+		"notFollowing": "Ozali kolanda molakisi oyo te",
+		"followSuccess": "Olandaki molakisi malamu",
+		"unfollowSuccess": "Otikaki kolanda molakisi malamu"
+	},
+	"user": {
+		"notFound": "Mosaleli amonani te"
+	},
+	"country": {
+		"notFound": "Mboka emonani te"
 	}
 }

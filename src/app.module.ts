@@ -11,6 +11,7 @@ import { LanguagesModule } from '@modules/languages';
 import { PaymentMethodsModule } from '@modules/payment-methods';
 import { TaxesModule } from '@modules/taxes';
 import { FeaturesModule } from '@modules/features/features.module';
+import { InstructorsModule } from '@modules/instructors';
 import { AppController } from '@controllers/app';
 import { I18nConfigModule } from '@config/i18n';
 import { AppTranslationModule } from '@services/i18n';
@@ -39,6 +40,7 @@ import { SentryModule } from '@sentry/nestjs/setup';
 		TaxesModule,
 		PaymentMethodsModule,
 		FeaturesModule,
+		InstructorsModule,
 	],
 	controllers: [AppController],
 	providers: [AppService],

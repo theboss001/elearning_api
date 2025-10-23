@@ -6,6 +6,7 @@ import { UserEntity } from './user.entity';
 import { CountryCourseEntity } from './country-course.entity';
 import { CountryPaymentMethodEntity } from './country-payment-method.entity';
 import { TaxeEntity } from './taxe.entity';
+import { InstructorEntity } from './instructor.entity';
 
 @Entity({ name: 'country', comment: 'country table' })
 export class CountryEntity extends ApplicationEntity implements ICountry {
@@ -137,6 +138,11 @@ export class CountryEntity extends ApplicationEntity implements ICountry {
 
 	@OneToMany(() => UserEntity, user => user.country)
 	users: UserEntity[];
+
+	@OneToMany(() => InstructorEntity, instructor => instructor.country, {
+		nullable: true,
+	})
+	instructors?: InstructorEntity[];
 
 	@OneToMany(() => CountryCourseEntity, countryCourse => countryCourse.course, {
 		nullable: true,

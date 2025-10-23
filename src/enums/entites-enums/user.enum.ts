@@ -11,8 +11,20 @@ export enum SchoolLevelEnum {
 }
 
 export enum UserActivationStatusEnum {
+	ACTIVE = 'active',
 	ACTIVATED = 'activated',
 	BLOCKED = 'blocked',
 	ON_HOLD = 'on_hold',
 	DEACTIVATED = 'deactivated',
+	INACTIVE = 'inactive',
+	SUSPENDED = 'suspended',
+	DELETED = 'deleted',
+}
+
+export enum SubscriptionStatusEnum {
+	ACTIVE = 'active',
+	EXPIRED = 'expired',
+	CANCELLED = 'cancelled',
+	PAUSED = 'paused',
+	TRIAL = 'trial',
 }

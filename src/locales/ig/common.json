@@ -22,7 +22,9 @@
 		"tooShort": "Uru ahụ dị mkpụmkpụ nke ukwuu",
 		"tooLong": "Uru ahụ dị ogologo nke ukwuu",
 		"invalidEmail": "Ụdị email na-ezighị ezi",
-		"invalidUrl": "Ụdị URL na-ezighị ezi"
+		"invalidUrl": "Ụdị URL na-ezighị ezi",
+		"searchTermRequired": "Okwu ọchụchọ bụ ihe dị mkpa",
+		"invalidLanguageIds": "ID asụsụ na-ezighị ezi enyere"
 	},
 	"pagination": {
 		"page": "Ibe",
@@ -80,5 +82,33 @@
 		"userLevelRestricted": "Njirimara '{feature}' chọrọ ogo onye ọrụ ka elu",
 		"alreadyExists": "Njirimara '{feature}' adịla",
 		"invalidKeyFormat": "Ụdị igodo njirimara '{feature}' na-ezighị ezi"
+	},
+	"instructors": {
+		"title": "Instructors",
+		"notFound": "Instructor not found",
+		"codeNotFound": "Instructor with code '{code}' not found",
+		"alreadyExists": "Instructor already exists",
+		"codeAlreadyExists": "Instructor with code '{code}' already exists",
+		"notVerified": "Instructor '{instructorCode}' is not verified",
+		"suspended": "Instructor '{instructorCode}' is currently suspended",
+		"banned": "Instructor '{instructorCode}' has been banned",
+		"inactive": "Instructor '{instructorCode}' is inactive",
+		"invalidCode": "Invalid instructor code '{code}'",
+		"validationError": "Instructor validation failed",
+		"userAlreadyInstructor": "User is already registered as an instructor",
+		"invalidVerificationStatus": "Invalid verification status '{status}'",
+		"invalidEducationLevel": "Invalid education level '{level}'",
+		"minimumRatingNotMet": "Minimum rating of {minimumRating} not met. Current rating: {currentRating}",
+		"noInstructorsFound": "No instructors found",
+		"alreadyFollowing": "You are already following this instructor",
+		"notFollowing": "You are not following this instructor",
+		"followSuccess": "Ị na-eso onye nkuzi a ugbu a",
+		"unfollowSuccess": "Ị kwụsịla iso onye nkuzi a"
+	},
+	"user": {
+		"notFound": "User not found"
+	},
+	"country": {
+		"notFound": "Country not found"
 	}
 }

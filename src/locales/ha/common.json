@@ -1,84 +1,114 @@
 {
-  "welcome": "Barka da zuwa E-Learning API",
-  "hello": "Sannu",
-  "goodbye": "Sai an jima",
-  "error": {
-    "notFound": "Ba a sami abu ba",
-    "badRequest": "Buƙata ba daidai ba",
-    "unauthorized": "Ba da izini",
-    "forbidden": "An haramta",
-    "internalServerError": "Kuskuren uwar garken ciki",
-    "validationFailed": "Tabbatarwa ta gaza"
+	"welcome": "Barka da zuwa E-Learning API",
+	"hello": "Sannu",
+	"goodbye": "Sai an jima",
+	"error": {
+		"notFound": "Ba a sami abu ba",
+		"badRequest": "Buƙata ba daidai ba",
+		"unauthorized": "Ba da izini",
+		"forbidden": "An haramta",
+		"internalServerError": "Kuskuren uwar garken ciki",
+		"validationFailed": "Tabbatarwa ta gaza"
+	},
+	"success": {
+		"created": "An ƙirƙiri abu cikin nasara",
+		"updated": "An sabunta abu cikin nasara",
+		"deleted": "An share abu cikin nasara",
+		"retrieved": "An samo abu cikin nasara"
+	},
+	"validation": {
+		"required": "Wannan filin yana buƙata",
+		"invalid": "Ƙimar da ba daidai ba",
+		"tooShort": "Ƙimar tana da gajarta",
+		"tooLong": "Ƙimar tana da tsayi",
+		"invalidEmail": "Tsarin imel ba daidai ba",
+		"invalidUrl": "Tsarin URL ba daidai ba",
+		"searchTermRequired": "Ana buƙatar kalmar bincike",
+		"invalidLanguageIds": "ID na harshe marasa inganci an bayar"
+	},
+	"pagination": {
+		"page": "Shafi",
+		"limit": "Iyaka",
+		"total": "Jimlar",
+		"totalPages": "Jimlar Shafuka"
+	},
+	"countries": {
+		"title": "Ƙasashe",
+		"notFound": "Ba a sami ƙasa ba",
+		"invalidCode": "Lambar ƙasa ba daidai ba",
+		"statistics": "Kididdigar Ƙasa"
+	},
+	"languages": {
+		"title": "Harsuna",
+		"notFound": "Ba a sami harshe ba",
+		"invalidCode": "Lambar harshe ba daidai ba"
+	},
+	"paymentMethods": {
+		"title": "Hanyoyin Biya",
+		"notFound": "Ba a sami hanyar biya ba",
+		"alreadyExists": "Hanyar biya ta riga ta wanzu",
+		"notFoundMethods": "Ba a sami hanyoyin biya ba",
+		"notFoundForCountry": "Ba a sami hanyoyin biya don wannan ƙasa ba",
+		"alreadyAssociated": "Hanyar biya ta riga ta haɗu da wannan ƙasa",
+		"associationNotFound": "Hanyar biya ba ta haɗu da wannan ƙasa ba",
+		"associationRemoved": "An cire hanyar biya daga ƙasa cikin nasara",
+		"notFoundId": "Ba a sami hanyar biya mai ID ${paymentMethodId} ba",
+		"missingProviderOrType": "Ana buƙatar mai ba da hanyar biya da nau'in"
+	},
+	"taxes": {
+		"title": "Haraji",
+		"notFound": "Ba a sami haraji ba",
+		"invalidRate": "Adadin haraji ba daidai ba"
+	},
+	"features": {
+		"title": "Fasali",
+		"disabled": "Fasalin '{feature}' a halin yanzu an kashe shi",
+		"notAvailable": "Fasalin '{feature}' ba ya samuwa",
+		"scopeDenied": "Fasalin '{feature}' ba ya samuwa a {scope} ɗinku",
+		"stateInvalid": "Fasalin '{feature}' yana cikin yanayin {state} kuma ba za a iya amfani da shi ba",
+		"permissionDenied": "Ba ku da izinin shiga fasalin '{feature}'",
+		"validationError": "Tabbatarwar fasalin '{feature}' ta gaza",
+		"configurationError": "Fasalin '{feature}' ba a saita shi daidai ba",
+		"notFound": "Ba a sami fasalin '{feature}' ba",
+		"noFeaturesDefined": "Babu fasali da aka ayyana",
+		"typeMismatch": "Nau'in fasalin '{feature}' bai dace da wannan aiki ba",
+		"betaOnly": "Fasalin '{feature}' yana samuwa a beta kawai",
+		"stableOnly": "Fasalin '{feature}' yana samuwa a sigar kwari kawai",
+		"deprecated": "An tsufa fasalin '{feature}'",
+		"removed": "An cire fasalin '{feature}'",
+		"experimental": "Fasalin '{feature}' gwaji ne kuma yana iya kasa aiki daidai",
+		"countryRestricted": "Fasalin '{feature}' ba ya samuwa a ƙasarku",
+		"regionRestricted": "Fasalin '{feature}' ba ya samuwa a yankinku",
+		"userLevelRestricted": "Fasalin '{feature}' yana buƙatar matakin mai amfani mafi girma",
+		"alreadyExists": "Fasalin '{feature}' tuni yana wanzu",
+		"invalidKeyFormat": "Tsarin maɓallin fasalin '{feature}' ba daidai ba ne"
+	},
+  "instructors": {
+    "title": "Malamai",
+    "notFound": "Ba a sami malami ba",
+    "codeNotFound": "Ba a sami malami mai lambar '{code}' ba",
+    "alreadyExists": "Malami ya riga ya wanzu",
+    "codeAlreadyExists": "Malami mai lambar '{code}' ya riga ya wanzu",
+    "notVerified": "Ba a tabbatar da malami '{instructorCode}' ba",
+    "suspended": "An dakatar da malami '{instructorCode}' a halin yanzu",
+    "banned": "An haramta malami '{instructorCode}'",
+    "inactive": "Malami '{instructorCode}' ba ya aiki",
+    "invalidCode": "Lambar malami '{code}' ba daidai ba",
+    "validationError": "Tabbatarwar malami ta gaza",
+    "userAlreadyInstructor": "Mai amfani ya riga ya yi rajista a matsayin malami",
+    "invalidVerificationStatus": "Matsayin tabbatarwa '{status}' ba daidai ba",
+    "invalidEducationLevel": "Matakin ilimi '{level}' ba daidai ba",
+    "minimumRatingNotMet": "Ba a cimma mafi ƙarancin ƙima na {minimumRating} ba. Ƙimar yanzu: {currentRating}",
+    "noInstructorsFound": "Ba a sami malamai ba",
+    "alreadyFollowing": "Kana riga kana bin wannan malami",
+    "notFollowing": "Ba ka bin wannan malami ba",
+    "followSuccess": "Yanzu kana bin malamin cikin nasara",
+    "unfollowSuccess": "Ka daina bin malamin cikin nasara"
   },
-  "success": {
-    "created": "An ƙirƙiri abu cikin nasara",
-    "updated": "An sabunta abu cikin nasara",
-    "deleted": "An share abu cikin nasara",
-    "retrieved": "An samo abu cikin nasara"
+  "user": {
+    "notFound": "Ba a sami mai amfani ba"
   },
-  "validation": {
-    "required": "Wannan filin yana buƙata",
-    "invalid": "Ƙimar da ba daidai ba",
-    "tooShort": "Ƙimar tana da gajarta",
-    "tooLong": "Ƙimar tana da tsayi",
-    "invalidEmail": "Tsarin imel ba daidai ba",
-    "invalidUrl": "Tsarin URL ba daidai ba"
-  },
-  "pagination": {
-    "page": "Shafi",
-    "limit": "Iyaka",
-    "total": "Jimlar",
-    "totalPages": "Jimlar Shafuka"
-  },
-  "countries": {
-    "title": "Ƙasashe",
-    "notFound": "Ba a sami ƙasa ba",
-    "invalidCode": "Lambar ƙasa ba daidai ba",
-    "statistics": "Kididdigar Ƙasa"
-  },
-  "languages": {
-    "title": "Harsuna",
-    "notFound": "Ba a sami harshe ba",
-    "invalidCode": "Lambar harshe ba daidai ba"
-  },
-  "paymentMethods": {
-    "title": "Hanyoyin Biya",
-    "notFound": "Ba a sami hanyar biya ba",
-    "alreadyExists": "Hanyar biya ta riga ta wanzu",
-    "notFoundMethods": "Ba a sami hanyoyin biya ba",
-    "notFoundForCountry": "Ba a sami hanyoyin biya don wannan ƙasa ba",
-    "alreadyAssociated": "Hanyar biya ta riga ta haɗu da wannan ƙasa",
-    "associationNotFound": "Hanyar biya ba ta haɗu da wannan ƙasa ba",
-    "associationRemoved": "An cire hanyar biya daga ƙasa cikin nasara",
-    "notFoundId": "Ba a sami hanyar biya mai ID ${paymentMethodId} ba",
-    "missingProviderOrType": "Ana buƙatar mai ba da hanyar biya da nau'in"
-  },
-  "taxes": {
-    "title": "Haraji",
-    "notFound": "Ba a sami haraji ba",
-    "invalidRate": "Adadin haraji ba daidai ba"
-  },
-  "features": {
-    "title": "Fasali",
-    "disabled": "Fasalin '{feature}' a halin yanzu an kashe shi",
-    "notAvailable": "Fasalin '{feature}' ba ya samuwa",
-    "scopeDenied": "Fasalin '{feature}' ba ya samuwa a {scope} ɗinku",
-    "stateInvalid": "Fasalin '{feature}' yana cikin yanayin {state} kuma ba za a iya amfani da shi ba",
-    "permissionDenied": "Ba ku da izinin shiga fasalin '{feature}'",
-    "validationError": "Tabbatarwar fasalin '{feature}' ta gaza",
-    "configurationError": "Fasalin '{feature}' ba a saita shi daidai ba",
-    "notFound": "Ba a sami fasalin '{feature}' ba",
-    "noFeaturesDefined": "Babu fasali da aka ayyana",
-    "typeMismatch": "Nau'in fasalin '{feature}' bai dace da wannan aiki ba",
-    "betaOnly": "Fasalin '{feature}' yana samuwa a beta kawai",
-    "stableOnly": "Fasalin '{feature}' yana samuwa a sigar kwari kawai",
-    "deprecated": "An tsufa fasalin '{feature}'",
-    "removed": "An cire fasalin '{feature}'",
-    "experimental": "Fasalin '{feature}' gwaji ne kuma yana iya kasa aiki daidai",
-    "countryRestricted": "Fasalin '{feature}' ba ya samuwa a ƙasarku",
-    "regionRestricted": "Fasalin '{feature}' ba ya samuwa a yankinku",
-    "userLevelRestricted": "Fasalin '{feature}' yana buƙatar matakin mai amfani mafi girma",
-    "alreadyExists": "Fasalin '{feature}' tuni yana wanzu",
-    "invalidKeyFormat": "Tsarin maɓallin fasalin '{feature}' ba daidai ba ne"
+  "country": {
+    "notFound": "Ba a sami ƙasa ba"
   }
 }

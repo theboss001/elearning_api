@@ -34,7 +34,7 @@ export class CourseOrderEntity extends ApplicationEntity {
 	})
 	appliedTaxeAmount: number;
 
-	@Column({ type: 'float' })
+	@Column({ type: 'decimal', precision: 12, scale: 2 })
 	price: number;
 
 	@Column({ name: 'taxe_id', type: 'uuid' })
