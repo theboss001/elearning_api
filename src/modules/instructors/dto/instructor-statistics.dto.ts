@@ -1,5 +1,29 @@
 import { ApiProperty } from '@nestjs/swagger';
 
+/**
+ * DTO for instructor statistics
+ *
+ * @class InstructorStatisticsDto
+ * @description Contains comprehensive statistics about instructors on the platform,
+ * including counts, averages, and distributions across various dimensions.
+ *
+ * @example
+ * ```typescript
+ * const stats: InstructorStatisticsDto = {
+ *   totalInstructors: 500,
+ *   activeInstructors: 450,
+ *   verifiedInstructors: 400,
+ *   pendingVerification: 50,
+ *   featuredInstructors: 25,
+ *   averageRating: 4.5,
+ *   totalStudents: 100000,
+ *   totalCourses: 2000,
+ *   distributionByEducationLevel: { BACHELOR_DEGREE: 200 },
+ *   distributionByCountry: { 'United States': 200 },
+ *   topExpertiseAreas: { 'Web Development': 150 }
+ * };
+ * ```
+ */
 export class InstructorStatisticsDto {
 	@ApiProperty({
 		description: 'Total number of instructors',

@@ -5,6 +5,7 @@
  * @description Creates a new instructor profile associated with an existing user.
  * The instructor will be created with PENDING verification status and ACTIVE status by default.
  * The 'featured' flag is always set to false on creation and can only be modified by admins.
+ * Authentication is handled through the UserEntity, not the InstructorEntity.
  *
  * @example
  * ```typescript
@@ -12,7 +13,6 @@
  *   'user-123',
  *   'John',
  *   'Doe',
- *   'securePassword123',
  *   'https://example.com/profile.jpg',
  *   'Web Development',
  *   ['React', 'Node.js'],
@@ -42,8 +42,6 @@ export class CreateInstructorCommand {
 		public readonly firstName: string,
 		/** Last name of the instructor */
 		public readonly lastName: string,
-		/** Password for instructor account (will be hashed automatically) */
-		public readonly password: string,
 		/** URL to the instructor's profile picture */
 		public readonly profilePictureUrl: string,
 		/** Primary area of expertise (e.g., 'Web Development', 'Data Science') */

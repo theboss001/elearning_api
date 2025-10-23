@@ -6,6 +6,29 @@ import {
 	InstructorEducationLevelEnum,
 } from '@enums/entites-enums/instructor.enum';
 
+/**
+ * DTO for instructor response
+ *
+ * @class InstructorResponseDto
+ * @description Standard instructor response DTO containing all public instructor information.
+ * Used for API responses that return instructor data.
+ *
+ * @example
+ * ```typescript
+ * const instructor: InstructorResponseDto = {
+ *   id: 'a1b2c3d4-e5f6-7890-1234-567890abcdef',
+ *   instructorCode: 'INST-2024-001',
+ *   userId: 'a1b2c3d4-e5f6-7890-1234-567890abcdef',
+ *   firstName: 'John',
+ *   lastName: 'Doe',
+ *   bio: 'Experienced software engineer...',
+ *   status: InstructorStatusEnum.ACTIVE,
+ *   averageRating: 4.7,
+ *   totalStudents: 5000,
+ *   createdAt: new Date()
+ * };
+ * ```
+ */
 export class InstructorResponseDto {
 	@ApiProperty({
 		description: 'Unique identifier of the instructor',

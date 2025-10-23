@@ -3,6 +3,30 @@ import { IsString, IsEmail, IsOptional, IsArray, IsEnum, IsUrl, Min, MaxLength, 
 import { Transform } from 'class-transformer';
 import { InstructorEducationLevelEnum, InstructorAvailabilityStatusEnum } from '@enums/entites-enums';
 
+/**
+ * DTO for creating a new instructor
+ *
+ * @class CreateInstructorDto
+ * @description Data transfer object for instructor creation. Validates all required and optional
+ * fields for creating a new instructor profile. The instructor is linked to an existing user account.
+ *
+ * @example
+ * ```typescript
+ * const dto: CreateInstructorDto = {
+ *   userId: 'a1b2c3d4-e5f6-7890-1234-567890abcdef',
+ *   firstName: 'John',
+ *   lastName: 'Doe',
+ *   bio: 'Experienced software engineer...',
+ *   profilePictureUrl: 'https://example.com/profile.jpg',
+ *   expertiseArea: 'Web Development',
+ *   specializations: ['JavaScript', 'React', 'Node.js'],
+ *   countryId: 'a1b2c3d4-e5f6-7890-1234-567890abcdef',
+ *   educationLevel: InstructorEducationLevelEnum.BACHELOR_DEGREE,
+ *   certifications: ['AWS Certified'],
+ *   experienceYear: 5
+ * };
+ * ```
+ */
 export class CreateInstructorDto {
 	@ApiProperty({
 		description: 'User ID to associate with the instructor',
@@ -34,15 +58,6 @@ export class CreateInstructorDto {
 	@MaxLength(100)
 	@Transform(({ value }) => value?.trim())
 	lastName: string;
-
-	@ApiProperty({
-		description: 'Password',
-		example: 'SecureP@ssw0rd',
-		minLength: 8,
-	})
-	@IsString()
-	@MinLength(8)
-	password: string;
 
 	@ApiPropertyOptional({
 		description: 'Bio/description',

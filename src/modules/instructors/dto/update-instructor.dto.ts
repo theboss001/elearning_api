@@ -23,6 +23,23 @@ import {
 	InstructorStatusEnum,
 } from '@enums/entites-enums';
 
+/**
+ * DTO for updating an instructor
+ *
+ * @class UpdateInstructorDto
+ * @description Data transfer object for instructor updates. All fields are optional,
+ * allowing partial updates. Validates each field when provided.
+ *
+ * @example
+ * ```typescript
+ * const dto: UpdateInstructorDto = {
+ *   bio: 'Updated bio...',
+ *   expertiseArea: 'Full Stack Development',
+ *   availabilityStatus: InstructorAvailabilityStatusEnum.BUSY,
+ *   featured: true
+ * };
+ * ```
+ */
 export class UpdateInstructorDto {
 	@ApiPropertyOptional({
 		description: 'First name',

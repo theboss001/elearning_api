@@ -449,7 +449,6 @@ export class InstructorsController {
 			createDto.userId,
 			createDto.firstName,
 			createDto.lastName,
-			createDto.password,
 			createDto.profilePictureUrl,
 			createDto.expertiseArea,
 			createDto.specializations,

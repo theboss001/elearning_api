@@ -9,22 +9,28 @@ import { ITransaction } from '@interfaces/index';
 @Entity({ name: 'transaction', comment: 'Tracks all financial movements in the platform' })
 export class TransactionEntity extends ApplicationEntity implements ITransaction {
 	// Identification
+	@Index()
 	@Column({ name: 'transaction_id', type: 'varchar', length: 100, unique: true })
 	transactionId: string;
 
+	@Index()
 	@Column({ name: 'account_id', type: 'uuid', nullable: false })
 	accountId: string;
 
+	@Index()
 	@Column({ name: 'payout_id', type: 'uuid', nullable: true })
 	payoutId?: string;
 
+	@Index()
 	@Column({ name: 'order_id', type: 'uuid', nullable: true })
 	orderId?: string;
 
 	// Transaction Details
+	@Index()
 	@Column({ type: 'enum', enum: TransactionTypeEnum, nullable: false })
 	type: TransactionTypeEnum;
 
+	@Index()
 	@Column({ type: 'enum', enum: TransactionCategoryEnum, nullable: false })
 	category: TransactionCategoryEnum;
 
@@ -37,9 +43,11 @@ export class TransactionEntity extends ApplicationEntity implements ITransaction
 	@Column({ name: 'exchange_rate', type: 'decimal', precision: 10, scale: 6, nullable: true })
 	exchangeRate?: number;
 
+	@Index()
 	@Column({ type: 'enum', enum: TransactionStatusEnum, default: TransactionStatusEnum.PENDING })
 	status: TransactionStatusEnum;
 
+	@Index()
 	@Column({ name: 'transaction_date', type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' })
 	transactionDate: Date;
 
@@ -54,9 +62,11 @@ export class TransactionEntity extends ApplicationEntity implements ITransaction
 	balanceAfter?: number;
 
 	// Payment Gateway
+	@Index()
 	@Column({ name: 'gateway_transaction_id', type: 'varchar', length: 255, nullable: true })
 	gatewayTransactionId?: string;
 
+	@Index()
 	@Column({ name: 'gateway_name', type: 'varchar', length: 100, nullable: true })
 	gatewayName?: string;
 
@@ -80,9 +90,11 @@ export class TransactionEntity extends ApplicationEntity implements ITransaction
 	@Column({ name: 'reconciled_at', type: 'timestamp', nullable: true })
 	reconciledAt?: Date;
 
+	@Index()
 	@Column({ name: 'reconciliation_reference', type: 'varchar', length: 255, nullable: true })
 	reconciliationReference?: string;
 
+	@Index()
 	@Column({ name: 'is_reconciled', type: 'boolean', default: false })
 	isReconciled: boolean;
 

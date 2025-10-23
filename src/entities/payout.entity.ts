@@ -10,12 +10,15 @@ import { IPayout } from '@interfaces/index';
 @Entity({ name: 'payout', comment: 'Tracks instructor withdrawals and revenue payouts' })
 export class PayoutEntity extends ApplicationEntity implements IPayout {
 	// Identification
+	@Index()
 	@Column({ name: 'payout_reference', type: 'varchar', length: 100, unique: true })
 	payoutReference: string;
 
+	@Index()
 	@Column({ name: 'account_id', type: 'uuid' })
 	accountId: string;
 
+	@Index()
 	@Column({ name: 'payment_method_id', type: 'uuid' })
 	paymentMethodId: string;
 
@@ -39,6 +42,7 @@ export class PayoutEntity extends ApplicationEntity implements IPayout {
 	netAmount: number;
 
 	// Status & Processing
+	@Index()
 	@Column({
 		name: 'status',
 		type: 'enum',
@@ -48,6 +52,7 @@ export class PayoutEntity extends ApplicationEntity implements IPayout {
 	})
 	status: PayoutStatusEnum;
 
+	@Index()
 	@Column({ name: 'requested_at', type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' })
 	requestedAt: Date;
 
@@ -84,9 +89,11 @@ export class PayoutEntity extends ApplicationEntity implements IPayout {
 	rejectionReason?: string;
 
 	// External Reference
+	@Index()
 	@Column({ name: 'external_transaction_id', type: 'varchar', length: 255, nullable: true })
 	externalTransactionId?: string;
 
+	@Index()
 	@Column({ name: 'batch_id', type: 'varchar', length: 100, nullable: true })
 	batchId?: string;
 
