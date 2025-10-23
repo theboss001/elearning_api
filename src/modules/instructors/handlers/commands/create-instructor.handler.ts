@@ -35,7 +35,6 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 			userId,
 			firstName,
 			lastName,
-			password,
 			profilePictureUrl,
 			expertiseArea,
 			specializations,
@@ -99,13 +98,12 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 				const instructorCode = await this.generateInstructorCode(manager);
 
 				// Create instructor entity
-				// Note: Password will be automatically hashed by the entity @BeforeInsert hook
+				// Note: Authentication is handled through UserEntity, not InstructorEntity
 				const instructor = manager.create(InstructorEntity, {
 					user: { id: userId },
 					instructorCode,
 					firstName,
 					lastName,
-					password,
 					profilePictureUrl,
 					expertiseArea,
 					specializations,
