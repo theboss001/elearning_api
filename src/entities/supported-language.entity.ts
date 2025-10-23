@@ -39,7 +39,7 @@ export class SupportedLanguageEntity extends ApplicationEntity implements ISuppo
 		onDelete: 'NO ACTION',
 		nullable: true,
 	})
-	targetLang?: CountrySupportedLanguageEntity[];
+	targetLang?: CourseSubtitleSupportedLanguageEntity[];
 
 	@OneToOne(() => CourseSupportedLanguageEntity, supportedLanguage => supportedLanguage.course, {
 		nullable: false,

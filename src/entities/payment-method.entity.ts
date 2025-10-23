@@ -2,6 +2,7 @@ import { PaymentMethodProvidersEnum, PaymentMethodTypeEnum } from '@enums/entite
 import { ApplicationEntity, PaymentEntity } from '.';
 import { Column, Entity, OneToMany } from 'typeorm';
 import { CountryPaymentMethodEntity } from './country-payment-method.entity';
+import { PayoutEntity } from './payout.entity';
 
 @Entity({
 	name: 'payment_method',
@@ -30,4 +31,9 @@ export class PaymentMethodEntity extends ApplicationEntity {
 		onUpdate: 'CASCADE',
 	})
 	payments?: PaymentEntity[];
+
+	@OneToMany(() => PayoutEntity, payout => payout.paymentMethod, {
+		nullable: true,
+	})
+	payouts?: PayoutEntity[];
 }

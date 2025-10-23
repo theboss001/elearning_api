@@ -40,7 +40,9 @@
 		"tooShort": "Value is too short",
 		"tooLong": "Value is too long",
 		"invalidEmail": "Invalid email format",
-		"invalidUrl": "Invalid URL format"
+		"invalidUrl": "Invalid URL format",
+		"searchTermRequired": "Search term is required",
+		"invalidLanguageIds": "Invalid language IDs provided"
 	},
 	"pagination": {
 		"page": "Page",
@@ -98,5 +100,33 @@
 		"userLevelRestricted": "Feature '{feature}' requires higher user level access",
 		"alreadyExists": "Feature '{feature}' already exists",
 		"invalidKeyFormat": "Feature '{feature}' key format is invalid"
+	},
+	"instructors": {
+		"title": "Instructors",
+		"notFound": "Instructor not found",
+		"codeNotFound": "Instructor with code '{code}' not found",
+		"alreadyExists": "Instructor already exists",
+		"codeAlreadyExists": "Instructor with code '{code}' already exists",
+		"notVerified": "Instructor '{instructorCode}' is not verified",
+		"suspended": "Instructor '{instructorCode}' is currently suspended",
+		"banned": "Instructor '{instructorCode}' has been banned",
+		"inactive": "Instructor '{instructorCode}' is inactive",
+		"invalidCode": "Invalid instructor code '{code}'",
+		"validationError": "Instructor validation failed",
+		"userAlreadyInstructor": "User is already registered as an instructor",
+		"invalidVerificationStatus": "Invalid verification status '{status}'",
+		"invalidEducationLevel": "Invalid education level '{level}'",
+		"minimumRatingNotMet": "Minimum rating of {minimumRating} not met. Current rating: {currentRating}",
+		"noInstructorsFound": "No instructors found",
+		"alreadyFollowing": "You are already following this instructor",
+		"notFollowing": "You are not following this instructor",
+		"followSuccess": "Successfully followed instructor",
+		"unfollowSuccess": "Successfully unfollowed instructor"
+	},
+	"user": {
+		"notFound": "User not found"
+	},
+	"country": {
+		"notFound": "Country not found"
 	}
 }

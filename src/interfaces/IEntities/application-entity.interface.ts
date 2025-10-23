@@ -1,7 +1,7 @@
 export interface IApplicationEntity {
 	id: string;
 
-	createAt: Date;
+	createdAt: Date;
 
 	updatedAt?: Date;
 

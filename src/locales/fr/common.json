@@ -40,7 +40,9 @@
 		"tooShort": "La valeur est trop courte",
 		"tooLong": "La valeur est trop longue",
 		"invalidEmail": "Format d'email invalide",
-		"invalidUrl": "Format d'URL invalide"
+		"invalidUrl": "Format d'URL invalide",
+		"searchTermRequired": "Le terme de recherche est requis",
+		"invalidLanguageIds": "Identifiants de langue invalides fournis"
 	},
 	"pagination": {
 		"page": "Page",
@@ -98,5 +100,33 @@
 		"userLevelRestricted": "La fonctionnalité '{feature}' nécessite un niveau utilisateur plus élevé",
 		"alreadyExists": "La fonctionnalité '{feature}' existe déjà",
 		"invalidKeyFormat": "Le format de la clé de la fonctionnalité '{feature}' est invalide"
+	},
+	"instructors": {
+		"title": "Instructeurs",
+		"notFound": "Instructeur non trouvé",
+		"codeNotFound": "Instructeur avec le code '{code}' non trouvé",
+		"alreadyExists": "L'instructeur existe déjà",
+		"codeAlreadyExists": "Instructeur avec le code '{code}' existe déjà",
+		"notVerified": "L'instructeur '{instructorCode}' n'est pas vérifié",
+		"suspended": "L'instructeur '{instructorCode}' est actuellement suspendu",
+		"banned": "L'instructeur '{instructorCode}' a été banni",
+		"inactive": "L'instructeur '{instructorCode}' est inactif",
+		"invalidCode": "Code d'instructeur invalide '{code}'",
+		"validationError": "Échec de la validation de l'instructeur",
+		"userAlreadyInstructor": "L'utilisateur est déjà enregistré en tant qu'instructeur",
+		"invalidVerificationStatus": "Statut de vérification invalide '{status}'",
+		"invalidEducationLevel": "Niveau d'éducation invalide '{level}'",
+		"minimumRatingNotMet": "La note minimale de {minimumRating} n'est pas atteinte. Note actuelle : {currentRating}",
+		"noInstructorsFound": "Aucun instructeur trouvé",
+		"alreadyFollowing": "Vous suivez déjà cet instructeur",
+		"notFollowing": "Vous ne suivez pas cet instructeur",
+		"followSuccess": "Vous suivez maintenant cet instructeur",
+		"unfollowSuccess": "Vous ne suivez plus cet instructeur"
+	},
+	"user": {
+		"notFound": "L'utilisateur n'a pas été trouvé"
+	},
+	"country": {
+		"notFound": "Le pays n'a pas été trouvé"
 	}
 }
