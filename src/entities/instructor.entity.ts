@@ -1,4 +1,17 @@
-import { Entity, Column, OneToOne, OneToMany, ManyToMany, JoinColumn, JoinTable, ManyToOne, AfterLoad, BeforeInsert, BeforeUpdate } from 'typeorm';
+import {
+	Entity,
+	Column,
+	OneToOne,
+	OneToMany,
+	ManyToMany,
+	JoinColumn,
+	JoinTable,
+	ManyToOne,
+	AfterLoad,
+	BeforeInsert,
+	BeforeUpdate,
+	Index,
+} from 'typeorm';
 import { ApplicationEntity } from './application.entity';
 import {
 	InstructorAvailabilityStatusEnum,
@@ -12,9 +25,9 @@ import { CountryEntity } from './country.entity';
 import { SupportedLanguageEntity } from './supported-language.entity';
 import { BadgeEntity } from './badge.entity';
 import { QuizEntity } from './quiz.entity';
+import { AccountEntity } from './account.entity';
 import { IInstructor } from '@interfaces/index';
 import * as bcrypt from 'bcrypt';
-
 @Entity({
 	name: 'instructor',
 	comment: 'Instructors who create and deliver educational content',
@@ -33,6 +46,7 @@ export class InstructorEntity extends ApplicationEntity implements IInstructor {
 		nullable: true,
 		unique: true,
 	})
+	@Index()
 	instructorCode?: string;
 
 	@Column({ name: 'first_name', type: 'varchar', length: 100, nullable: false })
@@ -67,6 +81,7 @@ export class InstructorEntity extends ApplicationEntity implements IInstructor {
 	specializations: string[];
 
 	@Column({ name: 'country_id', type: 'uuid', nullable: false })
+	@Index()
 	countryId: string;
 
 	@Column({
@@ -135,6 +150,7 @@ export class InstructorEntity extends ApplicationEntity implements IInstructor {
 		enum: InstructorVerificationStatusEnum,
 		default: InstructorVerificationStatusEnum.PENDING,
 	})
+	@Index()
 	verificationStatus: InstructorVerificationStatusEnum;
 
 	@Column({
@@ -266,6 +282,9 @@ export class InstructorEntity extends ApplicationEntity implements IInstructor {
 		referencedColumnName: 'id',
 	})
 	user: UserEntity;
+
+	@OneToOne(() => AccountEntity, account => account.instructor, { nullable: true })
+	account?: AccountEntity;
 
 	@ManyToOne(() => CountryEntity, country => country.instructors, {
 		nullable: true,

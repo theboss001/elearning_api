@@ -1,4 +1,4 @@
-import { Column, Entity, ManyToOne, JoinColumn } from 'typeorm';
+import { Column, Entity, ManyToOne, JoinColumn, Index } from 'typeorm';
 import { ApplicationEntity } from './application.entity';
 import { AccountEntity } from './account.entity';
 import { PayoutEntity } from './payout.entity';
@@ -8,6 +8,10 @@ import { ITransaction } from '@interfaces/index';
 
 @Entity({ name: 'transaction', comment: 'Tracks all financial movements in the platform' })
 export class TransactionEntity extends ApplicationEntity implements ITransaction {
+	// Identification
+	@Column({ name: 'transaction_id', type: 'varchar', length: 100, unique: true })
+	transactionId: string;
+
 	@Column({ name: 'account_id', type: 'uuid', nullable: false })
 	accountId: string;
 
@@ -17,6 +21,7 @@ export class TransactionEntity extends ApplicationEntity implements ITransaction
 	@Column({ name: 'order_id', type: 'uuid', nullable: true })
 	orderId?: string;
 
+	// Transaction Details
 	@Column({ type: 'enum', enum: TransactionTypeEnum, nullable: false })
 	type: TransactionTypeEnum;
 
@@ -26,11 +31,67 @@ export class TransactionEntity extends ApplicationEntity implements ITransaction
 	@Column({ type: 'decimal', precision: 12, scale: 2, nullable: false })
 	amount: number;
 
+	@Column({ type: 'varchar', length: 10, default: 'USD' })
+	currency: string;
+
+	@Column({ name: 'exchange_rate', type: 'decimal', precision: 10, scale: 6, nullable: true })
+	exchangeRate?: number;
+
 	@Column({ type: 'enum', enum: TransactionStatusEnum, default: TransactionStatusEnum.PENDING })
 	status: TransactionStatusEnum;
 
-	@Column({ type: 'varchar', length: 255, nullable: true })
+	@Column({ name: 'transaction_date', type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' })
+	transactionDate: Date;
+
+	@Column({ type: 'varchar', length: 500, nullable: true })
 	description?: string;
+
+	// Balance Tracking
+	@Column({ name: 'balance_before', type: 'decimal', precision: 12, scale: 2, nullable: true })
+	balanceBefore?: number;
+
+	@Column({ name: 'balance_after', type: 'decimal', precision: 12, scale: 2, nullable: true })
+	balanceAfter?: number;
+
+	// Payment Gateway
+	@Column({ name: 'gateway_transaction_id', type: 'varchar', length: 255, nullable: true })
+	gatewayTransactionId?: string;
+
+	@Column({ name: 'gateway_name', type: 'varchar', length: 100, nullable: true })
+	gatewayName?: string;
+
+	@Column({ name: 'gateway_fee', type: 'decimal', precision: 12, scale: 2, nullable: true })
+	gatewayFee?: number;
+
+	// Audit & Processing
+	@Column({ name: 'processed_by', type: 'uuid', nullable: true })
+	processedBy?: string;
+
+	@Column({ name: 'approved_by', type: 'uuid', nullable: true })
+	approvedBy?: string;
+
+	@Column({ name: 'rejected_by', type: 'uuid', nullable: true })
+	rejectedBy?: string;
+
+	@Column({ name: 'rejection_reason', type: 'text', nullable: true })
+	rejectionReason?: string;
+
+	// Reconciliation
+	@Column({ name: 'reconciled_at', type: 'timestamp', nullable: true })
+	reconciledAt?: Date;
+
+	@Column({ name: 'reconciliation_reference', type: 'varchar', length: 255, nullable: true })
+	reconciliationReference?: string;
+
+	@Column({ name: 'is_reconciled', type: 'boolean', default: false })
+	isReconciled: boolean;
+
+	// Metadata
+	@Column({ type: 'simple-json', nullable: true })
+	metadata?: Record<string, unknown>;
+
+	@Column({ type: 'simple-array', nullable: true })
+	tags?: string[];
 
 	@ManyToOne(() => AccountEntity, account => account.transactions)
 	@JoinColumn({ name: 'account_id', referencedColumnName: 'id' })

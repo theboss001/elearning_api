@@ -4,7 +4,7 @@ import { InstructorEntity } from './instructor.entity';
 import { TransactionEntity } from './transaction.entity';
 import { PayoutEntity } from './payout.entity';
 import { AccountStatusEnum } from '@enums/entites-enums';
-import { IAccount } from '@interfaces/index';
+import { IAccount } from '@interfaces/IEntities';
 
 @Entity({ name: 'account', comment: 'Tracks financial balances for instructors' })
 export class AccountEntity extends ApplicationEntity implements IAccount {

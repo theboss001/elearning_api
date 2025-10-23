@@ -12,6 +12,7 @@ dotenv.config();
 async function bootstrap() {
 	const app = await NestFactory.create(AppModule);
 
+	const port = parseInt(process.env.APP_PORT, 10) || 3000;
 	// Enable cookie parser for language detection
 	app.use(cookieParser());
 
@@ -41,8 +42,8 @@ async function bootstrap() {
 		.addTag('users', 'User management')
 		.addTag('courses', 'Course management')
 		.addTag('certificates', 'Certificate management')
-		.addServer('http://localhost:3000', 'Development server')
-		.addServer('https://api.elearning.com', 'Production server')
+		.addServer(`http://localhost:${port}`, 'Development server')
+		.addServer('https://api.yolo.com', 'Production server')
 		.build();
 
 	const document = SwaggerModule.createDocument(app, config);
@@ -65,8 +66,8 @@ async function bootstrap() {
 		credentials: true,
 	});
 
-	await app.listen(3000);
-	console.log('🚀 Application started on http://localhost:3000');
-	console.log('📚 Swagger documentation available at http://localhost:3000/api/docs');
+	await app.listen(port);
+	console.log(`🚀 Application started on http://localhost:${port}`);
+	console.log(`📚 Swagger documentation available at http://localhost:${port}/api/docs`);
 }
 bootstrap();

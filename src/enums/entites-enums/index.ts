@@ -6,3 +6,8 @@ export * from './feature.enum';
 export * from './instructor.enum';
 export * from './badge.enum';
 export * from './quiz.enum';
+export * from './account.enum';
+export * from './payout.enum';
+export * from './transaction.enum';
+export * from './course.enum';
+export * from './order.enum';
