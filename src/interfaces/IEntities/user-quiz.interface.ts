@@ -1,14 +1,28 @@
 export interface IUserQuiz {
-	id: string;
+	// User and Quiz Association
 	userId: string;
 	quizId: string;
-	score?: number;
+
+	// Performance Metrics
+	score: number;
 	pointsEarned: number;
-	timeTakenMinutes?: number;
+	timeTakenMinutes: number;
 	attemptNumber: number;
+
+	// Status Flags
 	isPassed: boolean;
 	isCompleted: boolean;
-	startedAt?: Date;
-	completedAt?: Date;
-	answers?: Record<string, unknown>;
+
+	// Timestamps
+	startedAt: Date;
+	completedAt: Date;
+
+	// User Responses
+	answers: Record<string, unknown>;
+
+	// Additional Metadata
+	metadata?: Record<string, any>;
+	feedback?: string;
+	reviewedAt?: Date;
+	reviewedBy?: string;
 }

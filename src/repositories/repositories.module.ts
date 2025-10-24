@@ -1,10 +1,11 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { UnitOfWorkService } from './unit-of-work';
-import { CountryEntity, FeatureEntity, InstructorEntity } from '@entities/index';
+import { CountryEntity, FeatureEntity, InstructorEntity, UserEntity } from '@entities/index';
 import { CountriesRepository } from './countries-repository';
 import { FeaturesRepository } from './features-repository';
 import { InstructorsRepository } from './instructors-repository';
+import { UserRepository } from './user-repository';
 
 @Module({
 	imports: [
@@ -12,6 +13,7 @@ import { InstructorsRepository } from './instructors-repository';
 			CountryEntity,
 			FeatureEntity,
 			InstructorEntity,
+			UserEntity,
 			// Add other entities here as needed
 		]),
 	],
@@ -20,6 +22,7 @@ import { InstructorsRepository } from './instructors-repository';
 		CountriesRepository,
 		FeaturesRepository,
 		InstructorsRepository,
+		UserRepository,
 		// Add other repositories here as needed
 	],
 	exports: [
@@ -27,6 +30,7 @@ import { InstructorsRepository } from './instructors-repository';
 		CountriesRepository,
 		FeaturesRepository,
 		InstructorsRepository,
+		UserRepository,
 		// Add other repositories here as needed
 	],
 })
