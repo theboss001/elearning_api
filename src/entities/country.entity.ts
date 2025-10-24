@@ -1,6 +1,5 @@
 import { Entity, Column, OneToMany } from 'typeorm';
 import { ApplicationEntity } from './application.entity';
-import { ICountry } from '@interfaces/IEntities';
 import { CountrySupportedLanguageEntity } from './country-supported-language.entity';
 import { UserEntity } from './user.entity';
 import { CountryCourseEntity } from './country-course.entity';
@@ -9,7 +8,7 @@ import { TaxeEntity } from './taxe.entity';
 import { InstructorEntity } from './instructor.entity';
 
 @Entity({ name: 'country', comment: 'country table' })
-export class CountryEntity extends ApplicationEntity implements ICountry {
+export class CountryEntity extends ApplicationEntity {
 	@Column({ type: 'varchar', length: 100, nullable: true })
 	name?: string;
 

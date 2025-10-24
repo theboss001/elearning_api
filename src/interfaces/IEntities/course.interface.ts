@@ -1,20 +1,48 @@
-import { CourseSubtitleSupportedLanguageEntity } from '@entities/course-subtitle-supported-language.entity';
-import { CourseSupportedLanguageEntity } from '@entities/course-supported-language.entity';
-
 export interface ICourse {
 	id: string;
-
-	duration: number;
-
-	description: string;
-
 	name: string;
-
+	slug: string;
+	description: string;
+	shortDescription?: string;
+	price: number;
+	currency: string;
+	salePrice?: number;
+	isFree: boolean;
+	duration: number;
+	totalLessons: number;
+	totalSections: number;
+	thumbnailUrl: string;
+	videoUrl?: string;
+	previewUrl?: string;
+	enrollmentCount: number;
+	activeStudents: number;
+	completionRate: number;
+	averageRating: number;
+	totalReviews: number;
+	totalRevenue: number;
+	tags?: string[];
+	category?: string;
+	subcategory?: string;
+	metaTitle?: string;
+	metaDescription?: string;
+	keywords?: string[];
+	requirements?: string[];
+	whatYouWillLearn?: string[];
+	targetAudience?: string[];
+	hasCertificate: boolean;
+	certificateId?: string;
+	requiresApproval: boolean;
+	maxStudents?: number;
+	qualityScore?: number;
+	lastReviewedAt?: Date;
+	reviewedBy?: string;
+	defaultLanguage: string;
+	availableLanguages?: string[];
 	supportedLanguageId: string;
-
-	subtitleLanguageId?: string;
-
-	supportedLanguages: CourseSupportedLanguageEntity[];
-
-	subtitles?: CourseSubtitleSupportedLanguageEntity[];
+	subtitleLanguageId: string;
+	discountId?: string;
+	instructorId?: string;
+	createdAt: Date;
+	updatedAt?: Date;
+	deletedAt?: Date;
 }

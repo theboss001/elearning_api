@@ -26,13 +26,12 @@ import { SupportedLanguageEntity } from './supported-language.entity';
 import { BadgeEntity } from './badge.entity';
 import { QuizEntity } from './quiz.entity';
 import { AccountEntity } from './account.entity';
-import { IInstructor } from '@interfaces/index';
 import * as bcrypt from 'bcrypt';
 @Entity({
 	name: 'instructor',
 	comment: 'Instructors who create and deliver educational content',
 })
-export class InstructorEntity extends ApplicationEntity implements IInstructor {
+export class InstructorEntity extends ApplicationEntity {
 	@Column({ type: 'int', nullable: true, default: 0, select: false })
 	followersCount?: number;
 
