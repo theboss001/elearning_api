@@ -19,12 +19,6 @@ export class GetUserWithCertificatesHandler implements IQueryHandler<GetUserWith
 	async execute(query: GetUserWithCertificatesQuery): Promise<UserEntity | null> {
 		const { userId, lang } = query;
 
-		// Input validation
-		if (!userId) {
-			this.logger.warn(`Missing required parameter: userId`);
-			await this.exceptionService.BadRequestException('user.idRequired', 'Missing required user ID', lang);
-		}
-
 		this.logger.log(`Getting user with certificates for ID: ${userId}`);
 
 		try {

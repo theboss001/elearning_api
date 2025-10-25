@@ -23,10 +23,6 @@ export class CreateUserHandler implements ICommandHandler<CreateUserCommand, Use
 	async execute(command: CreateUserCommand): Promise<UserEntity> {
 		const { userData, lang } = command;
 
-		if (!userData) {
-			this.logger.warn('User data is required');
-			await this.exceptionService.BadRequestException('common.error.userDataRequired', null, lang);
-		}
 		this.logger.log(`Creating user with email: ${userData.user.email}`);
 
 		try {

@@ -17,18 +17,26 @@ export class VerifyUserEmailHandler implements ICommandHandler<VerifyUserEmailCo
 		private readonly exceptionService: ExceptionsService,
 	) {}
 
-	async execute(command: VerifyUserEmailCommand): Promise<any> {
+	async execute(command: VerifyUserEmailCommand): Promise<{ responseMessage: string; statusCode: number; userId: string }> {
 		const { userId, lang } = command;
 
 		this.logger.log(`Verifying user email for ID: ${userId}`);
 
-		if (!userId) {
-			this.logger.warn(`Missing required parameter: userId`);
-			await this.exceptionService.BadRequestException('user.idRequired', 'Missing required user ID', lang);
-		}
-
 		try {
 			const result = await this.unitOfWork.executeInTransaction(async () => {
+				// Check if user exists
+				const user = await this.userRepository.findById(userId);
+				if (!user) {
+					this.logger.warn(`User with ID ${userId} not found`);
+					await this.exceptionService.NotFoundException('user.notFound', 'User not found', lang);
+				}
+
+				// Check if email is already verified
+				if (user.emailVerified) {
+					this.logger.warn(`Email already verified for user ID: ${userId}`);
+					await this.exceptionService.BadRequestException('user.emailAlreadyVerified', 'Email already verified', lang);
+				}
+
 				await this.userRepository.verifyEmail(userId);
 				this.logger.log(`User email verified successfully for ID: ${userId}`);
 				return {

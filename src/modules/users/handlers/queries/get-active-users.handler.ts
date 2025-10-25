@@ -21,11 +21,6 @@ export class GetActiveUsersHandler implements IQueryHandler<GetActiveUsersQuery,
 
 		this.logger.log(`Getting active users for last ${days || 'default'} days`);
 
-		if (!days) {
-			this.logger.warn(`Missing required parameter: days`);
-			await this.exceptionService.BadRequestException('user.daysRequired', 'Missing required days', lang);
-		}
-
 		try {
 			const users = await this.userRepository.getActiveUsers(days);
 			this.logger.log(`Retrieved ${users.length} active users`);

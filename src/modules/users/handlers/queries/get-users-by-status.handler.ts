@@ -19,12 +19,6 @@ export class GetUsersByStatusHandler implements IQueryHandler<GetUsersByStatusQu
 	async execute(query: GetUsersByStatusQuery): Promise<UserEntity[]> {
 		const { status, lang } = query;
 
-		// Input validation
-		if (!status) {
-			this.logger.warn(`Missing required parameter: status`);
-			await this.exceptionService.BadRequestException('user.statusRequired', 'Missing required user status', lang);
-		}
-
 		this.logger.log(`Getting users by status: ${status}`);
 
 		try {

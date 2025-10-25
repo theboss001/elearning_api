@@ -21,16 +21,6 @@ export class UpdateUserHandler implements ICommandHandler<UpdateUserCommand, voi
 	async execute(command: UpdateUserCommand): Promise<void> {
 		const { userId, updateData, lang } = command;
 
-		// Input validation
-		if (!userId) {
-			this.logger.warn(`Missing required parameter: userId`);
-			await this.exceptionService.BadRequestException('user.idRequired', 'User ID is required', lang);
-		}
-		if (!updateData || (!updateData.user && !updateData.profile && !updateData.subscription && !updateData.learningStats)) {
-			this.logger.warn(`Missing updateData or no updatable fields provided`);
-			await this.exceptionService.BadRequestException('user.updateDataRequired', 'Update data is required', lang);
-		}
-
 		this.logger.log(`Updating user with ID: ${userId} and data: ${JSON.stringify(updateData)}`);
 
 		try {

@@ -20,16 +20,6 @@ export class UpdateUserProfileHandler implements ICommandHandler<UpdateUserProfi
 	async execute(command: UpdateUserProfileCommand): Promise<void> {
 		const { userId, profileData, lang } = command;
 
-		if (!userId || !profileData) {
-			this.logger.warn(`Missing required parameters: userId or profileData`);
-			await this.exceptionService.BadRequestException(
-				'user.idAndProfileDataRequired',
-				'User ID and profile data are required',
-				lang,
-			);
-			return;
-		}
-
 		this.logger.log(`Updating user profile for ID: ${userId}`);
 
 		try {

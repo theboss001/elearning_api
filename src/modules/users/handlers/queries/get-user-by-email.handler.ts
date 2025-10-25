@@ -19,12 +19,6 @@ export class GetUserByEmailHandler implements IQueryHandler<GetUserByEmailQuery,
 	async execute(query: GetUserByEmailQuery): Promise<UserEntity | null> {
 		const { email, includePassword, lang } = query;
 
-		// Input validation
-		if (!email) {
-			this.logger.warn(`Missing required parameter: email`);
-			await this.exceptionService.BadRequestException('user.emailRequired', 'Missing required email', lang);
-		}
-
 		this.logger.log(`Getting user by email: ${email}`);
 
 		try {

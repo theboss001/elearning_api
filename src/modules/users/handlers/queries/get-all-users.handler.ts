@@ -16,15 +16,10 @@ export class GetAllUsersHandler implements IQueryHandler<GetAllUsersQuery, UserE
 		private readonly exceptionService: ExceptionsService,
 	) {}
 
-	async execute(query: GetAllUsersQuery): Promise<UserEntity[] | any> {
+	async execute(query: GetAllUsersQuery): Promise<UserEntity[]> {
 		const { options, lang } = query;
 
 		this.logger.log('Getting all users');
-
-		if (!options) {
-			this.logger.warn(`Missing required parameter: options`);
-			await this.exceptionService.BadRequestException('user.optionsRequired', 'Missing required options', lang);
-		}
 
 		try {
 			const users = (await this.userRepository.findAll(options)) as UserEntity[];

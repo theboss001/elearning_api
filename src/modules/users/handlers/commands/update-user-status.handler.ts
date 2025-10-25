@@ -20,11 +20,6 @@ export class UpdateUserStatusHandler implements ICommandHandler<UpdateUserStatus
 	async execute(command: UpdateUserStatusCommand): Promise<void> {
 		const { userId, status, lang } = command;
 
-		if (!userId || !status) {
-			this.logger.warn(`Missing required parameters: userId or status`);
-			await this.exceptionService.BadRequestException('user.idAndStatusRequired', 'User ID and status are required', lang);
-			return;
-		}
 		this.logger.log(`Updating user status for ID: ${userId} to ${status}`);
 
 		try {

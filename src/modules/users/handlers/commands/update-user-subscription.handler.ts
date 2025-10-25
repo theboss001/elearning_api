@@ -20,16 +20,6 @@ export class UpdateUserSubscriptionHandler implements ICommandHandler<UpdateUser
 	async execute(command: UpdateUserSubscriptionCommand): Promise<void> {
 		const { userId, planId, status, startDate, endDate, lang } = command;
 
-		// Validate required parameters
-		if (!userId || !planId || !status || !startDate || !endDate) {
-			this.logger.warn(`Missing required parameters: userId, planId, status, startDate, or endDate`);
-			await this.exceptionService.BadRequestException(
-				'user.subscriptionParamsRequired',
-				'User ID, plan ID, status, start date, and end date are required',
-				lang,
-			);
-		}
-
 		this.logger.log(`Updating user subscription for ID: ${userId} to plan ${planId}`);
 
 		try {
@@ -45,7 +35,7 @@ export class UpdateUserSubscriptionHandler implements ICommandHandler<UpdateUser
 			});
 		} catch (error) {
 			this.logger.error(`Error updating user subscription: ${error.message}`, error.stack);
-			this.exceptionService.InternalServerErrorException(
+			await this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				`Failed to update subscription for user ID ${userId}`,
 				lang,

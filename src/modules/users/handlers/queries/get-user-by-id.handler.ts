@@ -19,12 +19,6 @@ export class GetUserByIdHandler implements IQueryHandler<GetUserByIdQuery, UserE
 	async execute(query: GetUserByIdQuery): Promise<UserEntity | null> {
 		const { userId, options, lang } = query;
 
-		// Input validation
-		if (!userId) {
-			this.logger.warn(`Missing required parameter: userId`);
-			await this.exceptionService.BadRequestException('user.idRequired', 'Missing required user ID', lang);
-		}
-
 		this.logger.log(`Getting user by ID: ${userId}`);
 
 		try {

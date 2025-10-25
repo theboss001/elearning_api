@@ -20,20 +20,6 @@ export class UpdateUserPasswordHandler implements ICommandHandler<UpdateUserPass
 	async execute(command: UpdateUserPasswordCommand): Promise<void> {
 		const { userId, newPassword, lang } = command;
 
-		// Input validation
-		if (!userId) {
-			this.logger.warn(`Missing required parameter: userId`);
-			await this.exceptionService.BadRequestException('user.idRequired', 'User ID is required', lang);
-		}
-		if (!newPassword || typeof newPassword !== 'string' || newPassword.length < 8) {
-			this.logger.warn(`Invalid or missing newPassword`);
-			await this.exceptionService.BadRequestException(
-				'user.passwordRequired',
-				'New password is required and must be at least 8 characters',
-				lang,
-			);
-		}
-
 		this.logger.log(`Updating user password for ID: ${userId}`);
 
 		try {

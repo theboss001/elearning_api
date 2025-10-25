@@ -21,14 +21,8 @@ export class GetTopPerformersHandler implements IQueryHandler<GetTopPerformersQu
 
 		this.logger.log(`Getting top performers with limit: ${limit || 'default'}`);
 
-		if (limit !== undefined && (typeof limit !== 'number' || limit < 0)) {
-			this.logger.warn(`Invalid limit parameter: ${limit}`);
-			await this.exceptionService.BadRequestException('user.limitInvalid', 'Limit must be a non-negative number', lang);
-		}
-
 		try {
 			const users = await this.userRepository.getTopPerformers(limit);
-
 			this.logger.log(`Retrieved ${users.length} top performers`);
 			return users ?? [];
 		} catch (error) {

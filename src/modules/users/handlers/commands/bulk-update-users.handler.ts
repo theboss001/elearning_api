@@ -20,20 +20,6 @@ export class BulkUpdateUsersHandler implements ICommandHandler<BulkUpdateUsersCo
 	async execute(command: BulkUpdateUsersCommand): Promise<void> {
 		const { userIds, updateData, lang } = command;
 
-		// Input validation
-		if (!Array.isArray(userIds) || userIds.length === 0) {
-			this.logger.warn(`Missing or empty userIds array`);
-			await this.exceptionService.BadRequestException('user.userIdsRequired', 'User IDs array is required', lang);
-		}
-		if (!updateData || (!updateData.status && !updateData.subscription)) {
-			this.logger.warn(`Missing updateData or no updatable fields provided`);
-			await this.exceptionService.BadRequestException(
-				'user.updateDataRequired',
-				'Update data with status or subscription is required',
-				lang,
-			);
-		}
-
 		this.logger.log(`Bulk updating ${userIds.length} users with data: ${JSON.stringify(updateData)}`);
 
 		try {

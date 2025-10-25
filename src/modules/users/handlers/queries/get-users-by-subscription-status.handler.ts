@@ -19,16 +19,6 @@ export class GetUsersBySubscriptionStatusHandler implements IQueryHandler<GetUse
 	async execute(query: GetUsersBySubscriptionStatusQuery): Promise<UserEntity[]> {
 		const { status, lang } = query;
 
-		// Input validation
-		if (!status) {
-			this.logger.warn(`Missing required parameter: status`);
-			await this.exceptionService.BadRequestException(
-				'user.subscriptionStatusRequired',
-				'Missing required subscription status',
-				lang,
-			);
-		}
-
 		this.logger.log(`Getting users by subscription status: ${status}`);
 
 		try {

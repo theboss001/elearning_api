@@ -23,10 +23,6 @@ export class GetUsersByCountryHandler implements IQueryHandler<GetUsersByCountry
 
 		try {
 			const users = await this.userRepository.findUsersByCountry(countryId);
-			if (Array.isArray(users) && users.length === 0) {
-				this.logger.warn('No users found');
-				await this.exceptionService.NotFoundException('user.notFoundUsers', 'No users found', lang);
-			}
 			this.logger.log(`Found ${users.length} users from country ${countryId}`);
 			return users;
 		} catch (error) {

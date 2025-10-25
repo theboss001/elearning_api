@@ -19,12 +19,6 @@ export class GetUserByEmailOrUserNameHandler implements IQueryHandler<GetUserByE
 	async execute(query: GetUserByEmailOrUserNameQuery): Promise<UserEntity | null> {
 		const { identifier, lang } = query;
 
-		// Input validation
-		if (!identifier) {
-			this.logger.warn(`Missing required parameter: identifier`);
-			await this.exceptionService.BadRequestException('user.identifierRequired', 'Missing required identifier', lang);
-		}
-
 		this.logger.log(`Getting user by email or username: ${identifier}`);
 
 		try {

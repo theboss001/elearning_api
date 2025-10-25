@@ -23,11 +23,6 @@ export class GetUsersBySchoolLevelHandler implements IQueryHandler<GetUsersBySch
 
 		try {
 			const users = await this.userRepository.findUsersBySchoolLevel(schoolLevel);
-
-			if (Array.isArray(users) && users.length === 0) {
-				this.logger.warn('No users found');
-				await this.exceptionService.NotFoundException('user.notFoundUsers', 'No users found', lang);
-			}
 			this.logger.log(`Found ${users.length} users with school level ${schoolLevel}`);
 			return users;
 		} catch (error) {

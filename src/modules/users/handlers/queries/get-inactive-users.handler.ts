@@ -21,15 +21,6 @@ export class GetInactiveUsersHandler implements IQueryHandler<GetInactiveUsersQu
 
 		this.logger.log(`Getting inactive users for last ${daysSinceLastActive} days`);
 
-		if (!daysSinceLastActive) {
-			this.logger.warn(`Missing required parameter: daysSinceLastActive`);
-			await this.exceptionService.BadRequestException(
-				'user.daysSinceLastActiveRequired',
-				'Missing required days since last active',
-				lang,
-			);
-		}
-
 		try {
 			const users = await this.userRepository.findInactiveUsers(daysSinceLastActive);
 			this.logger.log(`Retrieved ${users.length} inactive users`);

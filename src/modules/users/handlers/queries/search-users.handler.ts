@@ -22,15 +22,6 @@ export class SearchUsersHandler implements IQueryHandler<SearchUsersQuery, UserE
 		this.logger.log(`Searching users with term: ${searchTerm}`);
 
 		try {
-			if (!searchTerm || searchTerm.trim().length < 2) {
-				this.logger.warn('Search term too short');
-				await this.exceptionService.BadRequestException(
-					'user.searchTermTooShort',
-					'Search term must be at least 2 characters long',
-					lang,
-				);
-			}
-
 			const users = await this.userRepository.searchUsers(searchTerm, options);
 			this.logger.log(`Found ${users.length} users matching search term`);
 			return users;

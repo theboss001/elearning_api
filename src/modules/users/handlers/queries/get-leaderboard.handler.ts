@@ -19,12 +19,6 @@ export class GetLeaderboardHandler implements IQueryHandler<GetLeaderboardQuery,
 	async execute(query: GetLeaderboardQuery): Promise<UserEntity[]> {
 		const { limit, lang } = query;
 
-		// Input validation
-		if (limit !== undefined && (typeof limit !== 'number' || limit < 0)) {
-			this.logger.warn(`Invalid limit parameter: ${limit}`);
-			await this.exceptionService.BadRequestException('leaderboard.limitInvalid', 'Limit must be a non-negative number', lang);
-		}
-
 		this.logger.log(`Getting leaderboard with limit: ${limit ?? 'default'}`);
 
 		try {
