@@ -52,6 +52,7 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 			languageIds,
 			availabilityStatus,
 			notes,
+			password,
 			lang,
 		} = command;
 
@@ -104,6 +105,7 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 					instructorCode,
 					firstName,
 					lastName,
+					password: password ?? user.password,
 					profilePictureUrl,
 					expertiseArea,
 					specializations,
@@ -123,7 +125,7 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 						InstructorAvailabilityStatusEnum.PENDING_VERIFICATION,
 					verificationStatus: InstructorVerificationStatusEnum.PENDING,
 					status: InstructorStatusEnum.ACTIVE,
-					featured: false, // Always false on creation - only admins can feature instructors
+					featured: false,
 					notes,
 					totalCourses: 0,
 					publishedCourses: 0,
@@ -134,7 +136,7 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 					responseRate: 0,
 					revenue: 0,
 					monthlyEarnings: 0,
-					commissionRate: 30,
+					commissionRate: 0.0,
 					lifetimeEnrollments: 0,
 					avgCourseCompletionRate: 0,
 					onboardingCompleted: false,

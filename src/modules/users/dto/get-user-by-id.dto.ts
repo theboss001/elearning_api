@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsUUID, IsNotEmpty, IsOptional } from 'class-validator';
+import { IsUUID, IsNotEmpty, IsOptional, IsBoolean } from 'class-validator';
 
 export class GetUserByIdDto {
 	@ApiProperty({
@@ -11,9 +11,22 @@ export class GetUserByIdDto {
 	userId: string;
 
 	@ApiProperty({
-		description: 'Query options',
+		description: 'Include password in response (for admin purposes)',
+		example: false,
 		required: false,
+		default: false,
 	})
 	@IsOptional()
-	options?: any;
+	@IsBoolean()
+	includePassword?: boolean;
+
+	@ApiProperty({
+		description: 'Include related entities (courses, certificates, etc.)',
+		example: false,
+		required: false,
+		default: false,
+	})
+	@IsOptional()
+	@IsBoolean()
+	includeRelations?: boolean;
 }

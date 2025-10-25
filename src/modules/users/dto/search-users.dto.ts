@@ -1,9 +1,9 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsNotEmpty, IsOptional, IsString, MinLength } from 'class-validator';
+import { IsNotEmpty, IsOptional, IsString, MinLength, IsNumber, Min, Max } from 'class-validator';
 
 export class SearchUsersDto {
 	@ApiProperty({
-		description: 'Search term for users',
+		description: 'Search term for users (searches in name, email, username)',
 		example: 'john',
 		minLength: 2,
 	})
@@ -13,9 +13,35 @@ export class SearchUsersDto {
 	searchTerm: string;
 
 	@ApiProperty({
-		description: 'Search options',
+		description: 'Maximum number of results to return',
+		example: 10,
+		minimum: 1,
+		maximum: 100,
 		required: false,
 	})
 	@IsOptional()
-	options?: any;
+	@IsNumber()
+	@Min(1)
+	@Max(100)
+	limit?: number;
+
+	@ApiProperty({
+		description: 'Number of results to skip (for pagination)',
+		example: 0,
+		minimum: 0,
+		required: false,
+	})
+	@IsOptional()
+	@IsNumber()
+	@Min(0)
+	offset?: number;
+
+	@ApiProperty({
+		description: 'Fields to search in (comma-separated)',
+		example: 'firstName,lastName,email',
+		required: false,
+	})
+	@IsOptional()
+	@IsString()
+	fields?: string;
 }
