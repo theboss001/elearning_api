@@ -106,7 +106,13 @@
     "unfollowSuccess": "Ka daina bin malamin cikin nasara"
   },
   "user": {
-    "notFound": "Ba a sami mai amfani ba"
+    "notFound": "Ba a sami mai amfani ba",
+    "emailAlreadyVerified": "Imel an riga an tabbatar",
+    "emailAlreadyExists": "Imel an riga ya wanzu",
+    "usernameAlreadyExists": "Sunan mai amfani ya riga ya wanzu",
+    "idRequired": "ID na mai amfani da ake bukata mank",
+    "growthStatsDateRequired": "Ranar farko ko ƙarshe da ake bukata mank",
+    "alreadyExists": "Mai amfani ya riga ya wanzu"
   },
   "country": {
     "notFound": "Ba a sami ƙasa ba"

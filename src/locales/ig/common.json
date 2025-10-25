@@ -106,7 +106,13 @@
 		"unfollowSuccess": "Ị kwụsịla iso onye nkuzi a"
 	},
 	"user": {
-		"notFound": "User not found"
+		"notFound": "Onye ọrụ na-aghịrị",
+		"emailAlreadyVerified": "Email achọpụtala",
+		"emailAlreadyExists": "Email na-aghịrị",
+		"usernameAlreadyExists": "Aha onye ọrụ na-aghịrị",
+		"idRequired": "ID onye ọrụ achọrọ na-efu",
+		"growthStatsDateRequired": "Ụbọchị mmalite ma ọ bụ njedebe achọrọ na-efu",
+		"alreadyExists": "Onye ọrụ na-aghịrị"
 	},
 	"country": {
 		"notFound": "Country not found"

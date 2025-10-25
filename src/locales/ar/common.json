@@ -124,7 +124,13 @@
     "unfollowSuccess": "توقفت عن متابعة المعلم بنجاح"
   },
   "user": {
-    "notFound": "المستخدم غير موجود"
+    "notFound": "المستخدم غير موجود",
+    "emailAlreadyVerified": "البريد الإلكتروني محقق بالفعل",
+    "emailAlreadyExists": "البريد الإلكتروني مستخدم بالفعل",
+    "usernameAlreadyExists": "اسم المستخدم مستخدم بالفعل",
+    "idRequired": "معرف المستخدم المطلوب مفقود",
+    "growthStatsDateRequired": "تاريخ البداية أو النهاية المطلوب مفقود",
+    "alreadyExists": "المستخدم مستخدم بالفعل"
   },
   "country": {
     "notFound": "البلد غير موجود"

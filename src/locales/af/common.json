@@ -108,12 +108,14 @@
 	},
 	"user": {
 		"notFound": "Gebruiker nie gevind nie",
-		"alreadyExists": "Gebruiker bestaan reeds",
-		"usernameAlreadyExists": "Gebruikersnaam bestaan reeds",
-		"emailAlreadyExists": "E-pos bestaan reeds",
+		"emailAlreadyVerified": "E-pos reeds geverifieer",
+		"emailAlreadyExists": "E-pos reeds gebruik",
+		"usernameAlreadyExists": "Gebruikersnaam reeds gebruik",
+		"idRequired": "Vereiste gebruiker ID mank",
+		"growthStatsDateRequired": "Vereiste begin of eind datum mank",
+		"alreadyExists": "Gebruiker reeds geregistreer",
 		"notFoundUsers": "Geen gebruikers gevind nie",
 		"searchTermTooShort": "Soekterm moet ten minste 2 karakters lang wees"
-
 	},
 	"country": {
 		"notFound": "Land nie gevind nie"
