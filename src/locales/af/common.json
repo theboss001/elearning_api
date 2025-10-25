@@ -8,7 +8,8 @@
 		"unauthorized": "Nie gemagtig nie",
 		"forbidden": "Verbode",
 		"internalServerError": "Interne bediener fout",
-		"validationFailed": "Validering het misluk"
+		"validationFailed": "Validering het misluk",
+		"userDataRequired": "Gebruikersgegewe is vereis"
 	},
 	"success": {
 		"created": "Hulpbron suksesvol geskep",
@@ -106,7 +107,13 @@
 		"unfollowSuccess": "Jy volg nie meer die instrukteur nie"
 	},
 	"user": {
-		"notFound": "Gebruiker nie gevind nie"
+		"notFound": "Gebruiker nie gevind nie",
+		"alreadyExists": "Gebruiker bestaan reeds",
+		"usernameAlreadyExists": "Gebruikersnaam bestaan reeds",
+		"emailAlreadyExists": "E-pos bestaan reeds",
+		"notFoundUsers": "Geen gebruikers gevind nie",
+		"searchTermTooShort": "Soekterm moet ten minste 2 karakters lang wees"
+
 	},
 	"country": {
 		"notFound": "Land nie gevind nie"
