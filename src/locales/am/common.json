@@ -107,7 +107,13 @@
     "unfollowSuccess": "አስተማሪውን መከተል ማቆም በተሳካ ሁኔታ ተጠናቀቀ"
   },
   "user": {
-    "notFound": "ተጠቃሚ አልተገኘም"
+    "notFound": "ተጠቃሚ አልተገኘም",
+    "emailAlreadyVerified": "ኢሜይል አስቀድሞ ተረጋግጧል",
+    "emailAlreadyExists": "ኢሜይል አስቀድሞ አለ",
+    "usernameAlreadyExists": "የተጠቃሚ ስም አስቀድሞ አለ",
+    "idRequired": "የሚፈለገው የተጠቃሚ መለያ የጎደለ",
+    "growthStatsDateRequired": "የሚፈለገው የመጀመሪያ ወይም የመጨረሻ ቀን የጎደለ",
+    "alreadyExists": "ተጠቃሚ አስቀድሞ አለ"
   },
   "country": {
     "notFound": "ሀገር አልተገኘም"

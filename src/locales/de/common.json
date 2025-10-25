@@ -106,7 +106,13 @@
 		"unfollowSuccess": "Sie folgen diesem Dozenten nicht mehr"
 	},
 	"user": {
-		"notFound": "Benutzer nicht gefunden"
+		"notFound": "Benutzer nicht gefunden",
+		"emailAlreadyVerified": "E-Mail bereits verifiziert",
+		"emailAlreadyExists": "E-Mail bereits verwendet",
+		"usernameAlreadyExists": "Benutzername bereits verwendet",
+		"idRequired": "Erforderliche Benutzer-ID fehlt",
+		"growthStatsDateRequired": "Erforderliches Start- oder Enddatum fehlt",
+		"alreadyExists": "Benutzer bereits existiert"
 	},
 	"country": {
 		"notFound": "Land nicht gefunden"

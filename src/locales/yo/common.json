@@ -106,7 +106,13 @@
     "unfollowSuccess": "O ti dẹkun itẹle olukọ yii ni aṣeyọri"
   },
   "user": {
-    "notFound": "A ko ri olumulo"
+    "notFound": "Olumulo na-aghịrị",
+    "emailAlreadyVerified": "Imeeli ti jẹrisi tẹlẹ",
+    "emailAlreadyExists": "Imeeli ti wa tẹlẹ",
+    "usernameAlreadyExists": "Orukọ olumulo ti wa tẹlẹ",
+    "idRequired": "ID olumulo ti a nilo ko wa na-aghịrọ na-efu",
+    "growthStatsDateRequired": "Ọjọ ibẹrẹ tabi ipari ti a nilo ko wa na-aghịrọ na-efu",
+    "alreadyExists": "Olumulo na-aghịrị"
   },
   "country": {
     "notFound": "A ko ri orilẹ-ede"
