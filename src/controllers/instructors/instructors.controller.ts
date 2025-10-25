@@ -401,9 +401,9 @@ export class InstructorsController {
 
 	/**
 	 * Get instructor by ID
-	 * GET /instructors/id/:id
+	 * GET /instructors/:id
 	 */
-	@Get('id/:id')
+	@Get(':id')
 	@ApiOperation({
 		summary: 'Get instructor by ID',
 		description: 'Retrieves details of a specific instructor using their UUID',
@@ -426,9 +426,9 @@ export class InstructorsController {
 
 	/**
 	 * Create a new instructor
-	 * POST /instructors
+	 * POST /instructors/create
 	 */
-	@Post()
+	@Post('/create')
 	@HttpCode(HttpStatus.CREATED)
 	@ApiOperation({
 		summary: 'Create a new instructor',
@@ -466,6 +466,7 @@ export class InstructorsController {
 			createDto.languageIds,
 			createDto.availabilityStatus,
 			createDto.notes,
+			createDto.password,
 			lang,
 		);
 

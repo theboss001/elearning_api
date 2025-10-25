@@ -1,5 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsArray, IsNotEmpty, ArrayMinSize, IsUUID } from 'class-validator';
+import { UserActivationStatusEnum } from '@enums/entites-enums';
 
 export class BulkUpdateUsersDto {
 	@ApiProperty({
@@ -17,7 +18,7 @@ export class BulkUpdateUsersDto {
 	})
 	@IsNotEmpty()
 	updateData: {
-		status?: string;
+		status?: UserActivationStatusEnum;
 		subscription?: Record<string, unknown>;
 	};
 }
