@@ -124,7 +124,13 @@
 		"unfollowSuccess": "Successfully unfollowed instructor"
 	},
 	"user": {
-		"notFound": "User not found"
+		"notFound": "User not found",
+		"emailAlreadyVerified": "Email already verified",
+		"emailAlreadyExists": "Email already exists",
+		"usernameAlreadyExists": "Username already exists",
+		"idRequired": "Missing required user ID",
+		"growthStatsDateRequired": "Missing required start or end date",
+		"alreadyExists": "User already exists"
 	},
 	"country": {
 		"notFound": "Country not found"

@@ -106,7 +106,13 @@
     "unfollowSuccess": "Umeacha kufuata mwalimu kwa mafanikio"
   },
   "user": {
-    "notFound": "Mtumiaji hajapatikana"
+    "notFound": "Mtumiaji na-aghịrị",
+    "emailAlreadyVerified": "Barua pepe imethibitishwa tayari",
+    "emailAlreadyExists": "Barua pepe ipo tayari",
+    "usernameAlreadyExists": "Jina la mtumiaji lipo tayari",
+    "idRequired": "Kitambulisho cha mtumiaji kinachohitajika na-aghịrọ na-efu",
+    "growthStatsDateRequired": "Tarehe ya mwanzo au ya mwisho inayohitajika na-aghịrọ na-efu",
+    "alreadyExists": "Mtumiaji na-aghịrị"
   },
   "country": {
     "notFound": "Nchi haijapatikana"

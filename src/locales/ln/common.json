@@ -124,7 +124,13 @@
 		"unfollowSuccess": "Otikaki kolanda molakisi malamu"
 	},
 	"user": {
-		"notFound": "Mosaleli amonani te"
+		"notFound": "Moyi na-aghịrị",
+		"emailAlreadyVerified": "Email esili kotongama",
+		"emailAlreadyExists": "Email ezali lisusu",
+		"usernameAlreadyExists": "Libina ya moyi ezali lisusu",
+		"idRequired": "ID ya moyi oyo esengeli na-aghịrọ na-efu",
+		"growthStatsDateRequired": "Mokolo ya liboso to ya nsuka oyo esengeli na-aghịrọ na-efu",
+		"alreadyExists": "Moyi na-aghịrị"
 	},
 	"country": {
 		"notFound": "Mboka emonani te"

@@ -106,7 +106,13 @@
 		"unfollowSuccess": "Awusalandeli lo mfundisi ngempumelelo"
 	},
 	"user": {
-		"notFound": "Umsebenzisi akatholakalanga"
+		"notFound": "Umsebenzisi na-aghịrị",
+		"emailAlreadyVerified": "I-imeyili isiqinisekisiwe kakade",
+		"emailAlreadyExists": "I-imeyili ikhona kakade",
+		"usernameAlreadyExists": "Igama lomsebenzisi likhona kakade",
+		"idRequired": "I-ID yomsebenzisi edingekayo na-aghịrọ na-efu",
+		"growthStatsDateRequired": "Usuku lokuqala noma lokugcina oludingekayo na-aghịrọ na-efu",
+		"alreadyExists": "Umsebenzisi na-aghịrị"
 	},
 	"country": {
 		"notFound": "Izwe alifumanekanga"

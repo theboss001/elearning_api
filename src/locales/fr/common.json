@@ -124,7 +124,13 @@
 		"unfollowSuccess": "Vous ne suivez plus cet instructeur"
 	},
 	"user": {
-		"notFound": "L'utilisateur n'a pas été trouvé"
+		"notFound": "L'utilisateur n'a pas été trouvé",
+		"emailAlreadyVerified": "Email déjà vérifié",
+		"emailAlreadyExists": "Cet email est déjà utilisé",
+		"usernameAlreadyExists": "Ce nom d'utilisateur est déjà utilisé",
+		"idRequired": "L'identifiant utilisateur est requis",
+		"growthStatsDateRequired": "La date de début ou de fin manquante",
+		"alreadyExists": "L'utilisateur existe déjà"
 	},
 	"country": {
 		"notFound": "Le pays n'a pas été trouvé"
