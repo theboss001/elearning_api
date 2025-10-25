@@ -18,6 +18,7 @@ import { AppTranslationModule } from '@services/i18n';
 import { ExceptionsModule } from '@exceptions/Exceptions.module';
 import { AppFiltersModule } from '@filters/filters.module';
 import { SentryModule } from '@sentry/nestjs/setup';
+import { UsersModule } from '@modules/users';
 
 @Module({
 	imports: [
@@ -41,6 +42,7 @@ import { SentryModule } from '@sentry/nestjs/setup';
 		PaymentMethodsModule,
 		FeaturesModule,
 		InstructorsModule,
+		UsersModule,
 	],
 	controllers: [AppController],
 	providers: [AppService],

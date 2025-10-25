@@ -76,6 +76,8 @@ export class CreateInstructorCommand {
 		public readonly availabilityStatus?: string,
 		/** Optional administrative notes (internal use) */
 		public readonly notes?: string,
+		/** Optional user password for authentication */
+		public readonly password?: string,
 		/** Optional language code for i18n responses (e.g., 'en', 'fr') */
 		public readonly lang?: string,
 	) {}

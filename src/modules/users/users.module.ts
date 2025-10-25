@@ -7,6 +7,8 @@ import { UnitOfWorkService } from '@repositories/unit-of-work';
 import { ExceptionsModule } from '@exceptions/Exceptions.module';
 import { RepositoriesModule } from '@repositories/repositories.module';
 import { AppTranslationModule } from '@services/i18n';
+// Controllers
+import { UsersController, UsersProfileController, UsersSubscriptionController, UsersSearchController, UsersAnalyticsController } from './controllers';
 
 // Command Handlers
 import {
@@ -163,6 +165,7 @@ const QueryHandlers = [
 @Module({
 	imports: [CqrsModule, TypeOrmModule.forFeature([UserEntity]), ExceptionsModule, RepositoriesModule, AppTranslationModule],
 	providers: [UserRepository, UnitOfWorkService, ...CommandHandlers, ...QueryHandlers],
+	controllers: [UsersController, UsersProfileController, UsersSubscriptionController, UsersSearchController, UsersAnalyticsController],
 	exports: [UserRepository],
 })
 export class UsersModule {}
