@@ -57,11 +57,13 @@ export class DatabaseConfigService implements IDatabaseConfigService<IDatabaseCo
 	}
 
 	getSynchronize?(): boolean {
-		return true;
+		return process.env.NODE_ENV !== 'production' ? true : false;
 	}
 
 	getLogging?(): boolean | 'all' | LogLevel[] {
-		return this.environmentService.getNodeEnv() !== 'production' ? 'all' : ['error', 'log', 'warn', 'info'];
+		return this.environmentService.getNodeEnv() !== 'production'
+			? 'all'
+			: ['error', 'log', 'warn', 'info', 'migration', 'schema', 'query'];
 	}
 
 	getSsl?():
