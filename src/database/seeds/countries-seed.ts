@@ -46,9 +46,6 @@ export async function CountriesSeed(pool: DatabasePool) {
 
 		console.log(`Début du seed des pays... Total: ${countries.length}`);
 
-		await pool.query(sql.unsafe`DELETE FROM country;`);
-		await pool.query(sql.unsafe`DELETE FROM supported_language;`);
-		await pool.query(sql.unsafe`DELETE FROM country_supported_language;`);
 
 		for (const country of countries) {
 			const result = await pool.query(sql.unsafe`

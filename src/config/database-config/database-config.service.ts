@@ -57,7 +57,7 @@ export class DatabaseConfigService implements IDatabaseConfigService<IDatabaseCo
 	}
 
 	getSynchronize?(): boolean {
-		return this.environmentService.getNodeEnv() !== 'production' ? true : false;
+		return true;
 	}
 
 	getLogging?(): boolean | 'all' | LogLevel[] {
@@ -257,6 +257,9 @@ export class DatabaseConfigService implements IDatabaseConfigService<IDatabaseCo
 			synchronize: this.getSynchronize(),
 			autoLoadEntities: true,
 			migrations: [__dirname + '/../../migrations/**'],
+			migrationsRun: true,
+			migrationsTableName: 'migrations',
+			migrationsTransactionMode: 'all',
 			entities: [__dirname + '/../../entities/*.entity.{ts,js}'],
 			subscribers: [__dirname + '/../../subscribers/*.subscriber.{ts,js}'],
 			logging: this.getLogging(),
