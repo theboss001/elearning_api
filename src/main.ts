@@ -43,7 +43,7 @@ async function bootstrap() {
 		.addTag('courses', 'Course management')
 		.addTag('certificates', 'Certificate management')
 		.addServer(`http://localhost:${port}`, 'Development server')
-		.addServer('https://api.yolo.com', 'Production server')
+		.addServer('https://elearning-api-3ixa.onrender.com', 'Production server')
 		.build();
 
 	const document = SwaggerModule.createDocument(app, config);
