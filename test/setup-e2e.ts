@@ -136,10 +136,7 @@ declare global {
 				};
 				helpers: {
 					generateTestCountry: (overrides?: any) => any;
-					waitFor: (
-						condition: () => boolean,
-						timeout?: number,
-					) => Promise<boolean>;
+					waitFor: (condition: () => boolean, timeout?: number) => Promise<boolean>;
 					cleanup: () => Promise<void>;
 				};
 			};

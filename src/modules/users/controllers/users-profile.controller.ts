@@ -42,11 +42,7 @@ export class UsersProfileController {
 		@Body() updateProfileDto: UpdateUserProfileDto,
 		@CurrentLanguage() lang?: string,
 	): Promise<UserEntity> {
-		const command = new UpdateUserProfileCommand(
-			userId,
-			updateProfileDto.profileData,
-			lang,
-		);
+		const command = new UpdateUserProfileCommand(userId, updateProfileDto.profileData, lang);
 		return this.commandBus.execute(command);
 	}
 

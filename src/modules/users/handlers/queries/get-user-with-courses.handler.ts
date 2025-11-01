@@ -34,11 +34,8 @@ export class GetUserWithCoursesHandler
 		this.logger.log(`Getting user with courses for ID: ${userId}`);
 
 		try {
-			const userWithCourses =
-				await this.userRepository.getUserWithCourses(userId);
-			this.logger.log(
-				`Query success: userId=${userId}, found=${!!userWithCourses}`,
-			);
+			const userWithCourses = await this.userRepository.getUserWithCourses(userId);
+			this.logger.log(`Query success: userId=${userId}, found=${!!userWithCourses}`);
 			return userWithCourses ?? null;
 		} catch (error) {
 			this.logger.error(

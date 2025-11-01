@@ -24,11 +24,8 @@ export class GetUserWithCertificatesHandler
 		this.logger.log(`Getting user with certificates for ID: ${userId}`);
 
 		try {
-			const userWithCertificates =
-				await this.userRepository.getUserWithCertificates(userId);
-			this.logger.log(
-				`Query success: userId=${userId}, found=${!!userWithCertificates}`,
-			);
+			const userWithCertificates = await this.userRepository.getUserWithCertificates(userId);
+			this.logger.log(`Query success: userId=${userId}, found=${!!userWithCertificates}`);
 			return userWithCertificates ?? null;
 		} catch (error) {
 			this.logger.error(

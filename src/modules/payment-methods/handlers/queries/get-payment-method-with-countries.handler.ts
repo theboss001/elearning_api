@@ -20,11 +20,8 @@ export class GetPaymentMethodWithCountriesHandler
 	async execute(query: GetPaymentMethodWithCountriesQuery): Promise<PaymentMethodEntity> {
 		const { id, lang } = query;
 
-		this.logger.log(
-			`Retrieving payment method with ID: ${id} and its associated countries`,
-		);
-		const paymentMethod =
-			await this.paymentMethodsRepository.getPaymentMethodWithCountries(id);
+		this.logger.log(`Retrieving payment method with ID: ${id} and its associated countries`);
+		const paymentMethod = await this.paymentMethodsRepository.getPaymentMethodWithCountries(id);
 
 		if (!paymentMethod) {
 			this.logger.warn(`Payment method with ID ${id} not found`);

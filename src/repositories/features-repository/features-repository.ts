@@ -157,10 +157,7 @@ export class FeaturesRepository
 	/**
 	 * Get features by scope and state
 	 */
-	async getFeaturesByScopeAndState(
-		scope: ScopeEnum,
-		state: StateEnum,
-	): Promise<FeatureEntity[]> {
+	async getFeaturesByScopeAndState(scope: ScopeEnum, state: StateEnum): Promise<FeatureEntity[]> {
 		return await this.findBy({ scope, state } as FindOptionsWhere<FeatureEntity>, {
 			order: { key: 'ASC' },
 		});
@@ -318,10 +315,7 @@ export class FeaturesRepository
 	/**
 	 * Upsert feature (create if not exists, update if exists)
 	 */
-	async upsertFeature(
-		key: string,
-		featureData: Partial<FeatureEntity>,
-	): Promise<FeatureEntity> {
+	async upsertFeature(key: string, featureData: Partial<FeatureEntity>): Promise<FeatureEntity> {
 		const existingFeature = await this.getFeatureByKey(key);
 
 		if (existingFeature) {

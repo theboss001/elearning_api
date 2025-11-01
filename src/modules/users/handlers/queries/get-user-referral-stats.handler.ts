@@ -37,10 +37,7 @@ export class GetUserReferralStatsHandler
 			this.logger.log(`Retrieved referral stats for user ID: ${userId}`);
 			return stats;
 		} catch (error) {
-			this.logger.error(
-				`Error getting user referral stats: ${error.message}`,
-				error.stack,
-			);
+			this.logger.error(`Error getting user referral stats: ${error.message}`, error.stack);
 			await this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				'Error getting user referral stats',

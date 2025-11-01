@@ -71,10 +71,7 @@ describe('GetAllCountriesHandler', () => {
 
 			// Assert
 			expect(result).toEqual(mockPaginatedResult);
-			expect(countriesRepository.getAllCountries).toHaveBeenCalledWith(
-				filters,
-				pagination,
-			);
+			expect(countriesRepository.getAllCountries).toHaveBeenCalledWith(filters, pagination);
 		});
 
 		it('should return countries without pagination when only filters are provided', async () => {
@@ -89,10 +86,7 @@ describe('GetAllCountriesHandler', () => {
 
 			// Assert
 			expect(result).toEqual([mockCountry]);
-			expect(countriesRepository.getAllCountries).toHaveBeenCalledWith(
-				filters,
-				undefined,
-			);
+			expect(countriesRepository.getAllCountries).toHaveBeenCalledWith(filters, undefined);
 		});
 
 		it('should return all countries when no filters or pagination are provided', async () => {
@@ -106,10 +100,7 @@ describe('GetAllCountriesHandler', () => {
 
 			// Assert
 			expect(result).toEqual([mockCountry]);
-			expect(countriesRepository.getAllCountries).toHaveBeenCalledWith(
-				undefined,
-				undefined,
-			);
+			expect(countriesRepository.getAllCountries).toHaveBeenCalledWith(undefined, undefined);
 		});
 
 		it('should handle empty results', async () => {
@@ -123,10 +114,7 @@ describe('GetAllCountriesHandler', () => {
 
 			// Assert
 			expect(result).toEqual([]);
-			expect(countriesRepository.getAllCountries).toHaveBeenCalledWith(
-				undefined,
-				undefined,
-			);
+			expect(countriesRepository.getAllCountries).toHaveBeenCalledWith(undefined, undefined);
 		});
 
 		it('should propagate repository errors', async () => {
@@ -137,9 +125,7 @@ describe('GetAllCountriesHandler', () => {
 			countriesRepository.getAllCountries.mockRejectedValue(error);
 
 			// Act & Assert
-			await expect(handler.execute(query)).rejects.toThrow(
-				'Database connection failed',
-			);
+			await expect(handler.execute(query)).rejects.toThrow('Database connection failed');
 		});
 	});
 });

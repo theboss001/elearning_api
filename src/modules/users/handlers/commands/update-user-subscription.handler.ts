@@ -43,15 +43,10 @@ export class UpdateUserSubscriptionHandler
 					startDate,
 					endDate,
 				);
-				this.logger.log(
-					`User subscription updated successfully for ID: ${userId}`,
-				);
+				this.logger.log(`User subscription updated successfully for ID: ${userId}`);
 			});
 		} catch (error) {
-			this.logger.error(
-				`Error updating user subscription: ${error.message}`,
-				error.stack,
-			);
+			this.logger.error(`Error updating user subscription: ${error.message}`, error.stack);
 			await this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				`Failed to update subscription for user ID ${userId}`,

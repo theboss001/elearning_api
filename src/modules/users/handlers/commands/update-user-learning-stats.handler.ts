@@ -38,15 +38,10 @@ export class UpdateUserLearningStatsHandler
 				}
 
 				await this.userRepository.updateLearningStats(userId, stats);
-				this.logger.log(
-					`User learning stats updated successfully for ID: ${userId}`,
-				);
+				this.logger.log(`User learning stats updated successfully for ID: ${userId}`);
 			});
 		} catch (error) {
-			this.logger.error(
-				`Error updating user learning stats: ${error.message}`,
-				error.stack,
-			);
+			this.logger.error(`Error updating user learning stats: ${error.message}`, error.stack);
 			throw error;
 		}
 	}

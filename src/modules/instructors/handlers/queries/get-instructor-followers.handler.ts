@@ -28,9 +28,7 @@ export class GetInstructorFollowersHandler implements IQueryHandler<GetInstructo
 		if (!instructor) {
 			this.logger.warn(`Instructor ${instructorId} not found`);
 			await this.exceptionService.NotFoundException(
-				InstructorTranslationKeys[
-					InstructorErrorCodes.INSTRUCTOR_NOT_FOUND
-				],
+				InstructorTranslationKeys[InstructorErrorCodes.INSTRUCTOR_NOT_FOUND],
 				undefined,
 				lang,
 			);

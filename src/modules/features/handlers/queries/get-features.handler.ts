@@ -46,9 +46,7 @@ export class GetFeaturesHandler
 				state: state as StateEnum,
 				type: type as FeatureTypeEnum,
 			});
-			(Array.isArray(result) ? result : result.data).map(
-				r => (map[r.key] = this.convert(r)),
-			);
+			(Array.isArray(result) ? result : result.data).map(r => (map[r.key] = this.convert(r)));
 		}
 
 		if (scope && enabled !== undefined) {
@@ -91,11 +89,9 @@ export class GetFeaturesHandler
 		}
 
 		if (type) {
-			(
-				await this.featuresRepository.getFeaturesByType(
-					type as FeatureTypeEnum,
-				)
-			).map(f => (map[f.key] = this.convert(f)));
+			(await this.featuresRepository.getFeaturesByType(type as FeatureTypeEnum)).map(
+				f => (map[f.key] = this.convert(f)),
+			);
 		}
 
 		if (Object.keys(map).length === 0) {

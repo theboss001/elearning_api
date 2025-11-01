@@ -45,16 +45,12 @@ export class SupportedLanguageEntity extends ApplicationEntity implements ISuppo
 	)
 	targetLang?: CourseSubtitleSupportedLanguageEntity[];
 
-	@OneToOne(
-		() => CourseSupportedLanguageEntity,
-		supportedLanguage => supportedLanguage.course,
-		{
-			nullable: false,
-			cascade: true,
-			eager: true,
-			onDelete: 'NO ACTION',
-		},
-	)
+	@OneToOne(() => CourseSupportedLanguageEntity, supportedLanguage => supportedLanguage.course, {
+		nullable: false,
+		cascade: true,
+		eager: true,
+		onDelete: 'NO ACTION',
+	})
 	sourceLang: CourseSupportedLanguageEntity;
 
 	@OneToMany(() => CourseSupportedLanguageEntity, cspLang => cspLang.course)

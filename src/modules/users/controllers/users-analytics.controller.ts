@@ -79,11 +79,7 @@ export class UsersAnalyticsController {
 		@Query('endDate') endDate: string,
 		@CurrentLanguage() lang?: string,
 	): Promise<GrowthStats> {
-		const query = new GetUserGrowthStatsQuery(
-			new Date(startDate),
-			new Date(endDate),
-			lang,
-		);
+		const query = new GetUserGrowthStatsQuery(new Date(startDate), new Date(endDate), lang);
 		return this.queryBus.execute(query);
 	}
 

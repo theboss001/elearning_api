@@ -36,11 +36,7 @@ export class FeatureExceptionsService implements IFeatureExceptions {
 	): Promise<never> {
 		const translationKey =
 			message || FeatureTranslationKeys[FeatureErrorCodes.FEATURE_DISABLED];
-		const translated = await this.translate(
-			translationKey,
-			{ feature: featureKey },
-			lang,
-		);
+		const translated = await this.translate(translationKey, { feature: featureKey }, lang);
 		throw new ForbiddenException(translated, options);
 	}
 
@@ -86,8 +82,7 @@ export class FeatureExceptionsService implements IFeatureExceptions {
 		lang?: string,
 	): Promise<never> {
 		const translationKey =
-			message ||
-			FeatureTranslationKeys[FeatureErrorCodes.FEATURE_PERMISSION_DENIED];
+			message || FeatureTranslationKeys[FeatureErrorCodes.FEATURE_PERMISSION_DENIED];
 		const translated = await this.translate(
 			translationKey,
 			{ feature: featureKey, permission: requiredPermission },
@@ -103,13 +98,8 @@ export class FeatureExceptionsService implements IFeatureExceptions {
 		lang?: string,
 	): Promise<never> {
 		const translationKey =
-			message ||
-			FeatureTranslationKeys[FeatureErrorCodes.FEATURE_VALIDATION_ERROR];
-		const translated = await this.translate(
-			translationKey,
-			{ feature: featureKey },
-			lang,
-		);
+			message || FeatureTranslationKeys[FeatureErrorCodes.FEATURE_VALIDATION_ERROR];
+		const translated = await this.translate(translationKey, { feature: featureKey }, lang);
 		throw new BadRequestException(translated, options);
 	}
 
@@ -120,13 +110,8 @@ export class FeatureExceptionsService implements IFeatureExceptions {
 		lang?: string,
 	): Promise<never> {
 		const translationKey =
-			message ||
-			FeatureTranslationKeys[FeatureErrorCodes.FEATURE_CONFIGURATION_ERROR];
-		const translated = await this.translate(
-			translationKey,
-			{ feature: featureKey },
-			lang,
-		);
+			message || FeatureTranslationKeys[FeatureErrorCodes.FEATURE_CONFIGURATION_ERROR];
+		const translated = await this.translate(translationKey, { feature: featureKey }, lang);
 		throw new BadRequestException(translated, options);
 	}
 
@@ -138,11 +123,7 @@ export class FeatureExceptionsService implements IFeatureExceptions {
 	): Promise<never> {
 		const translationKey =
 			message || FeatureTranslationKeys[FeatureErrorCodes.FEATURE_NOT_FOUND];
-		const translated = await this.translate(
-			translationKey,
-			{ feature: featureKey },
-			lang,
-		);
+		const translated = await this.translate(translationKey, { feature: featureKey }, lang);
 		throw new NotFoundException(translated, options);
 	}
 
@@ -166,11 +147,7 @@ export class FeatureExceptionsService implements IFeatureExceptions {
 	): Promise<void> {
 		const translationKey =
 			message || FeatureTranslationKeys[FeatureErrorCodes.FEATURE_ALREADY_EXISTS];
-		const translated = await this.translate(
-			translationKey,
-			{ feature: featureKey },
-			lang,
-		);
+		const translated = await this.translate(translationKey, { feature: featureKey }, lang);
 		throw new ConflictException(translated, options);
 	}
 
@@ -182,11 +159,7 @@ export class FeatureExceptionsService implements IFeatureExceptions {
 	): Promise<void> {
 		const translationKey =
 			message || FeatureTranslationKeys[FeatureErrorCodes.INVALID_KEY_FORMAT];
-		const translated = await this.translate(
-			translationKey,
-			{ feature: featureKey },
-			lang,
-		);
+		const translated = await this.translate(translationKey, { feature: featureKey }, lang);
 		throw new BadRequestException(translated, options);
 	}
 }

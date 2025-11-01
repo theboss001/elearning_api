@@ -22,15 +22,12 @@ export class GetInstructorStudentsHandler implements IQueryHandler<GetInstructor
 
 		this.logger.log(`Fetching students for instructor: ${instructorId}`);
 
-		const instructor =
-			await this.instructorsRepository.getInstructorWithStudents(instructorId);
+		const instructor = await this.instructorsRepository.getInstructorWithStudents(instructorId);
 
 		if (!instructor) {
 			this.logger.warn(`Instructor ${instructorId} not found`);
 			await this.exceptionService.NotFoundException(
-				InstructorTranslationKeys[
-					InstructorErrorCodes.INSTRUCTOR_NOT_FOUND
-				],
+				InstructorTranslationKeys[InstructorErrorCodes.INSTRUCTOR_NOT_FOUND],
 				undefined,
 				lang,
 			);

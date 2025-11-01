@@ -22,18 +22,14 @@ export class GetInstructorFullProfileHandler
 	async execute(query: GetInstructorFullProfileQuery): Promise<InstructorEntity> {
 		const { instructorCode, lang } = query;
 
-		this.logger.log(
-			`Retrieving full profile for instructor with code: ${instructorCode}`,
-		);
+		this.logger.log(`Retrieving full profile for instructor with code: ${instructorCode}`);
 		const instructor =
 			await this.instructorsRepository.getInstructorFullProfile(instructorCode);
 
 		if (!instructor) {
 			this.logger.warn(`Instructor with code ${instructorCode} not found`);
 			await this.exceptionService.NotFoundException(
-				InstructorTranslationKeys[
-					InstructorErrorCodes.INSTRUCTOR_CODE_NOT_FOUND
-				],
+				InstructorTranslationKeys[InstructorErrorCodes.INSTRUCTOR_CODE_NOT_FOUND],
 				undefined,
 				lang,
 			);

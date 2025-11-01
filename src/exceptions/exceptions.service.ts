@@ -37,10 +37,7 @@ export class ExceptionsService implements IHandledExceptions {
 	): Promise<string | Record<string, any>> {
 		if (typeof message === 'string') {
 			// Check if message is a translation key (contains dots or starts with common.)
-			if (
-				(message.includes('.') || message.startsWith('common.')) &&
-				this.i18nService
-			) {
+			if ((message.includes('.') || message.startsWith('common.')) && this.i18nService) {
 				try {
 					return await this.i18nService.translate(message, {
 						lang: lang || 'en',

@@ -21,9 +21,7 @@ export class CreatePaymentMethodHandler implements ICommandHandler<CreatePayment
 		const { provider, type, isActivated, lang } = command;
 
 		if (!provider || !type) {
-			this.logger.warn(
-				`Provider and type are required to create a payment method.`,
-			);
+			this.logger.warn(`Provider and type are required to create a payment method.`);
 			await this.exceptionService.BadRequestException(
 				'common.paymentMethods.missingProviderOrType',
 				null,
@@ -50,9 +48,7 @@ export class CreatePaymentMethodHandler implements ICommandHandler<CreatePayment
 			}
 
 			// Create the payment method within the transaction
-			this.logger.log(
-				`Creating payment method with provider ${provider} and type ${type}.`,
-			);
+			this.logger.log(`Creating payment method with provider ${provider} and type ${type}.`);
 			return await this.paymentMethodsRepository.createPaymentMethod(
 				provider,
 				type,

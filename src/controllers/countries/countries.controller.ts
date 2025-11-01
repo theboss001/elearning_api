@@ -52,8 +52,7 @@ export class CountriesController {
 	@Get()
 	@ApiOperation({
 		summary: 'Get all countries',
-		description:
-			'Retrieves the list of all countries with optional filtering and pagination',
+		description: 'Retrieves the list of all countries with optional filtering and pagination',
 	})
 	@ApiOkResponse({
 		description: 'Countries list retrieved successfully',
@@ -220,18 +219,12 @@ export class CountriesController {
 			region,
 			currencyCode,
 			isLandlocked:
-				isLandlocked === 'true'
-					? true
-					: isLandlocked === 'false'
-						? false
-						: undefined,
+				isLandlocked === 'true' ? true : isLandlocked === 'false' ? false : undefined,
 			search,
 		};
 		const pagination = { page, limit };
 
-		return await this.queryBus.execute(
-			new GetCountriesWithLanguagesQuery(filters, pagination),
-		);
+		return await this.queryBus.execute(new GetCountriesWithLanguagesQuery(filters, pagination));
 	}
 
 	/**
@@ -309,18 +302,12 @@ export class CountriesController {
 			region,
 			currencyCode,
 			isLandlocked:
-				isLandlocked === 'true'
-					? true
-					: isLandlocked === 'false'
-						? false
-						: undefined,
+				isLandlocked === 'true' ? true : isLandlocked === 'false' ? false : undefined,
 			search,
 		};
 		const pagination = { page, limit };
 
-		return await this.queryBus.execute(
-			new GetCountriesWithTaxesQuery(filters, pagination),
-		);
+		return await this.queryBus.execute(new GetCountriesWithTaxesQuery(filters, pagination));
 	}
 
 	/**
@@ -398,11 +385,7 @@ export class CountriesController {
 			region,
 			currencyCode,
 			isLandlocked:
-				isLandlocked === 'true'
-					? true
-					: isLandlocked === 'false'
-						? false
-						: undefined,
+				isLandlocked === 'true' ? true : isLandlocked === 'false' ? false : undefined,
 			search,
 		};
 		const pagination = { page, limit };
@@ -419,8 +402,7 @@ export class CountriesController {
 	@Get(':code')
 	@ApiOperation({
 		summary: 'Get country by code',
-		description:
-			'Retrieves details of a specific country using its ISO 3166-1 alpha-2 code',
+		description: 'Retrieves details of a specific country using its ISO 3166-1 alpha-2 code',
 	})
 	@ApiParam({
 		name: 'code',
@@ -476,9 +458,7 @@ export class CountriesController {
 		description: 'Invalid country code',
 	})
 	async getCountryWithAllRelations(@Param('code') code: string, @I18nLang() lang: string) {
-		const result = await this.queryBus.execute(
-			new GetCountryWithAllRelationsQuery(code),
-		);
+		const result = await this.queryBus.execute(new GetCountryWithAllRelationsQuery(code));
 
 		if (!result) {
 			const message = await this.i18nService.translate('countries.notFound', {

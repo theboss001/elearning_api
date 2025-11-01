@@ -21,14 +21,11 @@ export class GetFeaturedInstructorsHandler implements IQueryHandler<GetFeaturedI
 		const lang = query.lang;
 
 		this.logger.log(`Fetching featured instructors with limit: ${limit}`);
-		const featuredInstructors =
-			await this.instructorsRepository.getFeaturedInstructors(limit);
+		const featuredInstructors = await this.instructorsRepository.getFeaturedInstructors(limit);
 		if (!featuredInstructors || featuredInstructors.length === 0) {
 			this.logger.warn(`No featured instructors found`);
 			await this.exceptionService.NotFoundException(
-				InstructorTranslationKeys[
-					InstructorErrorCodes.NO_INSTRUCTORS_FOUND
-				],
+				InstructorTranslationKeys[InstructorErrorCodes.NO_INSTRUCTORS_FOUND],
 				null,
 				lang,
 			);

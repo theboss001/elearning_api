@@ -9,8 +9,7 @@ export const CurrentLanguage = createParamDecorator(
 		//extract lang directly from the request object.
 		const requestLang = request?.lang ?? null;
 		//retrieve lang from the cookie
-		const cookieLang =
-			(request?.cookies['lang'] || request?.signedCookies['lang']) ?? null;
+		const cookieLang = (request?.cookies['lang'] || request?.signedCookies['lang']) ?? null;
 		//retrieve lang from the header
 		const headerLang = request?.headers['accept-language']?.split(',')[0] ?? null;
 		//retrieve lang from the query

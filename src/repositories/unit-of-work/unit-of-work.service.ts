@@ -15,9 +15,7 @@ export class UnitOfWorkService implements IUnitOfWork {
 	async startTransaction(): Promise<void> {
 		try {
 			if (this.isInTransaction()) {
-				this.logger.warn(
-					'Transaction already started, ignoring startTransaction call',
-				);
+				this.logger.warn('Transaction already started, ignoring startTransaction call');
 				return;
 			}
 
@@ -27,10 +25,7 @@ export class UnitOfWorkService implements IUnitOfWork {
 
 			this.logger.debug('Transaction started');
 		} catch (error) {
-			this.logger.error(
-				`Error starting transaction: ${error.message}`,
-				error.stack,
-			);
+			this.logger.error(`Error starting transaction: ${error.message}`, error.stack);
 			throw error;
 		}
 	}
@@ -51,10 +46,7 @@ export class UnitOfWorkService implements IUnitOfWork {
 
 			this.logger.debug('Transaction committed');
 		} catch (error) {
-			this.logger.error(
-				`Error committing transaction: ${error.message}`,
-				error.stack,
-			);
+			this.logger.error(`Error committing transaction: ${error.message}`, error.stack);
 			throw error;
 		}
 	}
@@ -75,10 +67,7 @@ export class UnitOfWorkService implements IUnitOfWork {
 
 			this.logger.debug('Transaction rolled back');
 		} catch (error) {
-			this.logger.error(
-				`Error rolling back transaction: ${error.message}`,
-				error.stack,
-			);
+			this.logger.error(`Error rolling back transaction: ${error.message}`, error.stack);
 			throw error;
 		}
 	}

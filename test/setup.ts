@@ -88,8 +88,7 @@ expect.extend({
 		const pass = uuidRegex.test(received);
 
 		return {
-			message: () =>
-				`expected ${received} ${pass ? 'not ' : ''}to be a valid UUID`,
+			message: () => `expected ${received} ${pass ? 'not ' : ''}to be a valid UUID`,
 			pass,
 		};
 	},
@@ -99,8 +98,7 @@ expect.extend({
 		const pass = !isNaN(date.getTime());
 
 		return {
-			message: () =>
-				`expected ${received} ${pass ? 'not ' : ''}to be a valid date`,
+			message: () => `expected ${received} ${pass ? 'not ' : ''}to be a valid date`,
 			pass,
 		};
 	},

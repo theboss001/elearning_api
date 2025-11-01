@@ -13,9 +13,7 @@ export interface IBaseRepository<T extends ApplicationEntity> {
 	/**
 	 * Get all entities with optional pagination and relations
 	 */
-	findAll(
-		options?: FindManyOptions<T> & PaginationOptions,
-	): Promise<T[] | PaginatedResult<T>>;
+	findAll(options?: FindManyOptions<T> & PaginationOptions): Promise<T[] | PaginatedResult<T>>;
 
 	/**
 	 * Find entity by ID

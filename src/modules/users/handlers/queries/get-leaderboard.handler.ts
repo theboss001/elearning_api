@@ -23,9 +23,7 @@ export class GetLeaderboardHandler implements IQueryHandler<GetLeaderboardQuery,
 
 		try {
 			const users = await this.userRepository.getLeaderboard(limit);
-			this.logger.log(
-				`Query success: limit=${limit ?? 'default'}, count=${users.length}`,
-			);
+			this.logger.log(`Query success: limit=${limit ?? 'default'}, count=${users.length}`);
 			return users ?? [];
 		} catch (error) {
 			this.logger.error(

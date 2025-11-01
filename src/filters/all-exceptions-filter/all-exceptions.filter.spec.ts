@@ -288,14 +288,8 @@ describe('AllExceptionsFilter', () => {
 
 			withScopeCallback(mockScope);
 
-			expect(mockScope.setTag).toHaveBeenCalledWith(
-				'http_status',
-				HttpStatus.BAD_REQUEST,
-			);
-			expect(mockScope.setTag).toHaveBeenCalledWith(
-				'exception_type',
-				'HttpException',
-			);
+			expect(mockScope.setTag).toHaveBeenCalledWith('http_status', HttpStatus.BAD_REQUEST);
+			expect(mockScope.setTag).toHaveBeenCalledWith('exception_type', 'HttpException');
 		});
 
 		it('should handle non-HTTP exceptions', () => {
@@ -320,10 +314,7 @@ describe('AllExceptionsFilter', () => {
 
 			withScopeCallback(mockScope);
 
-			expect(mockScope.setTag).toHaveBeenCalledWith(
-				'exception_type',
-				'UnhandledException',
-			);
+			expect(mockScope.setTag).toHaveBeenCalledWith('exception_type', 'UnhandledException');
 		});
 
 		it('should add user context when user is present in request', () => {

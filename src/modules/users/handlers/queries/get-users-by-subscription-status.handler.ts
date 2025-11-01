@@ -24,8 +24,7 @@ export class GetUsersBySubscriptionStatusHandler
 		this.logger.log(`Getting users by subscription status: ${status}`);
 
 		try {
-			const users =
-				await this.userRepository.findUsersBySubscriptionStatus(status);
+			const users = await this.userRepository.findUsersBySubscriptionStatus(status);
 			this.logger.log(`Query success: status=${status}, count=${users.length}`);
 			return users ?? [];
 		} catch (error) {

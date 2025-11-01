@@ -27,16 +27,12 @@ export class AssociatePaymentMethodWithCountryHandler
 		// Use Unit of Work for transaction management
 		return await this.unitOfWork.executeInTransaction(async manager => {
 			// Validate payment method exists
-			this.logger.log(
-				`Checking if payment method with ID ${paymentMethodId} exists`,
-			);
+			this.logger.log(`Checking if payment method with ID ${paymentMethodId} exists`);
 			const paymentMethodExists = await this.paymentMethodsRepository.exists({
 				id: paymentMethodId,
 			});
 			if (!paymentMethodExists) {
-				this.logger.warn(
-					`Payment method with ID ${paymentMethodId} not found`,
-				);
+				this.logger.warn(`Payment method with ID ${paymentMethodId} not found`);
 				await this.exceptionService.NotFoundException(
 					'common.paymentMethods.notFound',
 					null,

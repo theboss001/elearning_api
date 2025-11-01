@@ -36,15 +36,10 @@ export class UpdateUserStatusHandler implements ICommandHandler<UpdateUserStatus
 				}
 
 				await this.userRepository.updateActivationStatus(userId, status);
-				this.logger.log(
-					`User status updated successfully for ID: ${userId}`,
-				);
+				this.logger.log(`User status updated successfully for ID: ${userId}`);
 			});
 		} catch (error) {
-			this.logger.error(
-				`Error updating user status: ${error.message}`,
-				error.stack,
-			);
+			this.logger.error(`Error updating user status: ${error.message}`, error.stack);
 			await this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				`Failed to update status for user ID ${userId}`,

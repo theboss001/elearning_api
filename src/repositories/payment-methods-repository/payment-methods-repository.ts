@@ -69,12 +69,9 @@ export class PaymentMethodsRepository
 			}
 
 			if (filters.countryId) {
-				queryBuilder.andWhere(
-					'countryPaymentMethod.countryId = :countryId',
-					{
-						countryId: filters.countryId,
-					},
-				);
+				queryBuilder.andWhere('countryPaymentMethod.countryId = :countryId', {
+					countryId: filters.countryId,
+				});
 			}
 
 			if (filters.countryCode) {

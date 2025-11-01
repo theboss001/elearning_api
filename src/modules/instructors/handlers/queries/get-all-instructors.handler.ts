@@ -38,10 +38,7 @@ export class GetAllInstructorsHandler implements IQueryHandler<GetAllInstructors
 			);
 			return instructors;
 		} catch (error) {
-			this.logger.error(
-				`Error fetching instructors: ${error.message}`,
-				error.stack,
-			);
+			this.logger.error(`Error fetching instructors: ${error.message}`, error.stack);
 			await this.exceptionService.InternalServerErrorException(
 				'common.error.internalServerError',
 				'Failed to fetch instructors',

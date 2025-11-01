@@ -200,8 +200,7 @@ describe('CountriesRepository', () => {
 			providers: [
 				{
 					provide: 'MockCountriesRepository',
-					useFactory: () =>
-						new MockCountriesRepository(mockRepo as any),
+					useFactory: () => new MockCountriesRepository(mockRepo as any),
 				},
 				{
 					provide: getRepositoryToken(MockCountryEntity),
@@ -316,10 +315,7 @@ describe('CountriesRepository', () => {
 
 	describe('getContinents', () => {
 		it('should return unique continents', async () => {
-			const mockResult = [
-				{ continent: 'North America' },
-				{ continent: 'Europe' },
-			];
+			const mockResult = [{ continent: 'North America' }, { continent: 'Europe' }];
 
 			const mockQueryBuilder = {
 				select: jest.fn().mockReturnThis(),
@@ -338,10 +334,7 @@ describe('CountriesRepository', () => {
 
 	describe('getRegions', () => {
 		it('should return unique regions', async () => {
-			const mockResult = [
-				{ region: 'Western Europe' },
-				{ region: 'Eastern Europe' },
-			];
+			const mockResult = [{ region: 'Western Europe' }, { region: 'Eastern Europe' }];
 
 			const mockQueryBuilder = {
 				select: jest.fn().mockReturnThis(),

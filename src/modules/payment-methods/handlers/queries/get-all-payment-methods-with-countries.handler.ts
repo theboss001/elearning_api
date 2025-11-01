@@ -31,10 +31,7 @@ export class GetAllPaymentMethodsWithCountriesHandler
 			pagination,
 		);
 
-		if (
-			!paymentMethods ||
-			(Array.isArray(paymentMethods) && paymentMethods.length === 0)
-		) {
+		if (!paymentMethods || (Array.isArray(paymentMethods) && paymentMethods.length === 0)) {
 			this.logger.warn(
 				`No payment methods found with filters: ${JSON.stringify(filters)} and pagination: ${JSON.stringify(pagination)}`,
 			);

@@ -28,10 +28,7 @@ export class GetUsersByCountryHandler
 			this.logger.log(`Found ${users.length} users from country ${countryId}`);
 			return users;
 		} catch (error) {
-			this.logger.error(
-				`Error getting users by country: ${error.message}`,
-				error.stack,
-			);
+			this.logger.error(`Error getting users by country: ${error.message}`, error.stack);
 			await this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				'Error getting users by country',

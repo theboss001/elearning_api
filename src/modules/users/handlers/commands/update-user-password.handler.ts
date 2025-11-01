@@ -36,9 +36,7 @@ export class UpdateUserPasswordHandler implements ICommandHandler<UpdateUserPass
 				}
 
 				await this.userRepository.updatePassword(userId, newPassword);
-				this.logger.log(
-					`User password updated successfully for ID: ${userId}`,
-				);
+				this.logger.log(`User password updated successfully for ID: ${userId}`);
 			});
 		} catch (error) {
 			this.logger.error(

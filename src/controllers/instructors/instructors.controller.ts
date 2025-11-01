@@ -75,8 +75,7 @@ export class InstructorsController {
 	@Get()
 	@ApiOperation({
 		summary: 'Get all instructors',
-		description:
-			'Retrieves the list of all instructors with optional filtering and pagination',
+		description: 'Retrieves the list of all instructors with optional filtering and pagination',
 	})
 	@ApiOkResponse({
 		description: 'Instructors list retrieved successfully',
@@ -121,17 +120,12 @@ export class InstructorsController {
 		description: 'Minimum average rating',
 		example: 4.0,
 	})
-	async getAllInstructors(
-		@Query() query: InstructorQueryDto,
-		@CurrentLanguage() lang: string,
-	) {
+	async getAllInstructors(@Query() query: InstructorQueryDto, @CurrentLanguage() lang: string) {
 		// Separate filters and pagination from the combined query
 		const { page, limit, orderBy, orderDirection, ...filters } = query;
 		const pagination = { page, limit, orderBy, orderDirection };
 
-		return await this.queryBus.execute(
-			new GetAllInstructorsQuery(filters, pagination, lang),
-		);
+		return await this.queryBus.execute(new GetAllInstructorsQuery(filters, pagination, lang));
 	}
 
 	/**
@@ -169,9 +163,7 @@ export class InstructorsController {
 		limit: number,
 		@CurrentLanguage() lang?: string,
 	) {
-		return await this.queryBus.execute(
-			new SearchInstructorsQuery(searchTerm, limit, lang),
-		);
+		return await this.queryBus.execute(new SearchInstructorsQuery(searchTerm, limit, lang));
 	}
 
 	/**
@@ -246,9 +238,7 @@ export class InstructorsController {
 		type: [InstructorResponseDto],
 	})
 	async getPendingVerificationInstructors(@CurrentLanguage() lang: string) {
-		return await this.queryBus.execute(
-			new GetPendingVerificationInstructorsQuery(lang),
-		);
+		return await this.queryBus.execute(new GetPendingVerificationInstructorsQuery(lang));
 	}
 
 	/**
@@ -399,10 +389,7 @@ export class InstructorsController {
 	@ApiOkResponse({
 		description: 'Instructors retrieved successfully',
 	})
-	async getInstructorsByExpertise(
-		@Param('area') area: string,
-		@CurrentLanguage() lang?: string,
-	) {
+	async getInstructorsByExpertise(@Param('area') area: string, @CurrentLanguage() lang?: string) {
 		return await this.queryBus.execute(new GetInstructorsByExpertiseQuery(area, lang));
 	}
 
@@ -428,10 +415,7 @@ export class InstructorsController {
 	@ApiNotFoundResponse({
 		description: 'Instructor not found',
 	})
-	async getInstructorFullProfile(
-		@Param('code') code: string,
-		@CurrentLanguage() lang?: string,
-	) {
+	async getInstructorFullProfile(@Param('code') code: string, @CurrentLanguage() lang?: string) {
 		return await this.queryBus.execute(new GetInstructorFullProfileQuery(code, lang));
 	}
 
@@ -493,8 +477,7 @@ export class InstructorsController {
 	@HttpCode(HttpStatus.CREATED)
 	@ApiOperation({
 		summary: 'Create a new instructor',
-		description:
-			'Creates a new instructor profile and associates it with a user account',
+		description: 'Creates a new instructor profile and associates it with a user account',
 	})
 	@ApiCreatedResponse({
 		description: 'Instructor created successfully',
@@ -652,8 +635,7 @@ export class InstructorsController {
 	@HttpCode(HttpStatus.OK)
 	@ApiOperation({
 		summary: 'Follow an instructor',
-		description:
-			'Allows a user to follow an instructor to receive updates and notifications',
+		description: 'Allows a user to follow an instructor to receive updates and notifications',
 	})
 	@ApiParam({
 		name: 'id',

@@ -18,20 +18,15 @@ export class GetPendingVerificationInstructorsHandler
 		private readonly exceptionService: ExceptionsService,
 	) {}
 
-	async execute(
-		command: GetPendingVerificationInstructorsQuery,
-	): Promise<InstructorEntity[]> {
+	async execute(command: GetPendingVerificationInstructorsQuery): Promise<InstructorEntity[]> {
 		const { lang } = command;
 		this.logger.log(`Fetching pending verification instructors.`);
-		const instructors =
-			await this.instructorsRepository.getPendingVerificationInstructors();
+		const instructors = await this.instructorsRepository.getPendingVerificationInstructors();
 
 		if (instructors.length === 0) {
 			this.logger.warn('No pending verification instructors found');
 			await this.exceptionService.NotFoundException(
-				InstructorTranslationKeys[
-					InstructorErrorCodes.NO_INSTRUCTORS_FOUND
-				],
+				InstructorTranslationKeys[InstructorErrorCodes.NO_INSTRUCTORS_FOUND],
 				null,
 				lang,
 			);

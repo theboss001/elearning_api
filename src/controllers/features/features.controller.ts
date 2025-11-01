@@ -115,10 +115,7 @@ export class FeaturesController {
 	@HttpCode(200)
 	@HttpCode(400)
 	@ApiBadRequestResponse({ description: 'Invalid input data' })
-	async setFeature(
-		@Body() body: SetFeatureDto,
-		@CurrentLanguage() lang?: string,
-	): Promise<void> {
+	async setFeature(@Body() body: SetFeatureDto, @CurrentLanguage() lang?: string): Promise<void> {
 		await this.commandBus.execute(
 			new SetFeatureCommand(
 				body.key,

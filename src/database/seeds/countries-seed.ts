@@ -30,9 +30,7 @@ export async function CountriesSeed(pool: DatabasePool) {
 			console.error(
 				"Ajoutez votre token GitHub dans le fichier .env ou comme variable d'environnement",
 			);
-			console.error(
-				'Exemple: echo "GEO_DATA_ACCESS_TOKEN_GIT_HUB=your_token_here" > .env',
-			);
+			console.error('Exemple: echo "GEO_DATA_ACCESS_TOKEN_GIT_HUB=your_token_here" > .env');
 			return;
 		}
 

@@ -152,11 +152,7 @@ export class PaymentMethodsController {
 			provider: provider,
 			type: type,
 			isActivated:
-				isActivated === 'true'
-					? true
-					: isActivated === 'false'
-						? false
-						: undefined,
+				isActivated === 'true' ? true : isActivated === 'false' ? false : undefined,
 			countryCode,
 		};
 
@@ -192,9 +188,7 @@ export class PaymentMethodsController {
 		@Param('countryCode') countryCode: string,
 		@CurrentLanguage() lang?: string,
 	) {
-		return await this.queryBus.execute(
-			new GetPaymentMethodsByCountryQuery(countryCode, lang),
-		);
+		return await this.queryBus.execute(new GetPaymentMethodsByCountryQuery(countryCode, lang));
 	}
 
 	/**
@@ -222,11 +216,7 @@ export class PaymentMethodsController {
 	) {
 		const { paymentMethodId, countryId } = associateDto;
 		return await this.commandBus.execute(
-			new AssociatePaymentMethodWithCountryCommand(
-				paymentMethodId,
-				countryId,
-				lang,
-			),
+			new AssociatePaymentMethodWithCountryCommand(paymentMethodId, countryId, lang),
 		);
 	}
 
@@ -272,8 +262,7 @@ export class PaymentMethodsController {
 	@Get(':id/with-countries')
 	@ApiOperation({
 		summary: 'Get payment method with countries',
-		description:
-			'Retrieves a specific payment method with all its associated countries',
+		description: 'Retrieves a specific payment method with all its associated countries',
 	})
 	@ApiParam({
 		name: 'id',
@@ -287,13 +276,8 @@ export class PaymentMethodsController {
 	@ApiNotFoundResponse({
 		description: 'Payment method not found',
 	})
-	async getPaymentMethodWithCountries(
-		@Param('id') id: string,
-		@CurrentLanguage() lang?: string,
-	) {
-		return await this.queryBus.execute(
-			new GetPaymentMethodWithCountriesQuery(id, lang),
-		);
+	async getPaymentMethodWithCountries(@Param('id') id: string, @CurrentLanguage() lang?: string) {
+		return await this.queryBus.execute(new GetPaymentMethodWithCountriesQuery(id, lang));
 	}
 
 	/**
@@ -368,11 +352,7 @@ export class PaymentMethodsController {
 			provider: provider as PaymentMethodProvidersEnum,
 			type: type as PaymentMethodTypeEnum,
 			isActivated:
-				isActivated === 'true'
-					? true
-					: isActivated === 'false'
-						? false
-						: undefined,
+				isActivated === 'true' ? true : isActivated === 'false' ? false : undefined,
 			countryId,
 			countryCode,
 		};

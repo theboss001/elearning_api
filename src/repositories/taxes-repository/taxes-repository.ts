@@ -69,10 +69,7 @@ export class TaxesRepository
 						{ now },
 					);
 				} else {
-					queryBuilder.andWhere(
-						'(tax.validFrom > :now OR tax.validTo < :now)',
-						{ now },
-					);
+					queryBuilder.andWhere('(tax.validFrom > :now OR tax.validTo < :now)', { now });
 				}
 			}
 		}

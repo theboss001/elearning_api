@@ -69,10 +69,7 @@ export class FeatureAccessGuard implements CanActivate {
 			);
 		}
 
-		if (
-			config.allowedTypes &&
-			!config.allowedTypes.includes(entity.type as FeatureType)
-		) {
+		if (config.allowedTypes && !config.allowedTypes.includes(entity.type as FeatureType)) {
 			// Type mismatch treated as validation/config issue
 			await this.featureExceptions.featureValidationException(
 				config.feature,

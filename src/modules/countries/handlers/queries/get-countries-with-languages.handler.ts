@@ -14,9 +14,6 @@ export class GetCountriesWithLanguagesHandler
 		query: GetCountriesWithLanguagesQuery,
 	): Promise<CountryEntity[] | PaginatedResult<CountryEntity>> {
 		const { filters, pagination } = query;
-		return await this.countriesRepository.getCountriesWithLanguages(
-			filters,
-			pagination,
-		);
+		return await this.countriesRepository.getCountriesWithLanguages(filters, pagination);
 	}
 }

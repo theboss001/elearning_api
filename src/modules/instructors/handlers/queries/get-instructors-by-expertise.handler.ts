@@ -25,9 +25,7 @@ export class GetInstructorsByExpertiseHandler
 
 		try {
 			const instructors =
-				await this.instructorsRepository.getInstructorsByExpertise(
-					expertiseArea,
-				);
+				await this.instructorsRepository.getInstructorsByExpertise(expertiseArea);
 
 			this.logger.log(
 				`Found ${instructors.length} instructors with expertise ${expertiseArea}`,

@@ -46,21 +46,15 @@ export class InstructorsRepository
 			}
 
 			if (filters.verificationStatus) {
-				queryBuilder.andWhere(
-					'instructor.verificationStatus = :verificationStatus',
-					{
-						verificationStatus: filters.verificationStatus,
-					},
-				);
+				queryBuilder.andWhere('instructor.verificationStatus = :verificationStatus', {
+					verificationStatus: filters.verificationStatus,
+				});
 			}
 
 			if (filters.availabilityStatus) {
-				queryBuilder.andWhere(
-					'instructor.availabilityStatus = :availabilityStatus',
-					{
-						availabilityStatus: filters.availabilityStatus,
-					},
-				);
+				queryBuilder.andWhere('instructor.availabilityStatus = :availabilityStatus', {
+					availabilityStatus: filters.availabilityStatus,
+				});
 			}
 
 			if (filters.status) {
@@ -70,30 +64,21 @@ export class InstructorsRepository
 			}
 
 			if (filters.minExperienceYear !== undefined) {
-				queryBuilder.andWhere(
-					'instructor.experienceYear >= :minExperience',
-					{
-						minExperience: filters.minExperienceYear,
-					},
-				);
+				queryBuilder.andWhere('instructor.experienceYear >= :minExperience', {
+					minExperience: filters.minExperienceYear,
+				});
 			}
 
 			if (filters.maxExperienceYear !== undefined) {
-				queryBuilder.andWhere(
-					'instructor.experienceYear <= :maxExperience',
-					{
-						maxExperience: filters.maxExperienceYear,
-					},
-				);
+				queryBuilder.andWhere('instructor.experienceYear <= :maxExperience', {
+					maxExperience: filters.maxExperienceYear,
+				});
 			}
 
 			if (filters.minRating !== undefined) {
-				queryBuilder.andWhere(
-					'instructor.averageCourseRating >= :minRating',
-					{
-						minRating: filters.minRating,
-					},
-				);
+				queryBuilder.andWhere('instructor.averageCourseRating >= :minRating', {
+					minRating: filters.minRating,
+				});
 			}
 
 			if (filters.isFeatured !== undefined) {
@@ -109,12 +94,9 @@ export class InstructorsRepository
 			}
 
 			if (filters.educationLevel) {
-				queryBuilder.andWhere(
-					'instructor.educationLevel = :educationLevel',
-					{
-						educationLevel: filters.educationLevel,
-					},
-				);
+				queryBuilder.andWhere('instructor.educationLevel = :educationLevel', {
+					educationLevel: filters.educationLevel,
+				});
 			}
 
 			if (filters.search) {
@@ -304,10 +286,7 @@ export class InstructorsRepository
 	/**
 	 * Search instructors by name or expertise
 	 */
-	async searchInstructors(
-		searchTerm: string,
-		limit: number = 10,
-	): Promise<InstructorEntity[]> {
+	async searchInstructors(searchTerm: string, limit: number = 10): Promise<InstructorEntity[]> {
 		return await this.instructorsRepository
 			.createQueryBuilder('instructor')
 			.where(
@@ -473,10 +452,7 @@ export class InstructorsRepository
 	/**
 	 * Update instructor featured status
 	 */
-	async updateFeaturedStatus(
-		id: string,
-		featured: boolean,
-	): Promise<InstructorEntity | null> {
+	async updateFeaturedStatus(id: string, featured: boolean): Promise<InstructorEntity | null> {
 		return await this.updateById(id, { featured });
 	}
 
@@ -562,9 +538,7 @@ export class InstructorsRepository
 		id: string,
 		manager?: EntityManager,
 	): Promise<InstructorEntity | null> {
-		const repo = manager
-			? manager.getRepository(InstructorEntity)
-			: this.instructorsRepository;
+		const repo = manager ? manager.getRepository(InstructorEntity) : this.instructorsRepository;
 		return await repo.findOne({
 			where: { id },
 			relations: ['followers'],

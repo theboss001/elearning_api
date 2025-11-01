@@ -22,14 +22,10 @@ export class GetPaymentMethodsByCountryHandler
 
 		this.logger.log(`Retrieving payment methods for country code: ${countryCode}`);
 		const paymentMethods =
-			await this.paymentMethodsRepository.getPaymentMethodsByCountryCode(
-				countryCode,
-			);
+			await this.paymentMethodsRepository.getPaymentMethodsByCountryCode(countryCode);
 
 		if (!paymentMethods || paymentMethods.length === 0) {
-			this.logger.warn(
-				`No payment methods found for country code: ${countryCode}`,
-			);
+			this.logger.warn(`No payment methods found for country code: ${countryCode}`);
 			await this.exceptionService.NotFoundException(
 				'common.paymentMethods.notFoundForCountry',
 				null,

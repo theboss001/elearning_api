@@ -22,19 +22,13 @@ export class GetInstructorsByBadgeHandler implements IQueryHandler<GetInstructor
 		this.logger.log(`Fetching instructors with badge: ${badgeId}`);
 
 		try {
-			const instructors =
-				await this.instructorsRepository.getInstructorsWithBadge(badgeId);
+			const instructors = await this.instructorsRepository.getInstructorsWithBadge(badgeId);
 
-			this.logger.log(
-				`Found ${instructors.length} instructors with badge ${badgeId}`,
-			);
+			this.logger.log(`Found ${instructors.length} instructors with badge ${badgeId}`);
 
 			return instructors;
 		} catch (error) {
-			this.logger.error(
-				`Error fetching instructors by badge: ${error.message}`,
-				error.stack,
-			);
+			this.logger.error(`Error fetching instructors by badge: ${error.message}`, error.stack);
 			await this.exceptionService.InternalServerErrorException(
 				'common.error.internalServerError',
 				'Failed to fetch instructors by badge',

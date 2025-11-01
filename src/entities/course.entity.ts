@@ -290,10 +290,7 @@ export class CourseEntity extends ApplicationEntity {
 	})
 	instructor?: InstructorEntity;
 
-	@OneToMany(
-		() => CourseSupportedLanguageEntity,
-		supportedLanguage => supportedLanguage.language,
-	)
+	@OneToMany(() => CourseSupportedLanguageEntity, supportedLanguage => supportedLanguage.language)
 	supportedLanguages: CourseSupportedLanguageEntity[];
 
 	@OneToMany(

@@ -29,10 +29,9 @@ export class LanguagesService {
 	async getAllLanguages(targetLang: string): Promise<LanguageResponse> {
 		try {
 			const languages = await this.getSupportedLanguages();
-			const message = await this.appTranslationService.translate(
-				'common.success.retrieved',
-				{ lang: targetLang },
-			);
+			const message = await this.appTranslationService.translate('common.success.retrieved', {
+				lang: targetLang,
+			});
 
 			return {
 				success: true,
@@ -58,10 +57,9 @@ export class LanguagesService {
 				.filter(code => code && code.length > 0)
 				.filter((code, index, array) => array.indexOf(code) === index); // Remove duplicates
 
-			const message = await this.appTranslationService.translate(
-				'common.success.retrieved',
-				{ lang: targetLang },
-			);
+			const message = await this.appTranslationService.translate('common.success.retrieved', {
+				lang: targetLang,
+			});
 
 			return {
 				success: true,
@@ -81,10 +79,9 @@ export class LanguagesService {
 	async getCurrentLanguage(targetLang: string): Promise<LanguageResponse> {
 		try {
 			const currentLang = 'en'; // Default language
-			const message = await this.appTranslationService.translate(
-				'common.success.retrieved',
-				{ lang: targetLang },
-			);
+			const message = await this.appTranslationService.translate('common.success.retrieved', {
+				lang: targetLang,
+			});
 
 			return {
 				success: true,
@@ -111,10 +108,9 @@ export class LanguagesService {
 				throw new Error('Language not found');
 			}
 
-			const message = await this.appTranslationService.translate(
-				'common.success.retrieved',
-				{ lang: targetLang },
-			);
+			const message = await this.appTranslationService.translate('common.success.retrieved', {
+				lang: targetLang,
+			});
 
 			return {
 				success: true,
@@ -134,10 +130,9 @@ export class LanguagesService {
 		try {
 			const language = await this.getLanguageByIsoCode(code);
 			const isSupported = !!language;
-			const message = await this.appTranslationService.translate(
-				'common.success.retrieved',
-				{ lang: targetLang },
-			);
+			const message = await this.appTranslationService.translate('common.success.retrieved', {
+				lang: targetLang,
+			});
 
 			return {
 				success: true,
@@ -148,10 +143,7 @@ export class LanguagesService {
 				},
 			};
 		} catch (error) {
-			this.logger.error(
-				`Error checking if language ${code} is supported:`,
-				error,
-			);
+			this.logger.error(`Error checking if language ${code} is supported:`, error);
 			throw error;
 		}
 	}
@@ -179,9 +171,7 @@ export class LanguagesService {
 	/**
 	 * Get language by ISO code
 	 */
-	private async getLanguageByIsoCode(
-		isoCode: string,
-	): Promise<SupportedLanguageEntity | null> {
+	private async getLanguageByIsoCode(isoCode: string): Promise<SupportedLanguageEntity | null> {
 		return await this.languageRepository.findOne({
 			where: [{ iso6391: isoCode }, { iso6392: isoCode }, { iso6393: isoCode }],
 		});

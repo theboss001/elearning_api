@@ -47,12 +47,7 @@ const QueryHandlers = [
 		AppTranslationModule,
 	],
 	controllers: [PaymentMethodsController],
-	providers: [
-		PaymentMethodsRepository,
-		UnitOfWorkService,
-		...CommandHandlers,
-		...QueryHandlers,
-	],
+	providers: [PaymentMethodsRepository, UnitOfWorkService, ...CommandHandlers, ...QueryHandlers],
 	exports: [PaymentMethodsRepository],
 })
 export class PaymentMethodsModule {}

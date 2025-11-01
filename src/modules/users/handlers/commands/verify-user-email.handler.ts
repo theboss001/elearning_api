@@ -41,9 +41,7 @@ export class VerifyUserEmailHandler implements ICommandHandler<VerifyUserEmailCo
 
 				// Check if email is already verified
 				if (user.emailVerified) {
-					this.logger.warn(
-						`Email already verified for user ID: ${userId}`,
-					);
+					this.logger.warn(`Email already verified for user ID: ${userId}`);
 					await this.exceptionService.BadRequestException(
 						'user.emailAlreadyVerified',
 						'Email already verified',
@@ -52,9 +50,7 @@ export class VerifyUserEmailHandler implements ICommandHandler<VerifyUserEmailCo
 				}
 
 				await this.userRepository.verifyEmail(userId);
-				this.logger.log(
-					`User email verified successfully for ID: ${userId}`,
-				);
+				this.logger.log(`User email verified successfully for ID: ${userId}`);
 				return {
 					responseMessage: 'User email verified successfully',
 					statusCode: 200,
@@ -63,10 +59,7 @@ export class VerifyUserEmailHandler implements ICommandHandler<VerifyUserEmailCo
 			});
 			return result;
 		} catch (error) {
-			this.logger.error(
-				`Error verifying user email: ${error.message}`,
-				error.stack,
-			);
+			this.logger.error(`Error verifying user email: ${error.message}`, error.stack);
 			await this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				'Error verifying user email',

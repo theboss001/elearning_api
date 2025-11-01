@@ -121,12 +121,7 @@ export class TaxesController {
 		const filters = {
 			countryCode,
 			rate: rate ? parseFloat(rate) : undefined,
-			isActive:
-				isActive === 'true'
-					? true
-					: isActive === 'false'
-						? false
-						: undefined,
+			isActive: isActive === 'true' ? true : isActive === 'false' ? false : undefined,
 		};
 		const pagination = { page, limit };
 

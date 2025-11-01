@@ -112,11 +112,8 @@ describe('Countries (e2e)', () => {
 				.expect(res => {
 					expect(res.body.data).toBeDefined();
 					if (res.body.data.length > 0) {
-						const hasFrance = res.body.data.some(
-							(country: any) =>
-								country.name
-									.toLowerCase()
-									.includes('france'),
+						const hasFrance = res.body.data.some((country: any) =>
+							country.name.toLowerCase().includes('france'),
 						);
 						expect(hasFrance).toBe(true);
 					}
@@ -143,12 +140,8 @@ describe('Countries (e2e)', () => {
 					if (res.body.length > 0) {
 						const hasFrance = res.body.some(
 							(country: any) =>
-								country.name
-									.toLowerCase()
-									.includes('france') ||
-								country.code
-									.toLowerCase()
-									.includes('france'),
+								country.name.toLowerCase().includes('france') ||
+								country.code.toLowerCase().includes('france'),
 						);
 						expect(hasFrance).toBe(true);
 					}
@@ -160,10 +153,7 @@ describe('Countries (e2e)', () => {
 				.get('/countries/search')
 				.expect(200)
 				.expect(res => {
-					expect(res.body).toHaveProperty(
-						'error',
-						'Search term is required',
-					);
+					expect(res.body).toHaveProperty('error', 'Search term is required');
 				});
 		});
 	});

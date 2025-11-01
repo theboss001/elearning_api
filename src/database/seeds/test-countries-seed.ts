@@ -136,9 +136,7 @@ export async function seedTestCountries(dataSource: DataSource): Promise<void> {
 		if (!existingCountry) {
 			const country = countryRepository.create(countryData);
 			await countryRepository.save(country);
-			console.log(
-				`✅ Created test country: ${countryData.name} (${countryData.code})`,
-			);
+			console.log(`✅ Created test country: ${countryData.name} (${countryData.code})`);
 		} else {
 			console.log(
 				`ℹ️  Test country already exists: ${countryData.name} (${countryData.code})`,
@@ -155,9 +153,7 @@ export async function seedTestCountries(dataSource: DataSource): Promise<void> {
 		if (!existingLanguage) {
 			const language = languageRepository.create(languageData);
 			await languageRepository.save(language);
-			console.log(
-				`Created test language: ${languageData.name} (${languageData.iso6391})`,
-			);
+			console.log(`Created test language: ${languageData.name} (${languageData.iso6391})`);
 		} else {
 			console.log(
 				`Test language already exists: ${languageData.name} (${languageData.iso6391})`,

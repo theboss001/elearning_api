@@ -25,15 +25,10 @@ export class GetUsersBySchoolLevelHandler
 
 		try {
 			const users = await this.userRepository.findUsersBySchoolLevel(schoolLevel);
-			this.logger.log(
-				`Found ${users.length} users with school level ${schoolLevel}`,
-			);
+			this.logger.log(`Found ${users.length} users with school level ${schoolLevel}`);
 			return users;
 		} catch (error) {
-			this.logger.error(
-				`Error getting users by school level: ${error.message}`,
-				error.stack,
-			);
+			this.logger.error(`Error getting users by school level: ${error.message}`, error.stack);
 			await this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				`Failed to retrieve users with school level ${schoolLevel}`,

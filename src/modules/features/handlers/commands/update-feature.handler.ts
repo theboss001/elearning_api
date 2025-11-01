@@ -27,12 +27,7 @@ export class UpdateFeatureHandler implements ICommandHandler<UpdateFeatureComman
 		await this.unitOfWork.executeInTransaction(async () => {
 			const feature = await this.featuresRepository.getFeatureByKey(key);
 			if (!feature) {
-				await this.featureException.featureNotFoundException(
-					key,
-					null,
-					null,
-					lang,
-				);
+				await this.featureException.featureNotFoundException(key, null, null, lang);
 			}
 
 			await this.featuresRepository.updateById(feature.id, {

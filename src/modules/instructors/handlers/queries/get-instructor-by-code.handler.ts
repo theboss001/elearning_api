@@ -22,27 +22,18 @@ export class GetInstructorByCodeHandler implements IQueryHandler<GetInstructorBy
 
 		try {
 			this.logger.log(`Retrieving instructor with code: ${instructorCode}`);
-			const instructor =
-				await this.instructorsRepository.getInstructorByCode(
-					instructorCode,
-				);
+			const instructor = await this.instructorsRepository.getInstructorByCode(instructorCode);
 
 			if (!instructor) {
-				this.logger.warn(
-					`Instructor with code ${instructorCode} not found`,
-				);
+				this.logger.warn(`Instructor with code ${instructorCode} not found`);
 				await this.exceptionService.NotFoundException(
-					InstructorTranslationKeys[
-						InstructorErrorCodes.INSTRUCTOR_CODE_NOT_FOUND
-					],
+					InstructorTranslationKeys[InstructorErrorCodes.INSTRUCTOR_CODE_NOT_FOUND],
 					undefined,
 					lang,
 				);
 			}
 
-			this.logger.log(
-				`Retrieved instructor with code: ${instructorCode} successfully`,
-			);
+			this.logger.log(`Retrieved instructor with code: ${instructorCode} successfully`);
 			return instructor;
 		} catch (error) {
 			this.logger.error(

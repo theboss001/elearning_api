@@ -21,23 +21,17 @@ export class RemovePaymentMethodFromCountryHandler
 		private readonly translationService: AppTranslationService,
 	) {}
 
-	async execute(
-		command: RemovePaymentMethodFromCountryCommand,
-	): Promise<{ message: string }> {
+	async execute(command: RemovePaymentMethodFromCountryCommand): Promise<{ message: string }> {
 		const { paymentMethodId, countryId, lang } = command;
 
 		await this.unitOfWork.executeInTransaction(async manager => {
 			// Validate payment method exists
-			this.logger.log(
-				`Checking if payment method with ID ${paymentMethodId} exists`,
-			);
+			this.logger.log(`Checking if payment method with ID ${paymentMethodId} exists`);
 			const paymentMethodExists = await this.paymentMethodsRepository.exists({
 				id: paymentMethodId,
 			});
 			if (!paymentMethodExists) {
-				this.logger.warn(
-					`Payment method with ID ${paymentMethodId} not found`,
-				);
+				this.logger.warn(`Payment method with ID ${paymentMethodId} not found`);
 				await this.exceptionService.NotFoundException(
 					'common.paymentMethods.notFound',
 					null,
@@ -49,14 +43,12 @@ export class RemovePaymentMethodFromCountryHandler
 			this.logger.log(
 				`Checking if association between payment method ${paymentMethodId} and country ${countryId} exists`,
 			);
-			const association = await manager
-				.getRepository(CountryPaymentMethodEntity)
-				.findOne({
-					where: {
-						paymentMethodId,
-						countryId,
-					},
-				});
+			const association = await manager.getRepository(CountryPaymentMethodEntity).findOne({
+				where: {
+					paymentMethodId,
+					countryId,
+				},
+			});
 
 			if (!association) {
 				this.logger.warn(

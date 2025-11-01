@@ -106,10 +106,7 @@ export class UserRepository extends TypeormRepository<UserEntity> implements IUs
 		});
 	}
 
-	async updateActivationStatus(
-		userId: string,
-		status: UserActivationStatusEnum,
-	): Promise<void> {
+	async updateActivationStatus(userId: string, status: UserActivationStatusEnum): Promise<void> {
 		await this.userRepository.update(userId, {
 			activationStatus: status,
 		});
@@ -398,10 +395,7 @@ export class UserRepository extends TypeormRepository<UserEntity> implements IUs
 		});
 	}
 
-	async updatePrivacySettings(
-		userId: string,
-		settings: Record<string, boolean>,
-	): Promise<void> {
+	async updatePrivacySettings(userId: string, settings: Record<string, boolean>): Promise<void> {
 		await this.userRepository.update(userId, {
 			privacySettings: settings,
 		});
@@ -742,9 +736,7 @@ export class UserRepository extends TypeormRepository<UserEntity> implements IUs
 		const [activeUsers, users] = await Promise.all([
 			this.userRepository.count({
 				where: {
-					lastActiveAt: MoreThan(
-						new Date(Date.now() - 7 * 24 * 60 * 60 * 1000),
-					),
+					lastActiveAt: MoreThan(new Date(Date.now() - 7 * 24 * 60 * 60 * 1000)),
 				},
 			}),
 			this.userRepository.find({
@@ -754,9 +746,7 @@ export class UserRepository extends TypeormRepository<UserEntity> implements IUs
 
 		const totalPoints = users.reduce((sum, user) => sum + user.totalPoints, 0);
 		const averageLevel =
-			users.length > 0
-				? users.reduce((sum, user) => sum + user.level, 0) / users.length
-				: 0;
+			users.length > 0 ? users.reduce((sum, user) => sum + user.level, 0) / users.length : 0;
 
 		return {
 			activeUsers,
@@ -839,15 +829,12 @@ export class UserRepository extends TypeormRepository<UserEntity> implements IUs
 
 			// School level stats
 			if (user.schoolLevel) {
-				bySchoolLevel[user.schoolLevel] =
-					(bySchoolLevel[user.schoolLevel] || 0) + 1;
+				bySchoolLevel[user.schoolLevel] = (bySchoolLevel[user.schoolLevel] || 0) + 1;
 			}
 
 			// Age group stats (simplified)
 			if (user.dateOfBirth) {
-				const age =
-					new Date().getFullYear() -
-					new Date(user.dateOfBirth).getFullYear();
+				const age = new Date().getFullYear() - new Date(user.dateOfBirth).getFullYear();
 				let ageGroup = '';
 				if (age < 18) ageGroup = 'Under 18';
 				else if (age < 25) ageGroup = '18-24';

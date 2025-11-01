@@ -30,8 +30,7 @@ export class GetAllPaymentMethodsHandler implements IQueryHandler<GetAllPaymentM
 		);
 
 		const isEmpty =
-			!paymentMethods ||
-			(Array.isArray(paymentMethods) && paymentMethods.length === 0);
+			!paymentMethods || (Array.isArray(paymentMethods) && paymentMethods.length === 0);
 
 		if (isEmpty) {
 			this.logger.warn(

@@ -36,15 +36,10 @@ export class UpdateUserProfileHandler implements ICommandHandler<UpdateUserProfi
 				}
 
 				await this.userRepository.updateProfile(userId, profileData);
-				this.logger.log(
-					`User profile updated successfully for ID: ${userId}`,
-				);
+				this.logger.log(`User profile updated successfully for ID: ${userId}`);
 			});
 		} catch (error) {
-			this.logger.error(
-				`Error updating user profile: ${error.message}`,
-				error.stack,
-			);
+			this.logger.error(`Error updating user profile: ${error.message}`, error.stack);
 			await this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				`Failed to update profile for user ID ${userId}`,

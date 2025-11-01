@@ -27,15 +27,12 @@ export class GetInstructorsByLanguageHandler
 		this.logger.log(`Fetching instructors for language: ${languageId}`);
 
 		try {
-			const instructors =
-				await this.instructorsRepository.getInstructorsByLanguage(
-					languageId,
-					pagination,
-				);
+			const instructors = await this.instructorsRepository.getInstructorsByLanguage(
+				languageId,
+				pagination,
+			);
 
-			const count = Array.isArray(instructors)
-				? instructors.length
-				: instructors.total;
+			const count = Array.isArray(instructors) ? instructors.length : instructors.total;
 			this.logger.log(`Found ${count} instructors for language ${languageId}`);
 
 			return instructors;

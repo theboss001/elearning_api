@@ -22,15 +22,11 @@ export class GetInactiveUsersHandler implements IQueryHandler<GetInactiveUsersQu
 		this.logger.log(`Getting inactive users for last ${daysSinceLastActive} days`);
 
 		try {
-			const users =
-				await this.userRepository.findInactiveUsers(daysSinceLastActive);
+			const users = await this.userRepository.findInactiveUsers(daysSinceLastActive);
 			this.logger.log(`Retrieved ${users.length} inactive users`);
 			return users;
 		} catch (error) {
-			this.logger.error(
-				`Error getting inactive users: ${error.message}`,
-				error.stack,
-			);
+			this.logger.error(`Error getting inactive users: ${error.message}`, error.stack);
 			await this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				'Error getting inactive users',

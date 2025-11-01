@@ -26,8 +26,7 @@ export const InstructorTranslationKeys: Record<InstructorErrorCodes, string> = {
 	[InstructorErrorCodes.INSTRUCTOR_NOT_FOUND]: 'common.instructors.notFound',
 	[InstructorErrorCodes.INSTRUCTOR_CODE_NOT_FOUND]: 'common.instructors.codeNotFound',
 	[InstructorErrorCodes.INSTRUCTOR_ALREADY_EXISTS]: 'common.instructors.alreadyExists',
-	[InstructorErrorCodes.INSTRUCTOR_CODE_ALREADY_EXISTS]:
-		'common.instructors.codeAlreadyExists',
+	[InstructorErrorCodes.INSTRUCTOR_CODE_ALREADY_EXISTS]: 'common.instructors.codeAlreadyExists',
 	[InstructorErrorCodes.INSTRUCTOR_NOT_VERIFIED]: 'common.instructors.notVerified',
 	[InstructorErrorCodes.INSTRUCTOR_SUSPENDED]: 'common.instructors.suspended',
 	[InstructorErrorCodes.INSTRUCTOR_BANNED]: 'common.instructors.banned',

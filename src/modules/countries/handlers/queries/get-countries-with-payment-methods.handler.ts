@@ -14,9 +14,6 @@ export class GetCountriesWithPaymentMethodsHandler
 		query: GetCountriesWithPaymentMethodsQuery,
 	): Promise<CountryEntity[] | PaginatedResult<CountryEntity>> {
 		const { filters, pagination } = query;
-		return await this.countriesRepository.getCountriesWithPaymentMethods(
-			filters,
-			pagination,
-		);
+		return await this.countriesRepository.getCountriesWithPaymentMethods(filters, pagination);
 	}
 }

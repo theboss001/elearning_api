@@ -66,11 +66,7 @@ export class UsersSubscriptionController {
 		@Body() updateStatsDto: UpdateUserLearningStatsDto,
 		@CurrentLanguage() lang?: string,
 	): Promise<UserEntity> {
-		const command = new UpdateUserLearningStatsCommand(
-			userId,
-			updateStatsDto.stats,
-			lang,
-		);
+		const command = new UpdateUserLearningStatsCommand(userId, updateStatsDto.stats, lang);
 		return this.commandBus.execute(command);
 	}
 
@@ -87,10 +83,7 @@ export class UsersSubscriptionController {
 		@Param('status') status: string,
 		@CurrentLanguage() lang?: string,
 	): Promise<UserEntity[]> {
-		const query = new GetUsersBySubscriptionStatusQuery(
-			status as SubscriptionStatusEnum,
-			lang,
-		);
+		const query = new GetUsersBySubscriptionStatusQuery(status as SubscriptionStatusEnum, lang);
 		return this.queryBus.execute(query);
 	}
 

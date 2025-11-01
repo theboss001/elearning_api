@@ -33,11 +33,10 @@ export class CreatePaymentMethodWithCountryHandler
 				paymentMethod = existingPaymentMethod;
 
 				// Check if it's already associated with the country
-				const existingAssociation =
-					await this.paymentMethodsRepository.findOne({
-						paymentMethodId: paymentMethod.id,
-						countryId,
-					} as any);
+				const existingAssociation = await this.paymentMethodsRepository.findOne({
+					paymentMethodId: paymentMethod.id,
+					countryId,
+				} as any);
 
 				if (existingAssociation) {
 					throw new Error(
@@ -46,12 +45,11 @@ export class CreatePaymentMethodWithCountryHandler
 				}
 			} else {
 				// Create new payment method
-				paymentMethod =
-					await this.paymentMethodsRepository.createPaymentMethod(
-						provider,
-						type,
-						isActivated,
-					);
+				paymentMethod = await this.paymentMethodsRepository.createPaymentMethod(
+					provider,
+					type,
+					isActivated,
+				);
 			}
 
 			// Associate payment method with country

@@ -12,9 +12,6 @@ export class GetInstructorsByCountryHandler implements IQueryHandler<GetInstruct
 		query: GetInstructorsByCountryQuery,
 	): Promise<InstructorEntity[] | PaginatedResult<InstructorEntity>> {
 		const { countryId, pagination } = query;
-		return await this.instructorsRepository.getInstructorsByCountry(
-			countryId,
-			pagination,
-		);
+		return await this.instructorsRepository.getInstructorsByCountry(countryId, pagination);
 	}
 }

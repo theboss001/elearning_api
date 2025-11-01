@@ -6,10 +6,7 @@ export class BulkUpdateUsersDto {
 	@ApiProperty({
 		description: 'Array of user IDs to update',
 		type: [String],
-		example: [
-			'a1b2c3d4-e5f6-7890-1234-567890abcdef',
-			'b2c3d4e5-f6g7-8901-2345-678901bcdefg',
-		],
+		example: ['a1b2c3d4-e5f6-7890-1234-567890abcdef', 'b2c3d4e5-f6g7-8901-2345-678901bcdefg'],
 	})
 	@IsArray()
 	@ArrayMinSize(1)

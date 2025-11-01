@@ -27,18 +27,15 @@ export class UnfollowInstructorHandler implements ICommandHandler<UnfollowInstru
 
 		return await this.unitOfWork.executeInTransaction(async manager => {
 			// Validate instructor exists
-			const instructor =
-				await this.instructorsRepository.findInstructorWithFollowers(
-					instructorId,
-					manager,
-				);
+			const instructor = await this.instructorsRepository.findInstructorWithFollowers(
+				instructorId,
+				manager,
+			);
 
 			if (!instructor) {
 				this.logger.warn(`Instructor ${instructorId} not found`);
 				await this.exceptionService.NotFoundException(
-					InstructorTranslationKeys[
-						InstructorErrorCodes.INSTRUCTOR_NOT_FOUND
-					],
+					InstructorTranslationKeys[InstructorErrorCodes.INSTRUCTOR_NOT_FOUND],
 					undefined,
 					lang,
 				);
@@ -56,17 +53,14 @@ export class UnfollowInstructorHandler implements ICommandHandler<UnfollowInstru
 			}
 
 			// Check if user is actually following this instructor
-			const isFollowing =
-				await this.instructorsRepository.isUserFollowingInstructor(
-					instructorId,
-					userId,
-					manager,
-				);
+			const isFollowing = await this.instructorsRepository.isUserFollowingInstructor(
+				instructorId,
+				userId,
+				manager,
+			);
 
 			if (!isFollowing) {
-				this.logger.warn(
-					`User ${userId} is not following instructor ${instructorId}`,
-				);
+				this.logger.warn(`User ${userId} is not following instructor ${instructorId}`);
 				await this.exceptionService.BadRequestException(
 					'instructors.notFollowing',
 					`User is not following this instructor`,
@@ -84,14 +78,11 @@ export class UnfollowInstructorHandler implements ICommandHandler<UnfollowInstru
 			// Decrement followers count
 			await this.instructorsRepository.decrementFollowersCount(instructorId);
 
-			this.logger.log(
-				`User ${userId} successfully unfollowed instructor ${instructorId}`,
-			);
+			this.logger.log(`User ${userId} successfully unfollowed instructor ${instructorId}`);
 
-			const message = await this.translationService.translate(
-				'instructors.unfollowSuccess',
-				{ lang },
-			);
+			const message = await this.translationService.translate('instructors.unfollowSuccess', {
+				lang,
+			});
 
 			return {
 				message,

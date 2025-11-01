@@ -29,24 +29,17 @@ export class SearchInstructorsHandler implements IQueryHandler<SearchInstructors
 		}
 
 		try {
-			this.logger.log(
-				`Searching instructors with term: ${searchTerm}, limit: ${limit}`,
-			);
+			this.logger.log(`Searching instructors with term: ${searchTerm}, limit: ${limit}`);
 			const instructors = await this.instructorsRepository.searchInstructors(
 				searchTerm,
 				limit,
 			);
 
 			// Empty results are valid - return empty array, don't throw error
-			this.logger.log(
-				`Found ${instructors.length} instructors matching term: ${searchTerm}`,
-			);
+			this.logger.log(`Found ${instructors.length} instructors matching term: ${searchTerm}`);
 			return instructors;
 		} catch (error) {
-			this.logger.error(
-				`Error searching instructors: ${error.message}`,
-				error.stack,
-			);
+			this.logger.error(`Error searching instructors: ${error.message}`, error.stack);
 			await this.exceptionService.InternalServerErrorException(
 				'common.error.internalServerError',
 				'Failed to search instructors',

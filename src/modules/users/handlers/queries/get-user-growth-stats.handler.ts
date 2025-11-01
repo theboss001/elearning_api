@@ -36,10 +36,7 @@ export class GetUserGrowthStatsHandler
 		);
 
 		try {
-			const stats = await this.userRepository.getUserGrowthStats(
-				startDate,
-				endDate,
-			);
+			const stats = await this.userRepository.getUserGrowthStats(startDate, endDate);
 			this.logger.log(
 				`Query success: startDate=${startDate?.toISOString()}, endDate=${endDate?.toISOString()}`,
 			);

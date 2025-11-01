@@ -35,13 +35,10 @@ export class GetUserWithAllRelationsHandler
 				);
 			}
 
-			const userWithRelations =
-				await this.userRepository.getUserWithAllRelations(userId);
+			const userWithRelations = await this.userRepository.getUserWithAllRelations(userId);
 
 			if (!userWithRelations) {
-				this.logger.warn(
-					`User with ID ${userId} not found with all relations`,
-				);
+				this.logger.warn(`User with ID ${userId} not found with all relations`);
 				await this.exceptionService.NotFoundException(
 					'user.notFound',
 					`User with ID ${userId} does not exist`,

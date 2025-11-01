@@ -73,8 +73,7 @@ export class LanguagesController {
 	@Get(':code')
 	@ApiOperation({
 		summary: 'Get language by ISO code',
-		description:
-			'Retrieves a specific language using its ISO 639-1, 639-2, or 639-3 code',
+		description: 'Retrieves a specific language using its ISO 639-1, 639-2, or 639-3 code',
 	})
 	@ApiParam({
 		name: 'code',
