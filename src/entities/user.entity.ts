@@ -1,6 +1,19 @@
-import { Entity, Column, OneToMany, ManyToOne, JoinColumn, Index, BeforeInsert, BeforeUpdate } from 'typeorm';
+import {
+	Entity,
+	Column,
+	OneToMany,
+	ManyToOne,
+	JoinColumn,
+	Index,
+	BeforeInsert,
+	BeforeUpdate,
+} from 'typeorm';
 import { ApplicationEntity } from './application.entity';
-import { SchoolLevelEnum, UserActivationStatusEnum, SubscriptionStatusEnum } from '@enums/entites-enums';
+import {
+	SchoolLevelEnum,
+	UserActivationStatusEnum,
+	SubscriptionStatusEnum,
+} from '@enums/entites-enums';
 import { UserCertificateEntity } from './user-certificate.entity';
 import { CertificateEntity } from './certificate.entity';
 import { CountryEntity } from './country.entity';
@@ -32,16 +45,31 @@ export class UserEntity extends ApplicationEntity {
 	@Column({ name: 'date_of_birth', type: 'date' })
 	dateOfBirth: string;
 
-	@Column({ name: 'profile_picture_url', type: 'varchar', length: 500, nullable: true })
+	@Column({
+		name: 'profile_picture_url',
+		type: 'varchar',
+		length: 500,
+		nullable: true,
+	})
 	profilePictureUrl?: string;
 
 	@Column({ type: 'text', nullable: true })
 	bio?: string;
 
-	@Column({ name: 'phone_number', type: 'varchar', length: 20, nullable: true })
+	@Column({
+		name: 'phone_number',
+		type: 'varchar',
+		length: 20,
+		nullable: true,
+	})
 	phoneNumber?: string;
 
-	@Column({ name: 'preferred_language', type: 'varchar', length: 10, default: 'en' })
+	@Column({
+		name: 'preferred_language',
+		type: 'varchar',
+		length: 10,
+		default: 'en',
+	})
 	preferredLanguage: string;
 
 	// Location
@@ -60,7 +88,11 @@ export class UserEntity extends ApplicationEntity {
 	@Column({ name: 'email_verified', type: 'boolean', default: false })
 	emailVerified: boolean;
 
-	@Column({ name: 'email_verified_at', type: 'timestamp', nullable: true })
+	@Column({
+		name: 'email_verified_at',
+		type: 'timestamp',
+		nullable: true,
+	})
 	emailVerifiedAt?: Date;
 
 	@Column({ name: 'phone_verified', type: 'boolean', default: false })
@@ -76,7 +108,11 @@ export class UserEntity extends ApplicationEntity {
 	@Column({ name: 'login_count', type: 'int', default: 0 })
 	loginCount: number;
 
-	@Column({ name: 'password_changed_at', type: 'timestamp', nullable: true })
+	@Column({
+		name: 'password_changed_at',
+		type: 'timestamp',
+		nullable: true,
+	})
 	passwordChangedAt?: Date;
 
 	// Account Status
@@ -101,10 +137,18 @@ export class UserEntity extends ApplicationEntity {
 	})
 	subscriptionStatus?: SubscriptionStatusEnum;
 
-	@Column({ name: 'subscription_start_date', type: 'timestamp', nullable: true })
+	@Column({
+		name: 'subscription_start_date',
+		type: 'timestamp',
+		nullable: true,
+	})
 	subscriptionStartDate?: Date;
 
-	@Column({ name: 'subscription_end_date', type: 'timestamp', nullable: true })
+	@Column({
+		name: 'subscription_end_date',
+		type: 'timestamp',
+		nullable: true,
+	})
 	subscriptionEndDate?: Date;
 
 	// Learning Stats
@@ -117,10 +161,22 @@ export class UserEntity extends ApplicationEntity {
 	@Column({ name: 'total_certificates', type: 'int', default: 0 })
 	totalCertificates: number;
 
-	@Column({ name: 'total_learning_hours', type: 'decimal', precision: 10, scale: 2, default: 0 })
+	@Column({
+		name: 'total_learning_hours',
+		type: 'decimal',
+		precision: 10,
+		scale: 2,
+		default: 0,
+	})
 	totalLearningHours: number;
 
-	@Column({ name: 'average_score', type: 'decimal', precision: 5, scale: 2, default: 0 })
+	@Column({
+		name: 'average_score',
+		type: 'decimal',
+		precision: 5,
+		scale: 2,
+		default: 0,
+	})
 	averageScore: number;
 
 	// Engagement & Gamification
@@ -141,17 +197,35 @@ export class UserEntity extends ApplicationEntity {
 	badges?: string[];
 
 	// Preferences & Settings
-	@Column({ name: 'notification_preferences', type: 'simple-json', nullable: true })
+	@Column({
+		name: 'notification_preferences',
+		type: 'simple-json',
+		nullable: true,
+	})
 	notificationPreferences?: Record<string, boolean>;
 
-	@Column({ name: 'privacy_settings', type: 'simple-json', nullable: true })
+	@Column({
+		name: 'privacy_settings',
+		type: 'simple-json',
+		nullable: true,
+	})
 	privacySettings?: Record<string, boolean>;
 
-	@Column({ name: 'learning_goals', type: 'simple-array', nullable: true })
+	@Column({
+		name: 'learning_goals',
+		type: 'simple-array',
+		nullable: true,
+	})
 	learningGoals?: string[];
 
 	// Social & Referral
-	@Column({ name: 'referral_code', type: 'varchar', length: 50, unique: true, nullable: true })
+	@Column({
+		name: 'referral_code',
+		type: 'varchar',
+		length: 50,
+		unique: true,
+		nullable: true,
+	})
 	referralCode?: string;
 
 	@Column({ name: 'referred_by', type: 'uuid', nullable: true })
@@ -164,13 +238,22 @@ export class UserEntity extends ApplicationEntity {
 	@Column({ name: 'gdpr_consent', type: 'boolean', default: false })
 	gdprConsent: boolean;
 
-	@Column({ name: 'gdpr_consent_date', type: 'timestamp', nullable: true })
+	@Column({
+		name: 'gdpr_consent_date',
+		type: 'timestamp',
+		nullable: true,
+	})
 	gdprConsentDate?: Date;
 
 	@Column({ name: 'marketing_consent', type: 'boolean', default: false })
 	marketingConsent: boolean;
 
-	@Column({ name: 'terms_accepted_at', type: 'timestamp', nullable: false, default: () => 'CURRENT_TIMESTAMP' })
+	@Column({
+		name: 'terms_accepted_at',
+		type: 'timestamp',
+		nullable: false,
+		default: () => 'CURRENT_TIMESTAMP',
+	})
 	termsAcceptedAt: Date;
 
 	@OneToMany(() => UserCertificateEntity, uc => uc.user)

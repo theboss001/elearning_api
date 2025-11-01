@@ -7,7 +7,9 @@ import { AppProvidersTokens } from '@utils/app-constants';
 import { UserEntity } from '@entities/user.entity';
 
 @QueryHandler(GetUserWithAllRelationsQuery)
-export class GetUserWithAllRelationsHandler implements IQueryHandler<GetUserWithAllRelationsQuery, UserEntity | null> {
+export class GetUserWithAllRelationsHandler
+	implements IQueryHandler<GetUserWithAllRelationsQuery, UserEntity | null>
+{
 	private readonly logger = new Logger(GetUserWithAllRelationsHandler.name);
 
 	constructor(
@@ -26,20 +28,34 @@ export class GetUserWithAllRelationsHandler implements IQueryHandler<GetUserWith
 			const user = await this.userRepository.findById(userId);
 			if (!user) {
 				this.logger.warn(`User with ID ${userId} not found`);
-				await this.exceptionService.NotFoundException('user.notFound', `User with ID ${userId} does not exist`, lang);
+				await this.exceptionService.NotFoundException(
+					'user.notFound',
+					`User with ID ${userId} does not exist`,
+					lang,
+				);
 			}
 
-			const userWithRelations = await this.userRepository.getUserWithAllRelations(userId);
+			const userWithRelations =
+				await this.userRepository.getUserWithAllRelations(userId);
 
 			if (!userWithRelations) {
-				this.logger.warn(`User with ID ${userId} not found with all relations`);
-				await this.exceptionService.NotFoundException('user.notFound', `User with ID ${userId} does not exist`, lang);
+				this.logger.warn(
+					`User with ID ${userId} not found with all relations`,
+				);
+				await this.exceptionService.NotFoundException(
+					'user.notFound',
+					`User with ID ${userId} does not exist`,
+					lang,
+				);
 			}
 
 			this.logger.log(`Retrieved user with all relations for ID: ${userId}`);
 			return userWithRelations;
 		} catch (error) {
-			this.logger.error(`Error getting user with all relations: ${error.message}`, error.stack);
+			this.logger.error(
+				`Error getting user with all relations: ${error.message}`,
+				error.stack,
+			);
 			await this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				`Failed to retrieve user with all relations for ID ${userId}`,

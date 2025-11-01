@@ -28,9 +28,13 @@ export class CreateUserHandler implements ICommandHandler<CreateUserCommand, Use
 		try {
 			return await this.unitOfWork.executeInTransaction(async () => {
 				// Check if user already exists
-				const existingUser = await this.userRepository.findByEmail(userData.user.email);
+				const existingUser = await this.userRepository.findByEmail(
+					userData.user.email,
+				);
 				if (existingUser) {
-					this.logger.warn(`User with email ${userData.user.email} already exists`);
+					this.logger.warn(
+						`User with email ${userData.user.email} already exists`,
+					);
 					await this.exceptionService.ConflictException(
 						'common.user.alreadyExists',
 						`User with email ${userData.user.email} already exists`,
@@ -40,9 +44,14 @@ export class CreateUserHandler implements ICommandHandler<CreateUserCommand, Use
 
 				// Check if username already exists
 				if (userData.user.userName) {
-					const existingByUsername = await this.userRepository.findByUserName(userData.user.userName);
+					const existingByUsername =
+						await this.userRepository.findByUserName(
+							userData.user.userName,
+						);
 					if (existingByUsername) {
-						this.logger.warn(`User with username ${userData.user.userName} already exists`);
+						this.logger.warn(
+							`User with username ${userData.user.userName} already exists`,
+						);
 						await this.exceptionService.ConflictException(
 							'common.user.usernameAlreadyExists',
 							`User with username ${userData.user.userName} already exists`,
@@ -55,7 +64,10 @@ export class CreateUserHandler implements ICommandHandler<CreateUserCommand, Use
 
 				// Update profile if provided
 				if (userData.profile) {
-					await this.userRepository.updateProfile(user.id, userData.profile);
+					await this.userRepository.updateProfile(
+						user.id,
+						userData.profile,
+					);
 				}
 
 				// Update subscription if provided
@@ -63,7 +75,8 @@ export class CreateUserHandler implements ICommandHandler<CreateUserCommand, Use
 					await this.userRepository.updateSubscription(
 						user.id,
 						userData.subscription.subscriptionPlanId || '',
-						userData.subscription.subscriptionStatus || SubscriptionStatusEnum.TRIAL,
+						userData.subscription.subscriptionStatus ||
+							SubscriptionStatusEnum.TRIAL,
 						userData.subscription.subscriptionStartDate,
 						userData.subscription.subscriptionEndDate,
 					);
@@ -74,7 +87,11 @@ export class CreateUserHandler implements ICommandHandler<CreateUserCommand, Use
 			});
 		} catch (error) {
 			this.logger.error(`Error creating user: ${error.message}`, error.stack);
-			await this.exceptionService.InternalServerErrorException('error.internalServerError', 'Error creating user', lang);
+			await this.exceptionService.InternalServerErrorException(
+				'error.internalServerError',
+				'Error creating user',
+				lang,
+			);
 		}
 	}
 }

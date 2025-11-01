@@ -19,6 +19,8 @@ export class InvoiceEntity extends ApplicationEntity {
 	})
 	order: OrderEntity;
 
-	@OneToOne(() => PayoutEntity, payout => payout.invoice, { nullable: true })
+	@OneToOne(() => PayoutEntity, payout => payout.invoice, {
+		nullable: true,
+	})
 	payout?: PayoutEntity;
 }

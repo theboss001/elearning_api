@@ -4,10 +4,12 @@ import { I18nService } from 'nestjs-i18n';
 /**
  * Decorator to get the current language from request
  */
-export const CurrentLanguage = createParamDecorator((data: unknown, ctx: ExecutionContext): string => {
-	const request = ctx.switchToHttp().getRequest();
-	return request.i18nLang || 'en';
-});
+export const CurrentLanguage = createParamDecorator(
+	(data: unknown, ctx: ExecutionContext): string => {
+		const request = ctx.switchToHttp().getRequest();
+		return request.i18nLang || 'en';
+	},
+);
 
 /**
  * Decorator to get the I18nService instance

@@ -21,7 +21,12 @@ export class SetFeatureHandler implements ICommandHandler<SetFeatureCommand, voi
 		const existingFeature = await this.featuresRepository.getFeatureByKey(key);
 
 		if (existingFeature) {
-			await this.featureExceptionService.featureAlreadyExistsException(key, undefined, undefined, lang);
+			await this.featureExceptionService.featureAlreadyExistsException(
+				key,
+				undefined,
+				undefined,
+				lang,
+			);
 			return;
 		}
 

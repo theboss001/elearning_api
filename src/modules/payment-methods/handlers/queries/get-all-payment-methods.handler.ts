@@ -16,19 +16,32 @@ export class GetAllPaymentMethodsHandler implements IQueryHandler<GetAllPaymentM
 		private readonly exceptionService: ExceptionsService,
 	) {}
 
-	async execute(query: GetAllPaymentMethodsQuery): Promise<PaymentMethodEntity[] | PaginatedResult<PaymentMethodEntity>> {
+	async execute(
+		query: GetAllPaymentMethodsQuery,
+	): Promise<PaymentMethodEntity[] | PaginatedResult<PaymentMethodEntity>> {
 		const { filters, pagination, lang } = query;
 
-		this.logger.log(`Retrieving payment methods with filters: ${JSON.stringify(filters)} and pagination: ${JSON.stringify(pagination)}`);
-		const paymentMethods = await this.paymentMethodsRepository.getAllPaymentMethods(filters, pagination);
+		this.logger.log(
+			`Retrieving payment methods with filters: ${JSON.stringify(filters)} and pagination: ${JSON.stringify(pagination)}`,
+		);
+		const paymentMethods = await this.paymentMethodsRepository.getAllPaymentMethods(
+			filters,
+			pagination,
+		);
 
-		const isEmpty = !paymentMethods || (Array.isArray(paymentMethods) && paymentMethods.length === 0);
+		const isEmpty =
+			!paymentMethods ||
+			(Array.isArray(paymentMethods) && paymentMethods.length === 0);
 
 		if (isEmpty) {
 			this.logger.warn(
 				`No payment methods found with filters: ${JSON.stringify(filters)} and pagination: ${JSON.stringify(pagination)}`,
 			);
-			await this.exceptionService.NotFoundException('common.paymentMethods.notFoundMethods', null, lang);
+			await this.exceptionService.NotFoundException(
+				'common.paymentMethods.notFoundMethods',
+				null,
+				lang,
+			);
 		}
 		this.logger.log(`Retrieved payment methods successfully.`);
 		return paymentMethods;

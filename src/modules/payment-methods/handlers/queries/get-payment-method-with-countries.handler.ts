@@ -7,7 +7,9 @@ import { AppProvidersTokens } from '@utils/app-constants';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 
 @QueryHandler(GetPaymentMethodWithCountriesQuery)
-export class GetPaymentMethodWithCountriesHandler implements IQueryHandler<GetPaymentMethodWithCountriesQuery> {
+export class GetPaymentMethodWithCountriesHandler
+	implements IQueryHandler<GetPaymentMethodWithCountriesQuery>
+{
 	private readonly logger: Logger = new Logger(GetPaymentMethodWithCountriesHandler.name);
 	constructor(
 		private readonly paymentMethodsRepository: PaymentMethodsRepository,
@@ -18,12 +20,19 @@ export class GetPaymentMethodWithCountriesHandler implements IQueryHandler<GetPa
 	async execute(query: GetPaymentMethodWithCountriesQuery): Promise<PaymentMethodEntity> {
 		const { id, lang } = query;
 
-		this.logger.log(`Retrieving payment method with ID: ${id} and its associated countries`);
-		const paymentMethod = await this.paymentMethodsRepository.getPaymentMethodWithCountries(id);
+		this.logger.log(
+			`Retrieving payment method with ID: ${id} and its associated countries`,
+		);
+		const paymentMethod =
+			await this.paymentMethodsRepository.getPaymentMethodWithCountries(id);
 
 		if (!paymentMethod) {
 			this.logger.warn(`Payment method with ID ${id} not found`);
-			await this.exceptionService.NotFoundException('common.paymentMethods.notFound', null, lang);
+			await this.exceptionService.NotFoundException(
+				'common.paymentMethods.notFound',
+				null,
+				lang,
+			);
 		}
 
 		this.logger.log(`Retrieved payment method with ID: ${id} successfully`);

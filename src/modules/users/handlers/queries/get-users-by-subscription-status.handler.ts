@@ -7,7 +7,9 @@ import { AppProvidersTokens } from '@utils/app-constants';
 import { UserEntity } from '@entities/user.entity';
 
 @QueryHandler(GetUsersBySubscriptionStatusQuery)
-export class GetUsersBySubscriptionStatusHandler implements IQueryHandler<GetUsersBySubscriptionStatusQuery, UserEntity[]> {
+export class GetUsersBySubscriptionStatusHandler
+	implements IQueryHandler<GetUsersBySubscriptionStatusQuery, UserEntity[]>
+{
 	private readonly logger = new Logger(GetUsersBySubscriptionStatusHandler.name);
 
 	constructor(
@@ -22,11 +24,15 @@ export class GetUsersBySubscriptionStatusHandler implements IQueryHandler<GetUse
 		this.logger.log(`Getting users by subscription status: ${status}`);
 
 		try {
-			const users = await this.userRepository.findUsersBySubscriptionStatus(status);
+			const users =
+				await this.userRepository.findUsersBySubscriptionStatus(status);
 			this.logger.log(`Query success: status=${status}, count=${users.length}`);
 			return users ?? [];
 		} catch (error) {
-			this.logger.error(`Unexpected error in GetUsersBySubscriptionStatusHandler: ${error.message}`, error.stack);
+			this.logger.error(
+				`Unexpected error in GetUsersBySubscriptionStatusHandler: ${error.message}`,
+				error.stack,
+			);
 			await this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				`Failed to retrieve users with subscription status ${status}`,

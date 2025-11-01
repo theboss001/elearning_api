@@ -1,5 +1,15 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsOptional, IsString, IsEmail, IsEnum, IsDateString, IsUUID, MinLength, MaxLength, Matches } from 'class-validator';
+import {
+	IsOptional,
+	IsString,
+	IsEmail,
+	IsEnum,
+	IsDateString,
+	IsUUID,
+	MinLength,
+	MaxLength,
+	Matches,
+} from 'class-validator';
 import { SchoolLevelEnum } from '@enums/entites-enums';
 
 export class UpdateUserDto {
@@ -41,7 +51,9 @@ export class UpdateUserDto {
 	@IsString()
 	@MinLength(3)
 	@MaxLength(25)
-	@Matches(/^[a-zA-Z0-9_]+$/, { message: 'Username can only contain letters, numbers, and underscores' })
+	@Matches(/^[a-zA-Z0-9_]+$/, {
+		message: 'Username can only contain letters, numbers, and underscores',
+	})
 	userName?: string;
 
 	@ApiProperty({

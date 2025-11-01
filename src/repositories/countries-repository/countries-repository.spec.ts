@@ -43,9 +43,12 @@ class MockCountriesRepository {
 		}
 
 		if (filters?.search) {
-			queryBuilder.andWhere('(country.name ILIKE :search OR country.nameLocal ILIKE :search OR country.code ILIKE :search)', {
-				search: `%${filters.search}%`,
-			});
+			queryBuilder.andWhere(
+				'(country.name ILIKE :search OR country.nameLocal ILIKE :search OR country.code ILIKE :search)',
+				{
+					search: `%${filters.search}%`,
+				},
+			);
 		}
 
 		if (pagination?.page && pagination?.limit) {
@@ -100,9 +103,12 @@ class MockCountriesRepository {
 	async searchCountries(searchTerm: string, limit: number = 10) {
 		return await this.repository
 			.createQueryBuilder('country')
-			.where('(country.name ILIKE :search OR country.nameLocal ILIKE :search OR country.code ILIKE :search)', {
-				search: `%${searchTerm}%`,
-			})
+			.where(
+				'(country.name ILIKE :search OR country.nameLocal ILIKE :search OR country.code ILIKE :search)',
+				{
+					search: `%${searchTerm}%`,
+				},
+			)
 			.orderBy('country.name', 'ASC')
 			.limit(limit)
 			.getMany();
@@ -194,7 +200,8 @@ describe('CountriesRepository', () => {
 			providers: [
 				{
 					provide: 'MockCountriesRepository',
-					useFactory: () => new MockCountriesRepository(mockRepo as any),
+					useFactory: () =>
+						new MockCountriesRepository(mockRepo as any),
 				},
 				{
 					provide: getRepositoryToken(MockCountryEntity),
@@ -248,10 +255,15 @@ describe('CountriesRepository', () => {
 
 			mockRepository.createQueryBuilder.mockReturnValue(mockQueryBuilder as any);
 
-			const result = await repository.getAllCountries({ continent: 'Europe' });
+			const result = await repository.getAllCountries({
+				continent: 'Europe',
+			});
 
 			expect(result).toEqual(mockCountries);
-			expect(mockQueryBuilder.andWhere).toHaveBeenCalledWith('country.continent = :continent', { continent: 'Europe' });
+			expect(mockQueryBuilder.andWhere).toHaveBeenCalledWith(
+				'country.continent = :continent',
+				{ continent: 'Europe' },
+			);
 		});
 
 		it('should return paginated results', async () => {
@@ -304,7 +316,10 @@ describe('CountriesRepository', () => {
 
 	describe('getContinents', () => {
 		it('should return unique continents', async () => {
-			const mockResult = [{ continent: 'North America' }, { continent: 'Europe' }];
+			const mockResult = [
+				{ continent: 'North America' },
+				{ continent: 'Europe' },
+			];
 
 			const mockQueryBuilder = {
 				select: jest.fn().mockReturnThis(),
@@ -323,7 +338,10 @@ describe('CountriesRepository', () => {
 
 	describe('getRegions', () => {
 		it('should return unique regions', async () => {
-			const mockResult = [{ region: 'Western Europe' }, { region: 'Eastern Europe' }];
+			const mockResult = [
+				{ region: 'Western Europe' },
+				{ region: 'Eastern Europe' },
+			];
 
 			const mockQueryBuilder = {
 				select: jest.fn().mockReturnThis(),

@@ -26,7 +26,8 @@ export const InstructorTranslationKeys: Record<InstructorErrorCodes, string> = {
 	[InstructorErrorCodes.INSTRUCTOR_NOT_FOUND]: 'common.instructors.notFound',
 	[InstructorErrorCodes.INSTRUCTOR_CODE_NOT_FOUND]: 'common.instructors.codeNotFound',
 	[InstructorErrorCodes.INSTRUCTOR_ALREADY_EXISTS]: 'common.instructors.alreadyExists',
-	[InstructorErrorCodes.INSTRUCTOR_CODE_ALREADY_EXISTS]: 'common.instructors.codeAlreadyExists',
+	[InstructorErrorCodes.INSTRUCTOR_CODE_ALREADY_EXISTS]:
+		'common.instructors.codeAlreadyExists',
 	[InstructorErrorCodes.INSTRUCTOR_NOT_VERIFIED]: 'common.instructors.notVerified',
 	[InstructorErrorCodes.INSTRUCTOR_SUSPENDED]: 'common.instructors.suspended',
 	[InstructorErrorCodes.INSTRUCTOR_BANNED]: 'common.instructors.banned',
@@ -34,7 +35,8 @@ export const InstructorTranslationKeys: Record<InstructorErrorCodes, string> = {
 	[InstructorErrorCodes.INVALID_INSTRUCTOR_CODE]: 'common.instructors.invalidCode',
 	[InstructorErrorCodes.INSTRUCTOR_VALIDATION_ERROR]: 'common.instructors.validationError',
 	[InstructorErrorCodes.USER_ALREADY_INSTRUCTOR]: 'common.instructors.userAlreadyInstructor',
-	[InstructorErrorCodes.INVALID_VERIFICATION_STATUS]: 'common.instructors.invalidVerificationStatus',
+	[InstructorErrorCodes.INVALID_VERIFICATION_STATUS]:
+		'common.instructors.invalidVerificationStatus',
 	[InstructorErrorCodes.INVALID_EDUCATION_LEVEL]: 'common.instructors.invalidEducationLevel',
 	[InstructorErrorCodes.MINIMUM_RATING_NOT_MET]: 'common.instructors.minimumRatingNotMet',
 	[InstructorErrorCodes.NO_INSTRUCTORS_FOUND]: 'common.instructors.noInstructorsFound',

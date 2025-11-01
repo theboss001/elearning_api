@@ -78,7 +78,9 @@ describe('UnitOfWorkService', () => {
 		it('should rollback on error in transaction', async () => {
 			const mockFunction = jest.fn().mockRejectedValue(new Error('Test error'));
 
-			await expect(service.executeInTransaction(mockFunction)).rejects.toThrow('Test error');
+			await expect(service.executeInTransaction(mockFunction)).rejects.toThrow(
+				'Test error',
+			);
 			expect(service.isInTransaction()).toBe(false);
 		});
 	});

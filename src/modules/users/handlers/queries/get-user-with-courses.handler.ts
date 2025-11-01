@@ -7,7 +7,9 @@ import { AppProvidersTokens } from '@utils/app-constants';
 import { UserEntity } from '@entities/user.entity';
 
 @QueryHandler(GetUserWithCoursesQuery)
-export class GetUserWithCoursesHandler implements IQueryHandler<GetUserWithCoursesQuery, UserEntity | null> {
+export class GetUserWithCoursesHandler
+	implements IQueryHandler<GetUserWithCoursesQuery, UserEntity | null>
+{
 	private readonly logger = new Logger(GetUserWithCoursesHandler.name);
 
 	constructor(
@@ -22,17 +24,27 @@ export class GetUserWithCoursesHandler implements IQueryHandler<GetUserWithCours
 		// Input validation
 		if (!userId) {
 			this.logger.warn(`Missing required parameter: userId`);
-			await this.exceptionService.BadRequestException('user.idRequired', 'Missing required user ID', lang);
+			await this.exceptionService.BadRequestException(
+				'user.idRequired',
+				'Missing required user ID',
+				lang,
+			);
 		}
 
 		this.logger.log(`Getting user with courses for ID: ${userId}`);
 
 		try {
-			const userWithCourses = await this.userRepository.getUserWithCourses(userId);
-			this.logger.log(`Query success: userId=${userId}, found=${!!userWithCourses}`);
+			const userWithCourses =
+				await this.userRepository.getUserWithCourses(userId);
+			this.logger.log(
+				`Query success: userId=${userId}, found=${!!userWithCourses}`,
+			);
 			return userWithCourses ?? null;
 		} catch (error) {
-			this.logger.error(`Unexpected error in GetUserWithCoursesHandler: ${error.message}`, error.stack);
+			this.logger.error(
+				`Unexpected error in GetUserWithCoursesHandler: ${error.message}`,
+				error.stack,
+			);
 			await this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				`Failed to retrieve user with courses for ID ${userId}`,

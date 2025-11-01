@@ -1,5 +1,12 @@
 import { Controller, Get, Param, Query } from '@nestjs/common';
-import { ApiTags, ApiOperation, ApiParam, ApiBadRequestResponse, ApiNotFoundResponse, ApiOkResponse } from '@nestjs/swagger';
+import {
+	ApiTags,
+	ApiOperation,
+	ApiParam,
+	ApiBadRequestResponse,
+	ApiNotFoundResponse,
+	ApiOkResponse,
+} from '@nestjs/swagger';
 import { I18n, I18nContext } from 'nestjs-i18n';
 import { LanguagesService } from '@modules/languages/languages.service';
 
@@ -66,7 +73,8 @@ export class LanguagesController {
 	@Get(':code')
 	@ApiOperation({
 		summary: 'Get language by ISO code',
-		description: 'Retrieves a specific language using its ISO 639-1, 639-2, or 639-3 code',
+		description:
+			'Retrieves a specific language using its ISO 639-1, 639-2, or 639-3 code',
 	})
 	@ApiParam({
 		name: 'code',
@@ -82,7 +90,11 @@ export class LanguagesController {
 	@ApiBadRequestResponse({
 		description: 'Invalid language code',
 	})
-	async getLanguageByCode(@Param('code') code: string, @I18n() i18n: I18nContext, @Query('lang') lang?: string) {
+	async getLanguageByCode(
+		@Param('code') code: string,
+		@I18n() i18n: I18nContext,
+		@Query('lang') lang?: string,
+	) {
 		const targetLang = lang || i18n.lang;
 		return await this.languagesService.getLanguageByCode(code, targetLang);
 	}
@@ -104,7 +116,11 @@ export class LanguagesController {
 	@ApiOkResponse({
 		description: 'Language support status retrieved successfully',
 	})
-	async isLanguageSupported(@Param('code') code: string, @I18n() i18n: I18nContext, @Query('lang') lang?: string) {
+	async isLanguageSupported(
+		@Param('code') code: string,
+		@I18n() i18n: I18nContext,
+		@Query('lang') lang?: string,
+	) {
 		const targetLang = lang || i18n.lang;
 		return await this.languagesService.isLanguageSupported(code, targetLang);
 	}

@@ -9,7 +9,11 @@ dotenv.config({ path: envPath });
 async function run() {
 	const pool: DatabasePool = await createPool(
 		`postgres://${process.env.DATABASE_USERNAME}:${process.env.DATABASE_PASSWORD}@${process.env.DATABASE_HOST}:${process.env.DATABASE_PORT}/${process.env.DATABASE_NAME}`,
-		{ idleInTransactionSessionTimeout: 60000, connectionTimeout: 30000, ssl: { rejectUnauthorized: false } },
+		{
+			idleInTransactionSessionTimeout: 60000,
+			connectionTimeout: 30000,
+			ssl: { rejectUnauthorized: false },
+		},
 	);
 
 	try {

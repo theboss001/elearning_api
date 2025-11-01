@@ -1,4 +1,13 @@
-import { Repository, FindOptionsWhere, FindManyOptions, FindOneOptions, UpdateResult, DeleteResult, FindOptionsOrder, DeepPartial } from 'typeorm';
+import {
+	Repository,
+	FindOptionsWhere,
+	FindManyOptions,
+	FindOneOptions,
+	UpdateResult,
+	DeleteResult,
+	FindOptionsOrder,
+	DeepPartial,
+} from 'typeorm';
 import { Injectable, Logger } from '@nestjs/common';
 import { ApplicationEntity } from '@entities/application.entity';
 
@@ -26,13 +35,18 @@ export abstract class TypeormRepository<T extends ApplicationEntity> {
 	/**
 	 * Get all entities with optional pagination and relations
 	 */
-	async findAll(options?: FindManyOptions<T> & PaginationOptions): Promise<T[] | PaginatedResult<T>> {
+	async findAll(
+		options?: FindManyOptions<T> & PaginationOptions,
+	): Promise<T[] | PaginatedResult<T>> {
 		try {
-			const { page, limit, orderBy, orderDirection, ...findOptions } = options || {};
+			const { page, limit, orderBy, orderDirection, ...findOptions } =
+				options || {};
 
 			if (page && limit) {
 				const order: FindOptionsOrder<T> | undefined = orderBy
-					? ({ [orderBy]: orderDirection || 'ASC' } as FindOptionsOrder<T>)
+					? ({
+							[orderBy]: orderDirection || 'ASC',
+						} as FindOptionsOrder<T>)
 					: undefined;
 
 				const [data, total] = await this.repository.findAndCount({
@@ -52,7 +66,9 @@ export abstract class TypeormRepository<T extends ApplicationEntity> {
 			}
 
 			const order: FindOptionsOrder<T> | undefined = orderBy
-				? ({ [orderBy]: orderDirection || 'ASC' } as FindOptionsOrder<T>)
+				? ({
+						[orderBy]: orderDirection || 'ASC',
+					} as FindOptionsOrder<T>)
 				: undefined;
 
 			return await this.repository.find({
@@ -60,7 +76,10 @@ export abstract class TypeormRepository<T extends ApplicationEntity> {
 				order,
 			});
 		} catch (error) {
-			this.logger.error(`Error finding all entities: ${error.message}`, error.stack);
+			this.logger.error(
+				`Error finding all entities: ${error.message}`,
+				error.stack,
+			);
 			throw error;
 		}
 	}
@@ -75,7 +94,10 @@ export abstract class TypeormRepository<T extends ApplicationEntity> {
 				...options,
 			});
 		} catch (error) {
-			this.logger.error(`Error finding entity by ID ${id}: ${error.message}`, error.stack);
+			this.logger.error(
+				`Error finding entity by ID ${id}: ${error.message}`,
+				error.stack,
+			);
 			throw error;
 		}
 	}
@@ -83,14 +105,20 @@ export abstract class TypeormRepository<T extends ApplicationEntity> {
 	/**
 	 * Find one entity by criteria
 	 */
-	async findOne(criteria: FindOptionsWhere<T>, options?: FindOneOptions<T>): Promise<T | null> {
+	async findOne(
+		criteria: FindOptionsWhere<T>,
+		options?: FindOneOptions<T>,
+	): Promise<T | null> {
 		try {
 			return await this.repository.findOne({
 				where: criteria,
 				...options,
 			});
 		} catch (error) {
-			this.logger.error(`Error finding entity by criteria: ${error.message}`, error.stack);
+			this.logger.error(
+				`Error finding entity by criteria: ${error.message}`,
+				error.stack,
+			);
 			throw error;
 		}
 	}
@@ -105,7 +133,10 @@ export abstract class TypeormRepository<T extends ApplicationEntity> {
 				...options,
 			});
 		} catch (error) {
-			this.logger.error(`Error finding entities by criteria: ${error.message}`, error.stack);
+			this.logger.error(
+				`Error finding entities by criteria: ${error.message}`,
+				error.stack,
+			);
 			throw error;
 		}
 	}
@@ -131,7 +162,10 @@ export abstract class TypeormRepository<T extends ApplicationEntity> {
 			const entities = this.repository.create(entitiesData);
 			return await this.repository.save(entities);
 		} catch (error) {
-			this.logger.error(`Error creating multiple entities: ${error.message}`, error.stack);
+			this.logger.error(
+				`Error creating multiple entities: ${error.message}`,
+				error.stack,
+			);
 			throw error;
 		}
 	}
@@ -144,7 +178,10 @@ export abstract class TypeormRepository<T extends ApplicationEntity> {
 			await this.repository.update(id, updateData as any);
 			return await this.findById(id);
 		} catch (error) {
-			this.logger.error(`Error updating entity by ID ${id}: ${error.message}`, error.stack);
+			this.logger.error(
+				`Error updating entity by ID ${id}: ${error.message}`,
+				error.stack,
+			);
 			throw error;
 		}
 	}
@@ -152,11 +189,17 @@ export abstract class TypeormRepository<T extends ApplicationEntity> {
 	/**
 	 * Update entities by criteria
 	 */
-	async updateBy(criteria: FindOptionsWhere<T>, updateData: DeepPartial<T>): Promise<UpdateResult> {
+	async updateBy(
+		criteria: FindOptionsWhere<T>,
+		updateData: DeepPartial<T>,
+	): Promise<UpdateResult> {
 		try {
 			return await this.repository.update(criteria, updateData as any);
 		} catch (error) {
-			this.logger.error(`Error updating entities by criteria: ${error.message}`, error.stack);
+			this.logger.error(
+				`Error updating entities by criteria: ${error.message}`,
+				error.stack,
+			);
 			throw error;
 		}
 	}
@@ -168,7 +211,10 @@ export abstract class TypeormRepository<T extends ApplicationEntity> {
 		try {
 			return await this.repository.delete(id);
 		} catch (error) {
-			this.logger.error(`Error deleting entity by ID ${id}: ${error.message}`, error.stack);
+			this.logger.error(
+				`Error deleting entity by ID ${id}: ${error.message}`,
+				error.stack,
+			);
 			throw error;
 		}
 	}
@@ -180,7 +226,10 @@ export abstract class TypeormRepository<T extends ApplicationEntity> {
 		try {
 			return await this.repository.delete(criteria);
 		} catch (error) {
-			this.logger.error(`Error deleting entities by criteria: ${error.message}`, error.stack);
+			this.logger.error(
+				`Error deleting entities by criteria: ${error.message}`,
+				error.stack,
+			);
 			throw error;
 		}
 	}
@@ -192,7 +241,10 @@ export abstract class TypeormRepository<T extends ApplicationEntity> {
 		try {
 			return await this.repository.softDelete(id);
 		} catch (error) {
-			this.logger.error(`Error soft deleting entity by ID ${id}: ${error.message}`, error.stack);
+			this.logger.error(
+				`Error soft deleting entity by ID ${id}: ${error.message}`,
+				error.stack,
+			);
 			throw error;
 		}
 	}
@@ -214,10 +266,15 @@ export abstract class TypeormRepository<T extends ApplicationEntity> {
 	 */
 	async exists(criteria: FindOptionsWhere<T>): Promise<boolean> {
 		try {
-			const count = await this.repository.count({ where: criteria });
+			const count = await this.repository.count({
+				where: criteria,
+			});
 			return count > 0;
 		} catch (error) {
-			this.logger.error(`Error checking entity existence: ${error.message}`, error.stack);
+			this.logger.error(
+				`Error checking entity existence: ${error.message}`,
+				error.stack,
+			);
 			throw error;
 		}
 	}

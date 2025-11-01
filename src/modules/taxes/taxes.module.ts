@@ -27,7 +27,14 @@ const QueryHandlers = [GetAllTaxesHandler, GetTaxesByCountryHandler];
 @Module({
 	imports: [CqrsModule, TypeOrmModule.forFeature([TaxeEntity, CountryEntity])],
 	controllers: [TaxesController],
-	providers: [TaxesRepository, CountriesRepository, UnitOfWorkService, ExceptionsService, ...CommandHandlers, ...QueryHandlers],
+	providers: [
+		TaxesRepository,
+		CountriesRepository,
+		UnitOfWorkService,
+		ExceptionsService,
+		...CommandHandlers,
+		...QueryHandlers,
+	],
 	exports: [TaxesRepository],
 })
 export class TaxesModule {}

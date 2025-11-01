@@ -62,17 +62,28 @@ export class UsersAnalyticsController {
 
 	@Get('growth-stats')
 	@ApiOperation({ summary: 'Get user growth statistics' })
-	@ApiQuery({ name: 'startDate', description: 'Start date', type: 'string' })
+	@ApiQuery({
+		name: 'startDate',
+		description: 'Start date',
+		type: 'string',
+	})
 	@ApiQuery({ name: 'endDate', description: 'End date', type: 'string' })
 	@ApiResponse({ status: 200, description: 'Growth statistics' })
-	@ApiResponse({ status: 400, description: 'Bad request - missing dates' })
+	@ApiResponse({
+		status: 400,
+		description: 'Bad request - missing dates',
+	})
 	@ApiResponse({ status: 500, description: 'Internal server error' })
 	async getUserGrowthStats(
 		@Query('startDate') startDate: string,
 		@Query('endDate') endDate: string,
 		@CurrentLanguage() lang?: string,
 	): Promise<GrowthStats> {
-		const query = new GetUserGrowthStatsQuery(new Date(startDate), new Date(endDate), lang);
+		const query = new GetUserGrowthStatsQuery(
+			new Date(startDate),
+			new Date(endDate),
+			lang,
+		);
 		return this.queryBus.execute(query);
 	}
 
@@ -82,7 +93,10 @@ export class UsersAnalyticsController {
 	@ApiResponse({ status: 200, description: 'Referral statistics' })
 	@ApiResponse({ status: 404, description: 'User not found' })
 	@ApiResponse({ status: 500, description: 'Internal server error' })
-	async getUserReferralStats(@Param('id') userId: string, @CurrentLanguage() lang?: string): Promise<ReferralStats> {
+	async getUserReferralStats(
+		@Param('id') userId: string,
+		@CurrentLanguage() lang?: string,
+	): Promise<ReferralStats> {
 		const query = new GetUserReferralStatsQuery(userId, lang);
 		return this.queryBus.execute(query);
 	}

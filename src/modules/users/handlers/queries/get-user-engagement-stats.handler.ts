@@ -7,7 +7,9 @@ import { AppProvidersTokens } from '@utils/app-constants';
 import { EngagementStats } from '@repositories/user-repository/user-repository.interface';
 
 @QueryHandler(GetUserEngagementStatsQuery)
-export class GetUserEngagementStatsHandler implements IQueryHandler<GetUserEngagementStatsQuery, EngagementStats> {
+export class GetUserEngagementStatsHandler
+	implements IQueryHandler<GetUserEngagementStatsQuery, EngagementStats>
+{
 	private readonly logger = new Logger(GetUserEngagementStatsHandler.name);
 
 	constructor(
@@ -26,7 +28,10 @@ export class GetUserEngagementStatsHandler implements IQueryHandler<GetUserEngag
 			this.logger.log('Retrieved user engagement stats');
 			return stats;
 		} catch (error) {
-			this.logger.error(`Error getting user engagement stats: ${error.message}`, error.stack);
+			this.logger.error(
+				`Error getting user engagement stats: ${error.message}`,
+				error.stack,
+			);
 			await this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				'Error getting user engagement stats',

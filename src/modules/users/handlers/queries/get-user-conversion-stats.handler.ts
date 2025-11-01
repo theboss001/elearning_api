@@ -7,7 +7,9 @@ import { AppProvidersTokens } from '@utils/app-constants';
 import { ConversionStats } from '@repositories/user-repository/user-repository.interface';
 
 @QueryHandler(GetUserConversionStatsQuery)
-export class GetUserConversionStatsHandler implements IQueryHandler<GetUserConversionStatsQuery, ConversionStats> {
+export class GetUserConversionStatsHandler
+	implements IQueryHandler<GetUserConversionStatsQuery, ConversionStats>
+{
 	private readonly logger = new Logger(GetUserConversionStatsHandler.name);
 
 	constructor(
@@ -26,7 +28,10 @@ export class GetUserConversionStatsHandler implements IQueryHandler<GetUserConve
 			this.logger.log('Retrieved user conversion stats');
 			return stats;
 		} catch (error) {
-			this.logger.error(`Error getting user conversion stats: ${error.message}`, error.stack);
+			this.logger.error(
+				`Error getting user conversion stats: ${error.message}`,
+				error.stack,
+			);
 			await this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				'Error getting user conversion stats',

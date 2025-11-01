@@ -7,7 +7,9 @@ import { AppProvidersTokens } from '@utils/app-constants';
 import { UserEntity } from '@entities/user.entity';
 
 @QueryHandler(GetUsersBySchoolLevelQuery)
-export class GetUsersBySchoolLevelHandler implements IQueryHandler<GetUsersBySchoolLevelQuery, UserEntity[]> {
+export class GetUsersBySchoolLevelHandler
+	implements IQueryHandler<GetUsersBySchoolLevelQuery, UserEntity[]>
+{
 	private readonly logger = new Logger(GetUsersBySchoolLevelHandler.name);
 
 	constructor(
@@ -23,10 +25,15 @@ export class GetUsersBySchoolLevelHandler implements IQueryHandler<GetUsersBySch
 
 		try {
 			const users = await this.userRepository.findUsersBySchoolLevel(schoolLevel);
-			this.logger.log(`Found ${users.length} users with school level ${schoolLevel}`);
+			this.logger.log(
+				`Found ${users.length} users with school level ${schoolLevel}`,
+			);
 			return users;
 		} catch (error) {
-			this.logger.error(`Error getting users by school level: ${error.message}`, error.stack);
+			this.logger.error(
+				`Error getting users by school level: ${error.message}`,
+				error.stack,
+			);
 			await this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				`Failed to retrieve users with school level ${schoolLevel}`,

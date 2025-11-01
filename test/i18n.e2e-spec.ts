@@ -34,7 +34,10 @@ describe('I18n (e2e)', () => {
 
 	describe('GET /', () => {
 		it('should return welcome message in English by default', () => {
-			return request(app.getHttpServer()).get('/').expect(200).expect('Welcome to E-Learning API');
+			return request(app.getHttpServer())
+				.get('/')
+				.expect(200)
+				.expect('Welcome to E-Learning API');
 		});
 
 		it('should return welcome message in French when Accept-Language is fr', () => {
@@ -54,7 +57,11 @@ describe('I18n (e2e)', () => {
 		});
 
 		it('should return welcome message in German when Accept-Language is de', () => {
-			return request(app.getHttpServer()).get('/').set('Accept-Language', 'de').expect(200).expect('Willkommen zur E-Learning API');
+			return request(app.getHttpServer())
+				.get('/')
+				.set('Accept-Language', 'de')
+				.expect(200)
+				.expect('Willkommen zur E-Learning API');
 		});
 	});
 
@@ -66,7 +73,9 @@ describe('I18n (e2e)', () => {
 				.expect(res => {
 					expect(res.body.success).toBe(true);
 					expect(res.body.language).toBe('en');
-					expect(res.body.translations.welcome).toBe('Welcome to E-Learning API');
+					expect(res.body.translations.welcome).toBe(
+						'Welcome to E-Learning API',
+					);
 					expect(res.body.translations.hello).toBe('Hello');
 				});
 		});
@@ -78,7 +87,9 @@ describe('I18n (e2e)', () => {
 				.expect(res => {
 					expect(res.body.success).toBe(true);
 					expect(res.body.language).toBe('fr');
-					expect(res.body.translations.welcome).toBe("Bienvenue dans l'API E-Learning");
+					expect(res.body.translations.welcome).toBe(
+						"Bienvenue dans l'API E-Learning",
+					);
 					expect(res.body.translations.hello).toBe('Bonjour');
 				});
 		});
@@ -90,7 +101,9 @@ describe('I18n (e2e)', () => {
 				.expect(res => {
 					expect(res.body.success).toBe(true);
 					expect(res.body.language).toBe('es');
-					expect(res.body.translations.welcome).toBe('Bienvenido a la API de E-Learning');
+					expect(res.body.translations.welcome).toBe(
+						'Bienvenido a la API de E-Learning',
+					);
 					expect(res.body.translations.hello).toBe('Hola');
 				});
 		});
@@ -102,7 +115,9 @@ describe('I18n (e2e)', () => {
 				.expect(res => {
 					expect(res.body.success).toBe(true);
 					expect(res.body.language).toBe('de');
-					expect(res.body.translations.welcome).toBe('Willkommen zur E-Learning API');
+					expect(res.body.translations.welcome).toBe(
+						'Willkommen zur E-Learning API',
+					);
 					expect(res.body.translations.hello).toBe('Hallo');
 				});
 		});

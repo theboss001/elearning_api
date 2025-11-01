@@ -103,7 +103,9 @@ export class UpdateInstructorDto {
 	@IsOptional()
 	@IsArray()
 	@IsString({ each: true })
-	@Transform(({ value }) => (Array.isArray(value) ? value.map((v: string) => v?.trim()).filter(Boolean) : value))
+	@Transform(({ value }) =>
+		Array.isArray(value) ? value.map((v: string) => v?.trim()).filter(Boolean) : value,
+	)
 	specializations?: string[];
 
 	@ApiPropertyOptional({
@@ -131,7 +133,9 @@ export class UpdateInstructorDto {
 	@IsOptional()
 	@IsArray()
 	@IsString({ each: true })
-	@Transform(({ value }) => (Array.isArray(value) ? value.map((v: string) => v?.trim()).filter(Boolean) : value))
+	@Transform(({ value }) =>
+		Array.isArray(value) ? value.map((v: string) => v?.trim()).filter(Boolean) : value,
+	)
 	certifications?: string[];
 
 	@ApiPropertyOptional({
@@ -170,7 +174,9 @@ export class UpdateInstructorDto {
 	@IsOptional()
 	@IsArray()
 	@IsString({ each: true })
-	@Transform(({ value }) => (Array.isArray(value) ? value.map((v: string) => v?.trim()).filter(Boolean) : value))
+	@Transform(({ value }) =>
+		Array.isArray(value) ? value.map((v: string) => v?.trim()).filter(Boolean) : value,
+	)
 	contentFormatPreferences?: string[];
 
 	@ApiPropertyOptional({
@@ -218,7 +224,10 @@ export class UpdateInstructorDto {
 
 	@ApiPropertyOptional({
 		description: 'Social media links',
-		example: { twitter: 'https://twitter.com/johndoe', linkedin: 'https://linkedin.com/in/johndoe' },
+		example: {
+			twitter: 'https://twitter.com/johndoe',
+			linkedin: 'https://linkedin.com/in/johndoe',
+		},
 	})
 	@IsOptional()
 	socialLinks?: Record<string, string>;

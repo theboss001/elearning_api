@@ -25,17 +25,34 @@ export class CourseEntity extends ApplicationEntity {
 	@Column({ type: 'text', nullable: false })
 	description: string;
 
-	@Column({ name: 'short_description', type: 'varchar', length: 500, nullable: true })
+	@Column({
+		name: 'short_description',
+		type: 'varchar',
+		length: 500,
+		nullable: true,
+	})
 	shortDescription?: string;
 
 	// Pricing & Revenue
-	@Column({ type: 'decimal', precision: 12, scale: 2, nullable: false, default: 0 })
+	@Column({
+		type: 'decimal',
+		precision: 12,
+		scale: 2,
+		nullable: false,
+		default: 0,
+	})
 	price: number;
 
 	@Column({ type: 'varchar', length: 10, default: 'USD' })
 	currency: string;
 
-	@Column({ name: 'sale_price', type: 'decimal', precision: 12, scale: 2, nullable: true })
+	@Column({
+		name: 'sale_price',
+		type: 'decimal',
+		precision: 12,
+		scale: 2,
+		nullable: true,
+	})
 	salePrice?: number;
 
 	@Column({ name: 'is_free', type: 'boolean', default: false })
@@ -43,7 +60,11 @@ export class CourseEntity extends ApplicationEntity {
 	isFree: boolean;
 
 	// Status & Visibility
-	@Column({ type: 'enum', enum: CourseStatusEnum, default: CourseStatusEnum.DRAFT })
+	@Column({
+		type: 'enum',
+		enum: CourseStatusEnum,
+		default: CourseStatusEnum.DRAFT,
+	})
 	@Index()
 	status: CourseStatusEnum;
 
@@ -58,11 +79,19 @@ export class CourseEntity extends ApplicationEntity {
 	archivedAt?: Date;
 
 	// Content & Structure
-	@Column({ type: 'enum', enum: CourseLevelEnum, default: CourseLevelEnum.ALL_LEVELS })
+	@Column({
+		type: 'enum',
+		enum: CourseLevelEnum,
+		default: CourseLevelEnum.ALL_LEVELS,
+	})
 	@Index()
 	level: CourseLevelEnum;
 
-	@Column({ type: 'bigint', nullable: false, comment: 'Duration in seconds' })
+	@Column({
+		type: 'bigint',
+		nullable: false,
+		comment: 'Duration in seconds',
+	})
 	duration: number;
 
 	@Column({ name: 'total_lessons', type: 'int', default: 0 })
@@ -71,13 +100,28 @@ export class CourseEntity extends ApplicationEntity {
 	@Column({ name: 'total_sections', type: 'int', default: 0 })
 	totalSections: number;
 
-	@Column({ name: 'video_url', type: 'varchar', length: 500, nullable: true })
+	@Column({
+		name: 'video_url',
+		type: 'varchar',
+		length: 500,
+		nullable: true,
+	})
 	videoUrl?: string;
 
-	@Column({ name: 'thumbnail_url', type: 'varchar', length: 500, nullable: false })
+	@Column({
+		name: 'thumbnail_url',
+		type: 'varchar',
+		length: 500,
+		nullable: false,
+	})
 	thumbnailUrl: string;
 
-	@Column({ name: 'preview_url', type: 'varchar', length: 500, nullable: true })
+	@Column({
+		name: 'preview_url',
+		type: 'varchar',
+		length: 500,
+		nullable: true,
+	})
 	previewUrl?: string;
 
 	// Engagement & Performance
@@ -87,16 +131,34 @@ export class CourseEntity extends ApplicationEntity {
 	@Column({ name: 'active_students', type: 'int', default: 0 })
 	activeStudents: number;
 
-	@Column({ name: 'completion_rate', type: 'decimal', precision: 5, scale: 2, default: 0 })
+	@Column({
+		name: 'completion_rate',
+		type: 'decimal',
+		precision: 5,
+		scale: 2,
+		default: 0,
+	})
 	completionRate: number;
 
-	@Column({ name: 'average_rating', type: 'decimal', precision: 3, scale: 2, default: 0 })
+	@Column({
+		name: 'average_rating',
+		type: 'decimal',
+		precision: 3,
+		scale: 2,
+		default: 0,
+	})
 	averageRating: number;
 
 	@Column({ name: 'total_reviews', type: 'int', default: 0 })
 	totalReviews: number;
 
-	@Column({ name: 'total_revenue', type: 'decimal', precision: 12, scale: 2, default: 0 })
+	@Column({
+		name: 'total_revenue',
+		type: 'decimal',
+		precision: 12,
+		scale: 2,
+		default: 0,
+	})
 	totalRevenue: number;
 
 	// SEO & Discovery
@@ -110,7 +172,12 @@ export class CourseEntity extends ApplicationEntity {
 	@Column({ type: 'varchar', length: 100, nullable: true })
 	subcategory?: string;
 
-	@Column({ name: 'meta_title', type: 'varchar', length: 255, nullable: true })
+	@Column({
+		name: 'meta_title',
+		type: 'varchar',
+		length: 255,
+		nullable: true,
+	})
 	metaTitle?: string;
 
 	@Column({ name: 'meta_description', type: 'text', nullable: true })
@@ -123,10 +190,18 @@ export class CourseEntity extends ApplicationEntity {
 	@Column({ type: 'simple-array', nullable: true })
 	requirements?: string[];
 
-	@Column({ name: 'what_you_will_learn', type: 'simple-array', nullable: true })
+	@Column({
+		name: 'what_you_will_learn',
+		type: 'simple-array',
+		nullable: true,
+	})
 	whatYouWillLearn?: string[];
 
-	@Column({ name: 'target_audience', type: 'simple-array', nullable: true })
+	@Column({
+		name: 'target_audience',
+		type: 'simple-array',
+		nullable: true,
+	})
 	targetAudience?: string[];
 
 	// Certificates & Completion
@@ -137,10 +212,20 @@ export class CourseEntity extends ApplicationEntity {
 	certificateId?: string;
 
 	// Access Control
-	@Column({ name: 'access_type', type: 'enum', enum: CourseAccessTypeEnum, default: CourseAccessTypeEnum.LIFETIME })
+	@Column({
+		name: 'access_type',
+		type: 'enum',
+		enum: CourseAccessTypeEnum,
+		default: CourseAccessTypeEnum.LIFETIME,
+	})
 	accessType: CourseAccessTypeEnum;
 
-	@Column({ name: 'access_duration', type: 'int', nullable: true, comment: 'Days of access for time-limited courses' })
+	@Column({
+		name: 'access_duration',
+		type: 'int',
+		nullable: true,
+		comment: 'Days of access for time-limited courses',
+	})
 	accessDuration?: number;
 
 	@Column({ name: 'requires_approval', type: 'boolean', default: false })
@@ -150,7 +235,13 @@ export class CourseEntity extends ApplicationEntity {
 	maxStudents?: number;
 
 	// Quality & Compliance
-	@Column({ name: 'quality_score', type: 'decimal', precision: 5, scale: 2, nullable: true })
+	@Column({
+		name: 'quality_score',
+		type: 'decimal',
+		precision: 5,
+		scale: 2,
+		nullable: true,
+	})
 	qualityScore?: number;
 
 	@Column({ name: 'last_reviewed_at', type: 'timestamp', nullable: true })
@@ -160,10 +251,19 @@ export class CourseEntity extends ApplicationEntity {
 	reviewedBy?: string;
 
 	// Language & Localization
-	@Column({ name: 'default_language', type: 'varchar', length: 10, default: 'en' })
+	@Column({
+		name: 'default_language',
+		type: 'varchar',
+		length: 10,
+		default: 'en',
+	})
 	defaultLanguage: string;
 
-	@Column({ name: 'available_languages', type: 'simple-array', nullable: true })
+	@Column({
+		name: 'available_languages',
+		type: 'simple-array',
+		nullable: true,
+	})
 	availableLanguages?: string[];
 
 	// Legacy Fields (kept for backward compatibility)
@@ -190,10 +290,17 @@ export class CourseEntity extends ApplicationEntity {
 	})
 	instructor?: InstructorEntity;
 
-	@OneToMany(() => CourseSupportedLanguageEntity, supportedLanguage => supportedLanguage.language)
+	@OneToMany(
+		() => CourseSupportedLanguageEntity,
+		supportedLanguage => supportedLanguage.language,
+	)
 	supportedLanguages: CourseSupportedLanguageEntity[];
 
-	@OneToMany(() => CourseSubtitleSupportedLanguageEntity, subtitleSupportedLanguage => subtitleSupportedLanguage.course, { nullable: true })
+	@OneToMany(
+		() => CourseSubtitleSupportedLanguageEntity,
+		subtitleSupportedLanguage => subtitleSupportedLanguage.course,
+		{ nullable: true },
+	)
 	subtitles: CourseSubtitleSupportedLanguageEntity[];
 
 	@OneToMany(() => CountryCourseEntity, countryCourse => countryCourse.course, {

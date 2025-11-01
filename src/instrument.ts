@@ -32,7 +32,9 @@ Sentry.init({
 			event.extra = {
 				...event.extra,
 				exceptionMessage:
-					hint.originalException instanceof Error ? hint.originalException.message : String(hint.originalException),
+					hint.originalException instanceof Error
+						? hint.originalException.message
+						: String(hint.originalException),
 			};
 		}
 

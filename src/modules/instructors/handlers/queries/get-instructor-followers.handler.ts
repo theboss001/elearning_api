@@ -22,18 +22,23 @@ export class GetInstructorFollowersHandler implements IQueryHandler<GetInstructo
 
 		this.logger.log(`Fetching followers for instructor: ${instructorId}`);
 
-		const instructor = await this.instructorsRepository.getInstructorWithFollowers(instructorId);
+		const instructor =
+			await this.instructorsRepository.getInstructorWithFollowers(instructorId);
 
 		if (!instructor) {
 			this.logger.warn(`Instructor ${instructorId} not found`);
 			await this.exceptionService.NotFoundException(
-				InstructorTranslationKeys[InstructorErrorCodes.INSTRUCTOR_NOT_FOUND],
+				InstructorTranslationKeys[
+					InstructorErrorCodes.INSTRUCTOR_NOT_FOUND
+				],
 				undefined,
 				lang,
 			);
 		}
 
-		this.logger.log(`Found ${instructor.followers?.length || 0} followers for instructor ${instructorId}`);
+		this.logger.log(
+			`Found ${instructor.followers?.length || 0} followers for instructor ${instructorId}`,
+		);
 		return instructor.followers || [];
 	}
 }

@@ -3,10 +3,17 @@ import { PaymentMethodEntity } from '../../entities/payment-method.entity';
 import { CountryPaymentMethodEntity } from '../../entities/country-payment-method.entity';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { TypeormRepository, PaginationOptions, PaginatedResult } from '@repositories/typeorm-repository';
+import {
+	TypeormRepository,
+	PaginationOptions,
+	PaginatedResult,
+} from '@repositories/typeorm-repository';
 export { PaginationOptions } from '@repositories/typeorm-repository';
 import { IBaseRepository } from '@repositories/base-repository/base-repository.interface';
-import { PaymentMethodProvidersEnum, PaymentMethodTypeEnum } from '@enums/entites-enums/payment-method.enum';
+import {
+	PaymentMethodProvidersEnum,
+	PaymentMethodTypeEnum,
+} from '@enums/entites-enums/payment-method.enum';
 
 export interface PaymentMethodFilters {
 	provider?: PaymentMethodProvidersEnum;
@@ -17,7 +24,10 @@ export interface PaymentMethodFilters {
 }
 
 @Injectable()
-export class PaymentMethodsRepository extends TypeormRepository<PaymentMethodEntity> implements IBaseRepository<PaymentMethodEntity> {
+export class PaymentMethodsRepository
+	extends TypeormRepository<PaymentMethodEntity>
+	implements IBaseRepository<PaymentMethodEntity>
+{
 	constructor(
 		@InjectRepository(PaymentMethodEntity)
 		private readonly paymentMethodsRepository: Repository<PaymentMethodEntity>,
@@ -59,9 +69,12 @@ export class PaymentMethodsRepository extends TypeormRepository<PaymentMethodEnt
 			}
 
 			if (filters.countryId) {
-				queryBuilder.andWhere('countryPaymentMethod.countryId = :countryId', {
-					countryId: filters.countryId,
-				});
+				queryBuilder.andWhere(
+					'countryPaymentMethod.countryId = :countryId',
+					{
+						countryId: filters.countryId,
+					},
+				);
 			}
 
 			if (filters.countryCode) {
@@ -128,7 +141,10 @@ export class PaymentMethodsRepository extends TypeormRepository<PaymentMethodEnt
 	/**
 	 * Associate a payment method with a country
 	 */
-	async associatePaymentMethodWithCountry(paymentMethodId: string, countryId: string): Promise<CountryPaymentMethodEntity> {
+	async associatePaymentMethodWithCountry(
+		paymentMethodId: string,
+		countryId: string,
+	): Promise<CountryPaymentMethodEntity> {
 		const countryPaymentMethod = this.countryPaymentMethodsRepository.create({
 			paymentMethodId,
 			countryId,
@@ -140,7 +156,10 @@ export class PaymentMethodsRepository extends TypeormRepository<PaymentMethodEnt
 	/**
 	 * Remove association between payment method and country
 	 */
-	async removePaymentMethodFromCountry(paymentMethodId: string, countryId: string): Promise<void> {
+	async removePaymentMethodFromCountry(
+		paymentMethodId: string,
+		countryId: string,
+	): Promise<void> {
 		await this.countryPaymentMethodsRepository.delete({
 			paymentMethodId,
 			countryId,

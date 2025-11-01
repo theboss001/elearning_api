@@ -41,28 +41,43 @@ export class AppController {
 				lang: testLang,
 			}),
 			error: {
-				notFound: await this.i18nService.translate('common.error.notFound', {
-					lang: testLang,
-				}),
-				badRequest: await this.i18nService.translate('common.error.badRequest', {
-					lang: testLang,
-				}),
+				notFound: await this.i18nService.translate(
+					'common.error.notFound',
+					{
+						lang: testLang,
+					},
+				),
+				badRequest: await this.i18nService.translate(
+					'common.error.badRequest',
+					{
+						lang: testLang,
+					},
+				),
 			},
 			success: {
-				created: await this.i18nService.translate('common.success.created', {
-					lang: testLang,
-				}),
-				retrieved: await this.i18nService.translate('common.success.retrieved', {
-					lang: testLang,
-				}),
+				created: await this.i18nService.translate(
+					'common.success.created',
+					{
+						lang: testLang,
+					},
+				),
+				retrieved: await this.i18nService.translate(
+					'common.success.retrieved',
+					{
+						lang: testLang,
+					},
+				),
 			},
 			countries: {
 				title: await this.i18nService.translate('common.countries.title', {
 					lang: testLang,
 				}),
-				notFound: await this.i18nService.translate('common.countries.notFound', {
-					lang: testLang,
-				}),
+				notFound: await this.i18nService.translate(
+					'common.countries.notFound',
+					{
+						lang: testLang,
+					},
+				),
 			},
 		};
 

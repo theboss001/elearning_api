@@ -8,7 +8,9 @@ import { ScopeEnum, StateEnum, FeatureTypeEnum } from '@enums/entites-enums';
 import { FeatureExceptionsService } from '@exceptions/feature-exceptions.service';
 
 @QueryHandler(GetFeaturesQuery)
-export class GetFeaturesHandler implements IQueryHandler<GetFeaturesQuery, FeatureMap | IFeatureToggleConfig[]> {
+export class GetFeaturesHandler
+	implements IQueryHandler<GetFeaturesQuery, FeatureMap | IFeatureToggleConfig[]>
+{
 	constructor(
 		private readonly featuresRepository: FeaturesRepository,
 		private featureExeption: FeatureExceptionsService,
@@ -31,7 +33,9 @@ export class GetFeaturesHandler implements IQueryHandler<GetFeaturesQuery, Featu
 
 		if (!scope && enabled === undefined && !state && !type) {
 			const features = await this.featuresRepository.getAllFeatures();
-			(Array.isArray(features) ? features : features.data).forEach(f => (map[f.key] = this.convert(f)));
+			(Array.isArray(features) ? features : features.data).forEach(
+				f => (map[f.key] = this.convert(f)),
+			);
 		}
 
 		// Build dynamic filter
@@ -42,37 +46,56 @@ export class GetFeaturesHandler implements IQueryHandler<GetFeaturesQuery, Featu
 				state: state as StateEnum,
 				type: type as FeatureTypeEnum,
 			});
-			(Array.isArray(result) ? result : result.data).map(r => (map[r.key] = this.convert(r)));
+			(Array.isArray(result) ? result : result.data).map(
+				r => (map[r.key] = this.convert(r)),
+			);
 		}
 
 		if (scope && enabled !== undefined) {
-			(await this.featuresRepository.getFeaturesByScopeAndEnabled(scope as ScopeEnum, enabled)).map(
-				f => (map[f.key] = this.convert(f)),
-			);
+			(
+				await this.featuresRepository.getFeaturesByScopeAndEnabled(
+					scope as ScopeEnum,
+					enabled,
+				)
+			).map(f => (map[f.key] = this.convert(f)));
 		}
 
 		if (scope && state) {
-			(await this.featuresRepository.getFeaturesByScopeAndState(scope as ScopeEnum, state as StateEnum)).map(
-				f => (map[f.key] = this.convert(f)),
-			);
+			(
+				await this.featuresRepository.getFeaturesByScopeAndState(
+					scope as ScopeEnum,
+					state as StateEnum,
+				)
+			).map(f => (map[f.key] = this.convert(f)));
 		}
 
 		if (scope && type) {
-			(await this.featuresRepository.getFeaturesByScopeAndType(scope as ScopeEnum, type as FeatureTypeEnum)).map(
+			(
+				await this.featuresRepository.getFeaturesByScopeAndType(
+					scope as ScopeEnum,
+					type as FeatureTypeEnum,
+				)
+			).map(f => (map[f.key] = this.convert(f)));
+		}
+
+		if (scope) {
+			(await this.featuresRepository.getFeaturesByScope(scope as ScopeEnum)).map(
 				f => (map[f.key] = this.convert(f)),
 			);
 		}
 
-		if (scope) {
-			(await this.featuresRepository.getFeaturesByScope(scope as ScopeEnum)).map(f => (map[f.key] = this.convert(f)));
-		}
-
 		if (state) {
-			(await this.featuresRepository.getFeaturesByState(state as StateEnum)).map(f => (map[f.key] = this.convert(f)));
+			(await this.featuresRepository.getFeaturesByState(state as StateEnum)).map(
+				f => (map[f.key] = this.convert(f)),
+			);
 		}
 
 		if (type) {
-			(await this.featuresRepository.getFeaturesByType(type as FeatureTypeEnum)).map(f => (map[f.key] = this.convert(f)));
+			(
+				await this.featuresRepository.getFeaturesByType(
+					type as FeatureTypeEnum,
+				)
+			).map(f => (map[f.key] = this.convert(f)));
 		}
 
 		if (Object.keys(map).length === 0) {

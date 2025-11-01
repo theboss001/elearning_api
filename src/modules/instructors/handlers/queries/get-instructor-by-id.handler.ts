@@ -27,7 +27,9 @@ export class GetInstructorByIdHandler implements IQueryHandler<GetInstructorById
 			if (!instructor) {
 				this.logger.warn(`Instructor with ID ${id} not found`);
 				await this.exceptionService.NotFoundException(
-					InstructorTranslationKeys[InstructorErrorCodes.INSTRUCTOR_NOT_FOUND],
+					InstructorTranslationKeys[
+						InstructorErrorCodes.INSTRUCTOR_NOT_FOUND
+					],
 					undefined,
 					lang,
 				);
@@ -36,7 +38,10 @@ export class GetInstructorByIdHandler implements IQueryHandler<GetInstructorById
 			this.logger.log(`Retrieved instructor with ID: ${id} successfully`);
 			return instructor;
 		} catch (error) {
-			this.logger.error(`Error retrieving instructor ${id}: ${error.message}`, error.stack);
+			this.logger.error(
+				`Error retrieving instructor ${id}: ${error.message}`,
+				error.stack,
+			);
 			await this.exceptionService.InternalServerErrorException(
 				'common.error.internalServerError',
 				`Failed to retrieve instructor with ID ${id}`,

@@ -7,7 +7,12 @@ import { OrderStatusEnum, FulfillmentStatusEnum } from '@enums/entites-enums';
 @Entity({ name: 'order', comment: 'Any order the user makes' })
 export class OrderEntity extends ApplicationEntity {
 	// Order Identification
-	@Column({ name: 'order_number', type: 'varchar', length: 50, unique: true })
+	@Column({
+		name: 'order_number',
+		type: 'varchar',
+		length: 50,
+		unique: true,
+	})
 	@Index()
 	orderNumber: string;
 
@@ -16,35 +21,71 @@ export class OrderEntity extends ApplicationEntity {
 	userId: string;
 
 	// Financial Details
-	@Column({ name: 'total_amount', type: 'decimal', precision: 12, scale: 2, nullable: false })
+	@Column({
+		name: 'total_amount',
+		type: 'decimal',
+		precision: 12,
+		scale: 2,
+		nullable: false,
+	})
 	totalAmount: number;
 
 	@Column({ type: 'decimal', precision: 12, scale: 2, nullable: false })
 	subtotal: number;
 
-	@Column({ name: 'tax_amount', type: 'decimal', precision: 12, scale: 2, default: 0 })
+	@Column({
+		name: 'tax_amount',
+		type: 'decimal',
+		precision: 12,
+		scale: 2,
+		default: 0,
+	})
 	taxAmount: number;
 
-	@Column({ name: 'discount_amount', type: 'decimal', precision: 12, scale: 2, default: 0 })
+	@Column({
+		name: 'discount_amount',
+		type: 'decimal',
+		precision: 12,
+		scale: 2,
+		default: 0,
+	})
 	discountAmount: number;
 
 	@Column({ type: 'varchar', length: 10, default: 'USD' })
 	currency: string;
 
 	// Status Tracking
-	@Column({ type: 'enum', enum: OrderStatusEnum, default: OrderStatusEnum.PENDING })
+	@Column({
+		type: 'enum',
+		enum: OrderStatusEnum,
+		default: OrderStatusEnum.PENDING,
+	})
 	@Index()
 	status: OrderStatusEnum;
 
-	@Column({ name: 'payment_status', type: 'varchar', length: 50, default: 'pending' })
+	@Column({
+		name: 'payment_status',
+		type: 'varchar',
+		length: 50,
+		default: 'pending',
+	})
 	@Index()
 	paymentStatus: string;
 
-	@Column({ name: 'fulfillment_status', type: 'enum', enum: FulfillmentStatusEnum, default: FulfillmentStatusEnum.UNFULFILLED })
+	@Column({
+		name: 'fulfillment_status',
+		type: 'enum',
+		enum: FulfillmentStatusEnum,
+		default: FulfillmentStatusEnum.UNFULFILLED,
+	})
 	fulfillmentStatus: FulfillmentStatusEnum;
 
 	// Timestamps
-	@Column({ name: 'order_date', type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' })
+	@Column({
+		name: 'order_date',
+		type: 'timestamp',
+		default: () => 'CURRENT_TIMESTAMP',
+	})
 	orderDate: Date;
 
 	@Column({ name: 'paid_at', type: 'timestamp', nullable: true })
@@ -59,17 +100,31 @@ export class OrderEntity extends ApplicationEntity {
 	@Column({ name: 'refunded_at', type: 'timestamp', nullable: true })
 	refundedAt?: Date;
 
-	@Column({ name: 'refunded_amount', type: 'decimal', precision: 12, scale: 2, nullable: true })
+	@Column({
+		name: 'refunded_amount',
+		type: 'decimal',
+		precision: 12,
+		scale: 2,
+		nullable: true,
+	})
 	refundedAmount?: number;
 
 	@Column({ name: 'refund_reason', type: 'text', nullable: true })
 	refundReason?: string;
 
 	// Address & Contact (for physical materials or billing)
-	@Column({ name: 'billing_address', type: 'simple-json', nullable: true })
+	@Column({
+		name: 'billing_address',
+		type: 'simple-json',
+		nullable: true,
+	})
 	billingAddress?: Record<string, string>;
 
-	@Column({ name: 'shipping_address', type: 'simple-json', nullable: true })
+	@Column({
+		name: 'shipping_address',
+		type: 'simple-json',
+		nullable: true,
+	})
 	shippingAddress?: Record<string, string>;
 
 	// Notes & Metadata
@@ -80,7 +135,12 @@ export class OrderEntity extends ApplicationEntity {
 	adminNotes?: string;
 
 	// Fraud Detection
-	@Column({ name: 'ip_address', type: 'varchar', length: 45, nullable: true })
+	@Column({
+		name: 'ip_address',
+		type: 'varchar',
+		length: 45,
+		nullable: true,
+	})
 	ipAddress?: string;
 
 	@Column({ name: 'user_agent', type: 'text', nullable: true })

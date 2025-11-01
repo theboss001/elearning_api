@@ -1,5 +1,9 @@
 import { APP_ENVIRONMENT, NODE_ENVIRONMENT } from '@enums/app-environment';
-import { IAppEnvironment, IAppValidationSchema, IAppEnvironmentConfigService } from '@interfaces/app-environment';
+import {
+	IAppEnvironment,
+	IAppValidationSchema,
+	IAppEnvironmentConfigService,
+} from '@interfaces/app-environment';
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 

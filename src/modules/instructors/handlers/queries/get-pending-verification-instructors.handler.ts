@@ -8,7 +8,9 @@ import { AppProvidersTokens } from '@utils/app-constants';
 import { InstructorErrorCodes, InstructorTranslationKeys } from '@utils/instructor-constants';
 
 @QueryHandler(GetPendingVerificationInstructorsQuery)
-export class GetPendingVerificationInstructorsHandler implements IQueryHandler<GetPendingVerificationInstructorsQuery> {
+export class GetPendingVerificationInstructorsHandler
+	implements IQueryHandler<GetPendingVerificationInstructorsQuery>
+{
 	private readonly logger = new Logger(GetPendingVerificationInstructorsHandler.name);
 	constructor(
 		private readonly instructorsRepository: InstructorsRepository,
@@ -16,15 +18,20 @@ export class GetPendingVerificationInstructorsHandler implements IQueryHandler<G
 		private readonly exceptionService: ExceptionsService,
 	) {}
 
-	async execute(command: GetPendingVerificationInstructorsQuery): Promise<InstructorEntity[]> {
+	async execute(
+		command: GetPendingVerificationInstructorsQuery,
+	): Promise<InstructorEntity[]> {
 		const { lang } = command;
 		this.logger.log(`Fetching pending verification instructors.`);
-		const instructors = await this.instructorsRepository.getPendingVerificationInstructors();
+		const instructors =
+			await this.instructorsRepository.getPendingVerificationInstructors();
 
 		if (instructors.length === 0) {
 			this.logger.warn('No pending verification instructors found');
 			await this.exceptionService.NotFoundException(
-				InstructorTranslationKeys[InstructorErrorCodes.NO_INSTRUCTORS_FOUND],
+				InstructorTranslationKeys[
+					InstructorErrorCodes.NO_INSTRUCTORS_FOUND
+				],
 				null,
 				lang,
 			);

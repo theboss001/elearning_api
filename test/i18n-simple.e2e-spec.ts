@@ -36,7 +36,10 @@ describe('I18n Simple (e2e)', () => {
 
 	describe('GET /', () => {
 		it('should return welcome message in English by default', () => {
-			return request(app.getHttpServer()).get('/').expect(200).expect('Welcome to E-Learning API');
+			return request(app.getHttpServer())
+				.get('/')
+				.expect(200)
+				.expect('Welcome to E-Learning API');
 		});
 
 		it('should return welcome message in French when Accept-Language is fr', () => {
@@ -56,7 +59,11 @@ describe('I18n Simple (e2e)', () => {
 		});
 
 		it('should return welcome message in German when Accept-Language is de', () => {
-			return request(app.getHttpServer()).get('/').set('Accept-Language', 'de').expect(200).expect('Willkommen zur E-Learning API');
+			return request(app.getHttpServer())
+				.get('/')
+				.set('Accept-Language', 'de')
+				.expect(200)
+				.expect('Willkommen zur E-Learning API');
 		});
 
 		it('should return welcome message in Arabic when Accept-Language is ar', () => {
@@ -76,7 +83,11 @@ describe('I18n Simple (e2e)', () => {
 		});
 
 		it('should return welcome message in Yoruba when Accept-Language is yo', () => {
-			return request(app.getHttpServer()).get('/').set('Accept-Language', 'yo').expect(200).expect('Kaabo si E-Learning API');
+			return request(app.getHttpServer())
+				.get('/')
+				.set('Accept-Language', 'yo')
+				.expect(200)
+				.expect('Kaabo si E-Learning API');
 		});
 	});
 
@@ -88,7 +99,9 @@ describe('I18n Simple (e2e)', () => {
 				.expect(res => {
 					expect(res.body.success).toBe(true);
 					expect(res.body.language).toBe('en');
-					expect(res.body.translations.welcome).toBe('Welcome to E-Learning API');
+					expect(res.body.translations.welcome).toBe(
+						'Welcome to E-Learning API',
+					);
 					expect(res.body.translations.hello).toBe('Hello');
 				});
 		});
@@ -100,7 +113,9 @@ describe('I18n Simple (e2e)', () => {
 				.expect(res => {
 					expect(res.body.success).toBe(true);
 					expect(res.body.language).toBe('fr');
-					expect(res.body.translations.welcome).toBe("Bienvenue dans l'API E-Learning");
+					expect(res.body.translations.welcome).toBe(
+						"Bienvenue dans l'API E-Learning",
+					);
 					expect(res.body.translations.hello).toBe('Bonjour');
 				});
 		});
@@ -112,7 +127,9 @@ describe('I18n Simple (e2e)', () => {
 				.expect(res => {
 					expect(res.body.success).toBe(true);
 					expect(res.body.language).toBe('es');
-					expect(res.body.translations.welcome).toBe('Bienvenido a la API de E-Learning');
+					expect(res.body.translations.welcome).toBe(
+						'Bienvenido a la API de E-Learning',
+					);
 					expect(res.body.translations.hello).toBe('Hola');
 				});
 		});
@@ -124,7 +141,9 @@ describe('I18n Simple (e2e)', () => {
 				.expect(res => {
 					expect(res.body.success).toBe(true);
 					expect(res.body.language).toBe('de');
-					expect(res.body.translations.welcome).toBe('Willkommen zur E-Learning API');
+					expect(res.body.translations.welcome).toBe(
+						'Willkommen zur E-Learning API',
+					);
 					expect(res.body.translations.hello).toBe('Hallo');
 				});
 		});
@@ -136,7 +155,9 @@ describe('I18n Simple (e2e)', () => {
 				.expect(res => {
 					expect(res.body.success).toBe(true);
 					expect(res.body.language).toBe('ar');
-					expect(res.body.translations.welcome).toBe('مرحباً بك في واجهة برمجة التطبيقات للتعلم الإلكتروني');
+					expect(res.body.translations.welcome).toBe(
+						'مرحباً بك في واجهة برمجة التطبيقات للتعلم الإلكتروني',
+					);
 					expect(res.body.translations.hello).toBe('مرحباً');
 				});
 		});
@@ -148,7 +169,9 @@ describe('I18n Simple (e2e)', () => {
 				.expect(res => {
 					expect(res.body.success).toBe(true);
 					expect(res.body.language).toBe('sw');
-					expect(res.body.translations.welcome).toBe('Karibu kwenye API ya E-Learning');
+					expect(res.body.translations.welcome).toBe(
+						'Karibu kwenye API ya E-Learning',
+					);
 					expect(res.body.translations.hello).toBe('Hujambo');
 				});
 		});
@@ -160,13 +183,19 @@ describe('I18n Simple (e2e)', () => {
 				.expect(res => {
 					expect(res.body.success).toBe(true);
 					expect(res.body.language).toBe('yo');
-					expect(res.body.translations.welcome).toBe('Kaabo si E-Learning API');
+					expect(res.body.translations.welcome).toBe(
+						'Kaabo si E-Learning API',
+					);
 					expect(res.body.translations.hello).toBe('Bawo');
 				});
 		});
 
 		it('should return welcome message in Lingala when Accept-Language is ln', () => {
-			return request(app.getHttpServer()).get('/').set('Accept-Language', 'ln').expect(200).expect('Boyei na E-Learning API');
+			return request(app.getHttpServer())
+				.get('/')
+				.set('Accept-Language', 'ln')
+				.expect(200)
+				.expect('Boyei na E-Learning API');
 		});
 	});
 
@@ -178,7 +207,9 @@ describe('I18n Simple (e2e)', () => {
 				.expect(res => {
 					expect(res.body.success).toBe(true);
 					expect(res.body.language).toBe('en');
-					expect(res.body.translations.welcome).toBe('Welcome to E-Learning API');
+					expect(res.body.translations.welcome).toBe(
+						'Welcome to E-Learning API',
+					);
 					expect(res.body.translations.hello).toBe('Hello');
 				});
 		});
@@ -190,7 +221,9 @@ describe('I18n Simple (e2e)', () => {
 				.expect(res => {
 					expect(res.body.success).toBe(true);
 					expect(res.body.language).toBe('fr');
-					expect(res.body.translations.welcome).toBe("Bienvenue dans l'API E-Learning");
+					expect(res.body.translations.welcome).toBe(
+						"Bienvenue dans l'API E-Learning",
+					);
 					expect(res.body.translations.hello).toBe('Bonjour');
 				});
 		});
@@ -202,7 +235,9 @@ describe('I18n Simple (e2e)', () => {
 				.expect(res => {
 					expect(res.body.success).toBe(true);
 					expect(res.body.language).toBe('es');
-					expect(res.body.translations.welcome).toBe('Bienvenido a la API de E-Learning');
+					expect(res.body.translations.welcome).toBe(
+						'Bienvenido a la API de E-Learning',
+					);
 					expect(res.body.translations.hello).toBe('Hola');
 				});
 		});
@@ -214,7 +249,9 @@ describe('I18n Simple (e2e)', () => {
 				.expect(res => {
 					expect(res.body.success).toBe(true);
 					expect(res.body.language).toBe('de');
-					expect(res.body.translations.welcome).toBe('Willkommen zur E-Learning API');
+					expect(res.body.translations.welcome).toBe(
+						'Willkommen zur E-Learning API',
+					);
 					expect(res.body.translations.hello).toBe('Hallo');
 				});
 		});
@@ -226,7 +263,9 @@ describe('I18n Simple (e2e)', () => {
 				.expect(res => {
 					expect(res.body.success).toBe(true);
 					expect(res.body.language).toBe('ar');
-					expect(res.body.translations.welcome).toBe('مرحباً بك في واجهة برمجة التطبيقات للتعلم الإلكتروني');
+					expect(res.body.translations.welcome).toBe(
+						'مرحباً بك في واجهة برمجة التطبيقات للتعلم الإلكتروني',
+					);
 					expect(res.body.translations.hello).toBe('مرحباً');
 				});
 		});
@@ -238,7 +277,9 @@ describe('I18n Simple (e2e)', () => {
 				.expect(res => {
 					expect(res.body.success).toBe(true);
 					expect(res.body.language).toBe('sw');
-					expect(res.body.translations.welcome).toBe('Karibu kwenye API ya E-Learning');
+					expect(res.body.translations.welcome).toBe(
+						'Karibu kwenye API ya E-Learning',
+					);
 					expect(res.body.translations.hello).toBe('Hujambo');
 				});
 		});
@@ -250,7 +291,9 @@ describe('I18n Simple (e2e)', () => {
 				.expect(res => {
 					expect(res.body.success).toBe(true);
 					expect(res.body.language).toBe('yo');
-					expect(res.body.translations.welcome).toBe('Kaabo si E-Learning API');
+					expect(res.body.translations.welcome).toBe(
+						'Kaabo si E-Learning API',
+					);
 					expect(res.body.translations.hello).toBe('Bawo');
 				});
 		});
@@ -262,7 +305,9 @@ describe('I18n Simple (e2e)', () => {
 				.expect(res => {
 					expect(res.body.success).toBe(true);
 					expect(res.body.language).toBe('ln');
-					expect(res.body.translations.welcome).toBe('Boyei na E-Learning API');
+					expect(res.body.translations.welcome).toBe(
+						'Boyei na E-Learning API',
+					);
 					expect(res.body.translations.hello).toBe('Mbote');
 				});
 		});

@@ -1,8 +1,31 @@
-import { Controller, Get, Param, Query, ParseIntPipe, DefaultValuePipe, HttpException, HttpStatus } from '@nestjs/common';
-import { ApiTags, ApiOperation, ApiParam, ApiQuery, ApiBadRequestResponse, ApiNotFoundResponse, ApiOkResponse } from '@nestjs/swagger';
+import {
+	Controller,
+	Get,
+	Param,
+	Query,
+	ParseIntPipe,
+	DefaultValuePipe,
+	HttpException,
+	HttpStatus,
+} from '@nestjs/common';
+import {
+	ApiTags,
+	ApiOperation,
+	ApiParam,
+	ApiQuery,
+	ApiBadRequestResponse,
+	ApiNotFoundResponse,
+	ApiOkResponse,
+} from '@nestjs/swagger';
 import { QueryBus } from '@nestjs/cqrs';
 import { I18nService, I18nLang } from 'nestjs-i18n';
-import { CountryResponseDto, PaginatedResponseDto, CountryStatisticsDto, CountryWithAllRelationsDto, CountryQueryDto } from '@modules/countries/dto';
+import {
+	CountryResponseDto,
+	PaginatedResponseDto,
+	CountryStatisticsDto,
+	CountryWithAllRelationsDto,
+	CountryQueryDto,
+} from '@modules/countries/dto';
 import {
 	GetAllCountriesQuery,
 	SearchCountriesQuery,
@@ -29,7 +52,8 @@ export class CountriesController {
 	@Get()
 	@ApiOperation({
 		summary: 'Get all countries',
-		description: 'Retrieves the list of all countries with optional filtering and pagination',
+		description:
+			'Retrieves the list of all countries with optional filtering and pagination',
 	})
 	@ApiOkResponse({
 		description: 'Countries list retrieved successfully',
@@ -110,7 +134,11 @@ export class CountriesController {
 	@ApiBadRequestResponse({
 		description: 'Missing or invalid search term',
 	})
-	async searchCountries(@Query('q') searchTerm: string, @Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number) {
+	async searchCountries(
+		@Query('q') searchTerm: string,
+		@Query('limit', new DefaultValuePipe(10), ParseIntPipe)
+		limit: number,
+	) {
 		if (!searchTerm) {
 			return { error: 'Search term is required' };
 		}
@@ -124,7 +152,8 @@ export class CountriesController {
 	@Get('with-languages')
 	@ApiOperation({
 		summary: 'Get countries with supported languages',
-		description: 'Retrieves countries with their supported languages, including filtering and pagination',
+		description:
+			'Retrieves countries with their supported languages, including filtering and pagination',
 	})
 	@ApiOkResponse({
 		description: 'Countries with languages retrieved successfully',
@@ -176,8 +205,10 @@ export class CountriesController {
 		example: 'France',
 	})
 	async getCountriesWithLanguages(
-		@Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
-		@Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,
+		@Query('page', new DefaultValuePipe(1), ParseIntPipe)
+		page: number,
+		@Query('limit', new DefaultValuePipe(10), ParseIntPipe)
+		limit: number,
 		@Query('continent') continent?: string,
 		@Query('region') region?: string,
 		@Query('currencyCode') currencyCode?: string,
@@ -188,12 +219,19 @@ export class CountriesController {
 			continent,
 			region,
 			currencyCode,
-			isLandlocked: isLandlocked === 'true' ? true : isLandlocked === 'false' ? false : undefined,
+			isLandlocked:
+				isLandlocked === 'true'
+					? true
+					: isLandlocked === 'false'
+						? false
+						: undefined,
 			search,
 		};
 		const pagination = { page, limit };
 
-		return await this.queryBus.execute(new GetCountriesWithLanguagesQuery(filters, pagination));
+		return await this.queryBus.execute(
+			new GetCountriesWithLanguagesQuery(filters, pagination),
+		);
 	}
 
 	/**
@@ -203,7 +241,8 @@ export class CountriesController {
 	@Get('with-taxes')
 	@ApiOperation({
 		summary: 'Get countries with taxes',
-		description: 'Retrieves countries with their applicable taxes, including filtering and pagination',
+		description:
+			'Retrieves countries with their applicable taxes, including filtering and pagination',
 	})
 	@ApiOkResponse({
 		description: 'Countries with taxes retrieved successfully',
@@ -255,8 +294,10 @@ export class CountriesController {
 		example: 'France',
 	})
 	async getCountriesWithTaxes(
-		@Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
-		@Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,
+		@Query('page', new DefaultValuePipe(1), ParseIntPipe)
+		page: number,
+		@Query('limit', new DefaultValuePipe(10), ParseIntPipe)
+		limit: number,
 		@Query('continent') continent?: string,
 		@Query('region') region?: string,
 		@Query('currencyCode') currencyCode?: string,
@@ -267,12 +308,19 @@ export class CountriesController {
 			continent,
 			region,
 			currencyCode,
-			isLandlocked: isLandlocked === 'true' ? true : isLandlocked === 'false' ? false : undefined,
+			isLandlocked:
+				isLandlocked === 'true'
+					? true
+					: isLandlocked === 'false'
+						? false
+						: undefined,
 			search,
 		};
 		const pagination = { page, limit };
 
-		return await this.queryBus.execute(new GetCountriesWithTaxesQuery(filters, pagination));
+		return await this.queryBus.execute(
+			new GetCountriesWithTaxesQuery(filters, pagination),
+		);
 	}
 
 	/**
@@ -282,7 +330,8 @@ export class CountriesController {
 	@Get('with-payment-methods')
 	@ApiOperation({
 		summary: 'Get countries with payment methods',
-		description: 'Retrieves countries with their available payment methods, including filtering and pagination',
+		description:
+			'Retrieves countries with their available payment methods, including filtering and pagination',
 	})
 	@ApiOkResponse({
 		description: 'Countries with payment methods retrieved successfully',
@@ -334,8 +383,10 @@ export class CountriesController {
 		example: 'France',
 	})
 	async getCountriesWithPaymentMethods(
-		@Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
-		@Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,
+		@Query('page', new DefaultValuePipe(1), ParseIntPipe)
+		page: number,
+		@Query('limit', new DefaultValuePipe(10), ParseIntPipe)
+		limit: number,
 		@Query('continent') continent?: string,
 		@Query('region') region?: string,
 		@Query('currencyCode') currencyCode?: string,
@@ -346,12 +397,19 @@ export class CountriesController {
 			continent,
 			region,
 			currencyCode,
-			isLandlocked: isLandlocked === 'true' ? true : isLandlocked === 'false' ? false : undefined,
+			isLandlocked:
+				isLandlocked === 'true'
+					? true
+					: isLandlocked === 'false'
+						? false
+						: undefined,
 			search,
 		};
 		const pagination = { page, limit };
 
-		return await this.queryBus.execute(new GetCountriesWithPaymentMethodsQuery(filters, pagination));
+		return await this.queryBus.execute(
+			new GetCountriesWithPaymentMethodsQuery(filters, pagination),
+		);
 	}
 
 	/**
@@ -361,7 +419,8 @@ export class CountriesController {
 	@Get(':code')
 	@ApiOperation({
 		summary: 'Get country by code',
-		description: 'Retrieves details of a specific country using its ISO 3166-1 alpha-2 code',
+		description:
+			'Retrieves details of a specific country using its ISO 3166-1 alpha-2 code',
 	})
 	@ApiParam({
 		name: 'code',
@@ -398,7 +457,8 @@ export class CountriesController {
 	@Get(':code/with-all-relations')
 	@ApiOperation({
 		summary: 'Get country with all relations',
-		description: 'Retrieves a specific country with all its relations (languages, taxes, payment methods, users, courses)',
+		description:
+			'Retrieves a specific country with all its relations (languages, taxes, payment methods, users, courses)',
 	})
 	@ApiParam({
 		name: 'code',
@@ -416,7 +476,9 @@ export class CountriesController {
 		description: 'Invalid country code',
 	})
 	async getCountryWithAllRelations(@Param('code') code: string, @I18nLang() lang: string) {
-		const result = await this.queryBus.execute(new GetCountryWithAllRelationsQuery(code));
+		const result = await this.queryBus.execute(
+			new GetCountryWithAllRelationsQuery(code),
+		);
 
 		if (!result) {
 			const message = await this.i18nService.translate('countries.notFound', {
@@ -435,7 +497,8 @@ export class CountriesController {
 	@Get('meta/statistics')
 	@ApiOperation({
 		summary: 'Get country statistics',
-		description: 'Retrieves global statistics about countries (distribution by continent, region, etc.)',
+		description:
+			'Retrieves global statistics about countries (distribution by continent, region, etc.)',
 	})
 	@ApiOkResponse({
 		description: 'Statistics retrieved successfully',

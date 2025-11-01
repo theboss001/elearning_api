@@ -31,7 +31,12 @@ export class BadgeEntity extends ApplicationEntity implements IBadge {
 	})
 	level: BadgeLevelEnum;
 
-	@Column({ name: 'icon_url', type: 'varchar', length: 500, nullable: false })
+	@Column({
+		name: 'icon_url',
+		type: 'varchar',
+		length: 500,
+		nullable: false,
+	})
 	iconUrl: string;
 
 	@Column({ type: 'varchar', length: 50, nullable: false })
@@ -43,7 +48,12 @@ export class BadgeEntity extends ApplicationEntity implements IBadge {
 	@Column({ name: 'is_active', type: 'boolean', default: true })
 	isActive: boolean;
 
-	@Column({ name: 'display_order', type: 'int', nullable: true, default: 0 })
+	@Column({
+		name: 'display_order',
+		type: 'int',
+		nullable: true,
+		default: 0,
+	})
 	displayOrder: number;
 
 	@ManyToMany(() => InstructorEntity, instructor => instructor.badges, {

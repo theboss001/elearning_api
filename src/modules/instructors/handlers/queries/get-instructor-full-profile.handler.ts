@@ -8,7 +8,9 @@ import { AppProvidersTokens } from '@utils/app-constants';
 import { InstructorErrorCodes, InstructorTranslationKeys } from '@utils/instructor-constants';
 
 @QueryHandler(GetInstructorFullProfileQuery)
-export class GetInstructorFullProfileHandler implements IQueryHandler<GetInstructorFullProfileQuery> {
+export class GetInstructorFullProfileHandler
+	implements IQueryHandler<GetInstructorFullProfileQuery>
+{
 	private readonly logger: Logger = new Logger(GetInstructorFullProfileHandler.name);
 
 	constructor(
@@ -20,19 +22,26 @@ export class GetInstructorFullProfileHandler implements IQueryHandler<GetInstruc
 	async execute(query: GetInstructorFullProfileQuery): Promise<InstructorEntity> {
 		const { instructorCode, lang } = query;
 
-		this.logger.log(`Retrieving full profile for instructor with code: ${instructorCode}`);
-		const instructor = await this.instructorsRepository.getInstructorFullProfile(instructorCode);
+		this.logger.log(
+			`Retrieving full profile for instructor with code: ${instructorCode}`,
+		);
+		const instructor =
+			await this.instructorsRepository.getInstructorFullProfile(instructorCode);
 
 		if (!instructor) {
 			this.logger.warn(`Instructor with code ${instructorCode} not found`);
 			await this.exceptionService.NotFoundException(
-				InstructorTranslationKeys[InstructorErrorCodes.INSTRUCTOR_CODE_NOT_FOUND],
+				InstructorTranslationKeys[
+					InstructorErrorCodes.INSTRUCTOR_CODE_NOT_FOUND
+				],
 				undefined,
 				lang,
 			);
 		}
 
-		this.logger.log(`Retrieved full profile for instructor with code: ${instructorCode} successfully`);
+		this.logger.log(
+			`Retrieved full profile for instructor with code: ${instructorCode} successfully`,
+		);
 		return instructor;
 	}
 }

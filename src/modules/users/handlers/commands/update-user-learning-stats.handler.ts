@@ -7,7 +7,9 @@ import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
 
 @CommandHandler(UpdateUserLearningStatsCommand)
-export class UpdateUserLearningStatsHandler implements ICommandHandler<UpdateUserLearningStatsCommand, void> {
+export class UpdateUserLearningStatsHandler
+	implements ICommandHandler<UpdateUserLearningStatsCommand, void>
+{
 	private readonly logger = new Logger(UpdateUserLearningStatsHandler.name);
 
 	constructor(
@@ -36,10 +38,15 @@ export class UpdateUserLearningStatsHandler implements ICommandHandler<UpdateUse
 				}
 
 				await this.userRepository.updateLearningStats(userId, stats);
-				this.logger.log(`User learning stats updated successfully for ID: ${userId}`);
+				this.logger.log(
+					`User learning stats updated successfully for ID: ${userId}`,
+				);
 			});
 		} catch (error) {
-			this.logger.error(`Error updating user learning stats: ${error.message}`, error.stack);
+			this.logger.error(
+				`Error updating user learning stats: ${error.message}`,
+				error.stack,
+			);
 			throw error;
 		}
 	}

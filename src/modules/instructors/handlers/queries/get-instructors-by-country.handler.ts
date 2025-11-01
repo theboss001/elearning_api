@@ -8,8 +8,13 @@ import { PaginatedResult } from '@repositories/typeorm-repository';
 export class GetInstructorsByCountryHandler implements IQueryHandler<GetInstructorsByCountryQuery> {
 	constructor(private readonly instructorsRepository: InstructorsRepository) {}
 
-	async execute(query: GetInstructorsByCountryQuery): Promise<InstructorEntity[] | PaginatedResult<InstructorEntity>> {
+	async execute(
+		query: GetInstructorsByCountryQuery,
+	): Promise<InstructorEntity[] | PaginatedResult<InstructorEntity>> {
 		const { countryId, pagination } = query;
-		return await this.instructorsRepository.getInstructorsByCountry(countryId, pagination);
+		return await this.instructorsRepository.getInstructorsByCountry(
+			countryId,
+			pagination,
+		);
 	}
 }

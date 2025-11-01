@@ -7,7 +7,9 @@ import { AppProvidersTokens } from '@utils/app-constants';
 import { DemographicsStats } from '@repositories/user-repository/user-repository.interface';
 
 @QueryHandler(GetUserDemographicsQuery)
-export class GetUserDemographicsHandler implements IQueryHandler<GetUserDemographicsQuery, DemographicsStats> {
+export class GetUserDemographicsHandler
+	implements IQueryHandler<GetUserDemographicsQuery, DemographicsStats>
+{
 	private readonly logger = new Logger(GetUserDemographicsHandler.name);
 
 	constructor(
@@ -26,7 +28,10 @@ export class GetUserDemographicsHandler implements IQueryHandler<GetUserDemograp
 			this.logger.log('Retrieved user demographics');
 			return stats;
 		} catch (error) {
-			this.logger.error(`Error getting user demographics: ${error.message}`, error.stack);
+			this.logger.error(
+				`Error getting user demographics: ${error.message}`,
+				error.stack,
+			);
 			await this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				'Error getting user demographics',

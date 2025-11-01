@@ -21,8 +21,14 @@ export class UsersSubscriptionController {
 	@HttpCode(HttpStatus.OK)
 	@ApiOperation({ summary: 'Update user subscription' })
 	@ApiParam({ name: 'id', description: 'User ID', type: 'string' })
-	@ApiResponse({ status: 200, description: 'Subscription updated successfully' })
-	@ApiResponse({ status: 400, description: 'Bad request - validation failed' })
+	@ApiResponse({
+		status: 200,
+		description: 'Subscription updated successfully',
+	})
+	@ApiResponse({
+		status: 400,
+		description: 'Bad request - validation failed',
+	})
 	@ApiResponse({ status: 404, description: 'User not found' })
 	@ApiResponse({ status: 500, description: 'Internal server error' })
 	async updateUserSubscription(
@@ -45,8 +51,14 @@ export class UsersSubscriptionController {
 	@HttpCode(HttpStatus.OK)
 	@ApiOperation({ summary: 'Update user learning statistics' })
 	@ApiParam({ name: 'id', description: 'User ID', type: 'string' })
-	@ApiResponse({ status: 200, description: 'Learning stats updated successfully' })
-	@ApiResponse({ status: 400, description: 'Bad request - validation failed' })
+	@ApiResponse({
+		status: 200,
+		description: 'Learning stats updated successfully',
+	})
+	@ApiResponse({
+		status: 400,
+		description: 'Bad request - validation failed',
+	})
 	@ApiResponse({ status: 404, description: 'User not found' })
 	@ApiResponse({ status: 500, description: 'Internal server error' })
 	async updateUserLearningStats(
@@ -54,17 +66,31 @@ export class UsersSubscriptionController {
 		@Body() updateStatsDto: UpdateUserLearningStatsDto,
 		@CurrentLanguage() lang?: string,
 	): Promise<UserEntity> {
-		const command = new UpdateUserLearningStatsCommand(userId, updateStatsDto.stats, lang);
+		const command = new UpdateUserLearningStatsCommand(
+			userId,
+			updateStatsDto.stats,
+			lang,
+		);
 		return this.commandBus.execute(command);
 	}
 
 	@Get('by-status/:status')
 	@ApiOperation({ summary: 'Get users by subscription status' })
-	@ApiParam({ name: 'status', description: 'Subscription status', type: 'string' })
+	@ApiParam({
+		name: 'status',
+		description: 'Subscription status',
+		type: 'string',
+	})
 	@ApiResponse({ status: 200, description: 'Users found' })
 	@ApiResponse({ status: 500, description: 'Internal server error' })
-	async getUsersBySubscriptionStatus(@Param('status') status: string, @CurrentLanguage() lang?: string): Promise<UserEntity[]> {
-		const query = new GetUsersBySubscriptionStatusQuery(status as SubscriptionStatusEnum, lang);
+	async getUsersBySubscriptionStatus(
+		@Param('status') status: string,
+		@CurrentLanguage() lang?: string,
+	): Promise<UserEntity[]> {
+		const query = new GetUsersBySubscriptionStatusQuery(
+			status as SubscriptionStatusEnum,
+			lang,
+		);
 		return this.queryBus.execute(query);
 	}
 
@@ -74,7 +100,10 @@ export class UsersSubscriptionController {
 	@ApiResponse({ status: 200, description: 'Learning progress data' })
 	@ApiResponse({ status: 404, description: 'User not found' })
 	@ApiResponse({ status: 500, description: 'Internal server error' })
-	async getUserLearningProgress(@Param('id') userId: string, @CurrentLanguage() lang?: string): Promise<LearningProgress> {
+	async getUserLearningProgress(
+		@Param('id') userId: string,
+		@CurrentLanguage() lang?: string,
+	): Promise<LearningProgress> {
 		const query = new GetUserLearningProgressQuery(userId, lang);
 		return this.queryBus.execute(query);
 	}

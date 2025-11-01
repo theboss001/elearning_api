@@ -1,4 +1,17 @@
-import { Controller, Get, Post, Put, Delete, Param, Query, Body, DefaultValuePipe, ParseIntPipe, HttpCode, HttpStatus } from '@nestjs/common';
+import {
+	Controller,
+	Get,
+	Post,
+	Put,
+	Delete,
+	Param,
+	Query,
+	Body,
+	DefaultValuePipe,
+	ParseIntPipe,
+	HttpCode,
+	HttpStatus,
+} from '@nestjs/common';
 import {
 	ApiTags,
 	ApiOperation,
@@ -40,7 +53,12 @@ import {
 	GetInstructorsByBadgeQuery,
 	GetInstructorsByExpertiseQuery,
 } from '@modules/instructors/queries';
-import { CreateInstructorCommand, UpdateInstructorCommand, FollowInstructorCommand, UnfollowInstructorCommand } from '@modules/instructors/commands';
+import {
+	CreateInstructorCommand,
+	UpdateInstructorCommand,
+	FollowInstructorCommand,
+	UnfollowInstructorCommand,
+} from '@modules/instructors/commands';
 
 @ApiTags('instructors')
 @Controller('instructors')
@@ -57,7 +75,8 @@ export class InstructorsController {
 	@Get()
 	@ApiOperation({
 		summary: 'Get all instructors',
-		description: 'Retrieves the list of all instructors with optional filtering and pagination',
+		description:
+			'Retrieves the list of all instructors with optional filtering and pagination',
 	})
 	@ApiOkResponse({
 		description: 'Instructors list retrieved successfully',
@@ -102,12 +121,17 @@ export class InstructorsController {
 		description: 'Minimum average rating',
 		example: 4.0,
 	})
-	async getAllInstructors(@Query() query: InstructorQueryDto, @CurrentLanguage() lang: string) {
+	async getAllInstructors(
+		@Query() query: InstructorQueryDto,
+		@CurrentLanguage() lang: string,
+	) {
 		// Separate filters and pagination from the combined query
 		const { page, limit, orderBy, orderDirection, ...filters } = query;
 		const pagination = { page, limit, orderBy, orderDirection };
 
-		return await this.queryBus.execute(new GetAllInstructorsQuery(filters, pagination, lang));
+		return await this.queryBus.execute(
+			new GetAllInstructorsQuery(filters, pagination, lang),
+		);
 	}
 
 	/**
@@ -117,7 +141,8 @@ export class InstructorsController {
 	@Get('search')
 	@ApiOperation({
 		summary: 'Search instructors',
-		description: 'Search instructors by name, bio, expertise area, or title with result limitation',
+		description:
+			'Search instructors by name, bio, expertise area, or title with result limitation',
 	})
 	@ApiQuery({
 		name: 'q',
@@ -140,10 +165,13 @@ export class InstructorsController {
 	})
 	async searchInstructors(
 		@Query('q') searchTerm: string,
-		@Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,
+		@Query('limit', new DefaultValuePipe(10), ParseIntPipe)
+		limit: number,
 		@CurrentLanguage() lang?: string,
 	) {
-		return await this.queryBus.execute(new SearchInstructorsQuery(searchTerm, limit, lang));
+		return await this.queryBus.execute(
+			new SearchInstructorsQuery(searchTerm, limit, lang),
+		);
 	}
 
 	/**
@@ -165,8 +193,14 @@ export class InstructorsController {
 		example: 10,
 		required: false,
 	})
-	async getFeaturedInstructors(@Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number, @CurrentLanguage() lang: string) {
-		return await this.queryBus.execute(new GetFeaturedInstructorsQuery(undefined, { limit }, lang));
+	async getFeaturedInstructors(
+		@Query('limit', new DefaultValuePipe(10), ParseIntPipe)
+		limit: number,
+		@CurrentLanguage() lang: string,
+	) {
+		return await this.queryBus.execute(
+			new GetFeaturedInstructorsQuery(undefined, { limit }, lang),
+		);
 	}
 
 	/**
@@ -188,8 +222,14 @@ export class InstructorsController {
 		example: 10,
 		required: false,
 	})
-	async getTopRatedInstructors(@Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number, @CurrentLanguage() lang: string) {
-		return await this.queryBus.execute(new GetTopRatedInstructorsQuery(undefined, { limit }, lang));
+	async getTopRatedInstructors(
+		@Query('limit', new DefaultValuePipe(10), ParseIntPipe)
+		limit: number,
+		@CurrentLanguage() lang: string,
+	) {
+		return await this.queryBus.execute(
+			new GetTopRatedInstructorsQuery(undefined, { limit }, lang),
+		);
 	}
 
 	/**
@@ -206,7 +246,9 @@ export class InstructorsController {
 		type: [InstructorResponseDto],
 	})
 	async getPendingVerificationInstructors(@CurrentLanguage() lang: string) {
-		return await this.queryBus.execute(new GetPendingVerificationInstructorsQuery(lang));
+		return await this.queryBus.execute(
+			new GetPendingVerificationInstructorsQuery(lang),
+		);
 	}
 
 	/**
@@ -216,7 +258,8 @@ export class InstructorsController {
 	@Get('meta/statistics')
 	@ApiOperation({
 		summary: 'Get instructor statistics',
-		description: 'Retrieves global statistics about instructors (total, by status, education level, country, etc.)',
+		description:
+			'Retrieves global statistics about instructors (total, by status, education level, country, etc.)',
 	})
 	@ApiOkResponse({
 		description: 'Statistics retrieved successfully',
@@ -261,11 +304,15 @@ export class InstructorsController {
 	})
 	async getInstructorsByCountry(
 		@Param('countryId') countryId: string,
-		@Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
-		@Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,
+		@Query('page', new DefaultValuePipe(1), ParseIntPipe)
+		page: number,
+		@Query('limit', new DefaultValuePipe(10), ParseIntPipe)
+		limit: number,
 	) {
 		const pagination = { page, limit };
-		return await this.queryBus.execute(new GetInstructorsByCountryQuery(countryId, undefined, pagination));
+		return await this.queryBus.execute(
+			new GetInstructorsByCountryQuery(countryId, undefined, pagination),
+		);
 	}
 
 	/**
@@ -299,12 +346,16 @@ export class InstructorsController {
 	})
 	async getInstructorsByLanguage(
 		@Param('languageId') languageId: string,
-		@Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
-		@Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,
+		@Query('page', new DefaultValuePipe(1), ParseIntPipe)
+		page: number,
+		@Query('limit', new DefaultValuePipe(10), ParseIntPipe)
+		limit: number,
 		@CurrentLanguage() lang?: string,
 	) {
 		const pagination = { page, limit };
-		return await this.queryBus.execute(new GetInstructorsByLanguageQuery(languageId, pagination, lang));
+		return await this.queryBus.execute(
+			new GetInstructorsByLanguageQuery(languageId, pagination, lang),
+		);
 	}
 
 	/**
@@ -324,7 +375,10 @@ export class InstructorsController {
 	@ApiOkResponse({
 		description: 'Instructors retrieved successfully',
 	})
-	async getInstructorsByBadge(@Param('badgeId') badgeId: string, @CurrentLanguage() lang?: string) {
+	async getInstructorsByBadge(
+		@Param('badgeId') badgeId: string,
+		@CurrentLanguage() lang?: string,
+	) {
 		return await this.queryBus.execute(new GetInstructorsByBadgeQuery(badgeId, lang));
 	}
 
@@ -345,7 +399,10 @@ export class InstructorsController {
 	@ApiOkResponse({
 		description: 'Instructors retrieved successfully',
 	})
-	async getInstructorsByExpertise(@Param('area') area: string, @CurrentLanguage() lang?: string) {
+	async getInstructorsByExpertise(
+		@Param('area') area: string,
+		@CurrentLanguage() lang?: string,
+	) {
 		return await this.queryBus.execute(new GetInstructorsByExpertiseQuery(area, lang));
 	}
 
@@ -356,7 +413,8 @@ export class InstructorsController {
 	@Get(':code/full-profile')
 	@ApiOperation({
 		summary: 'Get instructor with full profile',
-		description: 'Retrieves a specific instructor with all relations (user, country, languages, badges, courses, students, followers)',
+		description:
+			'Retrieves a specific instructor with all relations (user, country, languages, badges, courses, students, followers)',
 	})
 	@ApiParam({
 		name: 'code',
@@ -370,7 +428,10 @@ export class InstructorsController {
 	@ApiNotFoundResponse({
 		description: 'Instructor not found',
 	})
-	async getInstructorFullProfile(@Param('code') code: string, @CurrentLanguage() lang?: string) {
+	async getInstructorFullProfile(
+		@Param('code') code: string,
+		@CurrentLanguage() lang?: string,
+	) {
 		return await this.queryBus.execute(new GetInstructorFullProfileQuery(code, lang));
 	}
 
@@ -432,7 +493,8 @@ export class InstructorsController {
 	@HttpCode(HttpStatus.CREATED)
 	@ApiOperation({
 		summary: 'Create a new instructor',
-		description: 'Creates a new instructor profile and associates it with a user account',
+		description:
+			'Creates a new instructor profile and associates it with a user account',
 	})
 	@ApiCreatedResponse({
 		description: 'Instructor created successfully',
@@ -444,7 +506,10 @@ export class InstructorsController {
 	@ApiConflictResponse({
 		description: 'User already has an instructor profile',
 	})
-	async createInstructor(@Body() createDto: CreateInstructorDto, @CurrentLanguage() lang?: string) {
+	async createInstructor(
+		@Body() createDto: CreateInstructorDto,
+		@CurrentLanguage() lang?: string,
+	) {
 		const command = new CreateInstructorCommand(
 			createDto.userId,
 			createDto.firstName,
@@ -498,7 +563,11 @@ export class InstructorsController {
 	@ApiNotFoundResponse({
 		description: 'Instructor not found',
 	})
-	async updateInstructor(@Param('id') id: string, @Body() updateDto: UpdateInstructorDto, @CurrentLanguage() lang?: string) {
+	async updateInstructor(
+		@Param('id') id: string,
+		@Body() updateDto: UpdateInstructorDto,
+		@CurrentLanguage() lang?: string,
+	) {
 		const command = new UpdateInstructorCommand(id, updateDto, lang);
 		return await this.commandBus.execute(command);
 	}
@@ -583,7 +652,8 @@ export class InstructorsController {
 	@HttpCode(HttpStatus.OK)
 	@ApiOperation({
 		summary: 'Follow an instructor',
-		description: 'Allows a user to follow an instructor to receive updates and notifications',
+		description:
+			'Allows a user to follow an instructor to receive updates and notifications',
 	})
 	@ApiParam({
 		name: 'id',
@@ -595,7 +665,10 @@ export class InstructorsController {
 		schema: {
 			type: 'object',
 			properties: {
-				message: { type: 'string', example: 'Successfully followed instructor' },
+				message: {
+					type: 'string',
+					example: 'Successfully followed instructor',
+				},
 			},
 		},
 	})
@@ -608,7 +681,11 @@ export class InstructorsController {
 	@ApiConflictResponse({
 		description: 'User is already following this instructor',
 	})
-	async followInstructor(@Param('id') id: string, @Body() dto: FollowInstructorDto, @CurrentLanguage() lang?: string) {
+	async followInstructor(
+		@Param('id') id: string,
+		@Body() dto: FollowInstructorDto,
+		@CurrentLanguage() lang?: string,
+	) {
 		const command = new FollowInstructorCommand(id, dto.userId, lang);
 		return await this.commandBus.execute(command);
 	}
@@ -633,7 +710,10 @@ export class InstructorsController {
 		schema: {
 			type: 'object',
 			properties: {
-				message: { type: 'string', example: 'Successfully unfollowed instructor' },
+				message: {
+					type: 'string',
+					example: 'Successfully unfollowed instructor',
+				},
 			},
 		},
 	})
@@ -643,7 +723,11 @@ export class InstructorsController {
 	@ApiNotFoundResponse({
 		description: 'Instructor or user not found',
 	})
-	async unfollowInstructor(@Param('id') id: string, @Body() dto: FollowInstructorDto, @CurrentLanguage() lang?: string) {
+	async unfollowInstructor(
+		@Param('id') id: string,
+		@Body() dto: FollowInstructorDto,
+		@CurrentLanguage() lang?: string,
+	) {
 		const command = new UnfollowInstructorCommand(id, dto.userId, lang);
 		return await this.commandBus.execute(command);
 	}

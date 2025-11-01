@@ -56,7 +56,10 @@ describe('TypeormRepository', () => {
 			const mockEntities = [{ id: '1', name: 'Test 1' }];
 			mockRepository.findAndCount.mockResolvedValue([mockEntities as any, 1]);
 
-			const result = await repository.findAll({ page: 1, limit: 10 });
+			const result = await repository.findAll({
+				page: 1,
+				limit: 10,
+			});
 
 			expect(result).toEqual({
 				data: mockEntities,
@@ -111,7 +114,9 @@ describe('TypeormRepository', () => {
 			const updateData = { name: 'Updated Name' };
 			const updatedEntity = { id: '1', name: 'Updated Name' };
 
-			mockRepository.update.mockResolvedValue({ affected: 1 } as any);
+			mockRepository.update.mockResolvedValue({
+				affected: 1,
+			} as any);
 			mockRepository.findOne.mockResolvedValue(updatedEntity as any);
 
 			const result = await repository.updateById('1', updateData);

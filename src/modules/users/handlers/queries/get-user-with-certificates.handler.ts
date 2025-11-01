@@ -7,7 +7,9 @@ import { AppProvidersTokens } from '@utils/app-constants';
 import { UserEntity } from '@entities/user.entity';
 
 @QueryHandler(GetUserWithCertificatesQuery)
-export class GetUserWithCertificatesHandler implements IQueryHandler<GetUserWithCertificatesQuery, UserEntity | null> {
+export class GetUserWithCertificatesHandler
+	implements IQueryHandler<GetUserWithCertificatesQuery, UserEntity | null>
+{
 	private readonly logger = new Logger(GetUserWithCertificatesHandler.name);
 
 	constructor(
@@ -22,11 +24,17 @@ export class GetUserWithCertificatesHandler implements IQueryHandler<GetUserWith
 		this.logger.log(`Getting user with certificates for ID: ${userId}`);
 
 		try {
-			const userWithCertificates = await this.userRepository.getUserWithCertificates(userId);
-			this.logger.log(`Query success: userId=${userId}, found=${!!userWithCertificates}`);
+			const userWithCertificates =
+				await this.userRepository.getUserWithCertificates(userId);
+			this.logger.log(
+				`Query success: userId=${userId}, found=${!!userWithCertificates}`,
+			);
 			return userWithCertificates ?? null;
 		} catch (error) {
-			this.logger.error(`Unexpected error in GetUserWithCertificatesHandler: ${error.message}`, error.stack);
+			this.logger.error(
+				`Unexpected error in GetUserWithCertificatesHandler: ${error.message}`,
+				error.stack,
+			);
 			await this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				`Failed to retrieve user with certificates for ID ${userId}`,

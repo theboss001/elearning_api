@@ -50,9 +50,14 @@ describe('AppTranslationService', () => {
 			const lang = 'en';
 			const defaultValue = 'Default message';
 
-			mockI18nService.translate.mockRejectedValue(new Error('Translation failed'));
+			mockI18nService.translate.mockRejectedValue(
+				new Error('Translation failed'),
+			);
 
-			const result = await service.translate(key, { lang, defaultValue });
+			const result = await service.translate(key, {
+				lang,
+				defaultValue,
+			});
 
 			expect(result).toBe(defaultValue);
 		});
@@ -61,7 +66,9 @@ describe('AppTranslationService', () => {
 			const key = 'nonexistent.key';
 			const lang = 'en';
 
-			mockI18nService.translate.mockRejectedValue(new Error('Translation failed'));
+			mockI18nService.translate.mockRejectedValue(
+				new Error('Translation failed'),
+			);
 
 			const result = await service.translate(key, { lang });
 
@@ -107,7 +114,9 @@ describe('AppTranslationService', () => {
 	describe('setLanguage', () => {
 		it('should log language setting', () => {
 			const lang = 'fr';
-			const loggerSpy = jest.spyOn(service['logger'], 'debug').mockImplementation();
+			const loggerSpy = jest
+				.spyOn(service['logger'], 'debug')
+				.mockImplementation();
 
 			service.setLanguage(lang);
 

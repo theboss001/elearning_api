@@ -50,7 +50,11 @@ describe('Countries (e2e)', () => {
 		it('should filter countries by continent', () => {
 			return request(app.getHttpServer())
 				.get('/countries')
-				.query({ continent: 'Europe', page: 1, limit: 10 })
+				.query({
+					continent: 'Europe',
+					page: 1,
+					limit: 10,
+				})
 				.expect(200)
 				.expect(res => {
 					expect(res.body.data).toBeDefined();
@@ -65,7 +69,11 @@ describe('Countries (e2e)', () => {
 		it('should filter countries by currency code', () => {
 			return request(app.getHttpServer())
 				.get('/countries')
-				.query({ currencyCode: 'EUR', page: 1, limit: 10 })
+				.query({
+					currencyCode: 'EUR',
+					page: 1,
+					limit: 10,
+				})
 				.expect(200)
 				.expect(res => {
 					expect(res.body.data).toBeDefined();
@@ -80,7 +88,11 @@ describe('Countries (e2e)', () => {
 		it('should filter landlocked countries', () => {
 			return request(app.getHttpServer())
 				.get('/countries')
-				.query({ isLandlocked: 'true', page: 1, limit: 10 })
+				.query({
+					isLandlocked: 'true',
+					page: 1,
+					limit: 10,
+				})
 				.expect(200)
 				.expect(res => {
 					expect(res.body.data).toBeDefined();
@@ -100,14 +112,22 @@ describe('Countries (e2e)', () => {
 				.expect(res => {
 					expect(res.body.data).toBeDefined();
 					if (res.body.data.length > 0) {
-						const hasFrance = res.body.data.some((country: any) => country.name.toLowerCase().includes('france'));
+						const hasFrance = res.body.data.some(
+							(country: any) =>
+								country.name
+									.toLowerCase()
+									.includes('france'),
+						);
 						expect(hasFrance).toBe(true);
 					}
 				});
 		});
 
 		it('should handle invalid pagination parameters', () => {
-			return request(app.getHttpServer()).get('/countries').query({ page: -1, limit: 0 }).expect(400);
+			return request(app.getHttpServer())
+				.get('/countries')
+				.query({ page: -1, limit: 0 })
+				.expect(400);
 		});
 	});
 
@@ -123,8 +143,12 @@ describe('Countries (e2e)', () => {
 					if (res.body.length > 0) {
 						const hasFrance = res.body.some(
 							(country: any) =>
-								country.name.toLowerCase().includes('france') ||
-								country.code.toLowerCase().includes('france'),
+								country.name
+									.toLowerCase()
+									.includes('france') ||
+								country.code
+									.toLowerCase()
+									.includes('france'),
 						);
 						expect(hasFrance).toBe(true);
 					}
@@ -136,7 +160,10 @@ describe('Countries (e2e)', () => {
 				.get('/countries/search')
 				.expect(200)
 				.expect(res => {
-					expect(res.body).toHaveProperty('error', 'Search term is required');
+					expect(res.body).toHaveProperty(
+						'error',
+						'Search term is required',
+					);
 				});
 		});
 	});

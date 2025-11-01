@@ -61,14 +61,24 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 		try {
 			return await this.unitOfWork.executeInTransaction(async manager => {
 				// Validate that the user exists
-				const user = await manager.findOne(UserEntity, { where: { id: userId } });
+				const user = await manager.findOne(UserEntity, {
+					where: { id: userId },
+				});
 				if (!user) {
 					this.logger.warn(`User ${userId} not found`);
-					await this.exceptionService.NotFoundException('user.notFound', `User with ID ${userId} does not exist`, lang);
+					await this.exceptionService.NotFoundException(
+						'user.notFound',
+						`User with ID ${userId} does not exist`,
+						lang,
+					);
 				}
 
 				// Validate that the country exists
-				const country = await manager.findOne(CountryEntity, { where: { id: countryId } });
+				const country = await manager.findOne(CountryEntity, {
+					where: {
+						id: countryId,
+					},
+				});
 				if (!country) {
 					this.logger.warn(`Country ${countryId} not found`);
 					await this.exceptionService.NotFoundException(
@@ -87,9 +97,13 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 					.getOne();
 
 				if (existingInstructor) {
-					this.logger.warn(`User ${userId} already has an instructor profile`);
+					this.logger.warn(
+						`User ${userId} already has an instructor profile`,
+					);
 					await this.exceptionService.ConflictException(
-						InstructorTranslationKeys[InstructorErrorCodes.USER_ALREADY_INSTRUCTOR],
+						InstructorTranslationKeys[
+							InstructorErrorCodes.USER_ALREADY_INSTRUCTOR
+						],
 						undefined,
 						lang,
 					);
@@ -110,7 +124,8 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 					expertiseArea,
 					specializations,
 					countryId,
-					educationLevel: educationLevel as InstructorEducationLevelEnum,
+					educationLevel:
+						educationLevel as InstructorEducationLevelEnum,
 					certifications,
 					experienceYear,
 					bio,
@@ -123,7 +138,8 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 					availabilityStatus:
 						(availabilityStatus as InstructorAvailabilityStatusEnum) ||
 						InstructorAvailabilityStatusEnum.PENDING_VERIFICATION,
-					verificationStatus: InstructorVerificationStatusEnum.PENDING,
+					verificationStatus:
+						InstructorVerificationStatusEnum.PENDING,
 					status: InstructorStatusEnum.ACTIVE,
 					featured: false,
 					notes,
@@ -142,21 +158,33 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 					onboardingCompleted: false,
 				});
 
-				const savedInstructor = await manager.save(InstructorEntity, instructor);
+				const savedInstructor = await manager.save(
+					InstructorEntity,
+					instructor,
+				);
 
 				// Associate languages if provided
 				if (languageIds && languageIds.length > 0) {
 					// Validate that all language IDs exist
-					const languageRepo = manager.getRepository(SupportedLanguageEntity);
+					const languageRepo =
+						manager.getRepository(SupportedLanguageEntity);
 					const existingLanguages = await languageRepo
 						.createQueryBuilder('lang')
-						.where('lang.id IN (:...languageIds)', { languageIds })
+						.where('lang.id IN (:...languageIds)', {
+							languageIds,
+						})
 						.getMany();
 
 					if (existingLanguages.length !== languageIds.length) {
-						const existingIds = existingLanguages.map(l => l.id);
-						const invalidIds = languageIds.filter(id => !existingIds.includes(id));
-						this.logger.warn(`Invalid language IDs: ${invalidIds.join(', ')}`);
+						const existingIds = existingLanguages.map(
+							l => l.id,
+						);
+						const invalidIds = languageIds.filter(
+							id => !existingIds.includes(id),
+						);
+						this.logger.warn(
+							`Invalid language IDs: ${invalidIds.join(', ')}`,
+						);
 						await this.exceptionService.BadRequestException(
 							'common.validation.invalidLanguageIds',
 							`Invalid language IDs: ${invalidIds.join(', ')}`,
@@ -171,29 +199,44 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 						.add(languageIds);
 				}
 
-				this.logger.log(`Instructor created successfully with code: ${instructorCode}`);
+				this.logger.log(
+					`Instructor created successfully with code: ${instructorCode}`,
+				);
 
 				// Return created instructor with relations
 				const createdInstructor = await manager.findOne(InstructorEntity, {
-					where: { id: savedInstructor.id },
+					where: {
+						id: savedInstructor.id,
+					},
 					relations: ['country', 'languages', 'user'],
 				});
 
 				if (!createdInstructor) {
-					this.logger.error(`Failed to retrieve created instructor ${savedInstructor.id}`);
+					this.logger.error(
+						`Failed to retrieve created instructor ${savedInstructor.id}`,
+					);
 					throw new Error('Failed to retrieve created instructor');
 				}
 
 				return createdInstructor;
 			});
 		} catch (error) {
-			this.logger.error(`Error creating instructor: ${error.message}`, error.stack);
+			this.logger.error(
+				`Error creating instructor: ${error.message}`,
+				error.stack,
+			);
 
 			// Handle unique constraint violations
-			if (error.code === '23505' || error.message?.includes('unique constraint')) {
+			if (
+				error.code === '23505' ||
+				error.message?.includes('unique constraint')
+			) {
 				if (error.message?.includes('instructorCode')) {
 					await this.exceptionService.ConflictException(
-						InstructorTranslationKeys[InstructorErrorCodes.INSTRUCTOR_CODE_ALREADY_EXISTS],
+						InstructorTranslationKeys[
+							InstructorErrorCodes
+								.INSTRUCTOR_CODE_ALREADY_EXISTS
+						],
 						undefined,
 						lang,
 					);
@@ -218,12 +261,17 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 	 * @param manager - EntityManager to use for database queries within transaction
 	 * @param maxRetries - Maximum number of retry attempts on collision
 	 */
-	private async generateInstructorCode(manager: EntityManager, maxRetries = 10): Promise<string> {
+	private async generateInstructorCode(
+		manager: EntityManager,
+		maxRetries = 10,
+	): Promise<string> {
 		const year = new Date().getFullYear();
 
 		for (let attempt = 1; attempt <= maxRetries; attempt++) {
 			// Generate cryptographically random 4-digit number (0000-9999)
-			const randomBytes = await import('crypto').then(crypto => crypto.randomBytes(2));
+			const randomBytes = await import('crypto').then(crypto =>
+				crypto.randomBytes(2),
+			);
 			const randomNumber = randomBytes.readUInt16BE(0) % 10000;
 			const paddedNumber = String(randomNumber).padStart(4, '0');
 			const instructorCode = `INST-${year}-${paddedNumber}`;
@@ -234,11 +282,15 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 			});
 
 			if (!existing) {
-				this.logger.debug(`Generated instructor code: ${instructorCode} on attempt ${attempt}`);
+				this.logger.debug(
+					`Generated instructor code: ${instructorCode} on attempt ${attempt}`,
+				);
 				return instructorCode;
 			}
 
-			this.logger.warn(`Instructor code ${instructorCode} collision on attempt ${attempt}/${maxRetries} (rare event)`);
+			this.logger.warn(
+				`Instructor code ${instructorCode} collision on attempt ${attempt}/${maxRetries} (rare event)`,
+			);
 
 			// Small delay before retry to reduce collision probability
 			if (attempt < maxRetries) {

@@ -20,15 +20,20 @@ export class BulkUpdateUsersHandler implements ICommandHandler<BulkUpdateUsersCo
 	async execute(command: BulkUpdateUsersCommand): Promise<void> {
 		const { userIds, updateData, lang } = command;
 
-		this.logger.log(`Bulk updating ${userIds.length} users with data: ${JSON.stringify(updateData)}`);
+		this.logger.log(
+			`Bulk updating ${userIds.length} users with data: ${JSON.stringify(updateData)}`,
+		);
 
 		try {
 			await this.unitOfWork.executeInTransaction(async () => {
 				// Validate that all users exist
 				for (const userId of userIds) {
-					const existingUser = await this.userRepository.findById(userId);
+					const existingUser =
+						await this.userRepository.findById(userId);
 					if (!existingUser) {
-						this.logger.warn(`User with ID ${userId} not found`);
+						this.logger.warn(
+							`User with ID ${userId} not found`,
+						);
 						await this.exceptionService.NotFoundException(
 							'user.notFound',
 							`User with ID ${userId} does not exist`,
@@ -39,21 +44,40 @@ export class BulkUpdateUsersHandler implements ICommandHandler<BulkUpdateUsersCo
 
 				// Update status if provided
 				if (updateData.status) {
-					await this.userRepository.bulkUpdateStatus(userIds, updateData.status);
-					this.logger.log(`Status updated for ${userIds.length} users to ${updateData.status}`);
+					await this.userRepository.bulkUpdateStatus(
+						userIds,
+						updateData.status,
+					);
+					this.logger.log(
+						`Status updated for ${userIds.length} users to ${updateData.status}`,
+					);
 				}
 
 				// Update subscription if provided
 				if (updateData.subscription) {
-					await this.userRepository.bulkUpdateSubscription(userIds, updateData.subscription);
-					this.logger.log(`Subscription updated for ${userIds.length} users to ${updateData.subscription}`);
+					await this.userRepository.bulkUpdateSubscription(
+						userIds,
+						updateData.subscription,
+					);
+					this.logger.log(
+						`Subscription updated for ${userIds.length} users to ${updateData.subscription}`,
+					);
 				}
 
-				this.logger.log(`Bulk update completed successfully for ${userIds.length} users`);
+				this.logger.log(
+					`Bulk update completed successfully for ${userIds.length} users`,
+				);
 			});
 		} catch (error) {
-			this.logger.error(`Unexpected error in BulkUpdateUsersHandler: ${error.message}`, error.stack);
-			await this.exceptionService.InternalServerErrorException('error.internalServerError', 'Error bulk updating users', lang);
+			this.logger.error(
+				`Unexpected error in BulkUpdateUsersHandler: ${error.message}`,
+				error.stack,
+			);
+			await this.exceptionService.InternalServerErrorException(
+				'error.internalServerError',
+				'Error bulk updating users',
+				lang,
+			);
 		}
 	}
 }

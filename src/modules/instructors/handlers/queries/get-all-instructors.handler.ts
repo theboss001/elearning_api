@@ -17,7 +17,9 @@ export class GetAllInstructorsHandler implements IQueryHandler<GetAllInstructors
 		protected readonly exceptionService: ExceptionsService,
 	) {}
 
-	async execute(query: GetAllInstructorsQuery): Promise<InstructorEntity[] | PaginatedResult<InstructorEntity>> {
+	async execute(
+		query: GetAllInstructorsQuery,
+	): Promise<InstructorEntity[] | PaginatedResult<InstructorEntity>> {
 		const { filters, pagination, lang } = query;
 
 		this.logger.log(
@@ -25,13 +27,21 @@ export class GetAllInstructorsHandler implements IQueryHandler<GetAllInstructors
 		);
 
 		try {
-			const instructors = await this.instructorsRepository.getAllInstructors(filters, pagination);
+			const instructors = await this.instructorsRepository.getAllInstructors(
+				filters,
+				pagination,
+			);
 
 			// Empty results are valid - return empty array or empty paginated result
-			this.logger.log(`Found ${isArray(instructors) ? instructors.length : instructors.total} instructors.`);
+			this.logger.log(
+				`Found ${isArray(instructors) ? instructors.length : instructors.total} instructors.`,
+			);
 			return instructors;
 		} catch (error) {
-			this.logger.error(`Error fetching instructors: ${error.message}`, error.stack);
+			this.logger.error(
+				`Error fetching instructors: ${error.message}`,
+				error.stack,
+			);
 			await this.exceptionService.InternalServerErrorException(
 				'common.error.internalServerError',
 				'Failed to fetch instructors',

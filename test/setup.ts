@@ -83,11 +83,13 @@ global.testUtils = {
 // Extend Jest matchers
 expect.extend({
 	toBeValidUUID(received: string) {
-		const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+		const uuidRegex =
+			/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 		const pass = uuidRegex.test(received);
 
 		return {
-			message: () => `expected ${received} ${pass ? 'not ' : ''}to be a valid UUID`,
+			message: () =>
+				`expected ${received} ${pass ? 'not ' : ''}to be a valid UUID`,
 			pass,
 		};
 	},
@@ -97,7 +99,8 @@ expect.extend({
 		const pass = !isNaN(date.getTime());
 
 		return {
-			message: () => `expected ${received} ${pass ? 'not ' : ''}to be a valid date`,
+			message: () =>
+				`expected ${received} ${pass ? 'not ' : ''}to be a valid date`,
 			pass,
 		};
 	},
