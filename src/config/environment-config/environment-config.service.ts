@@ -3,15 +3,93 @@ import {
 	IAppEnvironment,
 	IAppValidationSchema,
 	IAppEnvironmentConfigService,
+	IJwtValidationSchema,
+	IJwtConfig,
+	IAppJwtEnvironmentConfig,
+	IApiConsumersValidationSchema,
+	IAppApiConsumersEnvironmentConfig,
+	IApiConsumersConfig,
+	IEmailProviderValidationSchema,
+	IAppEmailProviderEnvironmentConfig,
+	IEmailProviderConfig,
 } from '@interfaces/app-environment';
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 
-export interface CompositeConfigServiceSchema extends IAppValidationSchema {}
+export interface CompositeConfigServiceSchema
+	extends IAppValidationSchema,
+		IJwtValidationSchema,
+		IApiConsumersValidationSchema,
+		IEmailProviderValidationSchema {}
 
 @Injectable()
-export class EnvironmentConfigService implements IAppEnvironmentConfigService<IAppEnvironment> {
+export class EnvironmentConfigService
+	implements
+		IAppEnvironmentConfigService<IAppEnvironment>,
+		IAppJwtEnvironmentConfig<IJwtConfig>,
+		IAppApiConsumersEnvironmentConfig<IApiConsumersConfig>,
+		IAppEmailProviderEnvironmentConfig<IEmailProviderConfig>
+{
 	constructor(private readonly configService: ConfigService<CompositeConfigServiceSchema>) {}
+	getFrontendBaseUrl(): string {
+		return this.configService.get<string>(`apiConsumersConfig.frontendBaseUrl`, {
+			infer: true,
+		});
+	}
+
+	getAdminDashboardUrl(): string {
+		return this.configService.get<string>(`apiConsumersConfig.adminDashboardUrl`, {
+			infer: true,
+		});
+	}
+
+	getJwtAccessTokenExpiresIn(): string {
+		return this.configService.get<string>(`jwt.accessTokenExpiresIn`, {
+			infer: true,
+		});
+	}
+
+	getJwtRefreshTokenExpiresIn(): string {
+		return this.configService.get<string>(`jwt.refreshTokenExpiresIn`, {
+			infer: true,
+		});
+	}
+
+	getJwtEmailVerificationTokenExpiresIn(): string {
+		return this.configService.get<string>(`jwt.emailVerificationTokenExpiresIn`, {
+			infer: true,
+		});
+	}
+
+	getJwtPasswordResetTokenExpiresIn(): string {
+		return this.configService.get<string>(`jwt.passwordResetTokenExpiresIn`, {
+			infer: true,
+		});
+	}
+
+	getJwtAccessSecret(): string {
+		return this.configService.get<string>(`jwt.accessTokenSecret`, {
+			infer: true,
+		});
+	}
+
+	getJwtRefreshSecret(): string {
+		return this.configService.get<string>(`jwt.refreshTokenSecret`, {
+			infer: true,
+		});
+	}
+
+	getJwtEmailVerificationSecret(): string {
+		return this.configService.get<string>(`jwt.emailVerificationSecret`, {
+			infer: true,
+		});
+	}
+
+	getJwtPasswordResetSecret(): string {
+		return this.configService.get<string>(`jwt.passwordResetSecret`, {
+			infer: true,
+		});
+	}
 
 	getHost(): string {
 		return this.configService.get<string>(`database.host`, {
@@ -99,6 +177,18 @@ export class EnvironmentConfigService implements IAppEnvironmentConfigService<IA
 
 	getAppContact(): string {
 		return this.configService.get<string>(`environment.appContact`, {
+			infer: true,
+		});
+	}
+
+	getResendEmailFrom(): string {
+		return this.configService.get<string>(`email.resendEmailFrom`, {
+			infer: true,
+		});
+	}
+
+	getResendApiKey(): string {
+		return this.configService.get<string>(`email.resendApiKey`, {
 			infer: true,
 		});
 	}

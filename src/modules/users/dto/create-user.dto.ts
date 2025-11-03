@@ -1,17 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
-import {
-	IsNotEmpty,
-	IsString,
-	IsEmail,
-	IsOptional,
-	IsEnum,
-	IsDateString,
-	IsUUID,
-	MinLength,
-	MaxLength,
-	Matches,
-} from 'class-validator';
-import { SchoolLevelEnum } from '@enums/entites-enums';
+import { IsNotEmpty, IsString, IsEmail, IsOptional, IsEnum, IsDateString, IsUUID, MinLength, MaxLength, Matches } from 'class-validator';
+import { SchoolLevelEnum } from '@enums/entities-enums';
 
 export class CreateUserDto {
 	@ApiProperty({

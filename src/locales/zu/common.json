@@ -117,5 +117,12 @@
 	},
 	"country": {
 		"notFound": "Izwe alifumanekanga"
-	}
+	},
+	"email": {
+		"missing_from_address": "Idilesi ye-imeyili ethi 'kusuka' ayilungiswanga. Sicela uxhumane nesevisi yokusekela.",
+		"missing_to_address": "Idilesi ye-imeyili ethi 'ku' ayilungiswanga. Sicela uxhumane nesevisi yokusekela.",
+		"missing_subject": "Isihloko se-imeyili asisethwanga. Sicela uxhumane nesevisi yokusekela.",
+		"missing_template": "Ithemplethi ye-imeyili ayisethwanga. Sicela uxhumane nesevisi yokusekela.",
+		"sending_failed": "Ukuthumela i-imeyili kwehlulekile. Sicela uzame futhi kamuva."
+	}	
 }

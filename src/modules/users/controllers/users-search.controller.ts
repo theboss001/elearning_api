@@ -3,7 +3,7 @@ import { QueryBus } from '@nestjs/cqrs';
 import { ApiTags, ApiOperation, ApiResponse, ApiParam, ApiQuery } from '@nestjs/swagger';
 import { CurrentLanguage } from 'src/decorators';
 import { UserEntity } from '@entities/user.entity';
-import { UserActivationStatusEnum, SchoolLevelEnum } from '@enums/entites-enums';
+import { UserActivationStatusEnum, SchoolLevelEnum } from '@enums/entities-enums';
 
 import {
 	SearchUsersQuery,
@@ -84,10 +84,7 @@ export class UsersSearchController {
 	})
 	@ApiResponse({ status: 200, description: 'Users found' })
 	@ApiResponse({ status: 500, description: 'Internal server error' })
-	async getUsersByCountry(
-		@Param('countryCode') countryCode: string,
-		@CurrentLanguage() lang?: string,
-	): Promise<UserEntity[]> {
+	async getUsersByCountry(@Param('countryCode') countryCode: string, @CurrentLanguage() lang?: string): Promise<UserEntity[]> {
 		const query = new GetUsersByCountryQuery(countryCode, lang);
 		return this.queryBus.execute(query);
 	}
@@ -101,10 +98,7 @@ export class UsersSearchController {
 	})
 	@ApiResponse({ status: 200, description: 'Users found' })
 	@ApiResponse({ status: 500, description: 'Internal server error' })
-	async getUsersByStatus(
-		@Param('status') status: string,
-		@CurrentLanguage() lang?: string,
-	): Promise<UserEntity[]> {
+	async getUsersByStatus(@Param('status') status: string, @CurrentLanguage() lang?: string): Promise<UserEntity[]> {
 		const query = new GetUsersByStatusQuery(status as UserActivationStatusEnum, lang);
 		return this.queryBus.execute(query);
 	}
@@ -118,10 +112,7 @@ export class UsersSearchController {
 	})
 	@ApiResponse({ status: 200, description: 'Users found' })
 	@ApiResponse({ status: 500, description: 'Internal server error' })
-	async getUsersBySchoolLevel(
-		@Param('schoolLevel') schoolLevel: string,
-		@CurrentLanguage() lang?: string,
-	): Promise<UserEntity[]> {
+	async getUsersBySchoolLevel(@Param('schoolLevel') schoolLevel: string, @CurrentLanguage() lang?: string): Promise<UserEntity[]> {
 		const query = new GetUsersBySchoolLevelQuery(schoolLevel as SchoolLevelEnum, lang);
 		return this.queryBus.execute(query);
 	}
@@ -135,10 +126,7 @@ export class UsersSearchController {
 	})
 	@ApiResponse({ status: 200, description: 'Active users found' })
 	@ApiResponse({ status: 500, description: 'Internal server error' })
-	async getActiveUsers(
-		@Query('days') days: number,
-		@CurrentLanguage() lang?: string,
-	): Promise<UserEntity[]> {
+	async getActiveUsers(@Query('days') days: number, @CurrentLanguage() lang?: string): Promise<UserEntity[]> {
 		const query = new GetActiveUsersQuery(days, lang);
 		return this.queryBus.execute(query);
 	}
@@ -152,10 +140,7 @@ export class UsersSearchController {
 	})
 	@ApiResponse({ status: 200, description: 'Inactive users found' })
 	@ApiResponse({ status: 500, description: 'Internal server error' })
-	async getInactiveUsers(
-		@Query('daysSinceLastActive') daysSinceLastActive: number,
-		@CurrentLanguage() lang?: string,
-	): Promise<UserEntity[]> {
+	async getInactiveUsers(@Query('daysSinceLastActive') daysSinceLastActive: number, @CurrentLanguage() lang?: string): Promise<UserEntity[]> {
 		const query = new GetInactiveUsersQuery(daysSinceLastActive, lang);
 		return this.queryBus.execute(query);
 	}
@@ -170,10 +155,7 @@ export class UsersSearchController {
 	})
 	@ApiResponse({ status: 200, description: 'Leaderboard data' })
 	@ApiResponse({ status: 500, description: 'Internal server error' })
-	async getLeaderboard(
-		@Query('limit') limit?: number,
-		@CurrentLanguage() lang?: string,
-	): Promise<UserEntity[]> {
+	async getLeaderboard(@Query('limit') limit?: number, @CurrentLanguage() lang?: string): Promise<UserEntity[]> {
 		const query = new GetLeaderboardQuery(limit, lang);
 		return this.queryBus.execute(query);
 	}
@@ -188,10 +170,7 @@ export class UsersSearchController {
 	})
 	@ApiResponse({ status: 200, description: 'Top performers data' })
 	@ApiResponse({ status: 500, description: 'Internal server error' })
-	async getTopPerformers(
-		@Query('limit') limit?: number,
-		@CurrentLanguage() lang?: string,
-	): Promise<UserEntity[]> {
+	async getTopPerformers(@Query('limit') limit?: number, @CurrentLanguage() lang?: string): Promise<UserEntity[]> {
 		const query = new GetTopPerformersQuery(limit, lang);
 		return this.queryBus.execute(query);
 	}

@@ -1,5 +1,5 @@
 import { UserEntity } from '@entities/user.entity';
-import { SubscriptionStatusEnum } from '@enums/entites-enums';
+import { SubscriptionStatusEnum } from '@enums/entities-enums';
 import { Controller, Put, HttpCode, HttpStatus, Param, Body, Get } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { ApiTags, ApiOperation, ApiParam, ApiResponse } from '@nestjs/swagger';

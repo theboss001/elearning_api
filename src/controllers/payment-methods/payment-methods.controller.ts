@@ -35,7 +35,7 @@ import {
 	PaymentMethodResponseDto,
 } from '@modules/payment-methods/dto';
 import { CurrentLanguage } from '../../decorators';
-import { PaymentMethodProvidersEnum, PaymentMethodTypeEnum } from '@enums/entites-enums';
+import { PaymentMethodProvidersEnum, PaymentMethodTypeEnum } from '@enums/entities-enums';
 
 @ApiTags('payment-methods')
 @Controller('payment-methods')

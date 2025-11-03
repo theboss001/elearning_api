@@ -16,7 +16,7 @@ import { Transform } from 'class-transformer';
 import {
 	InstructorEducationLevelEnum,
 	InstructorAvailabilityStatusEnum,
-} from '@enums/entites-enums';
+} from '@enums/entities-enums';
 
 /**
  * DTO for creating a new instructor

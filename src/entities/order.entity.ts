@@ -2,7 +2,7 @@ import { Column, Entity, JoinColumn, ManyToOne, OneToMany, OneToOne, Index } fro
 import { ApplicationEntity, InvoiceEntity, PaymentEntity, UserEntity } from '.';
 import { CourseOrderEntity } from './course-order.entity';
 import { TransactionEntity } from './transaction.entity';
-import { OrderStatusEnum, FulfillmentStatusEnum } from '@enums/entites-enums';
+import { OrderStatusEnum, FulfillmentStatusEnum } from '@enums/entities-enums';
 
 @Entity({ name: 'order', comment: 'Any order the user makes' })
 export class OrderEntity extends ApplicationEntity {

@@ -117,5 +117,12 @@
 	},
 	"country": {
 		"notFound": "País no encontrado"
+	},
+	"email": {
+		"missing_from_address": "La dirección de correo electrónico 'de' no está configurada. Por favor, contacte al soporte.",
+		"missing_to_address": "La dirección de correo electrónico 'a' no está configurada. Por favor, contacte al soporte.",
+		"missing_subject": "El asunto del correo electrónico no está configurado. Por favor, contacte al soporte.",
+		"missing_template": "La plantilla de correo electrónico no está configurada. Por favor, contacte al soporte.",
+		"sending_failed": "El envío del correo electrónico falló. Por favor, intente nuevamente más tarde."
 	}
 }

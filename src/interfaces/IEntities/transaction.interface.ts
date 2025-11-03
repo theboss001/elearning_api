@@ -2,7 +2,7 @@ import {
 	TransactionTypeEnum,
 	TransactionCategoryEnum,
 	TransactionStatusEnum,
-} from '@enums/entites-enums';
+} from '@enums/entities-enums';
 
 export interface ITransaction {
 	id: string;

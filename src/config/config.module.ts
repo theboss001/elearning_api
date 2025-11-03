@@ -8,6 +8,9 @@ import { AppProvidersTokens } from '@utils/app-constants';
 import { ConfigModule } from '@nestjs/config';
 import { environmentConfig } from './environment-config/environment.config';
 import { databaseConfig } from './database-config/database.config';
+import { AppJwtConfig, AppJwtModule } from './app-jwt';
+import { apiConsumersConfig } from './api-consumers-config';
+import { emailProviderConfig } from './email-provider-config';
 
 export const AppConfigModuleProviders: ProvidersType = [
 	{
@@ -23,6 +26,7 @@ export const AppConfigModuleProviders: ProvidersType = [
 export const AppConfigModuleImports: ImportsType = [
 	EnvironmentConfigModule,
 	DatabaseConfigModule,
+	AppJwtModule,
 	ConfigModule.forRoot({
 		isGlobal: true,
 		envFilePath: [`.env.${process.env.NODE_ENV || 'development'}`, '.env'],
@@ -35,7 +39,7 @@ export const AppConfigModuleImports: ImportsType = [
 		ignoreEnvFile: false,
 		validatePredefined: false,
 		skipProcessEnv: false,
-		load: [environmentConfig, databaseConfig],
+		load: [environmentConfig, databaseConfig, AppJwtConfig, apiConsumersConfig, emailProviderConfig],
 	}),
 ];
 

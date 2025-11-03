@@ -12,9 +12,7 @@ class FeaturesToggleConfig {
 	feature2: boolean;
 }
 
-export function validateFeaturesToggle(
-	config: Record<string, unknown>,
-): IFeaturesToggleValidationSchema {
+export function validateFeaturesToggle(config: Record<string, unknown>): IFeaturesToggleValidationSchema {
 	const validatedConfig = plainToInstance(FeaturesToggleConfig, config, {
 		enableImplicitConversion: true,
 	});

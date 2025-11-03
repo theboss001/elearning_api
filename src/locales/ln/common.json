@@ -135,5 +135,12 @@
 	},
 	"country": {
 		"notFound": "Mboka emonani te"
+	},
+	"email": {
+		"missing_from_address": "Adrese ya email 'kutoka' haijatengenezwa. Tafadhali wasiliana na msaada.",
+		"missing_to_address": "Adrese ya email 'ku' haijatengenezwa. Tafadhali wasiliana na msaada.",
+		"missing_subject": "Kichwa cha email hakijawekwa. Tafadhali wasiliana na msaada.",
+		"missing_template": "Kigezo cha email hakijawekwa. Tafadhali wasiliana na msaada.",
+		"sending_failed": "Kutuma email kimeshindwa. Tafadhali jaribu tena baadaye."
 	}
 }

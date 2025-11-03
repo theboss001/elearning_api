@@ -3,7 +3,7 @@ import {
 	InstructorVerificationStatusEnum,
 	InstructorStatusEnum,
 	InstructorEducationLevelEnum,
-} from '@enums/entites-enums';
+} from '@enums/entities-enums';
 import { IBadge, ICourse, ISupportedLanguage, IUser } from '..';
 
 export interface IInstructor {

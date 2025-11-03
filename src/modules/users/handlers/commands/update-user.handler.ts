@@ -5,7 +5,7 @@ import { UserRepository } from '@repositories/user-repository';
 import { UnitOfWorkService } from '@repositories/unit-of-work';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
-import { SubscriptionStatusEnum } from '@enums/entites-enums';
+import { SubscriptionStatusEnum } from '@enums/entities-enums';
 
 @CommandHandler(UpdateUserCommand)
 export class UpdateUserHandler implements ICommandHandler<UpdateUserCommand, void> {

@@ -117,5 +117,12 @@
   },
   "country": {
     "notFound": "A ko ri orilẹ-ede"
-  }
+  },
+  "email": {
+		"missing_from_address": "Adirẹsi imeeli 'lati' ko ṣeto. Jọwọ kan si atilẹyin.",
+		"missing_to_address": "Adirẹsi imeeli 'si' ko ṣeto. Jọwọ kan si atilẹyin.",
+		"missing_subject": "Kókòrò imeeli ko ṣeto. Jọwọ kan si atilẹyin.",
+		"missing_template": "A ko ṣeto àwòrán imeeli. Jọwọ kan si atilẹyin.",
+		"sending_failed": "Fifiranṣẹ imeeli kuna. Jọwọ gbiyanju lẹẹkansi nigbamii."
+	}
 }

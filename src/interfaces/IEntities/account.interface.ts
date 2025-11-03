@@ -1,4 +1,4 @@
-import { AccountStatusEnum } from '@enums/entites-enums';
+import { AccountStatusEnum } from '@enums/entities-enums';
 
 export interface IAccount {
 	id: string;

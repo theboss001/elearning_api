@@ -119,5 +119,12 @@
 	},
 	"country": {
 		"notFound": "Land nie gevind nie"
+	},
+	"email": {
+		"missing_from_address": "Die 'van' e-pos adres is nie gekonfigureer nie. Kontak asseblief ondersteuning.",
+		"missing_to_address": "Die 'na' e-pos adres is nie gekonfigureer nie. Kontak asseblief ondersteuning.",
+		"missing_subject": "Die e-pos onderwerp is nie gekonfigureer nie. Kontak asseblief ondersteuning.",
+		"missing_template": "Die e-pos sjabloon is nie gekonfigureer nie. Kontak asseblief ondersteuning.",
+		"sending_failed": "E-pos stuur het misluk. Probeer asseblief later weer."
 	}
 }

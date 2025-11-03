@@ -9,7 +9,7 @@ import {
 } from '@repositories/typeorm-repository';
 import { IBaseRepository } from '@repositories/base-repository/base-repository.interface';
 import { InstructorFilters } from '@interfaces/queries';
-import { InstructorVerificationStatusEnum, InstructorStatusEnum } from '@enums/entites-enums';
+import { InstructorVerificationStatusEnum, InstructorStatusEnum } from '@enums/entities-enums';
 
 @Injectable()
 export class InstructorsRepository

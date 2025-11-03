@@ -13,7 +13,7 @@ import { IBaseRepository } from '@repositories/base-repository/base-repository.i
 import {
 	PaymentMethodProvidersEnum,
 	PaymentMethodTypeEnum,
-} from '@enums/entites-enums/payment-method.enum';
+} from '@enums/entities-enums/payment-method.enum';
 
 export interface PaymentMethodFilters {
 	provider?: PaymentMethodProvidersEnum;

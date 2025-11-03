@@ -117,5 +117,12 @@
   },
   "country": {
     "notFound": "Nchi haijapatikana"
+  },
+  "email": {
+	"missing_from_address": "Anwani ya barua pepe ya 'kutoka' haijatengenezwa. Tafadhali wasiliana na msaada.",
+	"missing_to_address": "Anwani ya barua pepe ya 'ku' haijatengenezwa. Tafadhali wasiliana na msaada.",
+	"missing_subject": "Kichwa cha barua pepe hakijawekwa. Tafadhali wasiliana na msaada.",
+	"missing_template": "Kigezo cha barua pepe hakijawekwa. Tafadhali wasiliana na msaada.",
+	"sending_failed": "Kutuma barua pepe kimeshindwa. Tafadhali jaribu tena baadaye."
   }
 }

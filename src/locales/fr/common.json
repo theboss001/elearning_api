@@ -136,5 +136,12 @@
 	},
 	"country": {
 		"notFound": "Le pays n'a pas été trouvé"
+	},
+	"email": {
+		"missing_from_address": "L'adresse e-mail d'envoi n'est pas configurée. Veuillez contacter le support.",
+		"missing_to_address": "L'adresse e-mail de destination n'est pas configurée. Veuillez contacter le support.",
+		"missing_subject": "Le sujet de l'e-mail n'est pas configuré. Veuillez contacter le support.",
+		"missing_template": "Le modèle d'e-mail n'est pas configuré. Veuillez contacter le support.",
+		"sending_failed": "L'envoi de l'e-mail a échoué. Veuillez réessayer plus tard."
 	}
 }

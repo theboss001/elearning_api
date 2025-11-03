@@ -117,5 +117,12 @@
 	},
 	"country": {
 		"notFound": "Land nicht gefunden"
+	},
+	"email": {
+		"missing_from_address": "Die 'Von'-E-Mail-Adresse ist nicht konfiguriert. Bitte wenden Sie sich an den Support.",
+		"missing_to_address": "Die 'An'-E-Mail-Adresse ist nicht konfiguriert. Bitte wenden Sie sich an den Support.",
+		"missing_subject": "Der E-Mail-Betreff ist nicht konfiguriert. Bitte wenden Sie sich an den Support.",
+		"missing_template": "Die E-Mail-Vorlage ist nicht konfiguriert. Bitte wenden Sie sich an den Support.",
+		"sending_failed": "E-Mail-Versand fehlgeschlagen. Bitte versuchen Sie es später erneut."
 	}
 }

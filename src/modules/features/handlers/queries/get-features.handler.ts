@@ -4,7 +4,7 @@ import { FeaturesRepository } from '@repositories/features-repository';
 import { IFeatureToggleConfig } from '@interfaces/features';
 import { Scope, State, FeatureType, FeatureMap } from '@app-types/feature-toggle';
 import { FeatureEntity } from '@entities/feature.entity';
-import { ScopeEnum, StateEnum, FeatureTypeEnum } from '@enums/entites-enums';
+import { ScopeEnum, StateEnum, FeatureTypeEnum } from '@enums/entities-enums';
 import { FeatureExceptionsService } from '@exceptions/feature-exceptions.service';
 
 @QueryHandler(GetFeaturesQuery)

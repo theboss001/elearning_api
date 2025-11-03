@@ -15,7 +15,7 @@ import {
 	InstructorVerificationStatusEnum,
 	InstructorStatusEnum,
 	InstructorEducationLevelEnum,
-} from '@enums/entites-enums';
+} from '@enums/entities-enums';
 import { DataSource, EntityManager } from 'typeorm';
 
 @CommandHandler(CreateInstructorCommand)

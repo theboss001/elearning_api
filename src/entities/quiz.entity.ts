@@ -1,6 +1,6 @@
 import { Entity, Column, ManyToOne, OneToMany, JoinColumn } from 'typeorm';
 import { ApplicationEntity } from './application.entity';
-import { QuizTypeEnum, QuizDifficultyEnum, QuizStatusEnum } from '@enums/entites-enums';
+import { QuizTypeEnum, QuizDifficultyEnum, QuizStatusEnum } from '@enums/entities-enums';
 import { InstructorEntity } from './instructor.entity';
 import { UserQuizEntity } from './user-quiz.entity';
 import { CourseEntity } from './course.entity';

@@ -1,4 +1,4 @@
-import { PaymentMethodProvidersEnum, PaymentMethodTypeEnum } from '@enums/entites-enums';
+import { PaymentMethodProvidersEnum, PaymentMethodTypeEnum } from '@enums/entities-enums';
 import { ApplicationEntity, PaymentEntity } from '.';
 import { Column, Entity, OneToMany } from 'typeorm';
 import { CountryPaymentMethodEntity } from './country-payment-method.entity';

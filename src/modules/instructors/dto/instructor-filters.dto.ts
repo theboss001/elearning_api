@@ -6,7 +6,7 @@ import {
 	InstructorVerificationStatusEnum,
 	InstructorStatusEnum,
 	InstructorEducationLevelEnum,
-} from '@enums/entites-enums/instructor.enum';
+} from '@enums/entities-enums/instructor.enum';
 
 /**
  * InstructorFiltersDto - API input validation layer

@@ -8,7 +8,7 @@ import {
 	PaginatedResult,
 } from '@repositories/typeorm-repository';
 import { IBaseRepository } from '@repositories/base-repository/base-repository.interface';
-import { ScopeEnum, StateEnum, FeatureTypeEnum } from '@enums/entites-enums';
+import { ScopeEnum, StateEnum, FeatureTypeEnum } from '@enums/entities-enums';
 
 export interface FeatureFilters {
 	scope?: ScopeEnum;

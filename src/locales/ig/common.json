@@ -117,5 +117,12 @@
 	},
 	"country": {
 		"notFound": "Achọtaghị mba"
+	},
+	"email": {
+		"missing_from_address": "Adreesị ozi-e 'si' adịghị edozi. Biko kpọtụrụ nkwado.",
+		"missing_to_address": "Adreesị ozi-e 'na' adịghị edozi. Biko kpọtụrụ nkwado.",
+		"missing_subject": "Isiokwu ozi-e adịghị edozi. Biko kpọtụrụ nkwado.",
+		"missing_template": "Ụdị ozi-e adịghị edozi. Biko kpọtụrụ nkwado.",
+		"sending_failed": "Iziga ozi-e agaghị emezu. Biko nwalee ọzọ mgbe e mesịrị."
 	}
 }

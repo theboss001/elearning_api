@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsBoolean, IsEnum, IsOptional, IsString, Length, Matches } from 'class-validator';
-import { FeatureTypeEnum, ScopeEnum, StateEnum } from '@enums/entites-enums';
+import { FeatureTypeEnum, ScopeEnum, StateEnum } from '@enums/entities-enums';
 import { FEATURE_KEY_FORMAT } from '@utils/feature-constants';
 
 export class SetFeatureDto {

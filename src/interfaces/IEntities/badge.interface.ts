@@ -1,4 +1,4 @@
-import { BadgeTypeEnum, BadgeLevelEnum } from '@enums/entites-enums';
+import { BadgeTypeEnum, BadgeLevelEnum } from '@enums/entities-enums';
 
 export interface IBadge {
 	id: string;

@@ -3,7 +3,7 @@ import { ApplicationEntity } from './application.entity';
 import { InstructorEntity } from './instructor.entity';
 import { TransactionEntity } from './transaction.entity';
 import { PayoutEntity } from './payout.entity';
-import { AccountStatusEnum } from '@enums/entites-enums';
+import { AccountStatusEnum } from '@enums/entities-enums';
 import { IAccount } from '@interfaces/IEntities';
 
 @Entity({

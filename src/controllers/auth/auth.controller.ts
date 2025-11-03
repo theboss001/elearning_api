@@ -1,19 +1,57 @@
-import { Controller, HttpCode, Post, Body, BadRequestException, HttpStatus } from '@nestjs/common';
+import { Controller, HttpCode, Post, Body, BadRequestException, HttpStatus, Param, Put } from '@nestjs/common';
 import { CommandBus } from '@nestjs/cqrs';
 import { UserLogInCommand } from '@modules/auth/commands/cmd';
 import { IInstructor, IUser, LoginErrorResponse, LoginResponse, PasswordValidationErrorResponse } from '@interfaces/index';
 import { UserAuthDto } from '@modules/auth/dtos/user-auth.dto';
 import { CurrentLanguage } from 'src/decorators';
 import { ExternalLoggableUserTypeEnum } from '@enums/user-type';
-import { ApiBadRequestResponse, ApiBody, ApiOkResponse, ApiQuery, ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
+import { ApiBadRequestResponse, ApiBody, ApiOkResponse, ApiQuery, ApiTags, ApiOperation, ApiResponse, ApiParam } from '@nestjs/swagger';
 import { UserEntity } from '@entities/user.entity';
-import { CreateUserDto, CreateUserCommand } from '@modules/users';
+import { CreateUserDto, CreateUserCommand, VerifyUserEmailCommand, UpdateUserPasswordCommand, UpdateUserPasswordDto } from '@modules/users';
 
 @ApiTags('Auth')
 @Controller('auth')
 export class AuthController {
 	constructor(private readonly commandBus: CommandBus) {}
 
+	/**
+	 * User Registration
+	 * @param createUserDto - The request body for user account creation
+	 * @param lang - The detected language in user environment
+	 * @returns  - The created user entity
+	 */
+	@Post('/signup')
+	@HttpCode(HttpStatus.CREATED)
+	@ApiOperation({
+		summary: 'Create a new user',
+		description: 'Creates a new user account with the provided information',
+	})
+	@ApiResponse({ status: 201, description: 'User created successfully' })
+	@ApiResponse({
+		status: 400,
+		description: 'Bad request - validation failed',
+	})
+	@ApiResponse({
+		status: 409,
+		description: 'Conflict - user already exists',
+	})
+	@ApiResponse({ status: 500, description: 'Internal server error' })
+	async createUser(@Body() createUserDto: CreateUserDto, @CurrentLanguage() lang?: string): Promise<UserEntity> {
+		const userData = {
+			user: {
+				...createUserDto,
+			},
+		};
+		const command = new CreateUserCommand(userData, lang);
+		return this.commandBus.execute(command);
+	}
+
+	/**
+	 * User Login
+	 * @param userAuthDto - The request body for user authentication
+	 * @param lang - The detected language in user environment
+	 * @returns - The login response containing user information and tokens
+	 */
 	@Post('/signin')
 	@HttpCode(200)
 	@ApiOperation({
@@ -63,41 +101,65 @@ export class AuthController {
 		throw new BadRequestException('Invalid role');
 	}
 
-	@Post()
-	@HttpCode(HttpStatus.CREATED)
-	@ApiOperation({
-		summary: 'Create a new user',
-		description: 'Creates a new user account with the provided information',
+	/**
+	 * Verify User Email
+	 * @param userId - The ID of the user to verify email for
+	 * @param lang - The detected language in user environment
+	 * @returns - A response indicating the result of the email verification
+	 */
+	@Post(':id/verify-email')
+	@HttpCode(HttpStatus.OK)
+	@ApiOperation({ summary: 'Verify user email' })
+	@ApiParam({
+		name: 'id',
+		description: 'User ID',
+		type: 'string',
+		example: 'a1b2c3d4-e5f6-7890-1234-567890abcdef',
 	})
-	@ApiResponse({ status: 201, description: 'User created successfully' })
+	@ApiResponse({
+		status: 200,
+		description: 'Email verified successfully',
+	})
+	@ApiResponse({ status: 400, description: 'Email already verified' })
+	@ApiResponse({ status: 404, description: 'User not found' })
+	@ApiResponse({ status: 500, description: 'Internal server error' })
+	async verifyUserEmail(
+		@Param('id') userId: string,
+		@CurrentLanguage() lang?: string,
+	): Promise<{
+		responseMessage: string;
+		statusCode: number;
+		userId: string;
+	}> {
+		const command = new VerifyUserEmailCommand(userId, lang);
+		return this.commandBus.execute(command);
+	}
+
+	@Put(':id/password')
+	@HttpCode(HttpStatus.OK)
+	@ApiOperation({ summary: 'Update user password' })
+	@ApiParam({
+		name: 'id',
+		description: 'User ID',
+		type: 'string',
+		example: 'a1b2c3d4-e5f6-7890-1234-567890abcdef',
+	})
+	@ApiResponse({
+		status: 200,
+		description: 'Password updated successfully',
+	})
 	@ApiResponse({
 		status: 400,
 		description: 'Bad request - validation failed',
 	})
-	@ApiResponse({
-		status: 409,
-		description: 'Conflict - user already exists',
-	})
+	@ApiResponse({ status: 404, description: 'User not found' })
 	@ApiResponse({ status: 500, description: 'Internal server error' })
-	async createUser(@Body() createUserDto: CreateUserDto, @CurrentLanguage() lang?: string): Promise<UserEntity> {
-		const userData = {
-			user: {
-				firstName: createUserDto.firstName,
-				lastName: createUserDto.lastName,
-				userName: createUserDto.userName,
-				email: createUserDto.email,
-				password: createUserDto.password,
-				dateOfBirth: createUserDto.dateOfBirth,
-				countryId: createUserDto.countryId,
-				schoolLevel: createUserDto.schoolLevel,
-				profilePictureUrl: createUserDto.profilePictureUrl,
-				bio: createUserDto.bio,
-				phoneNumber: createUserDto.phoneNumber,
-				preferredLanguage: createUserDto.preferredLanguage || 'en',
-				timezone: createUserDto.timezone || 'UTC',
-			},
-		};
-		const command = new CreateUserCommand(userData, lang);
+	async updateUserPassword(
+		@Param('id') userId: string,
+		@Body() updatePasswordDto: UpdateUserPasswordDto,
+		@CurrentLanguage() lang?: string,
+	): Promise<void> {
+		const command = new UpdateUserPasswordCommand(userId, updatePasswordDto.newPassword, lang);
 		return this.commandBus.execute(command);
 	}
 }

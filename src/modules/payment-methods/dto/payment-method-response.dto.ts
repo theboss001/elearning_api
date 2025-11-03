@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { PaymentMethodProvidersEnum, PaymentMethodTypeEnum } from '@enums/entites-enums';
+import { PaymentMethodProvidersEnum, PaymentMethodTypeEnum } from '@enums/entities-enums';
 
 export class PaymentMethodResponseDto {
 	@ApiProperty({

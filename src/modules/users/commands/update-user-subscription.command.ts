@@ -1,4 +1,4 @@
-import { SubscriptionStatusEnum } from '@enums/entites-enums';
+import { SubscriptionStatusEnum } from '@enums/entities-enums';
 
 export class UpdateUserSubscriptionCommand {
 	constructor(

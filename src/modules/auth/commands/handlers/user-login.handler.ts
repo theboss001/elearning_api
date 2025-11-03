@@ -1,10 +1,6 @@
 import { ICommandHandler, CommandHandler, EventBus } from '@nestjs/cqrs';
 import { UserLogInCommand } from '../cmd/user-login.command';
-import {
-	LoginResponse,
-	LoginErrorResponse,
-	PasswordValidationErrorResponse,
-} from '@interfaces/auth';
+import { LoginResponse, LoginErrorResponse, PasswordValidationErrorResponse } from '@interfaces/auth';
 import { IUser } from '@interfaces/index';
 import { UserRepository } from '@repositories/user-repository';
 import { ExceptionsService } from '@exceptions/exceptions.service';
@@ -27,9 +23,7 @@ export class UserLogInHandler implements ICommandHandler<UserLogInCommand, Login
 		private readonly eventBus: EventBus,
 	) {}
 
-	async execute(
-		command: UserLogInCommand,
-	): Promise<LoginResponse<IUser> | LoginErrorResponse | PasswordValidationErrorResponse> {
+	async execute(command: UserLogInCommand): Promise<LoginResponse<IUser> | LoginErrorResponse | PasswordValidationErrorResponse> {
 		const { email, lang } = command;
 
 		this.logger.log(`Authenticating a user`);
@@ -40,10 +34,10 @@ export class UserLogInHandler implements ICommandHandler<UserLogInCommand, Login
 				this.logger.warn(`User does not exists!`);
 
 				return {
-					message: await this.translationService.translate(
-						'common.user.notFound',
-						{ lang, args: { email } },
-					),
+					message: await this.translationService.translate('common.user.notFound', {
+						lang,
+						args: { email },
+					}),
 					statusCode: 404,
 				};
 			}
@@ -52,10 +46,10 @@ export class UserLogInHandler implements ICommandHandler<UserLogInCommand, Login
 			if (!isPasswordValid) {
 				this.logger.warn(`Invalid password passed.`);
 				return {
-					message: await this.translationService.translate(
-						'common.user.badCredentials',
-						{ lang, args: { email } },
-					),
+					message: await this.translationService.translate('common.user.badCredentials', {
+						lang,
+						args: { email },
+					}),
 					statusCode: 401,
 				};
 			}
@@ -66,7 +60,7 @@ export class UserLogInHandler implements ICommandHandler<UserLogInCommand, Login
 
 			const token = this.jwtService.sign(payload);
 
-			this.logger.log(`User authenticated successfully: ${email}`);
+			this.logger.log(`User authenticated successfully.`);
 
 			this.logger.log(`publishing logged in user with ID ${user.id}`);
 			this.eventBus.publish(new UserLogInEvent(user));
@@ -79,12 +73,9 @@ export class UserLogInHandler implements ICommandHandler<UserLogInCommand, Login
 			if (error.status) {
 				throw error;
 			}
+
 			this.logger.error(`Authentication failed: ${error.message}`, error.stack);
-			await this.exceptionsService.UnauthorizedException(
-				'common.user.badCredentials',
-				'Authentication failed',
-				lang,
-			);
+			await this.exceptionsService.UnauthorizedException('common.user.badCredentials', 'Authentication failed', lang);
 		}
 	}
 }

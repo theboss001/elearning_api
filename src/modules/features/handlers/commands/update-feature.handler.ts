@@ -3,7 +3,7 @@ import { UpdateFeatureCommand } from '../../commands/update-feature.command';
 import { FeaturesRepository } from '@repositories/features-repository';
 import { FeatureUpdatedEvent } from '../../events/feature-updated.event';
 import { UnitOfWorkService } from '@repositories/unit-of-work';
-import { ScopeEnum, StateEnum, FeatureTypeEnum } from '@enums/entites-enums';
+import { ScopeEnum, StateEnum, FeatureTypeEnum } from '@enums/entities-enums';
 import { FeatureExceptionsService } from '@exceptions/feature-exceptions.service';
 import { validateFeatureKey } from '@utils/feature-constants';
 @CommandHandler(UpdateFeatureCommand)

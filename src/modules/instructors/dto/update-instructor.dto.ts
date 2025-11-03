@@ -21,7 +21,7 @@ import {
 	InstructorAvailabilityStatusEnum,
 	InstructorVerificationStatusEnum,
 	InstructorStatusEnum,
-} from '@enums/entites-enums';
+} from '@enums/entities-enums';
 
 /**
  * DTO for updating an instructor

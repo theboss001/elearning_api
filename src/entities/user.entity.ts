@@ -13,7 +13,7 @@ import {
 	SchoolLevelEnum,
 	UserActivationStatusEnum,
 	SubscriptionStatusEnum,
-} from '@enums/entites-enums';
+} from '@enums/entities-enums';
 import { UserCertificateEntity } from './user-certificate.entity';
 import { CertificateEntity } from './certificate.entity';
 import { CountryEntity } from './country.entity';

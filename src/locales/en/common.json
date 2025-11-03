@@ -135,5 +135,12 @@
 	},
 	"country": {
 		"notFound": "Country not found"
+	},
+	"email": {
+		"missing_from_address": "The 'from' email address is not configured. Please contact support.",
+		"missing_to_address": "The 'to' email address is not configured. Please contact support.",
+		"missing_subject": "The email subject is not configured. Please contact support.",
+		"missing_template": "The email template is not configured. Please contact support.",
+		"sending_failed": "Email sending failed. Please try again later."
 	}
 }

@@ -117,5 +117,12 @@
   },
   "country": {
     "notFound": "Ba a sami ƙasa ba"
-  }
+  },
+  "email": {
+		"missing_from_address": "Adireshin imel ɗin 'daga' ba a saita shi ba. Da fatan za a tuntuɓi tallafi.",
+		"missing_to_address": "Adireshin imel ɗin 'zuwa' ba a saita shi ba. Da fatan za a tuntuɓi tallafi.",
+		"missing_subject": "Batutuwan imel ba a saita shi ba. Da fatan za a tuntuɓi tallafi.",
+		"missing_template": "Samfurin imel ba a saita shi ba. Da fatan za a tuntuɓi tallafi.",
+		"sending_failed": "Aika imel ya gaza. Da fatan za a sake gwadawa daga baya."
+	}
 }

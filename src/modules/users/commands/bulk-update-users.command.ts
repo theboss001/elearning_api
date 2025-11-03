@@ -1,4 +1,4 @@
-import { UserActivationStatusEnum } from '@enums/entites-enums';
+import { UserActivationStatusEnum } from '@enums/entities-enums';
 import { SubscriptionData } from '@repositories/user-repository/user-repository.interface';
 
 export class BulkUpdateUsersCommand {

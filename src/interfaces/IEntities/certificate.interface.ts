@@ -1,4 +1,4 @@
-import { CertificateLevelEnum, CertificateTypeEnum } from '@enums/entites-enums';
+import { CertificateLevelEnum, CertificateTypeEnum } from '@enums/entities-enums';
 
 export interface ICertificate {
 	// Basic Information

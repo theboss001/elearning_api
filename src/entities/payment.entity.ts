@@ -1,6 +1,6 @@
 import { Entity, Column, JoinColumn, OneToOne, ManyToOne } from 'typeorm';
 import { ApplicationEntity, OrderEntity } from '.';
-import { PaymentStatusEnum } from '@enums/entites-enums';
+import { PaymentStatusEnum } from '@enums/entities-enums';
 import { PaymentMethodEntity } from './payment-method.entity';
 
 @Entity({ name: 'payment', comment: 'Any payment performed on the platform' })
