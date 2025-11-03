@@ -130,7 +130,8 @@
     "usernameAlreadyExists": "اسم المستخدم مستخدم بالفعل",
     "idRequired": "معرف المستخدم المطلوب مفقود",
     "growthStatsDateRequired": "تاريخ البداية أو النهاية المطلوب مفقود",
-    "alreadyExists": "المستخدم مستخدم بالفعل"
+    "alreadyExists": "المستخدم مستخدم بالفعل",
+	"badCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة"
   },
   "country": {
     "notFound": "البلد غير موجود"

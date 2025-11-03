@@ -6,6 +6,7 @@ import {
 
 export interface IUser {
 	// Basic Profile
+	id?: string;
 	firstName: string;
 	lastName: string;
 	userName: string;

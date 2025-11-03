@@ -112,7 +112,8 @@
     "usernameAlreadyExists": "Sunan mai amfani ya riga ya wanzu",
     "idRequired": "ID na mai amfani da ake bukata mank",
     "growthStatsDateRequired": "Ranar farko ko ƙarshe da ake bukata mank",
-    "alreadyExists": "Mai amfani ya riga ya wanzu"
+    "alreadyExists": "Mai amfani ya riga ya wanzu",
+	"badCredentials": "Imel na ƙasa na masu wanda"
   },
   "country": {
     "notFound": "Ba a sami ƙasa ba"

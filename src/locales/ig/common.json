@@ -112,9 +112,10 @@
 		"usernameAlreadyExists": "Aha onye ọrụ na-aghịrị",
 		"idRequired": "ID onye ọrụ achọrọ na-efu",
 		"growthStatsDateRequired": "Ụbọchị mmalite ma ọ bụ njedebe achọrọ na-efu",
-		"alreadyExists": "Onye ọrụ na-aghịrị"
+		"alreadyExists": "Onye ọrụ na-aghịrị",
+		"badCredentials": "Email na ƙasa na masu wanda"
 	},
 	"country": {
-		"notFound": "Country not found"
+		"notFound": "Achọtaghị mba"
 	}
 }

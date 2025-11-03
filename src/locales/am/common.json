@@ -113,7 +113,8 @@
     "usernameAlreadyExists": "የተጠቃሚ ስም አስቀድሞ አለ",
     "idRequired": "የሚፈለገው የተጠቃሚ መለያ የጎደለ",
     "growthStatsDateRequired": "የሚፈለገው የመጀመሪያ ወይም የመጨረሻ ቀን የጎደለ",
-    "alreadyExists": "ተጠቃሚ አስቀድሞ አለ"
+    "alreadyExists": "ተጠቃሚ አስቀድሞ አለ",
+	"badCredentials": "ኢሜይል ወይም ሶስትዎ ቅርጸት የተሳሳተ ነው"
   },
   "country": {
     "notFound": "ሀገር አልተገኘም"

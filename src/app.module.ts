@@ -19,7 +19,7 @@ import { ExceptionsModule } from '@exceptions/Exceptions.module';
 import { AppFiltersModule } from '@filters/filters.module';
 import { SentryModule } from '@sentry/nestjs/setup';
 import { UsersModule } from '@modules/users';
-
+import { AuthModule } from '@modules/auth/auth.module';
 @Module({
 	imports: [
 		SentryModule.forRoot(),
@@ -43,6 +43,7 @@ import { UsersModule } from '@modules/users';
 		FeaturesModule,
 		InstructorsModule,
 		UsersModule,
+		AuthModule,
 	],
 	controllers: [AppController],
 	providers: [AppService],

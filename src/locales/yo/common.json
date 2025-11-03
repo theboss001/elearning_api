@@ -112,7 +112,8 @@
     "usernameAlreadyExists": "Orukọ olumulo ti wa tẹlẹ",
     "idRequired": "ID olumulo ti a nilo ko wa na-aghịrọ na-efu",
     "growthStatsDateRequired": "Ọjọ ibẹrẹ tabi ipari ti a nilo ko wa na-aghịrọ na-efu",
-    "alreadyExists": "Olumulo na-aghịrị"
+    "alreadyExists": "Olumulo na-aghịrị",
+	"badCredentials": "Imeeli na ƙasa na masu wanda"
   },
   "country": {
     "notFound": "A ko ri orilẹ-ede"

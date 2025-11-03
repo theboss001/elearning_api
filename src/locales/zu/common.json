@@ -112,7 +112,8 @@
 		"usernameAlreadyExists": "Igama lomsebenzisi likhona kakade",
 		"idRequired": "I-ID yomsebenzisi edingekayo na-aghịrọ na-efu",
 		"growthStatsDateRequired": "Usuku lokuqala noma lokugcina oludingekayo na-aghịrọ na-efu",
-		"alreadyExists": "Umsebenzisi na-aghịrị"
+		"alreadyExists": "Umsebenzisi na-aghịrị",
+		"badCredentials": "I-imeyili na ƙasa na masu wanda"
 	},
 	"country": {
 		"notFound": "Izwe alifumanekanga"

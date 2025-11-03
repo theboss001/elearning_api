@@ -130,7 +130,8 @@
 		"usernameAlreadyExists": "Username already exists",
 		"idRequired": "Missing required user ID",
 		"growthStatsDateRequired": "Missing required start or end date",
-		"alreadyExists": "User already exists"
+		"alreadyExists": "User already exists",
+		"badCredentials": "Invalid email or password"
 	},
 	"country": {
 		"notFound": "Country not found"

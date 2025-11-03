@@ -130,7 +130,9 @@
 		"usernameAlreadyExists": "Ce nom d'utilisateur est déjà utilisé",
 		"idRequired": "L'identifiant utilisateur est requis",
 		"growthStatsDateRequired": "La date de début ou de fin manquante",
-		"alreadyExists": "L'utilisateur existe déjà"
+		"alreadyExists": "L'utilisateur existe déjà",
+		"badCredentials": "L'addresse email ou le mot de passe est incorrect"
+
 	},
 	"country": {
 		"notFound": "Le pays n'a pas été trouvé"

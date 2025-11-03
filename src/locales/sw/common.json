@@ -112,7 +112,8 @@
     "usernameAlreadyExists": "Jina la mtumiaji lipo tayari",
     "idRequired": "Kitambulisho cha mtumiaji kinachohitajika na-aghịrọ na-efu",
     "growthStatsDateRequired": "Tarehe ya mwanzo au ya mwisho inayohitajika na-aghịrọ na-efu",
-    "alreadyExists": "Mtumiaji na-aghịrị"
+    "alreadyExists": "Mtumiaji na-aghịrị",
+	"badCredentials": "Barua pepe na ƙasa na masu wanda"
   },
   "country": {
     "notFound": "Nchi haijapatikana"
