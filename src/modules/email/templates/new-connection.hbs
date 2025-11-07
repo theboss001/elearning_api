@@ -1,55 +1,14 @@
 <html>
 	<head>
-		<style>
-			body {
-				font-family: Arial, sans-serif;
-				background-color: #f9f9f9;
-				color: #333;
-				margin: 0;
-				padding: 0;
-			}
-			.container {
-				max-width: 600px;
-				margin: 40px auto;
-				background: #fff;
-				border-radius: 8px;
-				box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-				padding: 32px 24px;
-			}
-			.header {
-				font-size: 24px;
-				font-weight: bold;
-				margin-bottom: 16px;
-				color: #e67e22;
-			}
-			.content {
-				font-size: 16px;
-				margin-bottom: 24px;
-			}
-			.footer {
-				font-size: 13px;
-				color: #888;
-				margin-top: 32px;
-			}
-			.button {
-				display: inline-block;
-				padding: 12px 28px;
-				background: #e67e22;
-				color: #fff;
-				border-radius: 4px;
-				text-decoration: none;
-				font-weight: bold;
-				margin-top: 20px;
-			}
-		</style>
+		{{> styles}}
 	</head>
 	<body>
 		<div class="container">
-			<div class="header">{{connectionTitle}}</div>
+			<div class="header header--warning">{{connectionTitle}}</div>
 			<div class="content">
 				<p>{{connectionMessage}}</p>
 				{{#if actionUrl}}
-					<a href="{{actionUrl}}" class="button">{{actionText}}</a>
+					<a href="{{actionUrl}}" class="button button--warning">{{actionText}}</a>
 				{{/if}}
 				<p style="margin-top: 20px; color: #c0392b;" >
 					{{#if notHost}}

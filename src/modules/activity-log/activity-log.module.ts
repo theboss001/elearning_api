@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { Global, Module } from '@nestjs/common';
 import { CqrsModule } from '@nestjs/cqrs';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ActivityLogEntity } from '@entities/activity-log.entity';
@@ -11,6 +11,7 @@ const CommandHandlers = [LogUserActivityHandler];
 const QueryHandlers = [GetActivityLogsHandler];
 const Sagas = [ActivityLogSaga];
 
+@Global()
 @Module({
 	imports: [CqrsModule, TypeOrmModule.forFeature([ActivityLogEntity])],
 	providers: [ActivitylogRepository, ...CommandHandlers, ...QueryHandlers, ...Sagas],

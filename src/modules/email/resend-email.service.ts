@@ -31,7 +31,10 @@ export class ResendEmailService extends BaseEmail {
 
 		if (!this.envConfig.getResendApiKey()) {
 			this.logger.error('Resend API key is not configured.');
-			this.exceptionsService.BadRequestException('common.email.missing_api_key', 'Missing Resend API key');
+			this.exceptionsService.BadRequestException(
+				'common.email.missing_api_key',
+				'Missing Resend API key',
+			);
 		}
 
 		if (!this.envConfig.getResendEmailFrom()) {
@@ -41,16 +44,19 @@ export class ResendEmailService extends BaseEmail {
 
 		// Get templates directory from env or use default
 		const templatesPath = this.envConfig.getTemplatesDir() || 'src/modules/email/templates';
-		this.templatesDir = path.isAbsolute(templatesPath) 
-			? templatesPath 
+		this.templatesDir = path.isAbsolute(templatesPath)
+			? templatesPath
 			: path.join(process.cwd(), templatesPath);
-		
+
 		this.apiKey = this.envConfig.getResendApiKey();
 		this.from = this.envConfig.getResendEmailFrom();
 		this.client = new Resend(this.apiKey);
 	}
 
-	async send(_options: EmailRecipientOptions, extraArgs?: Record<string, unknown>): Promise<void> {
+	async send(
+		_options: EmailRecipientOptions,
+		extraArgs?: Record<string, unknown>,
+	): Promise<void> {
 		try {
 			// Validation
 			if (!_options.to) {
@@ -74,39 +80,68 @@ export class ResendEmailService extends BaseEmail {
 			};
 
 			// Render template with translations
-			const html = await this.renderTemplate(_options.template, fullBody || {}, _options.lang || 'en');
+			const html = await this.renderTemplate(
+				_options.template,
+				fullBody || {},
+				_options.lang || 'en',
+			);
 
 			// Send email via Resend
-			const result = await this.client.emails.send({
+			await this.client.emails.send({
 				from: this.from,
 				to: Array.isArray(_options.to) ? _options.to : [_options.to],
 				subject: _options.subject,
 				html,
-				...(_options.cc && { cc: Array.isArray(_options.cc) ? _options.cc : [_options.cc] }),
-				...(_options.bcc && { bcc: Array.isArray(_options.bcc) ? _options.bcc : [_options.bcc] }),
+				...(_options.cc && {
+					cc: Array.isArray(_options.cc) ? _options.cc : [_options.cc],
+				}),
+				...(_options.bcc && {
+					bcc: Array.isArray(_options.bcc) ? _options.bcc : [_options.bcc],
+				}),
 				...(_options.replyTo && { reply_to: _options.replyTo }),
 			});
 
 			this.logger.log(`Email sent successfully`);
 		} catch (error) {
 			this.logger.error(`Failed to send email: ${error.message}`, error.stack);
-			throw this.exceptionsService.InternalServerErrorException('common.email.sending_failed', error);
+			throw this.exceptionsService.InternalServerErrorException(
+				'common.email.sending_failed',
+				error,
+			);
 		}
 	}
 
 	/**
 	 * Render HTML template with Handlebars and translations
 	 */
-	protected async renderTemplate(template: string, body: Record<string, any>, lang: string): Promise<string> {
+	protected async renderTemplate(
+		template: string,
+		body: Record<string, any>,
+		lang: string,
+	): Promise<string> {
 		try {
 			// Translate template body values
 			const translatedBody = await this.translateTemplateBody(body, lang);
 
+			// Register partials from templates/partials if present
+			const partialsDir = path.join(this.templatesDir, 'partials');
+			if (fs.existsSync(partialsDir)) {
+				const files = fs.readdirSync(partialsDir).filter(f => f.endsWith('.hbs'));
+				for (const file of files) {
+					const name = path.basename(file, '.hbs');
+					const src = fs.readFileSync(path.join(partialsDir, file), 'utf-8');
+					Handlebars.registerPartial(name, src);
+				}
+			}
+
 			const templatePath = path.join(this.templatesDir, `${template}.hbs`);
 
-			if(!fs.existsSync(templatePath)) {
+			if (!fs.existsSync(templatePath)) {
 				this.logger.error(`Email template file not found: ${templatePath}`);
-				throw this.exceptionsService.InternalServerErrorException('common.email.template_not_found', `Template file not found: ${template}`);
+				throw this.exceptionsService.InternalServerErrorException(
+					'common.email.template_not_found',
+					`Template file not found: ${template}`,
+				);
 			}
 			// Compile and render with Handlebars
 			const templateSource = fs.readFileSync(templatePath, 'utf-8');
@@ -115,18 +150,27 @@ export class ResendEmailService extends BaseEmail {
 			return compiledTemplate(translatedBody);
 		} catch (error) {
 			this.logger.error(`Failed to render template: ${error.message}`, error.stack);
-			throw this.exceptionsService.InternalServerErrorException('common.email.template_render_failed', error);
+			throw this.exceptionsService.InternalServerErrorException(
+				'common.email.template_render_failed',
+				error,
+			);
 		}
 	}
 
 	/**
 	 * Translate a single key
 	 */
-	protected async translate(key: string, lang: string, args?: Record<string, any>): Promise<string> {
+	protected async translate(
+		key: string,
+		lang: string,
+		args?: Record<string, unknown>,
+	): Promise<string> {
 		try {
 			return await this.translationService.translate(key, { lang, args });
 		} catch (error) {
-			this.logger.warn(`Translation failed for key "${key}" in language "${lang}": ${error.message}`);
+			this.logger.warn(
+				`Translation failed for key "${key}" in language "${lang}": ${error.message}`,
+			);
 			return key;
 		}
 	}
@@ -134,8 +178,11 @@ export class ResendEmailService extends BaseEmail {
 	/**
 	 * Translate all string values in the template body
 	 */
-	protected async translateTemplateBody(body: Record<string, any>, lang: string): Promise<Record<string, any>> {
-		const translatedBody: Record<string, any> = {};
+	protected async translateTemplateBody(
+		body: Record<string, unknown>,
+		lang: string,
+	): Promise<Record<string, unknown>> {
+		const translatedBody: Record<string, unknown> = {};
 
 		for (const [key, value] of Object.entries(body)) {
 			if (typeof value === 'string') {
@@ -143,7 +190,10 @@ export class ResendEmailService extends BaseEmail {
 				translatedBody[key] = await this.translate(value, lang);
 			} else if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
 				// Recursively translate nested objects
-				translatedBody[key] = await this.translateTemplateBody(value, lang);
+				translatedBody[key] = await this.translateTemplateBody(
+					value as Record<string, unknown>,
+					lang,
+				);
 			} else {
 				// Keep non-string values as-is
 				translatedBody[key] = value;

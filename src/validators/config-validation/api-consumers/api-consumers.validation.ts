@@ -12,7 +12,9 @@ class ApiConsumerConfig implements IApiConsumersConfig {
 	adminDashboardUrl: string;
 }
 
-export function validateApiConsumersConfig(config: Record<string, any>): IApiConsumersValidationSchema {
+export function validateApiConsumersConfig(
+	config: Record<string, any>,
+): IApiConsumersValidationSchema {
 	const validateConfig = plainToClass(ApiConsumerConfig, config, {
 		enableImplicitConversion: true,
 	});

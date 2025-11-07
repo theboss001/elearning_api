@@ -16,7 +16,9 @@ class EmailProviderConfig {
 	templatesDir: string;
 }
 
-export function validateEmailProvider(config: Record<string, unknown>): IEmailProviderValidationSchema {
+export function validateEmailProvider(
+	config: Record<string, unknown>,
+): IEmailProviderValidationSchema {
 	const validatedConfig = plainToInstance(EmailProviderConfig, config, {
 		enableImplicitConversion: true,
 	});

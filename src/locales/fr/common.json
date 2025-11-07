@@ -162,5 +162,15 @@
 			"contactSupport": "Contacter le support",
 			"privacyPolicy": "Politique de confidentialité"
 		}
+	},
+	"security": {
+		"newConnection": {
+			"subject": "Nouvelle connexion à votre compte",
+			"title": "Nouvelle connexion détectée",
+			"message": "Nous avons détecté une nouvelle connexion à votre compte. Si c'était vous, aucune action n'est requise.",
+			"actionText": "Vérifier la sécurité du compte",
+			"notHostWarning": "Si ce n'était pas vous, nous vous recommandons de sécuriser immédiatement votre compte en changeant votre mot de passe et en activant l'authentification à deux facteurs.",
+			"footerText": "Ceci est une notification de sécurité. Vous la recevez car votre adresse e-mail est associée à un compte E‑Learning."
+		}
 	}
 }

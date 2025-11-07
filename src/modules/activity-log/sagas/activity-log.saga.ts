@@ -54,7 +54,11 @@ export class ActivityLogSaga {
 					{
 						email: event.user.email,
 						userName: event.user.userName,
+						ipAddress: event.ipAddress,
+						loggedAt: new Date().toISOString(),
 					},
+					event.deviceId,
+					event.userAgent,
 				);
 			}),
 		);

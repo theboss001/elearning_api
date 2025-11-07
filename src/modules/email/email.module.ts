@@ -11,7 +11,13 @@ const commandsHandlers = [SendEmailVerificationCommandHandler];
 const queriesHandlers = [];
 
 @Module({
-	imports: [EnvironmentConfigModule, AppTranslationModule, ExceptionsModule, AppJwtModule, CqrsModule.forRoot()],
+	imports: [
+		EnvironmentConfigModule,
+		AppTranslationModule,
+		ExceptionsModule,
+		AppJwtModule,
+		CqrsModule.forRoot(),
+	],
 	providers: [ResendEmailService, ...commandsHandlers, ...queriesHandlers],
 	exports: [ResendEmailService],
 })

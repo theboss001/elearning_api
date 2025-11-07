@@ -143,5 +143,15 @@
 		"contactSupport": "Wasiliana na Msaada",
 		"privacyPolicy": "Sera ya Faragha"
 	}
-  }
+  },
+	"security": {
+		"newConnection": {
+			"subject": "Kuingia Kwenye Akaunti Yako Kwenye Kifaa Kipya",
+			"title": "Kuingia Kwenye Akaunti Kipya Kumegunduliwa",
+			"message": "Tumeona kuingia mpya kwenye akaunti yako. Ikiwa ni wewe, huna haja ya kuchukua hatua yoyote.",
+			"actionText": "Kagua Usalama wa Akaunti",
+			"notHostWarning": "Ikiwa si wewe, tunapendekeza ulinzishe akaunti yako mara moja kwa kubadilisha nenosiri lako na kuwezesha uthibitishaji wa hatua mbili.",
+			"footerText": "Hii ni taarifa ya usalama. Unapokea hii kwa sababu barua pepe yako imeunganishwa na akaunti ya E‑Learning."
+		}
+	}
 }

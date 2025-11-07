@@ -3,7 +3,11 @@ import { UserEntity } from '@entities/user.entity';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { TypeormRepository } from '@repositories/typeorm-repository';
-import { UserActivationStatusEnum, SubscriptionStatusEnum, SchoolLevelEnum } from '@enums/entities-enums';
+import {
+	UserActivationStatusEnum,
+	SubscriptionStatusEnum,
+	SchoolLevelEnum,
+} from '@enums/entities-enums';
 import {
 	IUserRepository,
 	SearchOptions,
@@ -30,7 +34,9 @@ export class UserRepository extends TypeormRepository<UserEntity> implements IUs
 	}
 
 	async findByEmail(email: string, includePassword = false): Promise<UserEntity | null> {
-		const queryBuilder = this.userRepository.createQueryBuilder('user').where('user.email = :email', { email });
+		const queryBuilder = this.userRepository
+			.createQueryBuilder('user')
+			.where('user.email = :email', { email });
 
 		if (includePassword) {
 			queryBuilder.addSelect('user.password');
@@ -130,7 +136,13 @@ export class UserRepository extends TypeormRepository<UserEntity> implements IUs
 		await this.updateActivationStatus(userId, UserActivationStatusEnum.ACTIVE);
 	}
 
-	async updateSubscription(userId: string, planId: string, status: SubscriptionStatusEnum, startDate?: Date, endDate?: Date): Promise<void> {
+	async updateSubscription(
+		userId: string,
+		planId: string,
+		status: SubscriptionStatusEnum,
+		startDate?: Date,
+		endDate?: Date,
+	): Promise<void> {
 		const updateData: Partial<UserEntity> = {
 			subscriptionPlanId: planId,
 			subscriptionStatus: status,
@@ -257,7 +269,10 @@ export class UserRepository extends TypeormRepository<UserEntity> implements IUs
 			throw new Error('User not found');
 		}
 
-		const completionRate = user.totalCoursesEnrolled > 0 ? (user.totalCoursesCompleted / user.totalCoursesEnrolled) * 100 : 0;
+		const completionRate =
+			user.totalCoursesEnrolled > 0
+				? (user.totalCoursesCompleted / user.totalCoursesEnrolled) * 100
+				: 0;
 
 		return {
 			totalCoursesEnrolled: user.totalCoursesEnrolled,
@@ -371,7 +386,10 @@ export class UserRepository extends TypeormRepository<UserEntity> implements IUs
 		await this.userRepository.update(userId, profileData);
 	}
 
-	async updateNotificationPreferences(userId: string, preferences: Record<string, boolean>): Promise<void> {
+	async updateNotificationPreferences(
+		userId: string,
+		preferences: Record<string, boolean>,
+	): Promise<void> {
 		await this.userRepository.update(userId, {
 			notificationPreferences: preferences,
 		});
@@ -508,7 +526,10 @@ export class UserRepository extends TypeormRepository<UserEntity> implements IUs
 		};
 	}
 
-	async findUsersByCountry(countryId: string, options?: FindManyOptions<UserEntity>): Promise<UserEntity[]> {
+	async findUsersByCountry(
+		countryId: string,
+		options?: FindManyOptions<UserEntity>,
+	): Promise<UserEntity[]> {
 		return this.userRepository.find({
 			where: { countryId },
 			...options,
@@ -639,7 +660,10 @@ export class UserRepository extends TypeormRepository<UserEntity> implements IUs
 			.execute();
 	}
 
-	async bulkUpdateSubscription(userIds: string[], subscriptionData: Partial<SubscriptionData>): Promise<void> {
+	async bulkUpdateSubscription(
+		userIds: string[],
+		subscriptionData: Partial<SubscriptionData>,
+	): Promise<void> {
 		await this.userRepository
 			.createQueryBuilder()
 			.update(UserEntity)
@@ -649,7 +673,11 @@ export class UserRepository extends TypeormRepository<UserEntity> implements IUs
 	}
 
 	async bulkDeleteUsers(userIds: string[]): Promise<void> {
-		await this.userRepository.createQueryBuilder().delete().where('id IN (:...ids)', { ids: userIds }).execute();
+		await this.userRepository
+			.createQueryBuilder()
+			.delete()
+			.where('id IN (:...ids)', { ids: userIds })
+			.execute();
 	}
 
 	async bulkSoftDeleteUsers(userIds: string[]): Promise<void> {
@@ -717,7 +745,8 @@ export class UserRepository extends TypeormRepository<UserEntity> implements IUs
 		]);
 
 		const totalPoints = users.reduce((sum, user) => sum + user.totalPoints, 0);
-		const averageLevel = users.length > 0 ? users.reduce((sum, user) => sum + user.level, 0) / users.length : 0;
+		const averageLevel =
+			users.length > 0 ? users.reduce((sum, user) => sum + user.level, 0) / users.length : 0;
 
 		return {
 			activeUsers,

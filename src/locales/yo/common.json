@@ -143,5 +143,15 @@
 			"contactSupport": "Kan si Atilẹyin",
 			"privacyPolicy": "Eto Imulo Aṣiri"
 		}
+	},
+	"security": {
+		"newConnection": {
+			"subject": "Iwọle tuntun si akọọlẹ rẹ",
+			"title": "A ti ṣe awari iwọle tuntun",
+			"message": "A ti ṣe awari iwọle tuntun si akọọlẹ rẹ. Ti iwọ ni, ko si iṣe ti o nilo.",
+			"actionText": "Ṣayẹwo aabo akọọlẹ",
+			"notHostWarning": "Ti kii ṣe iwọ ni, a ṣeduro pe ki o ṣe aabo akọọlẹ rẹ lẹsẹkẹsẹ nipa yiyipada ọrọ igbaniwọle rẹ ati ṣiṣi idaniloju meji.",
+			"footerText": "Eyi jẹ ifitonileti aabo. O gba nitori adirẹsi imeeli rẹ ni asopọ pẹlu akọọlẹ E‑Learning."
+		}
 	}
 }

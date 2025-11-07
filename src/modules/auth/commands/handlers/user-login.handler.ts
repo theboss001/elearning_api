@@ -31,7 +31,7 @@ export class UserLogInHandler implements ICommandHandler<UserLogInCommand, Login
 	async execute(
 		command: UserLogInCommand,
 	): Promise<LoginResponse<IUser> | LoginErrorResponse | PasswordValidationErrorResponse> {
-		const { email, lang } = command;
+		const { email, lang, metadata } = command;
 
 		this.logger.log(`Authenticating a user`);
 
@@ -76,7 +76,15 @@ export class UserLogInHandler implements ICommandHandler<UserLogInCommand, Login
 
 			this.logger.log(`publishing logged in user with ID ${user.id}`);
 
-			this.eventBus.publish(new UserLogInEvent(userWithCountry || user));
+			this.eventBus.publish(
+				new UserLogInEvent(
+					userWithCountry || user,
+					lang,
+					metadata?.ipAddress,
+					metadata?.userAgent,
+					metadata?.deviceId,
+				),
+			);
 			return {
 				accessToken: token,
 				refreshToken: null,

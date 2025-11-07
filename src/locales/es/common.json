@@ -143,5 +143,15 @@
 			"contactSupport": "Contactar soporte",
 			"privacyPolicy": "Política de privacidad"
 		}
+	},
+	"security": {
+		"newConnection": {
+			"subject": "Nuevo inicio de sesión en tu cuenta",
+			"title": "Nuevo inicio de sesión detectado",
+			"message": "Hemos detectado un nuevo inicio de sesión en tu cuenta. Si fuiste tú, no necesitas realizar ninguna acción.",
+			"actionText": "Revisar la seguridad de la cuenta",
+			"notHostWarning": "Si no fuiste tú, te recomendamos asegurar tu cuenta de inmediato cambiando tu contraseña y habilitando la autenticación en dos factores.",
+			"footerText": "Esta es una notificación de seguridad. La recibes porque tu correo electrónico está asociado a una cuenta de E‑Learning."
+		}
 	}
 }

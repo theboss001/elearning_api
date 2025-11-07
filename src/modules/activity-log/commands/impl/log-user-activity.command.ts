@@ -11,5 +11,7 @@ export class LogUserActivityCommand implements ICommand {
 		public readonly actorType: ActorTypeEnum,
 		public readonly actorId?: string,
 		public readonly metadata?: Record<string, unknown>,
+		public readonly device?: string,
+		public readonly userAgent?: string,
 	) {}
 }

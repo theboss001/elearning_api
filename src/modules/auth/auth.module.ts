@@ -12,6 +12,7 @@ import { UserLogInHandler, UpdateUserLastLoginHandler } from './commands/handler
 import { UserLogInEventHandler } from './events';
 import { EmailModule } from '@modules/email';
 import { AppJwtModule } from '@config/app-jwt';
+import { EnvironmentConfigModule } from '@config/environment-config';
 
 //handlers imports
 const handlers = [UserLogInHandler, UpdateUserLastLoginHandler];
@@ -28,6 +29,7 @@ const sagas = [UserLoginSaga];
 		TypeOrmModule.forFeature([UserEntity, InstructorEntity]),
 		EmailModule,
 		AppJwtModule,
+		EnvironmentConfigModule,
 	],
 	controllers: [AuthController],
 	providers: [...handlers, ...sagas, ...events, UserRepository],

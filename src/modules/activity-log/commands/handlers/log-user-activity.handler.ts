@@ -10,8 +10,18 @@ export class LogUserActivityHandler implements ICommandHandler<LogUserActivityCo
 	constructor(private readonly activityLogRepository: ActivitylogRepository) {}
 
 	async execute(command: LogUserActivityCommand): Promise<void> {
-		const { subject, subjectId, action, countryId, countryName, actorType, actorId, metadata } =
-			command;
+		const {
+			subject,
+			subjectId,
+			action,
+			countryId,
+			countryName,
+			actorType,
+			actorId,
+			metadata,
+			device,
+			userAgent,
+		} = command;
 
 		try {
 			await this.activityLogRepository.logActivity({
@@ -23,6 +33,8 @@ export class LogUserActivityHandler implements ICommandHandler<LogUserActivityCo
 				actorType,
 				actorId,
 				metadata,
+				device,
+				userAgent,
 			});
 
 			this.logger.log(

@@ -32,6 +32,8 @@ export interface IActivityLogCreateData {
 	actorId?: string;
 	actorType: ActorTypeEnum;
 	metadata?: Record<string, unknown>;
+	device?: string;
+	userAgent?: string;
 }
 
 @Injectable()

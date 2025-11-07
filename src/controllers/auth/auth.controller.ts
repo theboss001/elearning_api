@@ -7,6 +7,7 @@ import {
 	HttpStatus,
 	Param,
 	Put,
+	Req,
 } from '@nestjs/common';
 import { CommandBus } from '@nestjs/cqrs';
 import { UserLogInCommand } from '@modules/auth/commands/cmd';
@@ -19,6 +20,7 @@ import {
 } from '@interfaces/index';
 import { UserAuthDto } from '@modules/auth/dtos/user-auth.dto';
 import { CurrentLanguage } from 'src/decorators';
+import { Request } from 'express';
 import { ExternalLoggableUserTypeEnum } from '@enums/user-type';
 import {
 	ApiBadRequestResponse,
@@ -120,13 +122,26 @@ export class AuthController {
 	async login(
 		@Body() userAuthDto: UserAuthDto,
 		@CurrentLanguage() lang?: string,
+		@Req() req?: Request,
 	): Promise<
 		LoginResponse<IUser | IInstructor> | LoginErrorResponse | PasswordValidationErrorResponse
 	> {
 		const { email, password, role } = userAuthDto;
 
+		// Capture connection metadata
+		const forwardedFor = (req?.headers?.['x-forwarded-for'] as string) || '';
+		const ip = forwardedFor.split(',')[0]?.trim() || (req?.ip as string) || undefined;
+		const userAgent = (req?.headers?.['user-agent'] as string) || undefined;
+		const deviceId = (req?.headers?.['x-device-id'] as string) || undefined;
+
 		if (role === ExternalLoggableUserTypeEnum.USER) {
-			return await this.commandBus.execute(new UserLogInCommand(email, password, lang));
+			return await this.commandBus.execute(
+				new UserLogInCommand(email, password, lang, {
+					ipAddress: ip,
+					userAgent,
+					deviceId,
+				}),
+			);
 		}
 
 		if (role === ExternalLoggableUserTypeEnum.INSTRUCTOR) {

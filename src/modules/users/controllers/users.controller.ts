@@ -1,11 +1,27 @@
-import { Controller, Get, Put, Delete, Body, Param, Query, HttpCode, HttpStatus } from '@nestjs/common';
+import {
+	Controller,
+	Get,
+	Put,
+	Delete,
+	Body,
+	Param,
+	Query,
+	HttpCode,
+	HttpStatus,
+} from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { ApiTags, ApiOperation, ApiResponse, ApiParam, ApiQuery } from '@nestjs/swagger';
 import { CurrentLanguage } from 'src/decorators';
 import { UserEntity } from '@entities/user.entity';
 import { UpdateUserCommand, DeleteUserCommand } from '../commands';
 import { UpdateUserDto } from '../dto';
-import { GetUserByIdQuery, GetUserByEmailQuery, GetUserByUserNameQuery, GetUserByEmailOrUserNameQuery, GetAllUsersQuery } from '../queries';
+import {
+	GetUserByIdQuery,
+	GetUserByEmailQuery,
+	GetUserByUserNameQuery,
+	GetUserByEmailOrUserNameQuery,
+	GetAllUsersQuery,
+} from '../queries';
 
 @ApiTags('Users - Core')
 @Controller('users')
@@ -38,7 +54,11 @@ export class UsersController {
 		description: 'Conflict - email or username already exists',
 	})
 	@ApiResponse({ status: 500, description: 'Internal server error' })
-	async updateUser(@Param('id') userId: string, @Body() body: UpdateUserDto, @CurrentLanguage() lang?: string): Promise<UserEntity> {
+	async updateUser(
+		@Param('id') userId: string,
+		@Body() body: UpdateUserDto,
+		@CurrentLanguage() lang?: string,
+	): Promise<UserEntity> {
 		const updateUserData = { user: body };
 		const command = new UpdateUserCommand(userId, updateUserData, lang);
 		return this.commandBus.execute(command);
@@ -135,7 +155,10 @@ export class UsersController {
 	@ApiResponse({ status: 200, description: 'User found' })
 	@ApiResponse({ status: 404, description: 'User not found' })
 	@ApiResponse({ status: 500, description: 'Internal server error' })
-	async getUserByUsername(@Param('username') username: string, @CurrentLanguage() lang?: string): Promise<UserEntity | null> {
+	async getUserByUsername(
+		@Param('username') username: string,
+		@CurrentLanguage() lang?: string,
+	): Promise<UserEntity | null> {
 		const query = new GetUserByUserNameQuery(username, lang);
 		return this.queryBus.execute(query);
 	}
@@ -150,7 +173,10 @@ export class UsersController {
 	@ApiResponse({ status: 200, description: 'User found' })
 	@ApiResponse({ status: 404, description: 'User not found' })
 	@ApiResponse({ status: 500, description: 'Internal server error' })
-	async getUserByEmailOrUsername(@Param('identifier') identifier: string, @CurrentLanguage() lang?: string): Promise<UserEntity | null> {
+	async getUserByEmailOrUsername(
+		@Param('identifier') identifier: string,
+		@CurrentLanguage() lang?: string,
+	): Promise<UserEntity | null> {
 		const query = new GetUserByEmailOrUserNameQuery(identifier, lang);
 		return this.queryBus.execute(query);
 	}
@@ -159,7 +185,10 @@ export class UsersController {
 	@ApiOperation({ summary: 'Get all users' })
 	@ApiResponse({ status: 200, description: 'Users found' })
 	@ApiResponse({ status: 500, description: 'Internal server error' })
-	async getAllUsers(@Query() options?: Record<string, unknown>, @CurrentLanguage() lang?: string): Promise<UserEntity[]> {
+	async getAllUsers(
+		@Query() options?: Record<string, unknown>,
+		@CurrentLanguage() lang?: string,
+	): Promise<UserEntity[]> {
 		const query = new GetAllUsersQuery(options, lang);
 		return this.queryBus.execute(query);
 	}

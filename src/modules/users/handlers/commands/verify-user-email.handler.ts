@@ -32,13 +32,21 @@ export class VerifyUserEmailHandler implements ICommandHandler<VerifyUserEmailCo
 				const user = await this.userRepository.findById(userId);
 				if (!user) {
 					this.logger.warn(`User with ID ${userId} not found`);
-					await this.exceptionService.NotFoundException('user.notFound', 'User not found', lang);
+					await this.exceptionService.NotFoundException(
+						'user.notFound',
+						'User not found',
+						lang,
+					);
 				}
 
 				// Check if email is already verified
 				if (user.emailVerified) {
 					this.logger.warn(`Email already verified for user ID: ${userId}`);
-					await this.exceptionService.BadRequestException('user.emailAlreadyVerified', 'Email already verified', lang);
+					await this.exceptionService.BadRequestException(
+						'user.emailAlreadyVerified',
+						'Email already verified',
+						lang,
+					);
 				}
 
 				await this.userRepository.verifyEmail(userId);
@@ -52,7 +60,11 @@ export class VerifyUserEmailHandler implements ICommandHandler<VerifyUserEmailCo
 			return result;
 		} catch (error) {
 			this.logger.error(`Error verifying user email: ${error.message}`, error.stack);
-			await this.exceptionService.InternalServerErrorException('error.internalServerError', 'Error verifying user email', lang);
+			await this.exceptionService.InternalServerErrorException(
+				'error.internalServerError',
+				'Error verifying user email',
+				lang,
+			);
 		}
 	}
 }

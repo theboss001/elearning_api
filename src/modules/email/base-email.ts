@@ -21,12 +21,21 @@ export abstract class BaseEmail {
 	 * @param body - body data for the template
 	 * @param lang - language code
 	 */
-	protected abstract renderTemplate(template: string, body: Record<string, any>, lang: string): Promise<string>;
+	protected abstract renderTemplate(
+		template: string,
+		body: Record<string, any>,
+		lang: string,
+	): Promise<string>;
+
 	/**
 	 * Translation method
 	 * @param key - The key to translate
 	 * @param lang - The language to translate to
 	 * @param args - Optional arguments for translation
 	 */
-	protected abstract translate(key: string, lang: string, args?: Record<string, any>): Promise<string>;
+	protected abstract translate(
+		key: string,
+		lang: string,
+		args?: Record<string, any>,
+	): Promise<string>;
 }
