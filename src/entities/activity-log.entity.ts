@@ -38,6 +38,12 @@ export class ActivityLogEntity extends ApplicationEntity implements IActivityLog
 	@Column({ name: 'actor_type', type: 'enum', enum: ActorTypeEnum, nullable: false })
 	actorType: ActorTypeEnum;
 
+	@Column({ type: 'varchar', length: 255, nullable: true })
+	device?: string;
+
+	@Column({ name: 'user_agent', type: 'varchar', length: 255, nullable: true })
+	userAgent?: string;
+
 	@ManyToOne(() => CountryEntity, country => country.activityLogs)
 	@JoinColumn({
 		name: 'country_id',
