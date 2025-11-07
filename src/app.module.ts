@@ -21,6 +21,7 @@ import { SentryModule } from '@sentry/nestjs/setup';
 import { UsersModule } from '@modules/users';
 import { AuthModule } from '@modules/auth/auth.module';
 import { EmailModule } from '@modules/email';
+import { ActivityLogModule } from '@modules/activity-log/activity-log.module';
 @Module({
 	imports: [
 		SentryModule.forRoot(),
@@ -46,6 +47,7 @@ import { EmailModule } from '@modules/email';
 		UsersModule,
 		AuthModule,
 		EmailModule,
+		ActivityLogModule,
 	],
 	controllers: [AppController],
 	providers: [AppService],

@@ -43,6 +43,7 @@ export interface IAppApiConsumersEnvironmentConfig<T extends IApiConsumersConfig
 export interface IEmailProviderConfig {
 	resendEmailFrom: string;
 	resendApiKey: string;
+	templatesDir: string;
 }
 
 export interface IEmailProviderValidationSchema extends IEmailProviderConfig {}
@@ -50,6 +51,7 @@ export interface IEmailProviderValidationSchema extends IEmailProviderConfig {}
 export interface IAppEmailProviderEnvironmentConfig<T extends IEmailProviderConfig> {
 	getResendEmailFrom(): T['resendEmailFrom'];
 	getResendApiKey(): T['resendApiKey'];
+	getTemplatesDir(): T['templatesDir'];
 }
 
 export interface IJwtConfig {

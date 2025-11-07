@@ -1,13 +1,43 @@
-import { Controller, HttpCode, Post, Body, BadRequestException, HttpStatus, Param, Put } from '@nestjs/common';
+import {
+	Controller,
+	HttpCode,
+	Post,
+	Body,
+	BadRequestException,
+	HttpStatus,
+	Param,
+	Put,
+} from '@nestjs/common';
 import { CommandBus } from '@nestjs/cqrs';
 import { UserLogInCommand } from '@modules/auth/commands/cmd';
-import { IInstructor, IUser, LoginErrorResponse, LoginResponse, PasswordValidationErrorResponse } from '@interfaces/index';
+import {
+	IInstructor,
+	IUser,
+	LoginErrorResponse,
+	LoginResponse,
+	PasswordValidationErrorResponse,
+} from '@interfaces/index';
 import { UserAuthDto } from '@modules/auth/dtos/user-auth.dto';
 import { CurrentLanguage } from 'src/decorators';
 import { ExternalLoggableUserTypeEnum } from '@enums/user-type';
-import { ApiBadRequestResponse, ApiBody, ApiOkResponse, ApiQuery, ApiTags, ApiOperation, ApiResponse, ApiParam } from '@nestjs/swagger';
+import {
+	ApiBadRequestResponse,
+	ApiBody,
+	ApiOkResponse,
+	ApiQuery,
+	ApiTags,
+	ApiOperation,
+	ApiResponse,
+	ApiParam,
+} from '@nestjs/swagger';
 import { UserEntity } from '@entities/user.entity';
-import { CreateUserDto, CreateUserCommand, VerifyUserEmailCommand, UpdateUserPasswordCommand, UpdateUserPasswordDto } from '@modules/users';
+import {
+	CreateUserDto,
+	CreateUserCommand,
+	VerifyUserEmailCommand,
+	UpdateUserPasswordCommand,
+	UpdateUserPasswordDto,
+} from '@modules/users';
 
 @ApiTags('Auth')
 @Controller('auth')
@@ -36,7 +66,10 @@ export class AuthController {
 		description: 'Conflict - user already exists',
 	})
 	@ApiResponse({ status: 500, description: 'Internal server error' })
-	async createUser(@Body() createUserDto: CreateUserDto, @CurrentLanguage() lang?: string): Promise<UserEntity> {
+	async createUser(
+		@Body() createUserDto: CreateUserDto,
+		@CurrentLanguage() lang?: string,
+	): Promise<UserEntity> {
 		const userData = {
 			user: {
 				...createUserDto,
@@ -87,7 +120,9 @@ export class AuthController {
 	async login(
 		@Body() userAuthDto: UserAuthDto,
 		@CurrentLanguage() lang?: string,
-	): Promise<LoginResponse<IUser | IInstructor> | LoginErrorResponse | PasswordValidationErrorResponse> {
+	): Promise<
+		LoginResponse<IUser | IInstructor> | LoginErrorResponse | PasswordValidationErrorResponse
+	> {
 		const { email, password, role } = userAuthDto;
 
 		if (role === ExternalLoggableUserTypeEnum.USER) {

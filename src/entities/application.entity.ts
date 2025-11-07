@@ -18,4 +18,8 @@ export abstract class ApplicationEntity implements IApplicationEntity {
 
 	@DeleteDateColumn({ name: 'deleted_at', nullable: true })
 	deletedAt?: Date;
+
+	getSubjectType(): string {
+		return this.constructor.name.replace('Entity', '');
+	}
 }

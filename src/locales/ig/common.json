@@ -123,6 +123,25 @@
 		"missing_to_address": "Adreesị ozi-e 'na' adịghị edozi. Biko kpọtụrụ nkwado.",
 		"missing_subject": "Isiokwu ozi-e adịghị edozi. Biko kpọtụrụ nkwado.",
 		"missing_template": "Ụdị ozi-e adịghị edozi. Biko kpọtụrụ nkwado.",
-		"sending_failed": "Iziga ozi-e agaghị emezu. Biko nwalee ọzọ mgbe e mesịrị."
+		"missing_templates_dir": "Ngalaba ụdị ozi-e adịghị edozi. Biko kpọtụrụ nkwado.",
+		"sending_failed": "Iziga ozi-e agaghị emezu. Biko nwalee ọzọ mgbe e mesịrị.",
+		"emailHeader": "Nyochaa Adreesị Ozi-e Gị",
+		"emailMessage": "Biko pịa njikọ dị n'okpuru iji nyochaa adreesị ozi-e gị:",
+		"verificationLinkText": "Nyochaa Ozi-e",
+		"verification": {
+			"subject": "Nyochaa Adreesị Ozi-e Gị",
+			"header": "Nyochaa Adreesị Ozi-e Gị",
+			"greeting": "Ndewo! 👋",
+			"message": "Daalụ maka ịbịa sonyere anyị! Iji mechaa ndebanye aha gị na chekwaa akaụntụ gị, biko nyochaa adreesị ozi-e gị site na ịpị bọtịnụ dị n'okpuru.",
+			"buttonText": "Nyochaa Adreesị Ozi-e",
+			"orCopyLink": "Ma ọ bụ detuo njikọ a",
+			"linkFallbackMessage": "Ọ bụrụ na bọtịnụ adịghị arụ ọrụ, detuo ma tụnye njikọ a na ihe nchọgharị gị:",
+			"additionalMessage": "Njikọ nyocha a ga-agwụ n'ime awa 24 maka nchekwa.",
+			"importantLabel": "⏰ Mkpa:",
+			"footerText": "Ọ bụrụ na ị mepụtaghị akaụntụ na anyị, biko leghara ozi-e a anya ma ọ bụ kpọtụrụ ndị otu nkwado anyị ma ọ bụrụ na ị nwere nchegbu.",
+			"helpCenter": "Ụlọ Enyemaka",
+			"contactSupport": "Kpọtụrụ Nkwado",
+			"privacyPolicy": "Amụma Nzuzo"
+		}
 	}
 }

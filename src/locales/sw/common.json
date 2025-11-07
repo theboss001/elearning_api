@@ -123,6 +123,25 @@
 	"missing_to_address": "Anwani ya barua pepe ya 'ku' haijatengenezwa. Tafadhali wasiliana na msaada.",
 	"missing_subject": "Kichwa cha barua pepe hakijawekwa. Tafadhali wasiliana na msaada.",
 	"missing_template": "Kigezo cha barua pepe hakijawekwa. Tafadhali wasiliana na msaada.",
-	"sending_failed": "Kutuma barua pepe kimeshindwa. Tafadhali jaribu tena baadaye."
+	"missing_templates_dir": "Kabrasha la vigezo vya barua pepe halijapangwa. Tafadhali wasiliana na msaada.",
+	"sending_failed": "Kutuma barua pepe kimeshindwa. Tafadhali jaribu tena baadaye.",
+	"emailHeader": "Thibitisha Anwani Yako ya Barua Pepe",
+	"emailMessage": "Tafadhali bonyeza kiungo kilicho hapa chini ili kuthibitisha anwani yako ya barua pepe:",
+	"verificationLinkText": "Thibitisha Barua Pepe",
+	"verification": {
+		"subject": "Thibitisha Anwani Yako ya Barua Pepe",
+		"header": "Thibitisha Anwani Yako ya Barua Pepe",
+		"greeting": "Habari! 👋",
+		"message": "Asante kwa kujiunga nasi! Ili kukamilisha usajili wako na kulinda akaunti yako, tafadhali thibitisha anwani yako ya barua pepe kwa kubonyeza kitufe kilicho hapa chini.",
+		"buttonText": "Thibitisha Barua Pepe",
+		"orCopyLink": "Au nakili kiungo hiki",
+		"linkFallbackMessage": "Ikiwa kitufe hakifanyi kazi, nakili na ubandike kiungo hiki kwenye kivinjari chako:",
+		"additionalMessage": "Kiungo hiki cha uthibitishaji kitaisha baada ya masaa 24 kwa sababu za usalama.",
+		"importantLabel": "⏰ Muhimu:",
+		"footerText": "Ikiwa hukuunda akaunti nasi, tafadhali puuza barua pepe hii au wasiliana na timu yetu ya msaada ikiwa una wasiwasi.",
+		"helpCenter": "Kituo cha Msaada",
+		"contactSupport": "Wasiliana na Msaada",
+		"privacyPolicy": "Sera ya Faragha"
+	}
   }
 }

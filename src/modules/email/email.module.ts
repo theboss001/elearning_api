@@ -4,15 +4,15 @@ import { EnvironmentConfigModule } from '@config/environment-config';
 import { AppTranslationModule } from '@services/i18n';
 import { ExceptionsModule } from '@exceptions/Exceptions.module';
 import { AppJwtModule } from '@config/app-jwt';
-import { SendEmailVerificationHandler } from './queries';
 import { CqrsModule } from '@nestjs/cqrs';
+import { SendEmailVerificationCommandHandler } from './commands';
 
-const commandsHandlers = [SendEmailVerificationHandler];
-const queriesHanlders = [];
+const commandsHandlers = [SendEmailVerificationCommandHandler];
+const queriesHandlers = [];
 
 @Module({
 	imports: [EnvironmentConfigModule, AppTranslationModule, ExceptionsModule, AppJwtModule, CqrsModule.forRoot()],
-	providers: [ResendEmailService, ...commandsHandlers, ...queriesHanlders],
+	providers: [ResendEmailService, ...commandsHandlers, ...queriesHandlers],
 	exports: [ResendEmailService],
 })
 export class EmailModule {}

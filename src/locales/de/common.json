@@ -123,6 +123,25 @@
 		"missing_to_address": "Die 'An'-E-Mail-Adresse ist nicht konfiguriert. Bitte wenden Sie sich an den Support.",
 		"missing_subject": "Der E-Mail-Betreff ist nicht konfiguriert. Bitte wenden Sie sich an den Support.",
 		"missing_template": "Die E-Mail-Vorlage ist nicht konfiguriert. Bitte wenden Sie sich an den Support.",
-		"sending_failed": "E-Mail-Versand fehlgeschlagen. Bitte versuchen Sie es später erneut."
+		"missing_templates_dir": "Das Verzeichnis für E-Mail-Vorlagen ist nicht konfiguriert. Bitte wenden Sie sich an den Support.",
+		"sending_failed": "E-Mail-Versand fehlgeschlagen. Bitte versuchen Sie es später erneut.",
+		"emailHeader": "Bestätigen Sie Ihre E-Mail-Adresse",
+		"emailMessage": "Bitte klicken Sie auf den untenstehenden Link, um Ihre E-Mail-Adresse zu bestätigen:",
+		"verificationLinkText": "E-Mail bestätigen",
+		"verification": {
+			"subject": "Bestätigen Sie Ihre E-Mail-Adresse",
+			"header": "Bestätigen Sie Ihre E-Mail-Adresse",
+			"greeting": "Hallo! 👋",
+			"message": "Vielen Dank, dass Sie sich bei uns angemeldet haben! Um Ihre Registrierung abzuschließen und Ihr Konto zu sichern, bestätigen Sie bitte Ihre E-Mail-Adresse, indem Sie auf die Schaltfläche unten klicken.",
+			"buttonText": "E-Mail-Adresse bestätigen",
+			"orCopyLink": "Oder kopieren Sie diesen Link",
+			"linkFallbackMessage": "Wenn die Schaltfläche nicht funktioniert, kopieren Sie diesen Link und fügen Sie ihn in Ihren Browser ein:",
+			"additionalMessage": "Dieser Bestätigungslink läuft aus Sicherheitsgründen in 24 Stunden ab.",
+			"importantLabel": "⏰ Wichtig:",
+			"footerText": "Wenn Sie kein Konto bei uns erstellt haben, ignorieren Sie bitte diese E-Mail oder wenden Sie sich bei Bedenken an unser Support-Team.",
+			"helpCenter": "Hilfezentrum",
+			"contactSupport": "Support kontaktieren",
+			"privacyPolicy": "Datenschutzrichtlinie"
+		}
 	}
 }

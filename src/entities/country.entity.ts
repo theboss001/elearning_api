@@ -6,6 +6,7 @@ import { CountryCourseEntity } from './country-course.entity';
 import { CountryPaymentMethodEntity } from './country-payment-method.entity';
 import { TaxeEntity } from './taxe.entity';
 import { InstructorEntity } from './instructor.entity';
+import { ActivityLogEntity } from './activity-log.entity';
 
 @Entity({ name: 'country', comment: 'country table' })
 export class CountryEntity extends ApplicationEntity {
@@ -176,4 +177,7 @@ export class CountryEntity extends ApplicationEntity {
 		onUpdate: 'NO ACTION',
 	})
 	taxes: TaxeEntity[];
+
+	@OneToMany(() => ActivityLogEntity, activityLog => activityLog.country)
+	activityLogs: ActivityLogEntity[];
 }

@@ -1,13 +1,17 @@
 import { ICommandHandler, CommandHandler, EventBus } from '@nestjs/cqrs';
 import { UserLogInCommand } from '../cmd/user-login.command';
-import { LoginResponse, LoginErrorResponse, PasswordValidationErrorResponse } from '@interfaces/auth';
+import {
+	LoginResponse,
+	LoginErrorResponse,
+	PasswordValidationErrorResponse,
+} from '@interfaces/auth';
 import { IUser } from '@interfaces/index';
 import { UserRepository } from '@repositories/user-repository';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
 import { Inject, Logger } from '@nestjs/common';
-import { JwtService } from '@nestjs/jwt';
 import { AppTranslationService } from '@services/i18n/app-translation.service';
+import { AppJwtService } from '@config/app-jwt';
 import { UserLogInEvent } from '../../events';
 
 @CommandHandler(UserLogInCommand)
@@ -18,12 +22,15 @@ export class UserLogInHandler implements ICommandHandler<UserLogInCommand, Login
 		private readonly userRepository: UserRepository,
 		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
 		private readonly exceptionsService: ExceptionsService,
-		private readonly jwtService: JwtService,
+		@Inject(AppProvidersTokens.APP_JWT_CONFIG_SERVICE)
+		private readonly jwtService: AppJwtService,
 		private readonly translationService: AppTranslationService,
 		private readonly eventBus: EventBus,
 	) {}
 
-	async execute(command: UserLogInCommand): Promise<LoginResponse<IUser> | LoginErrorResponse | PasswordValidationErrorResponse> {
+	async execute(
+		command: UserLogInCommand,
+	): Promise<LoginResponse<IUser> | LoginErrorResponse | PasswordValidationErrorResponse> {
 		const { email, lang } = command;
 
 		this.logger.log(`Authenticating a user`);
@@ -54,16 +61,22 @@ export class UserLogInHandler implements ICommandHandler<UserLogInCommand, Login
 				};
 			}
 
+			// Load user with country relation for the event
+			const userWithCountry = await this.userRepository.findById(user.id, {
+				relations: ['country'],
+			});
+
 			// eslint-disable-next-line @typescript-eslint/no-unused-vars
 			const { password, ...sub } = user;
 			const payload = { sub, email: user.email };
 
-			const token = this.jwtService.sign(payload);
+			const token = await this.jwtService.generateAccessToken(payload);
 
 			this.logger.log(`User authenticated successfully.`);
 
 			this.logger.log(`publishing logged in user with ID ${user.id}`);
-			this.eventBus.publish(new UserLogInEvent(user));
+
+			this.eventBus.publish(new UserLogInEvent(userWithCountry || user));
 			return {
 				accessToken: token,
 				refreshToken: null,
@@ -75,7 +88,11 @@ export class UserLogInHandler implements ICommandHandler<UserLogInCommand, Login
 			}
 
 			this.logger.error(`Authentication failed: ${error.message}`, error.stack);
-			await this.exceptionsService.UnauthorizedException('common.user.badCredentials', 'Authentication failed', lang);
+			await this.exceptionsService.UnauthorizedException(
+				'common.user.badCredentials',
+				'Authentication failed',
+				lang,
+			);
 		}
 	}
 }

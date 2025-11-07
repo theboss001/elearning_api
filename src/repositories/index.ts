@@ -8,3 +8,4 @@ export * from './repositories.module';
 export * from './features-repository';
 export * from './instructors-repository';
 export * from './user-repository';
+export * from './activity-log-repository';

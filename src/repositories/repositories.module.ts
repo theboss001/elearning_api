@@ -6,6 +6,8 @@ import { CountriesRepository } from './countries-repository';
 import { FeaturesRepository } from './features-repository';
 import { InstructorsRepository } from './instructors-repository';
 import { UserRepository } from './user-repository';
+import { ActivitylogRepository } from './activity-log-repository';
+import { ActivityLogEntity } from '@entities/activity-log.entity';
 
 @Module({
 	imports: [
@@ -14,7 +16,7 @@ import { UserRepository } from './user-repository';
 			FeatureEntity,
 			InstructorEntity,
 			UserEntity,
-			// Add other entities here as needed
+			ActivityLogEntity,
 		]),
 	],
 	providers: [
@@ -23,7 +25,7 @@ import { UserRepository } from './user-repository';
 		FeaturesRepository,
 		InstructorsRepository,
 		UserRepository,
-		// Add other repositories here as needed
+		ActivitylogRepository,
 	],
 	exports: [
 		UnitOfWorkService,
@@ -31,7 +33,7 @@ import { UserRepository } from './user-repository';
 		FeaturesRepository,
 		InstructorsRepository,
 		UserRepository,
-		// Add other repositories here as needed
+		ActivitylogRepository,
 	],
 })
 export class RepositoriesModule {}

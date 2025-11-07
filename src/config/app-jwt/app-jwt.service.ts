@@ -36,7 +36,8 @@ export class AppJwtService {
 
 	async generateEmailVerificationToken(payload: Record<string, any>): Promise<string> {
 		const secret = this.envConfigService.getJwtEmailVerificationSecret();
-		const expiresIn = this.envConfigService.getJwtEmailVerificationTokenExpiresIn() as StringValue;
+		const expiresIn =
+			this.envConfigService.getJwtEmailVerificationTokenExpiresIn() as StringValue;
 		return await this.generateToken(payload, secret, expiresIn);
 	}
 
@@ -56,7 +57,11 @@ export class AppJwtService {
 		return await this.verifyToken(token, secret);
 	}
 
-	private async generateToken(payload: Record<string, any>, secret: string, expiresIn: StringValue): Promise<string> {
+	private async generateToken(
+		payload: Record<string, any>,
+		secret: string,
+		expiresIn: StringValue,
+	): Promise<string> {
 		return await this.jwtService.signAsync(payload, { secret, expiresIn });
 	}
 

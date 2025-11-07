@@ -275,7 +275,7 @@ export class DatabaseConfigService implements IDatabaseConfigService<IDatabaseCo
 			password: this.getPassword(),
 			synchronize: this.getSynchronize(),
 			autoLoadEntities: true,
-			migrations: [__dirname + '/../../migrations/**'],
+			migrations: [__dirname + '/../../database/migrations/**'],
 			migrationsRun: true,
 			migrationsTableName: 'migrations',
 			migrationsTransactionMode: 'all',
@@ -283,6 +283,7 @@ export class DatabaseConfigService implements IDatabaseConfigService<IDatabaseCo
 			subscribers: [__dirname + '/../../subscribers/*.subscriber.{ts,js}'],
 			logging: this.getLogging(),
 			cache: false,
+			schema: 'public',
 		};
 
 		// Add SSL configuration if enabled (for PostgreSQL, SSL goes in extra.ssl)

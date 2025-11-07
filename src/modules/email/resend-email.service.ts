@@ -7,6 +7,8 @@ import { AppTranslationService } from '@services/i18n';
 import { EmailRecipientOptions } from '@interfaces/email';
 import Handlebars from 'handlebars';
 import { AppProvidersTokens } from '@utils/app-constants';
+import * as path from 'path';
+import * as fs from 'node:fs';
 
 @Injectable()
 export class ResendEmailService extends BaseEmail {
@@ -14,6 +16,7 @@ export class ResendEmailService extends BaseEmail {
 	protected readonly from: string;
 	protected readonly client: Resend;
 	protected readonly apiKey: string;
+	protected readonly templatesDir: string;
 
 	constructor(
 		@Inject(AppProvidersTokens.APP_ENVIRONMENT_CONFIG_SERVICE)
@@ -36,6 +39,12 @@ export class ResendEmailService extends BaseEmail {
 			this.exceptionsService.BadRequestException('common.email.missing_from_address');
 		}
 
+		// Get templates directory from env or use default
+		const templatesPath = this.envConfig.getTemplatesDir() || 'src/modules/email/templates';
+		this.templatesDir = path.isAbsolute(templatesPath) 
+			? templatesPath 
+			: path.join(process.cwd(), templatesPath);
+		
 		this.apiKey = this.envConfig.getResendApiKey();
 		this.from = this.envConfig.getResendEmailFrom();
 		this.client = new Resend(this.apiKey);
@@ -78,7 +87,7 @@ export class ResendEmailService extends BaseEmail {
 				...(_options.replyTo && { reply_to: _options.replyTo }),
 			});
 
-			this.logger.log(`Email sent successfully to ${_options.to}. ID: ${result.data?.id}`);
+			this.logger.log(`Email sent successfully`);
 		} catch (error) {
 			this.logger.error(`Failed to send email: ${error.message}`, error.stack);
 			throw this.exceptionsService.InternalServerErrorException('common.email.sending_failed', error);
@@ -93,8 +102,16 @@ export class ResendEmailService extends BaseEmail {
 			// Translate template body values
 			const translatedBody = await this.translateTemplateBody(body, lang);
 
+			const templatePath = path.join(this.templatesDir, `${template}.hbs`);
+
+			if(!fs.existsSync(templatePath)) {
+				this.logger.error(`Email template file not found: ${templatePath}`);
+				throw this.exceptionsService.InternalServerErrorException('common.email.template_not_found', `Template file not found: ${template}`);
+			}
 			// Compile and render with Handlebars
-			const compiledTemplate = Handlebars.compile(template);
+			const templateSource = fs.readFileSync(templatePath, 'utf-8');
+			const compiledTemplate = Handlebars.compile(templateSource);
+
 			return compiledTemplate(translatedBody);
 		} catch (error) {
 			this.logger.error(`Failed to render template: ${error.message}`, error.stack);

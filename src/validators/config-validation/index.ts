@@ -107,7 +107,11 @@ export class AppConfigValidators {
 	 * @param config - The config to validate
 	 * @returns - the validated config
 	 */
-	validateApiConsumersConfig(config: Record<string, unknown>): IAppApiConsumersEnvironmentConfig<IApiConsumersConfig> {
-		return this.apiConsumers(config) as unknown as IAppApiConsumersEnvironmentConfig<IApiConsumersConfig>;
+	validateApiConsumersConfig(
+		config: Record<string, unknown>,
+	): IAppApiConsumersEnvironmentConfig<IApiConsumersConfig> {
+		return this.apiConsumers(
+			config,
+		) as unknown as IAppApiConsumersEnvironmentConfig<IApiConsumersConfig>;
 	}
 }

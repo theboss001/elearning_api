@@ -123,6 +123,25 @@
 		"missing_to_address": "Adirẹsi imeeli 'si' ko ṣeto. Jọwọ kan si atilẹyin.",
 		"missing_subject": "Kókòrò imeeli ko ṣeto. Jọwọ kan si atilẹyin.",
 		"missing_template": "A ko ṣeto àwòrán imeeli. Jọwọ kan si atilẹyin.",
-		"sending_failed": "Fifiranṣẹ imeeli kuna. Jọwọ gbiyanju lẹẹkansi nigbamii."
+		"missing_templates_dir": "A ko ṣeto itọsọna awọn àwòrán imeeli. Jọwọ kan si atilẹyin.",
+		"sending_failed": "Fifiranṣẹ imeeli kuna. Jọwọ gbiyanju lẹẹkansi nigbamii.",
+		"emailHeader": "Jẹrisi Adirẹsi Imeeli Rẹ",
+		"emailMessage": "Jọwọ tẹ ọna asopọ ni isalẹ lati jẹrisi adirẹsi imeeli rẹ:",
+		"verificationLinkText": "Jẹrisi Imeeli",
+		"verification": {
+			"subject": "Jẹrisi Adirẹsi Imeeli Rẹ",
+			"header": "Jẹrisi Adirẹsi Imeeli Rẹ",
+			"greeting": "Bawo ni! 👋",
+			"message": "O ṣeun fun didapo mọ wa! Lati pari iforukọsilẹ rẹ ati lati ṣe aabo akọọlẹ rẹ, jọwọ jẹrisi adirẹsi imeeli rẹ nipa titẹ bọtini ni isalẹ.",
+			"buttonText": "Jẹrisi Adirẹsi Imeeli",
+			"orCopyLink": "Tabi daakọ ọna asopọ yii",
+			"linkFallbackMessage": "Ti bọtini ko ba ṣiṣẹ, daakọ ati lẹ ọna asopọ yii sinu aṣawakiri rẹ:",
+			"additionalMessage": "Ọna asopọ ijẹrisi yii yoo pari ni wakati 24 fun awọn idi aabo.",
+			"importantLabel": "⏰ Pataki:",
+			"footerText": "Ti o ko ṣẹda akọọlẹ pẹlu wa, jọwọ foju imeeli yii fo tabi kan si ẹgbẹ atilẹyin wa ti o ba ni awọn ibakcdun.",
+			"helpCenter": "Ile-iṣẹ Iranlọwọ",
+			"contactSupport": "Kan si Atilẹyin",
+			"privacyPolicy": "Eto Imulo Aṣiri"
+		}
 	}
 }

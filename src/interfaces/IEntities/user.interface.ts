@@ -1,4 +1,8 @@
-import { SchoolLevelEnum, UserActivationStatusEnum, SubscriptionStatusEnum } from '@enums/entities-enums';
+import {
+	SchoolLevelEnum,
+	UserActivationStatusEnum,
+	SubscriptionStatusEnum,
+} from '@enums/entities-enums';
 
 export interface IUser {
 	// Basic Profile

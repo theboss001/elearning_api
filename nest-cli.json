@@ -5,7 +5,12 @@
   "compilerOptions": {
     "deleteOutDir": true,
     "assets": [
-      { "include": "locales/**/*", "watchAssets": true }
+      { "include": "locales/**/*", "watchAssets": true },
+      {
+        "include": "modules/email/templates/**/*.hbs",
+        "outDir": "dist",
+        "watchAssets": true
+      }
     ]
   }
 }

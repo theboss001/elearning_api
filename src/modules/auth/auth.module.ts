@@ -11,6 +11,7 @@ import { AppTranslationModule } from '@services/i18n';
 import { UserLogInHandler, UpdateUserLastLoginHandler } from './commands/handlers';
 import { UserLogInEventHandler } from './events';
 import { EmailModule } from '@modules/email';
+import { AppJwtModule } from '@config/app-jwt';
 
 //handlers imports
 const handlers = [UserLogInHandler, UpdateUserLastLoginHandler];
@@ -20,7 +21,14 @@ const events = [UserLogInEventHandler];
 const sagas = [UserLoginSaga];
 
 @Module({
-	imports: [CqrsModule, ExceptionsModule, AppTranslationModule, TypeOrmModule.forFeature([UserEntity, InstructorEntity]), EmailModule],
+	imports: [
+		CqrsModule,
+		ExceptionsModule,
+		AppTranslationModule,
+		TypeOrmModule.forFeature([UserEntity, InstructorEntity]),
+		EmailModule,
+		AppJwtModule,
+	],
 	controllers: [AuthController],
 	providers: [...handlers, ...sagas, ...events, UserRepository],
 	exports: [],

@@ -1,5 +1,5 @@
-import { IUser } from '@interfaces/index';
+import { UserEntity } from '@entities/user.entity';
 
 export class UserLogInEvent {
-	constructor(public readonly user: IUser) {}
+	constructor(public readonly user: UserEntity) {}
 }

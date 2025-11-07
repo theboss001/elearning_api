@@ -1,6 +1,6 @@
-import { Query } from '@nestjs/cqrs';
+import { Command } from '@nestjs/cqrs';
 
-export class SendEmailVerificationQuery extends Query<Record<string, any> | void> {
+export class SendEmailVerificationCommand extends Command<Record<string, any> | void> {
 	constructor(
 		public readonly email: string,
 		public readonly userId: string,

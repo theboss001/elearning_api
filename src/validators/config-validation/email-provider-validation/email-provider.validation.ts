@@ -10,6 +10,10 @@ class EmailProviderConfig {
 	@IsString()
 	@IsNotEmpty()
 	resendApiKey: string;
+
+	@IsString()
+	@IsNotEmpty()
+	templatesDir: string;
 }
 
 export function validateEmailProvider(config: Record<string, unknown>): IEmailProviderValidationSchema {

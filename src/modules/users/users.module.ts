@@ -7,6 +7,8 @@ import { UnitOfWorkService } from '@repositories/unit-of-work';
 import { ExceptionsModule } from '@exceptions/Exceptions.module';
 import { RepositoriesModule } from '@repositories/repositories.module';
 import { AppTranslationModule } from '@services/i18n';
+import { EmailModule } from '@modules/email';
+
 // Controllers
 import { UsersController, UsersProfileController, UsersSubscriptionController, UsersSearchController, UsersAnalyticsController } from './controllers';
 
@@ -51,6 +53,7 @@ import {
 	GetUserConversionStatsHandler,
 	GetUserDemographicsHandler,
 } from './handlers/queries';
+import { UsersSaga } from './users.saga';
 
 /**
  * Array of all Command Handlers for user-related write operations
@@ -125,6 +128,15 @@ const QueryHandlers = [
 	GetUserDemographicsHandler,
 ];
 
+/** Array of Sagas for handling user-related events
+ *
+ * @description Sagas listen to domain events and orchestrate complex workflows.
+ * They can trigger commands in response to specific events.
+ *
+ * Currently includes: UsersSaga
+ */
+const sagas = [UsersSaga];
+
 /**
  * Users Module
  *
@@ -163,8 +175,8 @@ const QueryHandlers = [
  * @exports UserRepository - Exposed for use by other modules
  */
 @Module({
-	imports: [CqrsModule, TypeOrmModule.forFeature([UserEntity]), ExceptionsModule, RepositoriesModule, AppTranslationModule],
-	providers: [UserRepository, UnitOfWorkService, ...CommandHandlers, ...QueryHandlers],
+	imports: [CqrsModule, TypeOrmModule.forFeature([UserEntity]), ExceptionsModule, RepositoriesModule, AppTranslationModule, EmailModule],
+	providers: [UserRepository, UnitOfWorkService, ...CommandHandlers, ...QueryHandlers, ...sagas],
 	controllers: [UsersController, UsersProfileController, UsersSubscriptionController, UsersSearchController, UsersAnalyticsController],
 	exports: [UserRepository],
 })

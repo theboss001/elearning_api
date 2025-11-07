@@ -39,7 +39,13 @@ export const AppConfigModuleImports: ImportsType = [
 		ignoreEnvFile: false,
 		validatePredefined: false,
 		skipProcessEnv: false,
-		load: [environmentConfig, databaseConfig, AppJwtConfig, apiConsumersConfig, emailProviderConfig],
+		load: [
+			environmentConfig,
+			databaseConfig,
+			AppJwtConfig,
+			apiConsumersConfig,
+			emailProviderConfig,
+		],
 	}),
 ];
 

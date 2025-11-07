@@ -7,6 +7,7 @@ import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
 import { UserEntity } from '@entities/user.entity';
 import { SubscriptionStatusEnum } from '@enums/entities-enums';
+import { UserRegistrationEvent } from '@modules/users/events';
 
 @CommandHandler(CreateUserCommand)
 export class CreateUserHandler implements ICommandHandler<CreateUserCommand, UserEntity> {
@@ -30,13 +31,21 @@ export class CreateUserHandler implements ICommandHandler<CreateUserCommand, Use
 				const existingUser = await this.userRepository.findByEmail(userData.user.email);
 				if (existingUser) {
 					this.logger.warn(`User already exists`);
-					await this.exceptionService.ConflictException('common.user.alreadyExists', `User  already exists`, lang);
+					await this.exceptionService.ConflictException(
+						'common.user.alreadyExists',
+						`User  already exists`,
+						lang,
+					);
 				}
 
 				if (userData.user.userName) {
-					const existingByUsername = await this.userRepository.findByUserName(userData.user.userName);
+					const existingByUsername = await this.userRepository.findByUserName(
+						userData.user.userName,
+					);
 					if (existingByUsername) {
-						this.logger.warn(`User with username ${userData.user.userName} already exists`);
+						this.logger.warn(
+							`User with username ${userData.user.userName} already exists`,
+						);
 						await this.exceptionService.ConflictException(
 							'common.user.usernameAlreadyExists',
 							`User with username ${userData.user.userName} already exists`,
@@ -61,12 +70,22 @@ export class CreateUserHandler implements ICommandHandler<CreateUserCommand, Use
 					);
 				}
 
+				// Get the user with country relation for the event
+				const userWithCountry = await this.userRepository.findById(user.id, {
+					relations: ['country'],
+				});
+
 				this.logger.log(`User created successfully with ID: ${user.id}`);
+				this.eventBus.publish(new UserRegistrationEvent(userWithCountry || user, lang));
 				return user;
 			});
 		} catch (error) {
 			this.logger.error(`Error creating user: ${error.message}`, error.stack);
-			await this.exceptionService.InternalServerErrorException('error.internalServerError', 'Error creating user', lang);
+			await this.exceptionService.InternalServerErrorException(
+				'error.internalServerError',
+				'Error creating user',
+				lang,
+			);
 		}
 	}
 }

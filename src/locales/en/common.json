@@ -141,6 +141,25 @@
 		"missing_to_address": "The 'to' email address is not configured. Please contact support.",
 		"missing_subject": "The email subject is not configured. Please contact support.",
 		"missing_template": "The email template is not configured. Please contact support.",
-		"sending_failed": "Email sending failed. Please try again later."
+		"missing_templates_dir": "The email templates directory is not configured. Please contact support.",
+		"sending_failed": "Email sending failed. Please try again later.",
+		"emailHeader": "Verify Your Email Address",
+		"emailMessage": "Please click the link below to verify your email address:",
+		"verificationLinkText": "Verify Email",
+		"verification": {
+			"subject": "Verify Your Email Address",
+			"header": "Verify Your Email Address",
+			"greeting": "Hello there! 👋",
+			"message": "Thank you for joining us! To complete your registration and secure your account, please verify your email address by clicking the button below.",
+			"buttonText": "Verify Email Address",
+			"orCopyLink": "Or copy this link",
+			"linkFallbackMessage": "If the button doesn't work, copy and paste this link into your browser:",
+			"additionalMessage": "This verification link will expire in 24 hours for security reasons.",
+			"importantLabel": "⏰ Important:",
+			"footerText": "If you didn't create an account with us, please ignore this email or contact our support team if you have concerns.",
+			"helpCenter": "Help Center",
+			"contactSupport": "Contact Support",
+			"privacyPolicy": "Privacy Policy"
+		}
 	}
 }

@@ -141,6 +141,25 @@
 		"missing_to_address": "Adrese ya email 'ku' haijatengenezwa. Tafadhali wasiliana na msaada.",
 		"missing_subject": "Kichwa cha email hakijawekwa. Tafadhali wasiliana na msaada.",
 		"missing_template": "Kigezo cha email hakijawekwa. Tafadhali wasiliana na msaada.",
-		"sending_failed": "Kutuma email kimeshindwa. Tafadhali jaribu tena baadaye."
+		"missing_templates_dir": "Kabrasha la vigezo vya email halijapangwa. Tafadhali wasiliana na msaada.",
+		"sending_failed": "Kutuma email kimeshindwa. Tafadhali jaribu tena baadaye.",
+		"emailHeader": "Thibitisha Anwani Yako ya Barua Pepe",
+		"emailMessage": "Tafadhali bonyeza kiungo kilicho hapa chini ili kuthibitisha anwani yako ya barua pepe:",
+		"verificationLinkText": "Thibitisha Barua Pepe",
+		"verification": {
+			"subject": "Ndimisa Adrese na yo ya Email",
+			"header": "Ndimisa Adrese na yo ya Email",
+			"greeting": "Mbote! 👋",
+			"message": "Tozali kosepela mpo okangami na biso! Mpo na kosilisa bokomi na yo mpe kobatela konte na yo, ndimisa adrese na yo ya email na kokamata butɔni oyo ezali na nse.",
+			"buttonText": "Ndimisa Adrese ya Email",
+			"orCopyLink": "To kamata nsango oyo",
+			"linkFallbackMessage": "Soki butɔni esali te, kamata nsango oyo mpe tia yango na esaleli na yo ya Internet:",
+			"additionalMessage": "Nsango oyo ya bondimisi ekosila na bangonga 24 mpo na libateli.",
+			"importantLabel": "⏰ Ntina:",
+			"footerText": "Soki obandaki konte na biso te, boboya email oyo to benisa ekipi na biso ya lisalisi soki ozali na mitungisi.",
+			"helpCenter": "Esika ya Lisalisi",
+			"contactSupport": "Benisa Lisalisi",
+			"privacyPolicy": "Mobeko ya Bozindo"
+		}
 	}
 }

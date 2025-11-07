@@ -15,6 +15,7 @@ import {
 } from '@interfaces/app-environment';
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import path from 'node:path';
 
 export interface CompositeConfigServiceSchema
 	extends IAppValidationSchema,
@@ -31,6 +32,12 @@ export class EnvironmentConfigService
 		IAppEmailProviderEnvironmentConfig<IEmailProviderConfig>
 {
 	constructor(private readonly configService: ConfigService<CompositeConfigServiceSchema>) {}
+	getTemplatesDir(): string {
+		return this.configService.get<string>(`email.templatesDir`, {
+			infer: true,
+		});
+	}
+
 	getFrontendBaseUrl(): string {
 		return this.configService.get<string>(`apiConsumersConfig.frontendBaseUrl`, {
 			infer: true,

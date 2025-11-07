@@ -7,6 +7,8 @@ export abstract class BaseEmail {
 	protected abstract client: any;
 	/** API key for the email provider */
 	protected abstract apiKey: string;
+
+	protected abstract templatesDir: string;
 	/**
 	 * Send an email using Resend
 	 * @param options - Required options to send the email

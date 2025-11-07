@@ -6,9 +6,7 @@ import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
 
 @CommandHandler(UpdateUserLastLoginCommand)
-export class UpdateUserLastLoginHandler
-	implements ICommandHandler<UpdateUserLastLoginCommand, void>
-{
+export class UpdateUserLastLoginHandler implements ICommandHandler<UpdateUserLastLoginCommand, void> {
 	private readonly logger = new Logger(UpdateUserLastLoginHandler.name);
 	constructor(
 		private readonly userRepository: UserRepository,
@@ -23,15 +21,8 @@ export class UpdateUserLastLoginHandler
 			await this.userRepository.updateLastLogin(userId);
 			this.logger.log(`Last login updated for user ${userId}`);
 		} catch (error) {
-			this.logger.error(
-				`Error updating last login for user ${userId}: ${error.message}`,
-				error.stack,
-			);
-			await this.exceptionService.InternalServerErrorException(
-				'common.error.internalServerError',
-				null,
-				'en',
-			);
+			this.logger.error(`Error updating last login for user ${userId}: ${error.message}`, error.stack);
+			await this.exceptionService.InternalServerErrorException('common.error.internalServerError', null, 'en');
 		}
 	}
 }
