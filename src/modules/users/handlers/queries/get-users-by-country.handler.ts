@@ -33,7 +33,7 @@ export class GetUsersByCountryHandler
 		} catch (error) {
 			this.logger.error(`Error getting users by country: ${error.message}`, error.stack);
 			this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+				'common.error.internalServerError',
 				'Error getting users by country',
 				lang,
 			);

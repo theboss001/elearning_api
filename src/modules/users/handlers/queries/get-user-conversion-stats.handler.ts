@@ -33,7 +33,7 @@ export class GetUserConversionStatsHandler
 		} catch (error) {
 			this.logger.error(`Error getting user conversion stats: ${error.message}`, error.stack);
 			this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+				'common.error.internalServerError',
 				'Error getting user conversion stats',
 				lang,
 			);

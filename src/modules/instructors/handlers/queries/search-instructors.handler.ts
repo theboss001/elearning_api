@@ -2,7 +2,7 @@ import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
 import { Inject, Logger } from '@nestjs/common';
 import { SearchInstructorsQuery } from '../../queries/search-instructors.query';
 import { InstructorsRepository } from '@repositories/instructors-repository';
-import { InstructorEntity } from '@entities/instructor.entity';
+import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
 
@@ -16,7 +16,7 @@ export class SearchInstructorsHandler implements IQueryHandler<SearchInstructors
 		protected readonly exceptionService: ExceptionsService,
 	) {}
 
-	async execute(query: SearchInstructorsQuery): Promise<InstructorEntity[]> {
+	async execute(query: SearchInstructorsQuery): Promise<InstructorProfileEntity[]> {
 		const { searchTerm, limit, lang } = query;
 
 		if (!searchTerm) {

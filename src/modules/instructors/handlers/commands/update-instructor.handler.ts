@@ -6,7 +6,7 @@ import { UnitOfWorkService } from '@repositories/unit-of-work';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
 import { InstructorErrorCodes, InstructorTranslationKeys } from '@utils/instructor-constants';
-import { InstructorEntity } from '@entities/instructor.entity';
+import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
 import { SupportedLanguageEntity } from '@entities/supported-language.entity';
 
 @CommandHandler(UpdateInstructorCommand)
@@ -20,14 +20,14 @@ export class UpdateInstructorHandler implements ICommandHandler<UpdateInstructor
 		private readonly exceptionService: ExceptionsService,
 	) {}
 
-	async execute(command: UpdateInstructorCommand): Promise<InstructorEntity> {
+	async execute(command: UpdateInstructorCommand): Promise<InstructorProfileEntity> {
 		const { id, updates, lang } = command;
 
 		this.logger.log(`Updating instructor: ${id}`);
 
 		return await this.unitOfWork.executeInTransaction(async manager => {
 			// Fetch instructor within transaction with languages relation
-			const instructor = await manager.findOne(InstructorEntity, {
+			const instructor = await manager.findOne(InstructorProfileEntity, {
 				where: { id },
 				relations: ['languages'],
 			});
@@ -47,7 +47,7 @@ export class UpdateInstructorHandler implements ICommandHandler<UpdateInstructor
 			// Update instructor fields
 			if (Object.keys(instructorUpdates).length > 0) {
 				// eslint-disable-next-line @typescript-eslint/no-explicit-any
-				await manager.update(InstructorEntity, id, instructorUpdates as any);
+				await manager.update(InstructorProfileEntity, id, instructorUpdates as any);
 			}
 
 			// Update languages if provided
@@ -77,14 +77,14 @@ export class UpdateInstructorHandler implements ICommandHandler<UpdateInstructor
 				// Remove existing language associations and add new ones
 				await manager
 					.createQueryBuilder()
-					.relation(InstructorEntity, 'languages')
+					.relation(InstructorProfileEntity, 'languages')
 					.of(id)
 					.addAndRemove(languageIds, instructor.languages?.map(l => l.id) || []);
 			}
 			this.logger.log(`Instructor ${id} updated successfully`);
 
 			// Return updated instructor with relations
-			const updatedInstructor = await manager.findOne(InstructorEntity, {
+			const updatedInstructor = await manager.findOne(InstructorProfileEntity, {
 				where: { id },
 				relations: ['country', 'languages', 'user', 'badges'],
 			});

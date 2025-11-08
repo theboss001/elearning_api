@@ -46,7 +46,7 @@ export class GetUserWithCoursesHandler
 				error.stack,
 			);
 			this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+				'common.error.internalServerError',
 				`Failed to retrieve user with courses for ID ${userId}`,
 				lang,
 			);

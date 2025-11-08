@@ -34,7 +34,7 @@ export class GetUsersByStatusHandler implements IQueryHandler<GetUsersByStatusQu
 				error.stack,
 			);
 			this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+				'common.error.internalServerError',
 				'Error getting users by status',
 				lang,
 			);

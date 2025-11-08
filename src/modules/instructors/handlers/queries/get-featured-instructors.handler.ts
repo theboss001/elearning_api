@@ -2,7 +2,7 @@ import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
 import { Inject, Logger } from '@nestjs/common';
 import { GetFeaturedInstructorsQuery } from '../../queries/get-featured-instructors.query';
 import { InstructorsRepository } from '@repositories/instructors-repository';
-import { InstructorEntity } from '@entities/instructor.entity';
+import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
 import { InstructorErrorCodes, InstructorTranslationKeys } from '@utils/instructor-constants';
@@ -16,7 +16,7 @@ export class GetFeaturedInstructorsHandler implements IQueryHandler<GetFeaturedI
 		private readonly exceptionService: ExceptionsService,
 	) {}
 
-	async execute(query: GetFeaturedInstructorsQuery): Promise<InstructorEntity[]> {
+	async execute(query: GetFeaturedInstructorsQuery): Promise<InstructorProfileEntity[]> {
 		const limit = query.pagination?.limit || 10;
 		const lang = query.lang;
 

@@ -22,7 +22,7 @@ import {
 } from '@nestjs/swagger';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { AdminGuard } from '@guards/admin.guard';
-import { RolesGuard, UserRole } from '@guards/roles.guard';
+import { RolesGuard, AppRole } from '@guards/roles.guard';
 import { Roles, CurrentLanguage } from 'src/decorators';
 import {
 	CreateInstructorDto,
@@ -44,7 +44,7 @@ import {
 @ApiTags('instructors')
 @ApiBearerAuth('access-token')
 @UseGuards(AdminGuard, RolesGuard)
-@Roles(UserRole.ADMIN, UserRole.SUPER_ADMIN)
+@Roles(AppRole.ADMIN)
 @Controller('admin/instructors')
 export class InstructorsAdminController {
 	constructor(
@@ -146,7 +146,6 @@ export class InstructorsAdminController {
 			createDto.languageIds,
 			createDto.availabilityStatus,
 			createDto.notes,
-			createDto.password,
 			lang,
 		);
 

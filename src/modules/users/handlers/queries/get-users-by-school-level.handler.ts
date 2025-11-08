@@ -33,7 +33,7 @@ export class GetUsersBySchoolLevelHandler
 		} catch (error) {
 			this.logger.error(`Error getting users by school level: ${error.message}`, error.stack);
 			this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+				'common.error.internalServerError',
 				`Failed to retrieve users with school level ${schoolLevel}`,
 				lang,
 			);

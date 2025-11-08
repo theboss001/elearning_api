@@ -1,7 +1,7 @@
 import { Entity, Column, ManyToOne, OneToMany, JoinColumn } from 'typeorm';
 import { ApplicationEntity } from './application.entity';
 import { QuizTypeEnum, QuizDifficultyEnum, QuizStatusEnum } from '@enums/entities-enums';
-import { InstructorEntity } from './instructor.entity';
+import { InstructorProfileEntity } from './instructor-profile.entity';
 import { UserQuizEntity } from './user-quiz.entity';
 import { CourseEntity } from './course.entity';
 
@@ -91,12 +91,12 @@ export class QuizEntity extends ApplicationEntity {
 	maxAttempts: number;
 
 	@Column({
-		name: 'instructor_id',
+		name: 'instructor_profile_id',
 		type: 'uuid',
 		nullable: true,
 		comment: 'Instructor who created the quiz',
 	})
-	instructorId?: string;
+	instructorProfileId?: string;
 
 	@Column({
 		name: 'course_id',
@@ -113,15 +113,15 @@ export class QuizEntity extends ApplicationEntity {
 	})
 	metadata?: Record<string, unknown>;
 
-	@ManyToOne(() => InstructorEntity, instructor => instructor.quizzes, {
+	@ManyToOne(() => InstructorProfileEntity, instructorProfile => instructorProfile.quizzes, {
 		nullable: true,
 	})
 	@JoinColumn({
-		name: 'instructor_id',
-		foreignKeyConstraintName: 'fk_quiz_instructor',
+		name: 'instructor_profile_id',
+		foreignKeyConstraintName: 'fk_quiz_instructor_profile',
 		referencedColumnName: 'id',
 	})
-	createdByInstructor?: InstructorEntity;
+	createdByInstructorProfile?: InstructorProfileEntity;
 
 	@ManyToOne(() => CourseEntity, course => course.quizzes, {
 		nullable: true,

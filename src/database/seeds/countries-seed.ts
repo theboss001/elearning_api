@@ -1,60 +1,58 @@
 import axios from 'axios';
-import { DatabasePool, sql } from 'slonik';
+import type { DataSource } from 'typeorm';
+
+type SqlPrimitive = string | number | boolean | null;
 
 /**
  * Sanitize a value for SQL insertion.
  * Converts undefined, null, or empty strings to null.
  */
-function sanitize(value: any) {
+function sanitize(value: unknown): SqlPrimitive {
 	if (value === undefined || value === null || value === '') {
 		return null;
 	}
-	return value;
+	if (typeof value === 'boolean' || typeof value === 'number' || typeof value === 'string') {
+		return value;
+	}
+	return String(value);
 }
 
 /**
  * Sanitize numeric values (integers or floats)
  * Converts invalid numbers or empty strings to null.
  */
-function sanitizeNumber(value: any) {
+function sanitizeNumber(value: unknown): number | null {
 	const num = Number(value);
-	return isNaN(num) ? null : num;
+	return Number.isFinite(num) ? num : null;
 }
 
-export async function CountriesSeed(pool: DatabasePool) {
-	try {
-		if (!process.env.GEO_DATA_ACCESS_TOKEN_GIT_HUB) {
-			console.error(
-				'Erreur: GEO_DATA_ACCESS_TOKEN_GIT_HUB est requis pour accéder au repository privé',
-			);
-			console.error(
-				"Ajoutez votre token GitHub dans le fichier .env ou comme variable d'environnement",
-			);
-			console.error('Exemple: echo "GEO_DATA_ACCESS_TOKEN_GIT_HUB=your_token_here" > .env');
-			return;
-		}
-
-		const headers = {
-			Accept: 'application/vnd.github.v3.raw',
-			Authorization: `token ${process.env.GEO_DATA_ACCESS_TOKEN_GIT_HUB}`,
-		};
-
-		const response = await axios.get(
-			'https://api.github.com/repos/digitdor/geodata/contents/countries.json?ref=main',
-			{ headers },
+export async function CountriesSeed(dataSource: DataSource) {
+	if (!process.env.GEO_DATA_ACCESS_TOKEN_GIT_HUB) {
+		throw new Error(
+			'GEO_DATA_ACCESS_TOKEN_GIT_HUB is required to access the private geodata repository.',
 		);
+	}
 
-		const countries = response.data;
+	const headers = {
+		Accept: 'application/vnd.github.v3.raw',
+		Authorization: `token ${process.env.GEO_DATA_ACCESS_TOKEN_GIT_HUB}`,
+	};
 
-		if (!Array.isArray(countries) || countries.length === 0) {
-			console.log('Aucun pays trouvé. Seed annulé.');
-			return;
-		}
+	const response = await axios.get(
+		'https://api.github.com/repos/digitdor/geodata/contents/countries.json?ref=main',
+		{ headers },
+	);
 
-		console.log(`Début du seed des pays... Total: ${countries.length}`);
+	const countries = response.data;
 
-		for (const country of countries) {
-			const result = await pool.query(sql.unsafe`
+	if (!Array.isArray(countries) || countries.length === 0) {
+		throw new Error('No countries found in geodata repository. Seed aborted.');
+	}
+
+	const totalCountries = countries.length;
+	const selectCountrySql = `SELECT id FROM country WHERE code = $1 LIMIT 1;`;
+
+	const insertCountrySql = `
         INSERT INTO country (
           name, name_local, code, area_sq_km, continent, region,
           capital_name, capital_latitude, capital_longitude,
@@ -64,64 +62,167 @@ export async function CountriesSeed(pool: DatabasePool) {
           iso_3166_1_numeric, iso_3166_1_alpha2, iso_3166_1_alpha3,
           tld, vehicle_code
         ) VALUES (
-          ${sanitize(country.name)},
-          ${sanitize(country.name_local)},
-          ${sanitize(country.code)},
-          ${sanitizeNumber(country.area_sq_km)},
-          ${sanitize(country.continent)},
-          ${sanitize(country.region)},
-          ${sanitize(country.capital_name)},
-          ${sanitizeNumber(country.capital_latitude)},
-          ${sanitizeNumber(country.capital_longitude)},
-          ${sanitize(country.currency)},
-          ${sanitize(country.currency_local)},
-          ${sanitize(country.currency_code)},
-          ${sanitize(country.currency_symbol)},
-          ${sanitizeNumber(country.currency_numeric)},
-          ${sanitizeNumber(country.currency_subunit_value)},
-          ${sanitize(country.currency_subunit_name)},
-          ${sanitize(country.flag)},
-          ${sanitize(country.is_landlocked)},
-          ${sanitize(country.postal_code_format)},
-          ${sanitize(country.postal_code_regex)},
-          ${sanitizeNumber(country.iso_3166_1_numeric)},
-          ${sanitize(country.iso_3166_1_alpha2)},
-          ${sanitize(country.iso_3166_1_alpha3)},
-          ${sanitize(country.tld)},
-          ${sanitize(country.vehicle_code)}
-        ) RETURNING id;
-      `);
+          $1,$2,$3,$4,$5,$6,
+          $7,$8,$9,
+          $10,$11,$12,$13,
+          $14,$15,$16,
+          $17,$18,$19,$20,
+          $21,$22,$23,
+          $24,$25
+        )
+        RETURNING id;
+      `;
 
-			const countryId = result.rows[0].id;
+	const updateCountrySql = `
+        UPDATE country SET
+          name = $1,
+          name_local = $2,
+          code = $3,
+          area_sq_km = $4,
+          continent = $5,
+          region = $6,
+          capital_name = $7,
+          capital_latitude = $8,
+          capital_longitude = $9,
+          currency = $10,
+          currency_local = $11,
+          currency_code = $12,
+          currency_symbol = $13,
+          currency_numeric = $14,
+          currency_subunit_value = $15,
+          currency_subunit_name = $16,
+          flag = $17,
+          is_landlocked = $18,
+          postal_code_format = $19,
+          postal_code_regex = $20,
+          iso_3166_1_numeric = $21,
+          iso_3166_1_alpha2 = $22,
+          iso_3166_1_alpha3 = $23,
+          tld = $24,
+          vehicle_code = $25
+        WHERE id = $26
+        RETURNING id;
+      `;
 
-			for (const lang of country.languages ?? []) {
-				const isoCode = sanitize(lang.iso_639_1);
+	const selectLanguageSql = `SELECT id FROM supported_language WHERE iso_639_1 = $1 LIMIT 1;`;
 
-				if (!isoCode) continue;
+	const insertLanguageSql = `
+        INSERT INTO supported_language (name, name_local, iso_639_1, iso_639_2, iso_639_3)
+        VALUES ($1,$2,$3,$4,$5)
+        RETURNING id;
+      `;
 
-				const langResult = await pool.query(sql.unsafe`
-          INSERT INTO supported_language (name, name_local, iso_639_1, iso_639_2, iso_639_3)
-          VALUES (
-          ${sanitize(lang.name)},
-          ${sanitize(lang.name_local)},
-          ${sanitize(lang.iso_639_1)},
-          ${sanitize(lang.iso_639_2)},
-          ${sanitize(lang.iso_639_3)}
-          ) RETURNING id;
-        `);
+	const updateLanguageSql = `
+        UPDATE supported_language SET
+          name = $1,
+          name_local = $2,
+          iso_639_1 = $3,
+          iso_639_2 = $4,
+          iso_639_3 = $5
+        WHERE id = $6
+        RETURNING id;
+      `;
 
-				const langId = langResult.rows[0].id;
-
-				await pool.query(sql.unsafe`
+	const insertCountryLanguageSql = `
             INSERT INTO country_supported_language (country_id, language_id)
-            VALUES (${countryId}, ${langId})
+            VALUES ($1,$2)
             ON CONFLICT (country_id, language_id) DO NOTHING;
-          `);
-			}
+          `;
+
+	for (const [index, country] of countries.entries()) {
+		const countryValues: SqlPrimitive[] = [
+			sanitize(country.name),
+			sanitize(country.name_local),
+			sanitize(country.code),
+			sanitizeNumber(country.area_sq_km),
+			sanitize(country.continent),
+			sanitize(country.region),
+			sanitize(country.capital_name),
+			sanitizeNumber(country.capital_latitude),
+			sanitizeNumber(country.capital_longitude),
+			sanitize(country.currency),
+			sanitize(country.currency_local),
+			sanitize(country.currency_code),
+			sanitize(country.currency_symbol),
+			sanitizeNumber(country.currency_numeric),
+			sanitizeNumber(country.currency_subunit_value),
+			sanitize(country.currency_subunit_name),
+			sanitize(country.flag),
+			sanitize(country.is_landlocked),
+			sanitize(country.postal_code_format),
+			sanitize(country.postal_code_regex),
+			sanitizeNumber(country.iso_3166_1_numeric),
+			sanitize(country.iso_3166_1_alpha2),
+			sanitize(country.iso_3166_1_alpha3),
+			sanitize(country.tld),
+			sanitize(country.vehicle_code),
+		];
+
+		const existingCountry = await dataSource.query(selectCountrySql, [countryValues[2]]);
+
+		let countryId: string;
+
+		if (existingCountry.length) {
+			const [updatedCountry] = await dataSource.query(updateCountrySql, [
+				...countryValues,
+				existingCountry[0].id,
+			]);
+
+			countryId = updatedCountry?.id ?? existingCountry[0].id;
+		} else {
+			const [insertedCountry] = await dataSource.query(insertCountrySql, countryValues);
+
+			countryId = insertedCountry?.id;
 		}
 
-		console.log('Seed terminé');
-	} catch (error: any) {
-		console.error('Erreur lors du seed des pays :', error);
+		if (!countryId) {
+			throw new Error(`Unable to upsert country with code ${countryValues[2] as string}`);
+		}
+
+		for (const lang of country.languages ?? []) {
+			const isoCode = sanitize(lang.iso_639_1);
+
+			if (!isoCode) continue;
+
+			const languageValues: SqlPrimitive[] = [
+				sanitize(lang.name),
+				sanitize(lang.name_local),
+				isoCode,
+				sanitize(lang.iso_639_2),
+				sanitize(lang.iso_639_3),
+			];
+
+			const existingLanguage = await dataSource.query(selectLanguageSql, [isoCode]);
+
+			let langId: number;
+
+			if (existingLanguage.length) {
+				const [updatedLanguage] = await dataSource.query(updateLanguageSql, [
+					...languageValues,
+					existingLanguage[0].id,
+				]);
+
+				langId = updatedLanguage?.id ?? existingLanguage[0].id;
+			} else {
+				const insertParams = languageValues;
+				const [insertedLanguage] = await dataSource.query(insertLanguageSql, insertParams);
+
+				langId = insertedLanguage?.id;
+			}
+
+			if (!langId) {
+				throw new Error(`Unable to upsert language with ISO code ${isoCode}`);
+			}
+
+			await dataSource.query(insertCountryLanguageSql, [countryId, langId]);
+		}
+
+		if ((index + 1) % 50 === 0 || index + 1 === totalCountries) {
+			// eslint-disable-next-line no-console
+			console.debug(`Seeded ${index + 1}/${totalCountries} countries`);
+		}
 	}
+
+	// eslint-disable-next-line no-console
+	console.debug('Country seed completed');
 }

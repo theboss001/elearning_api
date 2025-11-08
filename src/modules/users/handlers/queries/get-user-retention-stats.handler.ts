@@ -33,7 +33,7 @@ export class GetUserRetentionStatsHandler
 		} catch (error) {
 			this.logger.error(`Error getting user retention stats: ${error.message}`, error.stack);
 			this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+				'common.error.internalServerError',
 				'Error getting user retention stats',
 				lang,
 			);

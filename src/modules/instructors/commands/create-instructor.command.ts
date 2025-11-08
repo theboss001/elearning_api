@@ -5,7 +5,7 @@
  * @description Creates a new instructor profile associated with an existing user.
  * The instructor will be created with PENDING verification status and ACTIVE status by default.
  * The 'featured' flag is always set to false on creation and can only be modified by admins.
- * Authentication is handled through the UserEntity, not the InstructorEntity.
+ * Authentication is handled through the UserEntity, not the InstructorProfileEntity.
  *
  * @example
  * ```typescript
@@ -76,8 +76,6 @@ export class CreateInstructorCommand {
 		public readonly availabilityStatus?: string,
 		/** Optional administrative notes (internal use) */
 		public readonly notes?: string,
-		/** Optional user password for authentication */
-		public readonly password?: string,
 		/** Optional language code for i18n responses (e.g., 'en', 'fr') */
 		public readonly lang?: string,
 	) {}

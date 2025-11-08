@@ -50,7 +50,7 @@ export interface IInstructor {
 	featured: boolean;
 	aiQualityScore?: number;
 	onboardingCompleted: boolean;
-	password: string;
+	user?: IUser;
 	languages: ISupportedLanguage[];
 	students: IUser[];
 	followers?: IUser[];

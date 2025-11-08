@@ -69,7 +69,7 @@ export class BulkUpdateUsersHandler implements ICommandHandler<BulkUpdateUsersCo
 				error.stack,
 			);
 			this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+				'common.error.internalServerError',
 				'Error bulk updating users',
 				lang,
 			);

@@ -1,6 +1,5 @@
 import { createParamDecorator, ExecutionContext } from '@nestjs/common';
 import { UserEntity } from '@entities/user.entity';
-import { InstructorEntity } from '@entities/instructor.entity';
 
 /**
  * Current User Decorator
@@ -30,16 +29,18 @@ import { InstructorEntity } from '@entities/instructor.entity';
  * ```
  */
 export const CurrentUser = createParamDecorator(
-	(data: keyof UserEntity | keyof InstructorEntity | undefined, ctx: ExecutionContext) => {
+	(data: keyof UserEntity | undefined, ctx: ExecutionContext) => {
 		const request = ctx.switchToHttp().getRequest();
-		const user = request.user as UserEntity | InstructorEntity;
+		const user = request.user as UserEntity | undefined;
 
-		// If property name is specified, return that property
-		if (data && user) {
+		if (!user) {
+			return undefined;
+		}
+
+		if (data) {
 			return user[data];
 		}
 
-		// Otherwise return the full user object
 		return user;
 	},
 );

@@ -31,7 +31,7 @@ export class GetTopPerformersHandler implements IQueryHandler<GetTopPerformersQu
 		} catch (error) {
 			this.logger.error(`Error getting top performers: ${error.message}`, error.stack);
 			this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+				'common.error.internalServerError',
 				'Error getting top performers',
 				lang,
 			);

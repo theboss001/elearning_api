@@ -5,7 +5,7 @@ import {
 	LoginResponse,
 	PasswordValidationErrorResponse,
 } from '@interfaces/auth';
-import { IInstructor } from '@interfaces/IEntities';
+import { IInstructor, IUser } from '@interfaces/IEntities';
 import { InstructorsRepository } from '@repositories/instructors-repository';
 import { Inject, Logger } from '@nestjs/common';
 import { AppProvidersTokens } from '@utils/app-constants';
@@ -13,8 +13,9 @@ import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppJwtService } from '@config/app-jwt';
 import { AppTranslationService } from '@services/i18n/app-translation.service';
 import { InstructorStatusEnum, InstructorVerificationStatusEnum } from '@enums/entities-enums';
-import { InstructorEntity } from '@entities/instructor.entity';
+import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
 import { UserEntity } from '@entities/user.entity';
+import { RoleName } from '@entities/role.entity';
 
 @CommandHandler(InstructorLogInCommand)
 export class InstructorLogInHandler
@@ -39,12 +40,17 @@ export class InstructorLogInHandler
 		this.logger.log(`Authenticating instructor`);
 
 		try {
-			const instructor = await this.instructorsRepository.findByEmailOrContactEmail(email, {
-				loadRelations: true,
-			});
+			const instructorProfile = await this.instructorsRepository.findByEmailOrContactEmail(
+				email,
+				{
+					loadRelations: true,
+				},
+			);
 
-			if (!instructor) {
-				this.logger.warn(`Instructor with email ${email} not found`);
+			const user = instructorProfile?.user;
+
+			if (!user || !instructorProfile) {
+				this.logger.warn(`Instructor account with identifier ${email} not found`);
 				return {
 					message: await this.translationService.translate(
 						'common.instructors.notFound',
@@ -57,7 +63,17 @@ export class InstructorLogInHandler
 				};
 			}
 
-			const isPasswordValid = await instructor.comparePassword(password);
+			if (!user.roles?.some(role => role.name === RoleName.INSTRUCTOR)) {
+				return {
+					message: await this.translationService.translate(
+						'common.instructors.notFound',
+						{ lang, args: { email } },
+					),
+					statusCode: 404,
+				};
+			}
+
+			const isPasswordValid = await user.comparePassword(password);
 			if (!isPasswordValid) {
 				this.logger.warn(`Invalid instructor credentials provided`);
 				return {
@@ -69,39 +85,41 @@ export class InstructorLogInHandler
 				};
 			}
 
-			if (instructor.status !== InstructorStatusEnum.ACTIVE) {
+			if (instructorProfile.status !== InstructorStatusEnum.ACTIVE) {
 				const messageKey =
-					instructor.status === InstructorStatusEnum.BANNED
+					instructorProfile.status === InstructorStatusEnum.BANNED
 						? 'common.instructors.banned'
 						: 'common.instructors.notFound';
 				return {
 					message: await this.translationService.translate(messageKey, {
 						lang,
-						args: { instructorCode: instructor.instructorCode ?? '' },
+						args: { instructorCode: instructorProfile.instructorCode ?? '' },
 					}),
 					statusCode: 403,
 				};
 			}
 
-			if (instructor.verificationStatus !== InstructorVerificationStatusEnum.VERIFIED) {
+			if (
+				instructorProfile.verificationStatus !== InstructorVerificationStatusEnum.VERIFIED
+			) {
 				return {
 					message: await this.translationService.translate(
 						'common.instructors.notVerified',
 						{
 							lang,
-							args: { instructorCode: instructor.instructorCode ?? '' },
+							args: { instructorCode: instructorProfile.instructorCode ?? '' },
 						},
 					),
 					statusCode: 403,
 				};
 			}
 
-			const sanitizedInstructor = this.sanitizeInstructor(instructor);
+			const sanitizedInstructor = this.sanitizeInstructor(instructorProfile, user);
 
 			const tokenPayload = {
-				sub: sanitizedInstructor,
-				email: instructor.contactEmail || instructor.user?.email,
-				entityType: instructor.getSubjectType(),
+				sub: { id: user.id },
+				email: user.email,
+				entityType: 'Instructor',
 			};
 
 			const accessToken = await this.jwtService.generateAccessToken(tokenPayload);
@@ -125,18 +143,14 @@ export class InstructorLogInHandler
 		}
 	}
 
-	private sanitizeInstructor(instructor: InstructorEntity): IInstructor {
-		const instructorCopy: Partial<InstructorEntity> = {
-			...instructor,
+	private sanitizeInstructor(instructor: InstructorProfileEntity, user: UserEntity): IInstructor {
+		const sanitizedUser = { ...(user as Partial<UserEntity>) };
+		delete sanitizedUser.password;
+		const instructorCopy = { ...(instructor as Partial<InstructorProfileEntity>) };
+		delete instructorCopy.user;
+		return {
+			...(instructorCopy as IInstructor),
+			user: sanitizedUser as IUser,
 		};
-
-		if (instructorCopy.user) {
-			const userCopy: Partial<UserEntity> = { ...instructorCopy.user };
-			userCopy.password = undefined;
-			instructorCopy.user = undefined;
-		}
-
-		instructorCopy.password = '' as unknown as string;
-		return instructorCopy as unknown as IInstructor;
 	}
 }

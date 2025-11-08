@@ -36,7 +36,7 @@ export class GetUserByEmailOrUserNameHandler
 				error.stack,
 			);
 			this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+				'common.error.internalServerError',
 				`Failed to retrieve user with identifier ${identifier}`,
 				lang,
 			);

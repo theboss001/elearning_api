@@ -1,4 +1,13 @@
-import { Body, Controller, Get, HttpCode, HttpStatus, Put, UseGuards } from '@nestjs/common';
+import {
+	Body,
+	Controller,
+	Get,
+	HttpCode,
+	HttpStatus,
+	NotFoundException,
+	Put,
+	UseGuards,
+} from '@nestjs/common';
 import { ApiBearerAuth, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { InstructorGuard } from '@guards/instructor.guard';
@@ -17,7 +26,7 @@ import {
 	GetInstructorPerformanceQuery,
 } from '@modules/instructors/queries';
 import { UpdateInstructorCommand } from '@modules/instructors/commands';
-import { InstructorEntity } from '@entities/instructor.entity';
+import { UserEntity } from '@entities/user.entity';
 import { AuthContext } from '@interfaces/auth';
 
 @ApiTags('instructors')
@@ -39,17 +48,19 @@ export class InstructorsProfileController {
 		description: 'Instructor profile retrieved successfully',
 		type: InstructorFullProfileDto,
 	})
-	async getMyProfile(
-		@CurrentUser() instructor: InstructorEntity,
-		@CurrentLanguage() lang?: string,
-	) {
-		if (instructor?.instructorCode) {
+	async getMyProfile(@CurrentUser() user: UserEntity, @CurrentLanguage() lang?: string) {
+		const instructorProfile = user?.instructorProfile;
+		if (!instructorProfile) {
+			throw new NotFoundException('Instructor profile not found for current user');
+		}
+
+		if (instructorProfile.instructorCode) {
 			return this.queryBus.execute(
-				new GetInstructorFullProfileQuery(instructor.instructorCode, lang),
+				new GetInstructorFullProfileQuery(instructorProfile.instructorCode, lang),
 			);
 		}
 
-		return this.queryBus.execute(new GetInstructorByIdQuery(instructor.id, lang));
+		return this.queryBus.execute(new GetInstructorByIdQuery(instructorProfile.id, lang));
 	}
 
 	@Get('performance')
@@ -62,7 +73,8 @@ export class InstructorsProfileController {
 		type: InstructorPerformanceDto,
 	})
 	async getMyPerformance(@CurrentAuth() auth: AuthContext, @CurrentLanguage() lang?: string) {
-		return this.queryBus.execute(new GetInstructorPerformanceQuery(auth.actorId, lang));
+		const instructorId = auth.instructorProfileId ?? auth.actorId;
+		return this.queryBus.execute(new GetInstructorPerformanceQuery(instructorId, lang));
 	}
 
 	@Put()
@@ -73,11 +85,15 @@ export class InstructorsProfileController {
 	})
 	@ApiOkResponse({ description: 'Instructor profile updated successfully' })
 	async updateMyProfile(
-		@CurrentUser('id') instructorId: string,
+		@CurrentUser() user: UserEntity,
 		@Body() updateDto: UpdateInstructorDto,
 		@CurrentLanguage() lang?: string,
 	) {
-		const command = new UpdateInstructorCommand(instructorId, updateDto, lang);
+		if (!user.instructorProfile) {
+			throw new NotFoundException('Instructor profile not found for current user');
+		}
+
+		const command = new UpdateInstructorCommand(user.instructorProfile.id, updateDto, lang);
 		return this.commandBus.execute(command);
 	}
 
@@ -88,7 +104,8 @@ export class InstructorsProfileController {
 	})
 	@ApiOkResponse({ description: 'Instructor courses retrieved successfully' })
 	async getMyCourses(@CurrentAuth() auth: AuthContext, @CurrentLanguage() lang?: string) {
-		return this.queryBus.execute(new GetInstructorCoursesQuery(auth.actorId, lang));
+		const instructorId = auth.instructorProfileId ?? auth.actorId;
+		return this.queryBus.execute(new GetInstructorCoursesQuery(instructorId, lang));
 	}
 
 	@Get('students')
@@ -98,7 +115,8 @@ export class InstructorsProfileController {
 	})
 	@ApiOkResponse({ description: 'Instructor students retrieved successfully' })
 	async getMyStudents(@CurrentAuth() auth: AuthContext, @CurrentLanguage() lang?: string) {
-		return this.queryBus.execute(new GetInstructorStudentsQuery(auth.actorId, lang));
+		const instructorId = auth.instructorProfileId ?? auth.actorId;
+		return this.queryBus.execute(new GetInstructorStudentsQuery(instructorId, lang));
 	}
 
 	@Get('followers')
@@ -108,6 +126,7 @@ export class InstructorsProfileController {
 	})
 	@ApiOkResponse({ description: 'Instructor followers retrieved successfully' })
 	async getMyFollowers(@CurrentAuth() auth: AuthContext, @CurrentLanguage() lang?: string) {
-		return this.queryBus.execute(new GetInstructorFollowersQuery(auth.actorId, lang));
+		const instructorId = auth.instructorProfileId ?? auth.actorId;
+		return this.queryBus.execute(new GetInstructorFollowersQuery(instructorId, lang));
 	}
 }

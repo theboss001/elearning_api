@@ -34,7 +34,7 @@ export class GetAllUsersHandler implements IQueryHandler<GetAllUsersQuery, UserE
 				error.stack,
 			);
 			this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+				'common.error.internalServerError',
 				`Failed to retrieve all users`,
 				lang,
 			);

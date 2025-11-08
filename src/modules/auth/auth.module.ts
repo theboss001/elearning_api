@@ -2,8 +2,11 @@ import { Module } from '@nestjs/common';
 import { ExceptionsModule } from '@exceptions/Exceptions.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { UserEntity } from '@entities/user.entity';
-import { InstructorEntity } from '@entities/instructor.entity';
-import { AdministratorEntity } from '@entities/administrator.entity';
+import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
+import { RoleEntity } from '@entities/role.entity';
+import { AdminRoleEntity } from '@entities/admin-role.entity';
+import { PermissionEntity } from '@entities/permission.entity';
+import { AdminProfileEntity } from '@entities/admin-profile.entity';
 import { AuthController } from '@controllers/auth';
 import { UserLoginSaga } from './sagas/user-login.saga';
 import { UserRepository } from '@repositories/user-repository';
@@ -19,7 +22,12 @@ import { AppJwtModule } from '@config/app-jwt';
 import { EnvironmentConfigModule } from '@config/environment-config';
 
 //handlers imports
-const handlers = [UserLogInHandler, UpdateUserLastLoginHandler, InstructorLogInHandler, InstructorSignupHandler];
+const handlers = [
+	UserLogInHandler,
+	UpdateUserLastLoginHandler,
+	InstructorLogInHandler,
+	InstructorSignupHandler,
+];
 
 const events = [UserLogInEventHandler];
 
@@ -30,7 +38,14 @@ const sagas = [UserLoginSaga];
 		CqrsModule,
 		ExceptionsModule,
 		AppTranslationModule,
-		TypeOrmModule.forFeature([UserEntity, InstructorEntity, AdministratorEntity]),
+		TypeOrmModule.forFeature([
+			UserEntity,
+			InstructorProfileEntity,
+			RoleEntity,
+			AdminRoleEntity,
+			PermissionEntity,
+			AdminProfileEntity,
+		]),
 		EmailModule,
 		AppJwtModule,
 		EnvironmentConfigModule,

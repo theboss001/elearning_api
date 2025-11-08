@@ -36,7 +36,7 @@ export class GetUserByEmailHandler
 				error.stack,
 			);
 			this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+				'common.error.internalServerError',
 				'Error getting user by email',
 				lang,
 			);

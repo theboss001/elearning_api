@@ -1,12 +1,12 @@
 import { Injectable, ExecutionContext, ForbiddenException } from '@nestjs/common';
 import { JwtAuthGuard } from './jwt-auth.guard';
-import { AdministratorEntity, AdminStatus } from '@entities/administrator.entity';
+import { UserEntity } from '@entities/user.entity';
+import { RoleName } from '@entities/role.entity';
 
 /**
  * Admin Guard
  *
- * Ensures the authenticated entity is an Administrator (internal staff).
- * Validates against AdministratorEntity with proper status and lock checks.
+ * Ensures the authenticated user has the ADMIN base role.
  *
  * Use Case: Admin panel endpoints, system configuration, user management
  *
@@ -14,18 +14,8 @@ import { AdministratorEntity, AdminStatus } from '@entities/administrator.entity
  * ```typescript
  * @UseGuards(AdminGuard)
  * @Get('admin/users')
- * async getAllUsers(@CurrentUser() admin: AdministratorEntity) {
+ * async getAllUsers(@CurrentUser() admin: UserEntity) {
  *   // Only admins can view all users
- * }
- * ```
- *
- * @example With specific admin role
- * ```typescript
- * @UseGuards(AdminGuard, RolesGuard)
- * @Roles(UserRole.SUPER_ADMIN)
- * @Delete('admin/users/:id')
- * async deleteUser(@Param('id') id: string) {
- *   // Only super admins can delete users
  * }
  * ```
  */
@@ -40,26 +30,14 @@ export class AdminGuard extends JwtAuthGuard {
 		}
 
 		const request = context.switchToHttp().getRequest();
-		const entity = request['user'];
+		const user = request['user'] as UserEntity | undefined;
 
-		if (!entity) {
+		if (!user) {
 			throw new ForbiddenException('Authentication required');
 		}
 
-		// Check if entity is AdministratorEntity
-		if (!(entity instanceof AdministratorEntity)) {
-			throw new ForbiddenException('Admin access required');
-		}
-
-		const admin = entity as AdministratorEntity;
-
-		// Additional admin-specific checks
-		if (admin.status !== AdminStatus.ACTIVE) {
-			throw new ForbiddenException('Administrator account is not active');
-		}
-
-		if (admin.isLocked) {
-			throw new ForbiddenException('Administrator account is locked');
+		if (!user.roles?.some(role => role.name === RoleName.ADMIN)) {
+			throw new ForbiddenException('Administrator privileges required');
 		}
 
 		return true;

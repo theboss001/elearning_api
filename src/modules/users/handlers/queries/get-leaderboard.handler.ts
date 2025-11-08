@@ -34,7 +34,7 @@ export class GetLeaderboardHandler implements IQueryHandler<GetLeaderboardQuery,
 				error.stack,
 			);
 			this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+				'common.error.internalServerError',
 				'Error getting leaderboard',
 				lang,
 			);

@@ -33,7 +33,7 @@ export class GetUserEngagementStatsHandler
 		} catch (error) {
 			this.logger.error(`Error getting user engagement stats: ${error.message}`, error.stack);
 			this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+				'common.error.internalServerError',
 				'Error getting user engagement stats',
 				lang,
 			);

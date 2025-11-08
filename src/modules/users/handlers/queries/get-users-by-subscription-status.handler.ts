@@ -36,7 +36,7 @@ export class GetUsersBySubscriptionStatusHandler
 				error.stack,
 			);
 			this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+				'common.error.internalServerError',
 				`Failed to retrieve users with subscription status ${status}`,
 				lang,
 			);

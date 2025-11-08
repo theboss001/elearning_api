@@ -61,7 +61,7 @@ export class VerifyUserEmailHandler implements ICommandHandler<VerifyUserEmailCo
 		} catch (error) {
 			this.logger.error(`Error verifying user email: ${error.message}`, error.stack);
 			this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+				'common.error.internalServerError',
 				'Error verifying user email',
 				lang,
 			);

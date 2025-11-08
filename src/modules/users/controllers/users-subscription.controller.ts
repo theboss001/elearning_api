@@ -9,13 +9,13 @@ import { UpdateUserSubscriptionDto, UpdateUserLearningStatsDto } from '../dto';
 import { GetUsersBySubscriptionStatusQuery, GetUserLearningProgressQuery } from '../queries';
 import { LearningProgress } from '@repositories/user-repository/user-repository.interface';
 import { AdminGuard } from '@guards/admin.guard';
-import { RolesGuard, UserRole } from '@guards/roles.guard';
+import { RolesGuard, AppRole } from '@guards/roles.guard';
 import { Roles } from 'src/decorators/roles.decorator';
 import { AuthContext } from '@interfaces/auth';
 
 @ApiTags('Users - Subscription & Learning')
 @UseGuards(AdminGuard, RolesGuard)
-@Roles(UserRole.ADMIN, UserRole.SUPER_ADMIN)
+@Roles(AppRole.ADMIN)
 @Controller('users/subscription')
 export class UsersSubscriptionController {
 	constructor(

@@ -44,7 +44,7 @@ export class UpdateUserProfileHandler implements ICommandHandler<UpdateUserProfi
 		} catch (error) {
 			this.logger.error(`Error updating user profile: ${error.message}`, error.stack);
 			this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+				'common.error.internalServerError',
 				`Failed to update profile for user ID ${userId}`,
 				lang,
 			);

@@ -31,7 +31,7 @@ export class GetInactiveUsersHandler implements IQueryHandler<GetInactiveUsersQu
 		} catch (error) {
 			this.logger.error(`Error getting inactive users: ${error.message}`, error.stack);
 			this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+				'common.error.internalServerError',
 				'Error getting inactive users',
 				lang,
 			);

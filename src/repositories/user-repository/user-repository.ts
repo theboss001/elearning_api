@@ -8,6 +8,7 @@ import {
 	SubscriptionStatusEnum,
 	SchoolLevelEnum,
 } from '@enums/entities-enums';
+import { RoleEntity, RoleName } from '@entities/role.entity';
 import {
 	IUserRepository,
 	SearchOptions,
@@ -31,6 +32,43 @@ export class UserRepository extends TypeormRepository<UserEntity> implements IUs
 		private readonly userRepository: Repository<UserEntity>,
 	) {
 		super(userRepository);
+	}
+
+	async assignRoles(userId: string, roles: RoleName[]): Promise<void> {
+		if (!roles || roles.length === 0) {
+			return;
+		}
+
+		const roleEntities = await this.userRepository.manager
+			.createQueryBuilder(RoleEntity, 'role')
+			.where('role.name IN (:...roles)', { roles })
+			.getMany();
+
+		if (roleEntities.length === 0) {
+			return;
+		}
+
+		await this.userRepository
+			.createQueryBuilder()
+			.relation(UserEntity, 'roles')
+			.of(userId)
+			.add(roleEntities.map(role => role.id));
+	}
+
+	async findByIdWithAuthRelations(id: string): Promise<UserEntity | null> {
+		return this.userRepository.findOne({
+			where: { id },
+			relations: [
+				'role',
+				'role.permissions',
+				'adminRole',
+				'adminRole.permissions',
+				'instructorProfile',
+				'instructorProfile.languages',
+				'instructorProfile.badges',
+				'adminProfile',
+			],
+		});
 	}
 
 	async findByEmail(email: string, includePassword = false): Promise<UserEntity | null> {

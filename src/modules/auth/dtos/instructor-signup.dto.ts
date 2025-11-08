@@ -8,7 +8,6 @@ export class InstructorSignupProfileDto extends OmitType(CreateInstructorDto, [
 	'userId',
 	'availabilityStatus',
 	'notes',
-	'password',
 ] as const) {}
 
 export class InstructorSignupDto {

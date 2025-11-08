@@ -11,7 +11,7 @@ export interface IUser {
 	lastName: string;
 	userName: string;
 	email: string;
-	password: string;
+	password?: string;
 	dateOfBirth: string;
 	profilePictureUrl?: string;
 	bio?: string;

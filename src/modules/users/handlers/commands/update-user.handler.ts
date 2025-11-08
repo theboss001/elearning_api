@@ -110,7 +110,7 @@ export class UpdateUserHandler implements ICommandHandler<UpdateUserCommand, voi
 				error.stack,
 			);
 			this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+				'common.error.internalServerError',
 				'Error updating user',
 				lang,
 			);

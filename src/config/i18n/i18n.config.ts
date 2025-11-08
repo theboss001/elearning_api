@@ -7,12 +7,22 @@ import {
 	HeaderResolver,
 } from 'nestjs-i18n';
 import { join } from 'path';
+import { existsSync } from 'fs';
+
+const candidatePaths = [
+	join(__dirname, '../../locales/'),
+	join(process.cwd(), 'src', 'locales'),
+	join(process.cwd(), 'dist', 'src', 'locales'),
+	join(process.cwd(), 'dist', 'locales'),
+];
+
+const resolvedLocalesPath = candidatePaths.find(path => existsSync(path)) ?? candidatePaths[0];
 
 export const i18nConfig: I18nOptions = {
 	fallbackLanguage: 'en',
 	loader: I18nJsonLoader,
 	loaderOptions: {
-		path: join(__dirname, '../../locales/'),
+		path: resolvedLocalesPath,
 		watch: true,
 	},
 	typesOutputPath: join(__dirname, '../../generated/i18n.generated.ts'),

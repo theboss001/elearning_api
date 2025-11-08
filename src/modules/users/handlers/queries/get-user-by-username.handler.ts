@@ -36,7 +36,7 @@ export class GetUserByUserNameHandler
 				error.stack,
 			);
 			this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+				'common.error.internalServerError',
 				'Error getting user by username',
 				lang,
 			);

@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { CqrsModule } from '@nestjs/cqrs';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { InstructorEntity } from '@entities/index';
+import { InstructorProfileEntity } from '@entities/index';
 import { InstructorsRepository } from '@repositories/instructors-repository';
 import {
 	InstructorsBrowseController,
@@ -112,13 +112,13 @@ const CommandHandlers = [
  * - Comprehensive validation and error handling
  *
  * ## Domain Relationships
- * - InstructorEntity is an extension of UserEntity (role-based profile)
+ * - InstructorProfileEntity is an extension of UserEntity (role-based profile)
  * - Authentication is handled through UserEntity
  * - Instructors can teach courses, have students, earn badges, and be followed by users
  *
  * ## Dependencies
  * - **CqrsModule**: CQRS infrastructure (CommandBus, QueryBus)
- * - **TypeOrmModule**: Database access for InstructorEntity
+ * - **TypeOrmModule**: Database access for InstructorProfileEntity
  * - **ExceptionsModule**: Standardized exception handling with i18n
  * - **RepositoriesModule**: Shared repository services (UnitOfWork, etc.)
  * - **AppTranslationModule**: Multi-language translation service
@@ -128,7 +128,7 @@ const CommandHandlers = [
 @Module({
 	imports: [
 		CqrsModule,
-		TypeOrmModule.forFeature([InstructorEntity]),
+		TypeOrmModule.forFeature([InstructorProfileEntity]),
 		ExceptionsModule,
 		RepositoriesModule,
 		AppTranslationModule,

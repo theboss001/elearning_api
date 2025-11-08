@@ -5,7 +5,7 @@ import { CourseSubtitleSupportedLanguageEntity } from './course-subtitle-support
 import { CountryCourseEntity } from './country-course.entity';
 import { UserCourseEntity } from './user-course.entity';
 import { CourseOrderEntity } from './course-order.entity';
-import { InstructorEntity } from './instructor.entity';
+import { InstructorProfileEntity } from './instructor-profile.entity';
 import { QuizEntity } from './quiz.entity';
 import { CourseStatusEnum, CourseLevelEnum, CourseAccessTypeEnum } from '@enums/entities-enums';
 
@@ -276,19 +276,19 @@ export class CourseEntity extends ApplicationEntity {
 	@Column({ name: 'discount_id', nullable: true, type: 'uuid' })
 	discountId?: string;
 
-	@Column({ name: 'instructor_id', nullable: true, type: 'uuid' })
+	@Column({ name: 'instructor_profile_id', nullable: true, type: 'uuid' })
 	@Index()
-	instructorId?: string;
+	instructorProfileId?: string;
 
-	@ManyToOne(() => InstructorEntity, instructor => instructor.courses, {
+	@ManyToOne(() => InstructorProfileEntity, instructorProfile => instructorProfile.courses, {
 		nullable: true,
 	})
 	@JoinColumn({
-		name: 'instructor_id',
-		foreignKeyConstraintName: 'fk_course_instructor',
+		name: 'instructor_profile_id',
+		foreignKeyConstraintName: 'fk_course_instructor_profile',
 		referencedColumnName: 'id',
 	})
-	instructor?: InstructorEntity;
+	instructorProfile?: InstructorProfileEntity;
 
 	@OneToMany(() => CourseSupportedLanguageEntity, supportedLanguage => supportedLanguage.language)
 	supportedLanguages: CourseSupportedLanguageEntity[];

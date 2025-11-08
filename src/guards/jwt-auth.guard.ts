@@ -9,26 +9,18 @@ import { Reflector } from '@nestjs/core';
 import { Request } from 'express';
 import { AppJwtService } from '@config/app-jwt';
 import { UserRepository } from '@repositories/user-repository';
-import { InstructorsRepository } from '@repositories/instructors-repository';
-import { AdministratorRepository } from '@repositories/administrator-repository';
 import { AppProvidersTokens } from '@utils/app-constants';
 import { IS_PUBLIC_KEY } from 'src/decorators/public.decorator';
 import { UserEntity } from '@entities/user.entity';
-import { InstructorEntity } from '@entities/instructor.entity';
-import { AdministratorEntity, AdminRole } from '@entities/administrator.entity';
-import { UserRole } from './roles.guard';
+import { RoleName } from '@entities/role.entity';
+import { AppRole } from './roles.guard';
 import { AuthContext } from '@interfaces/auth';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 
 /**
- * Entity type discriminator for JWT tokens
+ * Entity type discriminator for JWT tokens (kept for backward compatibility)
  */
 type EntityType = 'User' | 'Instructor' | 'Administrator';
-
-/**
- * Union type for all authenticated entities
- */
-type AuthenticatedEntity = UserEntity | InstructorEntity | AdministratorEntity;
 
 /**
  * JWT Authentication Guard
@@ -53,8 +45,6 @@ export class JwtAuthGuard implements CanActivate {
 		@Inject(AppProvidersTokens.APP_JWT_CONFIG_SERVICE)
 		private readonly jwtService: AppJwtService,
 		private readonly userRepository: UserRepository,
-		private readonly instructorsRepository: InstructorsRepository,
-		private readonly administratorRepository: AdministratorRepository,
 		private readonly reflector: Reflector,
 		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
 		private readonly exceptionService: ExceptionsService,
@@ -97,10 +87,9 @@ export class JwtAuthGuard implements CanActivate {
 			// Get entity type from token (defaults to 'User' for backward compatibility)
 			const entityType = (payload.entityType as EntityType) || 'User';
 
-			// Load entity from appropriate repository based on type
-			const entity = await this.loadEntity(payload.sub.id, entityType);
+			const user = await this.loadUser(payload.sub.id);
 
-			if (!entity) {
+			if (!user) {
 				this.exceptionService.UnauthorizedException(
 					'common.auth.entityNotFound',
 					`${entityType} not found`,
@@ -108,12 +97,10 @@ export class JwtAuthGuard implements CanActivate {
 				);
 			}
 
-			// Additional status checks based on entity type
-			await this.validateEntityStatus(entity, entityType, this.extractLang(request));
+			await this.validateUserStatus(user, entityType, this.extractLang(request));
 
-			// Attach entity and authorization context to request for use in controllers
-			request['user'] = entity;
-			request['authContext'] = this.buildAuthContext(entity, entityType);
+			request['user'] = user;
+			request['authContext'] = this.buildAuthContext(user);
 
 			return true;
 		} catch (error) {
@@ -147,86 +134,61 @@ export class JwtAuthGuard implements CanActivate {
 		return type === 'Bearer' ? token : undefined;
 	}
 
-	/**
-	 * Load entity from appropriate repository based on type
-	 */
-	private async loadEntity(
-		id: string,
-		entityType: EntityType,
-	): Promise<AuthenticatedEntity | null> {
-		switch (entityType) {
-			case 'User':
-				return this.userRepository.findById(id);
-			case 'Instructor':
-				return this.instructorsRepository.findById(id);
-			case 'Administrator':
-				return this.administratorRepository.findById(id);
-			default:
-				throw new UnauthorizedException(`Invalid entity type: ${entityType}`);
-		}
+	private async loadUser(id: string): Promise<UserEntity | null> {
+		return this.userRepository.findByIdWithAuthRelations(id);
 	}
 
-	/**
-	 * Validate entity status based on type
-	 */
-	private async validateEntityStatus(
-		entity: AuthenticatedEntity,
+	private async validateUserStatus(
+		user: UserEntity,
 		entityType: EntityType,
 		lang?: string,
 	): Promise<void> {
-		if (entityType === 'User') {
-			// Add user-specific status checks if needed
-			// Example: if (!user.isActive) throw new UnauthorizedException('Account inactive');
+		// Instructor tokens must map to a user with an instructor profile
+		if (entityType === 'Instructor' && !user.instructorProfile) {
+			this.exceptionService.UnauthorizedException(
+				'common.auth.instructorProfileMissing',
+				'Instructor profile not found for this account',
+				lang,
+			);
 		}
 
-		if (entityType === 'Instructor') {
-			// Add instructor-specific status checks if needed
-			// Example: if (instructor.status !== 'ACTIVE') throw new UnauthorizedException('Instructor account not active');
-		}
-
-		if (entityType === 'Administrator') {
-			const admin = entity as AdministratorEntity;
-
-			// Check if admin account is locked
-			if (admin.isLocked) {
-				this.exceptionService.UnauthorizedException(
-					'common.auth.adminLocked',
-					'Administrator account is locked',
-					lang,
-				);
-			}
-
-			// Check if admin is active
-			if (!admin.isActive) {
-				this.exceptionService.UnauthorizedException(
-					'common.auth.adminInactive',
-					'Administrator account is not active',
-					lang,
-				);
-			}
+		// Administrator tokens must map to a user with the admin base role
+		if (entityType === 'Administrator' && !user.hasRole(RoleName.ADMIN)) {
+			this.exceptionService.UnauthorizedException(
+				'common.auth.adminRoleMissing',
+				'Administrator role not assigned to this account',
+				lang,
+			);
 		}
 	}
 
-	private buildAuthContext(entity: AuthenticatedEntity, entityType: EntityType): AuthContext {
-		const role = this.resolveRole(entity);
-
+	private buildAuthContext(user: UserEntity): AuthContext {
+		const role = this.resolveRole(user);
+		const entityType: EntityType =
+			role === AppRole.ADMIN
+				? 'Administrator'
+				: user.instructorProfile
+					? 'Instructor'
+					: 'User';
 		return {
-			actorId: entity.id,
+			actorId: user.id,
 			actorRole: role,
 			entityType,
+			instructorProfileId: user.instructorProfile?.id,
+			adminProfileId: user.adminProfile?.id,
 		};
 	}
 
-	private resolveRole(entity: AuthenticatedEntity): UserRole {
-		if (entity instanceof AdministratorEntity) {
-			return entity.role === AdminRole.SUPER_ADMIN ? UserRole.SUPER_ADMIN : UserRole.ADMIN;
+	private resolveRole(user: UserEntity): AppRole {
+		if (user.hasRole(RoleName.ADMIN)) {
+			return AppRole.ADMIN;
 		}
 
-		if (entity instanceof InstructorEntity) {
-			return UserRole.INSTRUCTOR;
+		if (user.hasRole(RoleName.INSTRUCTOR)) {
+			return AppRole.INSTRUCTOR;
 		}
 
-		return UserRole.USER;
+		return AppRole.STUDENT;
 	}
 
 	private extractLang(request: Request): string | undefined {

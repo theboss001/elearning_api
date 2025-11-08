@@ -1,7 +1,7 @@
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
 import { GetAllInstructorsQuery } from '../../queries/get-all-instructors.query';
 import { InstructorsRepository } from '@repositories/instructors-repository';
-import { InstructorEntity } from '@entities/instructor.entity';
+import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
 import { PaginatedResult } from '@repositories/typeorm-repository';
 import { isArray } from 'class-validator';
 import { ExceptionsService } from '@exceptions/exceptions.service';
@@ -19,7 +19,7 @@ export class GetAllInstructorsHandler implements IQueryHandler<GetAllInstructors
 
 	async execute(
 		query: GetAllInstructorsQuery,
-	): Promise<InstructorEntity[] | PaginatedResult<InstructorEntity>> {
+	): Promise<InstructorProfileEntity[] | PaginatedResult<InstructorProfileEntity>> {
 		const { filters, pagination, lang } = query;
 
 		this.logger.log(

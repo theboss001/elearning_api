@@ -234,15 +234,4 @@ export class CreateInstructorDto {
 	@IsString()
 	@Transform(({ value }) => value?.trim())
 	notes?: string;
-
-	@ApiPropertyOptional({
-		description: 'User password for authentication',
-		example: 'password123',
-	})
-	@IsOptional()
-	@IsString()
-	@MinLength(8)
-	@MaxLength(100)
-	@Transform(({ value }) => value?.trim())
-	password?: string;
 }

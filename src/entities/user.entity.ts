@@ -7,6 +7,9 @@ import {
 	Index,
 	BeforeInsert,
 	BeforeUpdate,
+	OneToOne,
+	ManyToMany,
+	JoinTable,
 } from 'typeorm';
 import { ApplicationEntity } from './application.entity';
 import {
@@ -20,6 +23,10 @@ import { CountryEntity } from './country.entity';
 import { UserCourseEntity } from './user-course.entity';
 import { OrderEntity } from './order.entity';
 import { UserQuizEntity } from './user-quiz.entity';
+import { RoleEntity } from './role.entity';
+import { AdminRoleEntity } from './admin-role.entity';
+import { InstructorProfileEntity } from './instructor-profile.entity';
+import { AdminProfileEntity } from './admin-profile.entity';
 import * as bcrypt from 'bcrypt';
 
 @Entity({ name: 'user', comment: 'Any user who use the plateform' })
@@ -256,6 +263,33 @@ export class UserEntity extends ApplicationEntity {
 	})
 	termsAcceptedAt: Date;
 
+	@ManyToMany(() => RoleEntity, role => role.users, {
+		cascade: false,
+	})
+	@JoinTable({
+		name: 'user_roles',
+		joinColumn: { name: 'user_id', referencedColumnName: 'id' },
+		inverseJoinColumn: { name: 'role_id', referencedColumnName: 'id' },
+	})
+	roles?: RoleEntity[];
+
+	@ManyToMany(() => AdminRoleEntity, adminRole => adminRole.users, {
+		cascade: false,
+	})
+	adminRoles?: AdminRoleEntity[];
+
+	@OneToOne(() => InstructorProfileEntity, profile => profile.user, {
+		nullable: true,
+		cascade: true,
+	})
+	instructorProfile?: InstructorProfileEntity;
+
+	@OneToOne(() => AdminProfileEntity, profile => profile.user, {
+		nullable: true,
+		cascade: true,
+	})
+	adminProfile?: AdminProfileEntity;
+
 	@OneToMany(() => UserCertificateEntity, uc => uc.user)
 	certificates: CertificateEntity[];
 
@@ -306,5 +340,13 @@ export class UserEntity extends ApplicationEntity {
 	 */
 	async comparePassword(plainPassword: string): Promise<boolean> {
 		return bcrypt.compare(plainPassword, this.password);
+	}
+
+	hasRole(roleName: string): boolean {
+		return !!this.roles?.some(role => role.name === roleName);
+	}
+
+	hasAdminRole(adminRoleName: string): boolean {
+		return !!this.adminRoles?.some(role => role.name === adminRoleName);
 	}
 }

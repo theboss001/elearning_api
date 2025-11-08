@@ -16,13 +16,13 @@ import {
 	GetTopPerformersQuery,
 } from '../queries';
 import { AdminGuard } from '@guards/admin.guard';
-import { RolesGuard, UserRole } from '@guards/roles.guard';
+import { RolesGuard, AppRole } from '@guards/roles.guard';
 import { Roles } from 'src/decorators/roles.decorator';
 import { AuthContext } from '@interfaces/auth';
 
 @ApiTags('Users - Search & Filters')
 @UseGuards(AdminGuard, RolesGuard)
-@Roles(UserRole.ADMIN, UserRole.SUPER_ADMIN)
+@Roles(AppRole.ADMIN)
 @Controller('users/search')
 export class UsersSearchController {
 	constructor(private readonly queryBus: QueryBus) {}

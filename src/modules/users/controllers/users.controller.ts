@@ -25,12 +25,12 @@ import {
 } from '../queries';
 import { AdminGuard } from '@guards/admin.guard';
 import { Roles } from 'src/decorators/roles.decorator';
-import { RolesGuard, UserRole } from '@guards/roles.guard';
+import { RolesGuard, AppRole } from '@guards/roles.guard';
 import { AuthContext } from '@interfaces/auth';
 
 @ApiTags('Users - Core')
 @UseGuards(AdminGuard, RolesGuard)
-@Roles(UserRole.ADMIN, UserRole.SUPER_ADMIN)
+@Roles(AppRole.ADMIN)
 @Controller('users')
 export class UsersController {
 	constructor(

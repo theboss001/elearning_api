@@ -44,7 +44,7 @@ export class UpdateUserStatusHandler implements ICommandHandler<UpdateUserStatus
 		} catch (error) {
 			this.logger.error(`Error updating user status: ${error.message}`, error.stack);
 			this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+				'common.error.internalServerError',
 				`Failed to update status for user ID ${userId}`,
 				lang,
 			);

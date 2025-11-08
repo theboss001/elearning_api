@@ -2,7 +2,7 @@ import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
 import { Inject, Logger } from '@nestjs/common';
 import { GetInstructorsByLanguageQuery } from '../../queries/get-instructors-by-language.query';
 import { InstructorsRepository } from '@repositories/instructors-repository';
-import { InstructorEntity } from '@entities/instructor.entity';
+import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
 import { PaginatedResult } from '@repositories/typeorm-repository';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
@@ -21,7 +21,7 @@ export class GetInstructorsByLanguageHandler
 
 	async execute(
 		query: GetInstructorsByLanguageQuery,
-	): Promise<InstructorEntity[] | PaginatedResult<InstructorEntity>> {
+	): Promise<InstructorProfileEntity[] | PaginatedResult<InstructorProfileEntity>> {
 		const { languageId, pagination, lang } = query;
 
 		this.logger.log(`Fetching instructors for language: ${languageId}`);

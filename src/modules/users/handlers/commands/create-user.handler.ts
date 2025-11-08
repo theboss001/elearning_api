@@ -6,6 +6,7 @@ import { UnitOfWorkService } from '@repositories/unit-of-work';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
 import { UserEntity } from '@entities/user.entity';
+import { RoleName } from '@entities/role.entity';
 import { SubscriptionStatusEnum } from '@enums/entities-enums';
 import { UserRegistrationEvent } from '@modules/users/events';
 
@@ -56,6 +57,8 @@ export class CreateUserHandler implements ICommandHandler<CreateUserCommand, Use
 
 				const user = await this.userRepository.create(userData.user);
 
+				await this.userRepository.assignRoles(user.id, [RoleName.STUDENT]);
+
 				if (userData.profile) {
 					await this.userRepository.updateProfile(user.id, userData.profile);
 				}
@@ -82,7 +85,7 @@ export class CreateUserHandler implements ICommandHandler<CreateUserCommand, Use
 		} catch (error) {
 			this.logger.error(`Error creating user: ${error.message}`, error.stack);
 			this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+				'common.error.internalServerError',
 				'Error creating user',
 				lang,
 			);

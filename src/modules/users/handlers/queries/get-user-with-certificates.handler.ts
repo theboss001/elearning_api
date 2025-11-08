@@ -36,7 +36,7 @@ export class GetUserWithCertificatesHandler
 				error.stack,
 			);
 			this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+				'common.error.internalServerError',
 				`Failed to retrieve user with certificates for ID ${userId}`,
 				lang,
 			);

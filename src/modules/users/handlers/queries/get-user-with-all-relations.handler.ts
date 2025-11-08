@@ -57,7 +57,7 @@ export class GetUserWithAllRelationsHandler
 				error.stack,
 			);
 			this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+				'common.error.internalServerError',
 				`Failed to retrieve user with all relations for ID ${userId}`,
 				lang,
 			);

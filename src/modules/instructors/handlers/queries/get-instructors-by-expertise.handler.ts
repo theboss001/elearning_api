@@ -2,7 +2,7 @@ import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
 import { Inject, Logger } from '@nestjs/common';
 import { GetInstructorsByExpertiseQuery } from '../../queries/get-instructors-by-expertise.query';
 import { InstructorsRepository } from '@repositories/instructors-repository';
-import { InstructorEntity } from '@entities/instructor.entity';
+import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
 
@@ -18,7 +18,7 @@ export class GetInstructorsByExpertiseHandler
 		private readonly exceptionService: ExceptionsService,
 	) {}
 
-	async execute(query: GetInstructorsByExpertiseQuery): Promise<InstructorEntity[]> {
+	async execute(query: GetInstructorsByExpertiseQuery): Promise<InstructorProfileEntity[]> {
 		const { expertiseArea, lang } = query;
 
 		this.logger.log(`Fetching instructors with expertise: ${expertiseArea}`);

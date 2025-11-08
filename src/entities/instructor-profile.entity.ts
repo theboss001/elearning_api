@@ -4,13 +4,11 @@ import {
 	OneToOne,
 	OneToMany,
 	ManyToMany,
+	ManyToOne,
 	JoinColumn,
 	JoinTable,
-	ManyToOne,
-	AfterLoad,
-	BeforeInsert,
-	BeforeUpdate,
 	Index,
+	AfterLoad,
 } from 'typeorm';
 import { ApplicationEntity } from './application.entity';
 import {
@@ -18,7 +16,7 @@ import {
 	InstructorVerificationStatusEnum,
 	InstructorStatusEnum,
 	InstructorEducationLevelEnum,
-} from '@enums/entities-enums';
+} from '@enums/entities-enums/instructor.enum';
 import { UserEntity } from './user.entity';
 import { CourseEntity } from './course.entity';
 import { CountryEntity } from './country.entity';
@@ -26,18 +24,12 @@ import { SupportedLanguageEntity } from './supported-language.entity';
 import { BadgeEntity } from './badge.entity';
 import { QuizEntity } from './quiz.entity';
 import { AccountEntity } from './account.entity';
-import * as bcrypt from 'bcrypt';
+
 @Entity({
-	name: 'instructor',
-	comment: 'Instructors who create and deliver educational content',
+	name: 'instructor_profile',
+	comment: 'Rich metadata for instructors linked to a base user account',
 })
-export class InstructorEntity extends ApplicationEntity {
-	@Column({ type: 'int', nullable: true, default: 0, select: false })
-	followersCount?: number;
-
-	@Column({ length: 255, type: 'varchar', nullable: false })
-	password: string;
-
+export class InstructorProfileEntity extends ApplicationEntity {
 	@Column({
 		name: 'instructor_code',
 		type: 'varchar',
@@ -64,9 +56,6 @@ export class InstructorEntity extends ApplicationEntity {
 	})
 	lastName: string;
 
-	@Column({ type: 'varchar', length: 255, nullable: true, select: false })
-	fullName?: string;
-
 	@Column({ type: 'text', nullable: true })
 	bio?: string;
 
@@ -84,7 +73,7 @@ export class InstructorEntity extends ApplicationEntity {
 		length: 255,
 		nullable: true,
 	})
-	expertiseArea: string;
+	expertiseArea?: string;
 
 	@Column({ type: 'simple-array', nullable: false })
 	specializations: string[];
@@ -113,7 +102,7 @@ export class InstructorEntity extends ApplicationEntity {
 	experienceYear: number;
 
 	@Column({ type: 'varchar', length: 100, nullable: true })
-	timezone: string;
+	timezone?: string;
 
 	@Column({ name: 'total_courses', type: 'int', default: 0 })
 	totalCourses: number;
@@ -135,20 +124,20 @@ export class InstructorEntity extends ApplicationEntity {
 		nullable: true,
 		default: 0,
 	})
-	averageCourseRating: number;
+	averageCourseRating?: number;
 
 	@Column({ name: 'total_reviews', type: 'int', default: 0 })
 	totalReviews: number;
 
 	@Column({ name: 'teaching_style', type: 'text', nullable: true })
-	teachingStyle: string;
+	teachingStyle?: string;
 
 	@Column({
 		name: 'content_format_preferences',
 		type: 'simple-array',
 		nullable: true,
 	})
-	contentFormatPreferences: string[];
+	contentFormatPreferences?: string[];
 
 	@Column({
 		name: 'availability_status',
@@ -175,7 +164,7 @@ export class InstructorEntity extends ApplicationEntity {
 		nullable: true,
 		default: 0,
 	})
-	responseRate: number;
+	responseRate?: number;
 
 	@Column({
 		name: 'average_response_time',
@@ -183,10 +172,10 @@ export class InstructorEntity extends ApplicationEntity {
 		nullable: true,
 		comment: 'Average response time in minutes',
 	})
-	averageResponseTime: number;
+	averageResponseTime?: number;
 
 	@Column({ name: 'social_links', type: 'simple-json', nullable: true })
-	socialLinks: Record<string, string>;
+	socialLinks?: Record<string, string>;
 
 	@Column({
 		name: 'contact_email',
@@ -194,10 +183,10 @@ export class InstructorEntity extends ApplicationEntity {
 		length: 255,
 		nullable: true,
 	})
-	contactEmail: string;
+	contactEmail?: string;
 
 	@Column({ type: 'varchar', length: 500, nullable: true })
-	website: string;
+	website?: string;
 
 	@Column({
 		type: 'decimal',
@@ -223,7 +212,7 @@ export class InstructorEntity extends ApplicationEntity {
 		length: 255,
 		nullable: true,
 	})
-	payoutAccountId: string;
+	payoutAccountId?: string;
 
 	@Column({
 		name: 'commission_rate',
@@ -236,13 +225,13 @@ export class InstructorEntity extends ApplicationEntity {
 	commissionRate: number;
 
 	@Column({ name: 'last_payout_at', type: 'timestamp', nullable: true })
-	lastPayoutAt: Date;
+	lastPayoutAt?: Date;
 
 	@Column({ name: 'lifetime_enrollments', type: 'int', default: 0 })
 	lifetimeEnrollments: number;
 
 	@Column({ name: 'last_login_at', type: 'timestamp', nullable: true })
-	lastLoginAt: Date;
+	lastLoginAt?: Date;
 
 	@Column({
 		type: 'enum',
@@ -256,13 +245,13 @@ export class InstructorEntity extends ApplicationEntity {
 		type: 'text',
 		nullable: true,
 	})
-	suspensionReason: string;
+	suspensionReason?: string;
 
 	@Column({ name: 'created_by', type: 'uuid', nullable: true })
-	createdBy: string;
+	createdBy?: string;
 
 	@Column({ type: 'text', nullable: true })
-	notes: string;
+	notes?: string;
 
 	@Column({
 		name: 'avg_course_completion_rate',
@@ -272,7 +261,7 @@ export class InstructorEntity extends ApplicationEntity {
 		nullable: true,
 		default: 0,
 	})
-	avgCourseCompletionRate: number;
+	avgCourseCompletionRate?: number;
 
 	@Column({ type: 'boolean', default: false })
 	featured: boolean;
@@ -284,7 +273,7 @@ export class InstructorEntity extends ApplicationEntity {
 		scale: 2,
 		nullable: true,
 	})
-	aiQualityScore: number;
+	aiQualityScore?: number;
 
 	@Column({
 		name: 'onboarding_completed',
@@ -293,39 +282,39 @@ export class InstructorEntity extends ApplicationEntity {
 	})
 	onboardingCompleted: boolean;
 
-	@OneToOne(() => UserEntity, { nullable: false })
+	@OneToOne(() => UserEntity, user => user.instructorProfile, { onDelete: 'CASCADE' })
 	@JoinColumn({
 		name: 'user_id',
-		foreignKeyConstraintName: 'fk_instructor_user',
 		referencedColumnName: 'id',
+		foreignKeyConstraintName: 'fk_instructor_profile_user',
 	})
 	user: UserEntity;
 
-	@OneToOne(() => AccountEntity, account => account.instructor, {
+	@OneToOne(() => AccountEntity, account => account.instructorProfile, {
 		nullable: true,
 	})
 	account?: AccountEntity;
 
-	@ManyToOne(() => CountryEntity, country => country.instructors, {
+	@ManyToOne(() => CountryEntity, country => country.instructorProfiles, {
 		nullable: true,
 	})
 	@JoinColumn({
 		name: 'country_id',
-		foreignKeyConstraintName: 'fk_instructor_country',
 		referencedColumnName: 'id',
+		foreignKeyConstraintName: 'fk_instructor_profile_country',
 	})
-	country: CountryEntity;
+	country?: CountryEntity;
 
-	@OneToMany(() => CourseEntity, course => course.instructor, {
+	@OneToMany(() => CourseEntity, course => course.instructorProfile, {
 		nullable: true,
 	})
-	courses: CourseEntity[];
+	courses?: CourseEntity[];
 
 	@ManyToMany(() => SupportedLanguageEntity, { nullable: true })
 	@JoinTable({
 		name: 'instructor_languages',
 		joinColumn: {
-			name: 'instructor_id',
+			name: 'instructor_profile_id',
 			referencedColumnName: 'id',
 		},
 		inverseJoinColumn: {
@@ -333,14 +322,14 @@ export class InstructorEntity extends ApplicationEntity {
 			referencedColumnName: 'id',
 		},
 	})
-	languages: SupportedLanguageEntity[];
+	languages?: SupportedLanguageEntity[];
 
-	@ManyToMany(() => BadgeEntity, badge => badge.instructors, {
+	@ManyToMany(() => BadgeEntity, badge => badge.instructorProfiles, {
 		nullable: true,
 	})
 	badges?: BadgeEntity[];
 
-	@OneToMany(() => QuizEntity, quiz => quiz.createdByInstructor, {
+	@OneToMany(() => QuizEntity, quiz => quiz.createdByInstructorProfile, {
 		nullable: true,
 	})
 	quizzes?: QuizEntity[];
@@ -349,7 +338,7 @@ export class InstructorEntity extends ApplicationEntity {
 	@JoinTable({
 		name: 'instructor_students',
 		joinColumn: {
-			name: 'instructor_id',
+			name: 'instructor_profile_id',
 			referencedColumnName: 'id',
 		},
 		inverseJoinColumn: {
@@ -357,13 +346,13 @@ export class InstructorEntity extends ApplicationEntity {
 			referencedColumnName: 'id',
 		},
 	})
-	students: UserEntity[];
+	students?: UserEntity[];
 
 	@ManyToMany(() => UserEntity, { nullable: true })
 	@JoinTable({
 		name: 'instructor_followers',
 		joinColumn: {
-			name: 'instructor_id',
+			name: 'instructor_profile_id',
 			referencedColumnName: 'id',
 		},
 		inverseJoinColumn: {
@@ -373,40 +362,21 @@ export class InstructorEntity extends ApplicationEntity {
 	})
 	followers?: UserEntity[];
 
-	/**
-	 * Hash password before inserting or updating
-	 * This ensures passwords are never stored in plaintext
-	 */
-	@BeforeInsert()
-	@BeforeUpdate()
-	async hashPassword() {
-		// Only hash if password exists and is not already hashed
-		// Bcrypt hashes always start with '$2a$', '$2b$', or '$2y$'
-		if (this.password && !this.password.startsWith('$2')) {
-			const saltRounds = 10;
-			this.password = await bcrypt.hash(this.password, saltRounds);
-		}
+	@Column({ type: 'varchar', length: 255, nullable: true, select: false })
+	fullName?: string;
+
+	@Column({ type: 'int', nullable: true, default: 0, select: false })
+	followersCount?: number;
+
+	get fullNameComputed(): string {
+		return `${this.firstName} ${this.lastName}`.trim();
 	}
 
-	/**
-	 * Set computed properties after loading from database
-	 */
 	@AfterLoad()
-	setComputedProperties() {
-		// Set full name
-		this.fullName = `${this.firstName} ${this.lastName}`;
-
-		// Count followers
+	setComputedProperties(): void {
+		this.fullName = `${this.firstName} ${this.lastName}`.trim();
 		if (this.followers) {
 			this.followersCount = this.followers.length;
 		}
-	}
-
-	/**
-	 * Compare plain text password with hashed password
-	 * Use this for authentication
-	 */
-	async comparePassword(plainPassword: string): Promise<boolean> {
-		return bcrypt.compare(plainPassword, this.password);
 	}
 }

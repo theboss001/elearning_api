@@ -51,7 +51,7 @@ export class UpdateUserSubscriptionHandler
 		} catch (error) {
 			this.logger.error(`Error updating user subscription: ${error.message}`, error.stack);
 			this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+				'common.error.internalServerError',
 				`Failed to update subscription for user ID ${userId}`,
 				lang,
 			);

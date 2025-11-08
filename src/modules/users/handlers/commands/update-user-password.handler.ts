@@ -44,7 +44,7 @@ export class UpdateUserPasswordHandler implements ICommandHandler<UpdateUserPass
 				error.stack,
 			);
 			this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+				'common.error.internalServerError',
 				'Error updating user password',
 				lang,
 			);

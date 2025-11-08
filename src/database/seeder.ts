@@ -1,30 +1,35 @@
-import { createPool, DatabasePool } from 'slonik';
+import 'dotenv/config';
+import { NestFactory } from '@nestjs/core';
+import { AppModule } from '../app.module';
+import { DataSource } from 'typeorm';
 import { CountriesSeed } from './seeds/countries-seed';
-import * as dotenv from 'dotenv';
-import * as path from 'path';
-
-const envPath = path.resolve(__dirname, `../../.env.${process.env.NODE_ENV || 'development'}`);
-dotenv.config({ path: envPath });
 
 async function run() {
-	const pool: DatabasePool = await createPool(
-		`postgres://${process.env.DATABASE_USERNAME}:${process.env.DATABASE_PASSWORD}@${process.env.DATABASE_HOST}:${process.env.DATABASE_PORT}/${process.env.DATABASE_NAME}`,
-		{
-			idleInTransactionSessionTimeout: 60000,
-			connectionTimeout: 30000,
-			ssl: { rejectUnauthorized: false },
-		},
-	);
+	const app = await NestFactory.createApplicationContext(AppModule, {
+		logger: ['error', 'warn', 'log'],
+	});
+
+	const dataSource = app.get(DataSource);
 
 	try {
-		console.log('Début du seed des pays...');
-		await CountriesSeed(pool);
-		console.log('Seed terminé');
-	} catch (err) {
-		console.error('Erreur lors du seed:', err);
+		// eslint-disable-next-line no-console
+		console.log('Starting country seed...');
+		await CountriesSeed(dataSource);
+		// eslint-disable-next-line no-console
+		console.log('Country seed completed.');
+	} catch (error) {
+		// eslint-disable-next-line no-console
+		console.error('Country seed failed:', error);
 	} finally {
-		await pool.end();
+		await app.close();
+		if (dataSource.isInitialized) {
+			await dataSource.destroy();
+		}
 	}
 }
 
-run();
+run().catch(error => {
+	// eslint-disable-next-line no-console
+	console.error(error);
+	process.exit(1);
+});

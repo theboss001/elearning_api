@@ -50,7 +50,7 @@ export class GetUserGrowthStatsHandler
 				error.stack,
 			);
 			this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+				'common.error.internalServerError',
 				'Error getting user growth stats',
 				lang,
 			);

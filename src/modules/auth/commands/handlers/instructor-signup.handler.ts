@@ -8,7 +8,7 @@ import {
 import { CreateUserCommand } from '@modules/users/commands/create-user.command';
 import { CreateInstructorCommand } from '@modules/instructors/commands/create-instructor.command';
 import { UserEntity } from '@entities/user.entity';
-import { InstructorEntity } from '@entities/instructor.entity';
+import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
 
 @CommandHandler(InstructorSignupCommand)
 export class InstructorSignupHandler
@@ -46,7 +46,7 @@ export class InstructorSignupHandler
 		user: UserEntity,
 		signup: InstructorSignupCommand['payload'],
 		lang?: string,
-	): Promise<InstructorEntity> {
+	): Promise<InstructorProfileEntity> {
 		const profile = signup.profile;
 		const instructorCommand = new CreateInstructorCommand(
 			user.id,
@@ -69,7 +69,6 @@ export class InstructorSignupHandler
 			profile.languageIds,
 			undefined,
 			undefined,
-			undefined,
 			lang,
 		);
 
@@ -82,16 +81,13 @@ export class InstructorSignupHandler
 		return sanitized as SanitizedUser;
 	}
 
-	private sanitizeInstructor(instructor: InstructorEntity): SanitizedInstructor {
-		const sanitized = { ...instructor } as SanitizedInstructor & {
-			password?: string;
+	private sanitizeInstructor(instructor: InstructorProfileEntity): SanitizedInstructor {
+		const { user: instructorUser, ...rest } = instructor as InstructorProfileEntity & {
 			user?: UserEntity;
 		};
-		delete sanitized.password;
-		const instructorUser = sanitized.user;
 		return {
-			...sanitized,
+			...(rest as SanitizedInstructor),
 			user: instructorUser ? this.sanitizeUser(instructorUser) : undefined,
-		} as SanitizedInstructor;
+		};
 	}
 }
