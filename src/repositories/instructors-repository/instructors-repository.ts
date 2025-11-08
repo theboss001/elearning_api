@@ -23,6 +23,24 @@ export class InstructorsRepository
 		super(instructorsRepository);
 	}
 
+	async findByEmailOrContactEmail(
+		email: string,
+		options?: { loadRelations?: boolean },
+	): Promise<InstructorEntity | null> {
+		const queryBuilder = this.instructorsRepository
+			.createQueryBuilder('instructor')
+			.leftJoinAndSelect('instructor.user', 'user');
+
+		if (options?.loadRelations) {
+			queryBuilder.leftJoinAndSelect('instructor.country', 'country');
+		}
+
+		return await queryBuilder
+			.where('LOWER(instructor.contact_email) = LOWER(:email)', { email })
+			.orWhere('LOWER(user.email) = LOWER(:email)', { email })
+			.getOne();
+	}
+
 	/**
 	 * Get all instructors with optional filtering and pagination
 	 */
@@ -653,5 +671,13 @@ export class InstructorsRepository
 
 		// Return mapped column name or original field if no mapping exists
 		return fieldMap[field] || field;
+	}
+
+	async getInstructorPerformanceById(id: string): Promise<InstructorEntity | null> {
+		return await this.instructorsRepository
+			.createQueryBuilder('instructor')
+			.addSelect('instructor.followersCount')
+			.where('instructor.id = :id', { id })
+			.getOne();
 	}
 }

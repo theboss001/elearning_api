@@ -36,7 +36,7 @@ export class CreateTaxHandler implements ICommandHandler<CreateTaxCommand> {
 			});
 			if (!countryExists) {
 				this.logger.warn(`Country with ID ${countryId} not found`);
-				await this.exceptionsService.NotFoundException(
+				this.exceptionsService.NotFoundException(
 					'common.countries.notFound',
 					undefined,
 					'en', // Default language for now, could be passed from command

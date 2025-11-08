@@ -76,7 +76,7 @@ export class JwtAuthGuard implements CanActivate {
 
 		if (!token) {
 			this.exceptionService.UnauthorizedException(
-				'auth.missingToken',
+				'common.auth.missingToken',
 				'Missing authentication token',
 				this.extractLang(request),
 			);
@@ -88,7 +88,7 @@ export class JwtAuthGuard implements CanActivate {
 
 			if (!payload?.sub?.id) {
 				this.exceptionService.UnauthorizedException(
-					'auth.invalidTokenPayload',
+					'common.auth.invalidTokenPayload',
 					'Invalid token payload',
 					this.extractLang(request),
 				);
@@ -102,7 +102,7 @@ export class JwtAuthGuard implements CanActivate {
 
 			if (!entity) {
 				this.exceptionService.UnauthorizedException(
-					'auth.entityNotFound',
+					'common.auth.entityNotFound',
 					`${entityType} not found`,
 					this.extractLang(request),
 				);
@@ -119,14 +119,14 @@ export class JwtAuthGuard implements CanActivate {
 		} catch (error) {
 			if (error instanceof UnauthorizedException) {
 				this.exceptionService.UnauthorizedException(
-					'auth.invalidToken',
+					'common.auth.invalidToken',
 					error.message,
 					this.extractLang(request),
 				);
 			}
 
 			this.exceptionService.UnauthorizedException(
-				'auth.invalidToken',
+				'common.auth.invalidToken',
 				'Invalid or expired token',
 				this.extractLang(request),
 			);
@@ -190,7 +190,7 @@ export class JwtAuthGuard implements CanActivate {
 			// Check if admin account is locked
 			if (admin.isLocked) {
 				this.exceptionService.UnauthorizedException(
-					'auth.adminLocked',
+					'common.auth.adminLocked',
 					'Administrator account is locked',
 					lang,
 				);
@@ -199,7 +199,7 @@ export class JwtAuthGuard implements CanActivate {
 			// Check if admin is active
 			if (!admin.isActive) {
 				this.exceptionService.UnauthorizedException(
-					'auth.adminInactive',
+					'common.auth.adminInactive',
 					'Administrator account is not active',
 					lang,
 				);

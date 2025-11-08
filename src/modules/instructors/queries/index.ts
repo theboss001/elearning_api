@@ -14,3 +14,4 @@ export * from './get-instructor-followers.query';
 export * from './get-instructors-by-language.query';
 export * from './get-instructors-by-badge.query';
 export * from './get-instructors-by-expertise.query';
+export * from './get-instructor-performance.query';

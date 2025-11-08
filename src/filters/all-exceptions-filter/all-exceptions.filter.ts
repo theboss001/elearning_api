@@ -27,7 +27,10 @@ export class AllExceptionsFilter implements ExceptionFilter {
 				? exception.getStatus()
 				: HttpStatus.INTERNAL_SERVER_ERROR;
 
-		if (status >= HttpStatus.INTERNAL_SERVER_ERROR) {
+		const shouldReportToSentry =
+			status >= HttpStatus.INTERNAL_SERVER_ERROR || status === HttpStatus.UNAUTHORIZED;
+
+		if (shouldReportToSentry) {
 			Sentry.withScope(scope => {
 				scope.setContext('http', {
 					method: request.method,

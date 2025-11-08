@@ -10,13 +10,16 @@ import { UserRepository } from '@repositories/user-repository';
 import { CqrsModule } from '@nestjs/cqrs';
 import { AppTranslationModule } from '@services/i18n';
 import { UserLogInHandler, UpdateUserLastLoginHandler } from './commands/handlers';
+import { InstructorLogInHandler } from './commands/handlers/instructor-login.handler';
+import { InstructorSignupHandler } from './commands/handlers/instructor-signup.handler';
+import { InstructorsRepository } from '@repositories/instructors-repository';
 import { UserLogInEventHandler } from './events';
 import { EmailModule } from '@modules/email';
 import { AppJwtModule } from '@config/app-jwt';
 import { EnvironmentConfigModule } from '@config/environment-config';
 
 //handlers imports
-const handlers = [UserLogInHandler, UpdateUserLastLoginHandler];
+const handlers = [UserLogInHandler, UpdateUserLastLoginHandler, InstructorLogInHandler, InstructorSignupHandler];
 
 const events = [UserLogInEventHandler];
 
@@ -33,7 +36,7 @@ const sagas = [UserLoginSaga];
 		EnvironmentConfigModule,
 	],
 	controllers: [AuthController],
-	providers: [...handlers, ...sagas, ...events, UserRepository],
+	providers: [...handlers, ...sagas, ...events, UserRepository, InstructorsRepository],
 	exports: [],
 })
 export class AuthModule {}

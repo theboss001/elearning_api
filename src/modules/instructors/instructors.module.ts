@@ -3,7 +3,12 @@ import { CqrsModule } from '@nestjs/cqrs';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { InstructorEntity } from '@entities/index';
 import { InstructorsRepository } from '@repositories/instructors-repository';
-import { InstructorsController } from '@controllers/instructors';
+import {
+	InstructorsBrowseController,
+	InstructorsAdminController,
+	InstructorsProfileController,
+	InstructorsFollowController,
+} from '@controllers/instructors';
 import { AppTranslationModule } from '@services/i18n/app-translation.module';
 // Query and Command Handlers
 import {
@@ -23,6 +28,7 @@ import {
 	GetInstructorsByLanguageHandler,
 	GetInstructorsByBadgeHandler,
 	GetInstructorsByExpertiseHandler,
+	GetInstructorPerformanceHandler,
 	CreateInstructorHandler,
 	UpdateInstructorHandler,
 	FollowInstructorHandler,
@@ -30,6 +36,7 @@ import {
 } from './handlers';
 import { ExceptionsModule } from '@exceptions/Exceptions.module';
 import { RepositoriesModule } from '@repositories/repositories.module';
+import { AppJwtModule } from '@config/app-jwt';
 
 /**
  * Array of all Query Handlers for instructor-related read operations
@@ -62,6 +69,7 @@ const QueryHandlers = [
 	GetInstructorsByLanguageHandler,
 	GetInstructorsByBadgeHandler,
 	GetInstructorsByExpertiseHandler,
+	GetInstructorPerformanceHandler,
 ];
 
 /**
@@ -124,8 +132,14 @@ const CommandHandlers = [
 		ExceptionsModule,
 		RepositoriesModule,
 		AppTranslationModule,
+		AppJwtModule,
 	],
-	controllers: [InstructorsController],
+	controllers: [
+		InstructorsBrowseController,
+		InstructorsProfileController,
+		InstructorsAdminController,
+		InstructorsFollowController,
+	],
 	providers: [InstructorsRepository, ...QueryHandlers, ...CommandHandlers],
 	exports: [InstructorsRepository],
 })
