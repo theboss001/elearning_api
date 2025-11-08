@@ -69,7 +69,10 @@ export class AppJwtService {
 		try {
 			return await this.jwtService.verifyAsync<T>(token, { secret });
 		} catch (error) {
-			throw new UnauthorizedException('Invalid or expired token');
+			throw new UnauthorizedException('Invalid or expired token', {
+				description: 'The token is invalid or has expired',
+				cause: error,
+			});
 		}
 	}
 }

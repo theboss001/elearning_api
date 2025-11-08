@@ -1,4 +1,3 @@
-import { IErrorsResponseFormat } from '@interfaces/errors';
 import { ArgumentsHost, ExceptionFilter, Catch, HttpException, HttpStatus } from '@nestjs/common';
 import { HttpAdapterHost } from '@nestjs/core';
 import * as Sentry from '@sentry/nestjs';
@@ -23,62 +22,48 @@ export class AllExceptionsFilter implements ExceptionFilter {
 		const context = host.switchToHttp();
 		const request = context.getRequest();
 
-		// Capture exception with Sentry and add contextual information
-		Sentry.withScope(scope => {
-			// Add request context
-			scope.setContext('http', {
-				method: request.method,
-				url: httpAdapter.getRequestUrl(request),
-				headers: sanitizeHeaders(request.headers),
-				query: request.query,
-				body: sanitizeBody(request.body),
-			});
+		const status =
+			exception instanceof HttpException
+				? exception.getStatus()
+				: HttpStatus.INTERNAL_SERVER_ERROR;
 
-			// Add user context if available
-			if (request.user) {
-				scope.setUser({
-					id: request.user.id,
-					username: request.user.username,
-					email: request.user.email,
+		if (status >= HttpStatus.INTERNAL_SERVER_ERROR) {
+			Sentry.withScope(scope => {
+				scope.setContext('http', {
+					method: request.method,
+					url: httpAdapter.getRequestUrl(request),
+					headers: sanitizeHeaders(request.headers),
+					query: request.query,
+					body: sanitizeBody(request.body),
 				});
-			}
 
-			// Set tags for better filtering in Sentry
-			if (exception instanceof HttpException) {
-				scope.setTag('http_status', exception.getStatus());
-				scope.setTag('exception_type', 'HttpException');
-			} else {
-				scope.setTag('exception_type', 'UnhandledException');
-			}
+				if (request.user) {
+					scope.setUser({
+						id: request.user.id,
+						username: request.user.username,
+						email: request.user.email,
+					});
+				}
 
-			// Capture the exception
-			Sentry.captureException(exception);
-		});
+				scope.setTag('http_status', status);
+				scope.setTag(
+					'exception_type',
+					exception instanceof HttpException ? 'HttpException' : 'UnhandledException',
+				);
 
-		let payload: IErrorsResponseFormat;
-
-		if (exception instanceof HttpException) {
-			payload = {
-				response: exception.getResponse(),
-				status: exception.getStatus(),
-				description: {
-					name: exception.name,
-					stack: exception.stack,
-				},
-				cause: exception.cause,
-			};
-		} else {
-			payload = {
-				response: "Something went wrong, we're doing our best to resolve the issue.",
-				status: HttpStatus.INTERNAL_SERVER_ERROR,
-			};
+				Sentry.captureException(exception);
+			});
 		}
 
 		const responseBody = {
-			...payload,
+			response:
+				exception instanceof HttpException
+					? exception.getResponse()
+					: "Something went wrong, we're doing our best to resolve the issue.",
+			status,
 			timestamp: new Date().toISOString(),
-			path: httpAdapter.getRequestUrl(context.getRequest()),
+			path: httpAdapter.getRequestUrl(request),
 		};
-		httpAdapter.reply(context.getResponse(), responseBody, payload.status);
+		httpAdapter.reply(context.getResponse(), responseBody, status);
 	}
 }
