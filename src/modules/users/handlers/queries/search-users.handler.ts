@@ -4,6 +4,7 @@ import { SearchUsersQuery } from '../../queries/search-users.query';
 import { UserRepository } from '@repositories/user-repository';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
+import { assertAdminAccess } from '@utils/auth/authorization.util';
 import { UserEntity } from '@entities/user.entity';
 
 @QueryHandler(SearchUsersQuery)
@@ -17,7 +18,9 @@ export class SearchUsersHandler implements IQueryHandler<SearchUsersQuery, UserE
 	) {}
 
 	async execute(query: SearchUsersQuery): Promise<UserEntity[]> {
-		const { searchTerm, options, lang } = query;
+		const { searchTerm, options, lang, authContext } = query;
+
+		assertAdminAccess(authContext, this.exceptionService, lang);
 
 		this.logger.log(`Searching users with term: ${searchTerm}`);
 

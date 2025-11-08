@@ -5,6 +5,7 @@ import { UserRepository } from '@repositories/user-repository';
 import { UnitOfWorkService } from '@repositories/unit-of-work';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
+import { assertAdminAccess } from '@utils/auth/authorization.util';
 
 @CommandHandler(UpdateUserStatusCommand)
 export class UpdateUserStatusHandler implements ICommandHandler<UpdateUserStatusCommand, void> {
@@ -18,7 +19,9 @@ export class UpdateUserStatusHandler implements ICommandHandler<UpdateUserStatus
 	) {}
 
 	async execute(command: UpdateUserStatusCommand): Promise<void> {
-		const { userId, status, lang } = command;
+		const { userId, status, lang, authContext } = command;
+
+		assertAdminAccess(authContext, this.exceptionService, lang);
 
 		this.logger.log(`Updating user status for ID: ${userId} to ${status}`);
 

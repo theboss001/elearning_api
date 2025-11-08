@@ -133,6 +133,14 @@
 		"alreadyExists": "User already exists",
 		"badCredentials": "Invalid email or password"
 	},
+	"auth": {
+		"missingToken": "Authentication token is missing",
+		"invalidTokenPayload": "The authentication token payload is invalid",
+		"entityNotFound": "The authenticated entity could not be found",
+		"invalidToken": "The authentication token is invalid or has expired",
+		"adminLocked": "Administrator account is locked",
+		"adminInactive": "Administrator account is not active"
+	},
 	"country": {
 		"notFound": "Country not found"
 	},

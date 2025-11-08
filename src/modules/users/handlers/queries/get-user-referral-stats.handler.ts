@@ -4,6 +4,7 @@ import { GetUserReferralStatsQuery } from '../../queries/get-user-referral-stats
 import { UserRepository } from '@repositories/user-repository';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
+import { assertAdminAccess } from '@utils/auth/authorization.util';
 import { ReferralStats } from '@repositories/user-repository/user-repository.interface';
 
 @QueryHandler(GetUserReferralStatsQuery)
@@ -19,7 +20,9 @@ export class GetUserReferralStatsHandler
 	) {}
 
 	async execute(query: GetUserReferralStatsQuery): Promise<ReferralStats> {
-		const { userId, lang } = query;
+		const { userId, lang, authContext } = query;
+
+		assertAdminAccess(authContext, this.exceptionService, lang);
 
 		this.logger.log(`Getting referral stats for user ID: ${userId}`);
 

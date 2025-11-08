@@ -1,4 +1,5 @@
 import { SubscriptionStatusEnum } from '@enums/entities-enums';
+import { AuthContext } from '@interfaces/auth';
 
 export class UpdateUserSubscriptionCommand {
 	constructor(
@@ -8,5 +9,6 @@ export class UpdateUserSubscriptionCommand {
 		public readonly startDate?: Date,
 		public readonly endDate?: Date,
 		public readonly lang?: string,
+		public readonly authContext?: AuthContext,
 	) {}
 }

@@ -4,6 +4,7 @@ import { GetUserGrowthStatsQuery } from '../../queries/get-user-growth-stats.que
 import { UserRepository } from '@repositories/user-repository';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
+import { assertAdminAccess } from '@utils/auth/authorization.util';
 import { GrowthStats } from '@repositories/user-repository/user-repository.interface';
 
 @QueryHandler(GetUserGrowthStatsQuery)
@@ -19,7 +20,9 @@ export class GetUserGrowthStatsHandler
 	) {}
 
 	async execute(query: GetUserGrowthStatsQuery): Promise<GrowthStats> {
-		const { startDate, endDate, lang } = query;
+		const { startDate, endDate, lang, authContext } = query;
+
+		assertAdminAccess(authContext, this.exceptionService, lang);
 
 		// Input validation
 		if (!startDate || !endDate) {

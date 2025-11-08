@@ -8,6 +8,8 @@ import { ExceptionsModule } from '@exceptions/Exceptions.module';
 import { RepositoriesModule } from '@repositories/repositories.module';
 import { AppTranslationModule } from '@services/i18n';
 import { EmailModule } from '@modules/email';
+import { GuardsModule } from '@guards/guards.module';
+import { AppJwtModule } from '@config/app-jwt';
 
 // Controllers
 import {
@@ -188,6 +190,8 @@ const sagas = [UsersSaga];
 		RepositoriesModule,
 		AppTranslationModule,
 		EmailModule,
+		GuardsModule,
+		AppJwtModule,
 	],
 	providers: [UserRepository, UnitOfWorkService, ...CommandHandlers, ...QueryHandlers, ...sagas],
 	controllers: [

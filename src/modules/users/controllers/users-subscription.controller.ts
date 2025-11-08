@@ -1,15 +1,21 @@
 import { UserEntity } from '@entities/user.entity';
 import { SubscriptionStatusEnum } from '@enums/entities-enums';
-import { Controller, Put, HttpCode, HttpStatus, Param, Body, Get } from '@nestjs/common';
+import { Controller, Put, HttpCode, HttpStatus, Param, Body, Get, UseGuards } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { ApiTags, ApiOperation, ApiParam, ApiResponse } from '@nestjs/swagger';
-import { CurrentLanguage } from 'src/decorators';
+import { CurrentAuth, CurrentLanguage } from 'src/decorators';
 import { UpdateUserSubscriptionCommand, UpdateUserLearningStatsCommand } from '../commands';
 import { UpdateUserSubscriptionDto, UpdateUserLearningStatsDto } from '../dto';
 import { GetUsersBySubscriptionStatusQuery, GetUserLearningProgressQuery } from '../queries';
 import { LearningProgress } from '@repositories/user-repository/user-repository.interface';
+import { AdminGuard } from '@guards/admin.guard';
+import { RolesGuard, UserRole } from '@guards/roles.guard';
+import { Roles } from 'src/decorators/roles.decorator';
+import { AuthContext } from '@interfaces/auth';
 
 @ApiTags('Users - Subscription & Learning')
+@UseGuards(AdminGuard, RolesGuard)
+@Roles(UserRole.ADMIN, UserRole.SUPER_ADMIN)
 @Controller('users/subscription')
 export class UsersSubscriptionController {
 	constructor(
@@ -35,6 +41,7 @@ export class UsersSubscriptionController {
 		@Param('id') userId: string,
 		@Body() updateSubscriptionDto: UpdateUserSubscriptionDto,
 		@CurrentLanguage() lang?: string,
+		@CurrentAuth() auth?: AuthContext,
 	): Promise<UserEntity> {
 		const command = new UpdateUserSubscriptionCommand(
 			userId,
@@ -43,6 +50,7 @@ export class UsersSubscriptionController {
 			updateSubscriptionDto.startDate,
 			updateSubscriptionDto.endDate,
 			lang,
+			auth,
 		);
 		return this.commandBus.execute(command);
 	}
@@ -65,8 +73,14 @@ export class UsersSubscriptionController {
 		@Param('id') userId: string,
 		@Body() updateStatsDto: UpdateUserLearningStatsDto,
 		@CurrentLanguage() lang?: string,
+		@CurrentAuth() auth?: AuthContext,
 	): Promise<UserEntity> {
-		const command = new UpdateUserLearningStatsCommand(userId, updateStatsDto.stats, lang);
+		const command = new UpdateUserLearningStatsCommand(
+			userId,
+			updateStatsDto.stats,
+			lang,
+			auth,
+		);
 		return this.commandBus.execute(command);
 	}
 
@@ -82,8 +96,13 @@ export class UsersSubscriptionController {
 	async getUsersBySubscriptionStatus(
 		@Param('status') status: string,
 		@CurrentLanguage() lang?: string,
+		@CurrentAuth() auth?: AuthContext,
 	): Promise<UserEntity[]> {
-		const query = new GetUsersBySubscriptionStatusQuery(status as SubscriptionStatusEnum, lang);
+		const query = new GetUsersBySubscriptionStatusQuery(
+			status as SubscriptionStatusEnum,
+			lang,
+			auth,
+		);
 		return this.queryBus.execute(query);
 	}
 
@@ -96,8 +115,9 @@ export class UsersSubscriptionController {
 	async getUserLearningProgress(
 		@Param('id') userId: string,
 		@CurrentLanguage() lang?: string,
+		@CurrentAuth() auth?: AuthContext,
 	): Promise<LearningProgress> {
-		const query = new GetUserLearningProgressQuery(userId, lang);
+		const query = new GetUserLearningProgressQuery(userId, lang, auth);
 		return this.queryBus.execute(query);
 	}
 }

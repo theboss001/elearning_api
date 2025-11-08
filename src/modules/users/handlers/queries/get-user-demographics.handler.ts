@@ -4,6 +4,7 @@ import { GetUserDemographicsQuery } from '../../queries/get-user-demographics.qu
 import { UserRepository } from '@repositories/user-repository';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
+import { assertAdminAccess } from '@utils/auth/authorization.util';
 import { DemographicsStats } from '@repositories/user-repository/user-repository.interface';
 
 @QueryHandler(GetUserDemographicsQuery)
@@ -19,7 +20,9 @@ export class GetUserDemographicsHandler
 	) {}
 
 	async execute(query: GetUserDemographicsQuery): Promise<DemographicsStats> {
-		const { lang } = query;
+		const { lang, authContext } = query;
+
+		assertAdminAccess(authContext, this.exceptionService, lang);
 
 		this.logger.log('Getting user demographics');
 

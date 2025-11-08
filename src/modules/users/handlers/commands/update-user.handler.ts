@@ -6,6 +6,7 @@ import { UnitOfWorkService } from '@repositories/unit-of-work';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
 import { SubscriptionStatusEnum } from '@enums/entities-enums';
+import { assertAdminAccess } from '@utils/auth/authorization.util';
 
 @CommandHandler(UpdateUserCommand)
 export class UpdateUserHandler implements ICommandHandler<UpdateUserCommand, void> {
@@ -19,7 +20,9 @@ export class UpdateUserHandler implements ICommandHandler<UpdateUserCommand, voi
 	) {}
 
 	async execute(command: UpdateUserCommand): Promise<void> {
-		const { userId, updateData, lang } = command;
+		const { userId, updateData, lang, authContext } = command;
+
+		assertAdminAccess(authContext, this.exceptionService, lang);
 
 		this.logger.log(`Updating user with ID: ${userId} and data: ${JSON.stringify(updateData)}`);
 

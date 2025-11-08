@@ -106,14 +106,22 @@
     "unfollowSuccess": "Ka daina bin malamin cikin nasara"
   },
   "user": {
-    "notFound": "Ba a sami mai amfani ba",
-    "emailAlreadyVerified": "Imel an riga an tabbatar",
-    "emailAlreadyExists": "Imel an riga ya wanzu",
+    "notFound": "An kasa samun mai amfani",
+    "emailAlreadyVerified": "An riga an tabbatar da imel",
+    "emailAlreadyExists": "Imel ya riga ya wanzu",
     "usernameAlreadyExists": "Sunan mai amfani ya riga ya wanzu",
-    "idRequired": "ID na mai amfani da ake bukata mank",
-    "growthStatsDateRequired": "Ranar farko ko ƙarshe da ake bukata mank",
+    "idRequired": "Ana buƙatar ID na mai amfani",
+    "growthStatsDateRequired": "Ranar farawa ko ƙarshe tana ɓacewa",
     "alreadyExists": "Mai amfani ya riga ya wanzu",
-	"badCredentials": "Imel na ƙasa na masu wanda"
+    "badCredentials": "Imel ko kalmar sirri ba daidai ba ce"
+  },
+  "auth": {
+    "missingToken": "Babu alamar tantancewa",
+    "invalidTokenPayload": "Abun cikin alamar tantancewa ba daidai ba ne",
+    "entityNotFound": "Ba a sami entitin da aka tantance ba",
+    "invalidToken": "Alamar tantancewa ba ta aiki ko ta ƙare",
+    "adminLocked": "An kulle asusun mai gudanarwa",
+    "adminInactive": "Asusun mai gudanarwa ba ya aiki"
   },
   "country": {
     "notFound": "Ba a sami ƙasa ba"

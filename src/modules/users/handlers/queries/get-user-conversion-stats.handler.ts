@@ -4,6 +4,7 @@ import { GetUserConversionStatsQuery } from '../../queries/get-user-conversion-s
 import { UserRepository } from '@repositories/user-repository';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
+import { assertAdminAccess } from '@utils/auth/authorization.util';
 import { ConversionStats } from '@repositories/user-repository/user-repository.interface';
 
 @QueryHandler(GetUserConversionStatsQuery)
@@ -19,7 +20,9 @@ export class GetUserConversionStatsHandler
 	) {}
 
 	async execute(query: GetUserConversionStatsQuery): Promise<ConversionStats> {
-		const { lang } = query;
+		const { lang, authContext } = query;
+
+		assertAdminAccess(authContext, this.exceptionService, lang);
 
 		this.logger.log('Getting user conversion stats');
 

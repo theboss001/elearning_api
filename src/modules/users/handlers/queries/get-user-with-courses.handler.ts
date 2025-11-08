@@ -4,6 +4,7 @@ import { GetUserWithCoursesQuery } from '../../queries/get-user-with-courses.que
 import { UserRepository } from '@repositories/user-repository';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
+import { assertAdminAccess } from '@utils/auth/authorization.util';
 import { UserEntity } from '@entities/user.entity';
 
 @QueryHandler(GetUserWithCoursesQuery)
@@ -19,7 +20,9 @@ export class GetUserWithCoursesHandler
 	) {}
 
 	async execute(query: GetUserWithCoursesQuery): Promise<UserEntity | null> {
-		const { userId, lang } = query;
+		const { userId, lang, authContext } = query;
+
+		assertAdminAccess(authContext, this.exceptionService, lang);
 
 		// Input validation
 		if (!userId) {

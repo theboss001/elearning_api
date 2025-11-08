@@ -4,6 +4,7 @@ import { GetUserWithAllRelationsQuery } from '../../queries/get-user-with-all-re
 import { UserRepository } from '@repositories/user-repository';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
+import { assertAdminAccess } from '@utils/auth/authorization.util';
 import { UserEntity } from '@entities/user.entity';
 
 @QueryHandler(GetUserWithAllRelationsQuery)
@@ -19,7 +20,9 @@ export class GetUserWithAllRelationsHandler
 	) {}
 
 	async execute(query: GetUserWithAllRelationsQuery): Promise<UserEntity | null> {
-		const { userId, lang } = query;
+		const { userId, lang, authContext } = query;
+
+		assertAdminAccess(authContext, this.exceptionService, lang);
 
 		this.logger.log(`Getting user with all relations for ID: ${userId}`);
 

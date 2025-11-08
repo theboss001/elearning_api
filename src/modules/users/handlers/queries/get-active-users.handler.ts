@@ -4,6 +4,7 @@ import { GetActiveUsersQuery } from '../../queries/get-active-users.query';
 import { UserRepository } from '@repositories/user-repository';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
+import { assertAdminAccess } from '@utils/auth/authorization.util';
 import { UserEntity } from '@entities/user.entity';
 
 @QueryHandler(GetActiveUsersQuery)
@@ -17,7 +18,9 @@ export class GetActiveUsersHandler implements IQueryHandler<GetActiveUsersQuery,
 	) {}
 
 	async execute(query: GetActiveUsersQuery): Promise<UserEntity[]> {
-		const { days, lang } = query;
+		const { days, lang, authContext } = query;
+
+		assertAdminAccess(authContext, this.exceptionService, lang);
 
 		this.logger.log(`Getting active users for last ${days || 'default'} days`);
 

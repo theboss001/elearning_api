@@ -5,6 +5,7 @@ import { UserRepository } from '@repositories/user-repository';
 import { UnitOfWorkService } from '@repositories/unit-of-work';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
+import { assertAdminAccess } from '@utils/auth/authorization.util';
 
 @CommandHandler(BulkUpdateUsersCommand)
 export class BulkUpdateUsersHandler implements ICommandHandler<BulkUpdateUsersCommand, void> {
@@ -18,7 +19,9 @@ export class BulkUpdateUsersHandler implements ICommandHandler<BulkUpdateUsersCo
 	) {}
 
 	async execute(command: BulkUpdateUsersCommand): Promise<void> {
-		const { userIds, updateData, lang } = command;
+		const { userIds, updateData, lang, authContext } = command;
+
+		assertAdminAccess(authContext, this.exceptionService, lang);
 
 		this.logger.log(
 			`Bulk updating ${userIds.length} users with data: ${JSON.stringify(updateData)}`,

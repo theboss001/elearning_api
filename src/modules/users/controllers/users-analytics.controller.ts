@@ -1,7 +1,7 @@
-import { Controller, Get, Param, Query } from '@nestjs/common';
+import { Controller, Get, Param, Query, UseGuards } from '@nestjs/common';
 import { QueryBus } from '@nestjs/cqrs';
 import { ApiTags, ApiOperation, ApiResponse, ApiQuery, ApiParam } from '@nestjs/swagger';
-import { CurrentLanguage } from 'src/decorators';
+import { CurrentAuth, CurrentLanguage } from 'src/decorators';
 import {
 	GetUserDemographicsQuery,
 	GetUserConversionStatsQuery,
@@ -18,8 +18,14 @@ import {
 	GrowthStats,
 	ReferralStats,
 } from '@repositories/user-repository/user-repository.interface';
+import { AdminGuard } from '@guards/admin.guard';
+import { RolesGuard, UserRole } from '@guards/roles.guard';
+import { Roles } from 'src/decorators/roles.decorator';
+import { AuthContext } from '@interfaces/auth';
 
 @ApiTags('Users - Analytics')
+@UseGuards(AdminGuard, RolesGuard)
+@Roles(UserRole.ADMIN, UserRole.SUPER_ADMIN)
 @Controller('users/analytics')
 export class UsersAnalyticsController {
 	constructor(private readonly queryBus: QueryBus) {}
@@ -28,8 +34,11 @@ export class UsersAnalyticsController {
 	@ApiOperation({ summary: 'Get user demographics' })
 	@ApiResponse({ status: 200, description: 'Demographics data' })
 	@ApiResponse({ status: 500, description: 'Internal server error' })
-	async getUserDemographics(@CurrentLanguage() lang?: string): Promise<DemographicsStats> {
-		const query = new GetUserDemographicsQuery(lang);
+	async getUserDemographics(
+		@CurrentLanguage() lang?: string,
+		@CurrentAuth() auth?: AuthContext,
+	): Promise<DemographicsStats> {
+		const query = new GetUserDemographicsQuery(lang, auth);
 		return this.queryBus.execute(query);
 	}
 
@@ -37,8 +46,11 @@ export class UsersAnalyticsController {
 	@ApiOperation({ summary: 'Get user conversion statistics' })
 	@ApiResponse({ status: 200, description: 'Conversion statistics' })
 	@ApiResponse({ status: 500, description: 'Internal server error' })
-	async getUserConversionStats(@CurrentLanguage() lang?: string): Promise<ConversionStats> {
-		const query = new GetUserConversionStatsQuery(lang);
+	async getUserConversionStats(
+		@CurrentLanguage() lang?: string,
+		@CurrentAuth() auth?: AuthContext,
+	): Promise<ConversionStats> {
+		const query = new GetUserConversionStatsQuery(lang, auth);
 		return this.queryBus.execute(query);
 	}
 
@@ -46,8 +58,11 @@ export class UsersAnalyticsController {
 	@ApiOperation({ summary: 'Get user retention statistics' })
 	@ApiResponse({ status: 200, description: 'Retention statistics' })
 	@ApiResponse({ status: 500, description: 'Internal server error' })
-	async getUserRetentionStats(@CurrentLanguage() lang?: string): Promise<RetentionStats> {
-		const query = new GetUserRetentionStatsQuery(lang);
+	async getUserRetentionStats(
+		@CurrentLanguage() lang?: string,
+		@CurrentAuth() auth?: AuthContext,
+	): Promise<RetentionStats> {
+		const query = new GetUserRetentionStatsQuery(lang, auth);
 		return this.queryBus.execute(query);
 	}
 
@@ -55,8 +70,11 @@ export class UsersAnalyticsController {
 	@ApiOperation({ summary: 'Get user engagement statistics' })
 	@ApiResponse({ status: 200, description: 'Engagement statistics' })
 	@ApiResponse({ status: 500, description: 'Internal server error' })
-	async getUserEngagementStats(@CurrentLanguage() lang?: string): Promise<EngagementStats> {
-		const query = new GetUserEngagementStatsQuery(lang);
+	async getUserEngagementStats(
+		@CurrentLanguage() lang?: string,
+		@CurrentAuth() auth?: AuthContext,
+	): Promise<EngagementStats> {
+		const query = new GetUserEngagementStatsQuery(lang, auth);
 		return this.queryBus.execute(query);
 	}
 
@@ -78,8 +96,14 @@ export class UsersAnalyticsController {
 		@Query('startDate') startDate: string,
 		@Query('endDate') endDate: string,
 		@CurrentLanguage() lang?: string,
+		@CurrentAuth() auth?: AuthContext,
 	): Promise<GrowthStats> {
-		const query = new GetUserGrowthStatsQuery(new Date(startDate), new Date(endDate), lang);
+		const query = new GetUserGrowthStatsQuery(
+			new Date(startDate),
+			new Date(endDate),
+			lang,
+			auth,
+		);
 		return this.queryBus.execute(query);
 	}
 
@@ -92,8 +116,9 @@ export class UsersAnalyticsController {
 	async getUserReferralStats(
 		@Param('id') userId: string,
 		@CurrentLanguage() lang?: string,
+		@CurrentAuth() auth?: AuthContext,
 	): Promise<ReferralStats> {
-		const query = new GetUserReferralStatsQuery(userId, lang);
+		const query = new GetUserReferralStatsQuery(userId, lang, auth);
 		return this.queryBus.execute(query);
 	}
 }

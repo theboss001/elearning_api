@@ -8,10 +8,11 @@ import {
 	Query,
 	HttpCode,
 	HttpStatus,
+	UseGuards,
 } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { ApiTags, ApiOperation, ApiResponse, ApiParam, ApiQuery } from '@nestjs/swagger';
-import { CurrentLanguage } from 'src/decorators';
+import { CurrentAuth, CurrentLanguage } from 'src/decorators';
 import { UserEntity } from '@entities/user.entity';
 import { UpdateUserCommand, DeleteUserCommand } from '../commands';
 import { UpdateUserRequestDto } from '../dto';
@@ -22,8 +23,14 @@ import {
 	GetUserByEmailOrUserNameQuery,
 	GetAllUsersQuery,
 } from '../queries';
+import { AdminGuard } from '@guards/admin.guard';
+import { Roles } from 'src/decorators/roles.decorator';
+import { RolesGuard, UserRole } from '@guards/roles.guard';
+import { AuthContext } from '@interfaces/auth';
 
 @ApiTags('Users - Core')
+@UseGuards(AdminGuard, RolesGuard)
+@Roles(UserRole.ADMIN, UserRole.SUPER_ADMIN)
 @Controller('users')
 export class UsersController {
 	constructor(
@@ -58,8 +65,9 @@ export class UsersController {
 		@Param('id') userId: string,
 		@Body() body: UpdateUserRequestDto,
 		@CurrentLanguage() lang?: string,
+		@CurrentAuth() auth?: AuthContext,
 	): Promise<UserEntity> {
-		const command = new UpdateUserCommand(userId, body, lang);
+		const command = new UpdateUserCommand(userId, body, lang, auth);
 		return this.commandBus.execute(command);
 	}
 
@@ -75,8 +83,12 @@ export class UsersController {
 	@ApiResponse({ status: 204, description: 'User deleted successfully' })
 	@ApiResponse({ status: 404, description: 'User not found' })
 	@ApiResponse({ status: 500, description: 'Internal server error' })
-	async deleteUser(@Param('id') userId: string, @CurrentLanguage() lang?: string): Promise<void> {
-		const command = new DeleteUserCommand(userId, lang);
+	async deleteUser(
+		@Param('id') userId: string,
+		@CurrentLanguage() lang?: string,
+		@CurrentAuth() auth?: AuthContext,
+	): Promise<void> {
+		const command = new DeleteUserCommand(userId, lang, auth);
 		return this.commandBus.execute(command);
 	}
 
@@ -113,13 +125,14 @@ export class UsersController {
 		@Query('includePassword') includePassword?: boolean,
 		@Query('includeRelations') includeRelations?: boolean,
 		@CurrentLanguage() lang?: string,
+		@CurrentAuth() auth?: AuthContext,
 	): Promise<UserEntity | null> {
 		const options = {
 			...(includeRelations && {
 				relations: ['courses', 'certificates', 'orders', 'quizResponses', 'country'],
 			}),
 		};
-		const query = new GetUserByIdQuery(userId, options, lang);
+		const query = new GetUserByIdQuery(userId, options, lang, auth);
 		return this.queryBus.execute(query);
 	}
 
@@ -138,8 +151,9 @@ export class UsersController {
 		@Param('email') email: string,
 		@Query('includePassword') includePassword?: boolean,
 		@CurrentLanguage() lang?: string,
+		@CurrentAuth() auth?: AuthContext,
 	): Promise<UserEntity | null> {
-		const query = new GetUserByEmailQuery(email, includePassword, lang);
+		const query = new GetUserByEmailQuery(email, includePassword, lang, auth);
 		return this.queryBus.execute(query);
 	}
 
@@ -157,8 +171,9 @@ export class UsersController {
 	async getUserByUsername(
 		@Param('username') username: string,
 		@CurrentLanguage() lang?: string,
+		@CurrentAuth() auth?: AuthContext,
 	): Promise<UserEntity | null> {
-		const query = new GetUserByUserNameQuery(username, lang);
+		const query = new GetUserByUserNameQuery(username, lang, auth);
 		return this.queryBus.execute(query);
 	}
 
@@ -175,8 +190,9 @@ export class UsersController {
 	async getUserByEmailOrUsername(
 		@Param('identifier') identifier: string,
 		@CurrentLanguage() lang?: string,
+		@CurrentAuth() auth?: AuthContext,
 	): Promise<UserEntity | null> {
-		const query = new GetUserByEmailOrUserNameQuery(identifier, lang);
+		const query = new GetUserByEmailOrUserNameQuery(identifier, lang, auth);
 		return this.queryBus.execute(query);
 	}
 
@@ -187,8 +203,9 @@ export class UsersController {
 	async getAllUsers(
 		@Query() options?: Record<string, unknown>,
 		@CurrentLanguage() lang?: string,
+		@CurrentAuth() auth?: AuthContext,
 	): Promise<UserEntity[]> {
-		const query = new GetAllUsersQuery(options, lang);
+		const query = new GetAllUsersQuery(options, lang, auth);
 		return this.queryBus.execute(query);
 	}
 }

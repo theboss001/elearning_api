@@ -15,7 +15,10 @@ import { AppProvidersTokens } from '@utils/app-constants';
 import { IS_PUBLIC_KEY } from 'src/decorators/public.decorator';
 import { UserEntity } from '@entities/user.entity';
 import { InstructorEntity } from '@entities/instructor.entity';
-import { AdministratorEntity } from '@entities/administrator.entity';
+import { AdministratorEntity, AdminRole } from '@entities/administrator.entity';
+import { UserRole } from './roles.guard';
+import { AuthContext } from '@interfaces/auth';
+import { ExceptionsService } from '@exceptions/exceptions.service';
 
 /**
  * Entity type discriminator for JWT tokens
@@ -53,6 +56,8 @@ export class JwtAuthGuard implements CanActivate {
 		private readonly instructorsRepository: InstructorsRepository,
 		private readonly administratorRepository: AdministratorRepository,
 		private readonly reflector: Reflector,
+		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
+		private readonly exceptionService: ExceptionsService,
 	) {}
 
 	async canActivate(context: ExecutionContext): Promise<boolean> {
@@ -70,7 +75,11 @@ export class JwtAuthGuard implements CanActivate {
 		const token = this.extractTokenFromHeader(request);
 
 		if (!token) {
-			throw new UnauthorizedException('Missing authentication token');
+			this.exceptionService.UnauthorizedException(
+				'auth.missingToken',
+				'Missing authentication token',
+				this.extractLang(request),
+			);
 		}
 
 		try {
@@ -78,7 +87,11 @@ export class JwtAuthGuard implements CanActivate {
 			const payload = await this.jwtService.validateAccessToken(token);
 
 			if (!payload?.sub?.id) {
-				throw new UnauthorizedException('Invalid token payload');
+				this.exceptionService.UnauthorizedException(
+					'auth.invalidTokenPayload',
+					'Invalid token payload',
+					this.extractLang(request),
+				);
 			}
 
 			// Get entity type from token (defaults to 'User' for backward compatibility)
@@ -88,21 +101,35 @@ export class JwtAuthGuard implements CanActivate {
 			const entity = await this.loadEntity(payload.sub.id, entityType);
 
 			if (!entity) {
-				throw new UnauthorizedException(`${entityType} not found`);
+				this.exceptionService.UnauthorizedException(
+					'auth.entityNotFound',
+					`${entityType} not found`,
+					this.extractLang(request),
+				);
 			}
 
 			// Additional status checks based on entity type
-			await this.validateEntityStatus(entity, entityType);
+			await this.validateEntityStatus(entity, entityType, this.extractLang(request));
 
-			// Attach entity to request for use in controllers
+			// Attach entity and authorization context to request for use in controllers
 			request['user'] = entity;
+			request['authContext'] = this.buildAuthContext(entity, entityType);
 
 			return true;
 		} catch (error) {
 			if (error instanceof UnauthorizedException) {
-				throw error;
+				this.exceptionService.UnauthorizedException(
+					'auth.invalidToken',
+					error.message,
+					this.extractLang(request),
+				);
 			}
-			throw new UnauthorizedException('Invalid or expired token');
+
+			this.exceptionService.UnauthorizedException(
+				'auth.invalidToken',
+				'Invalid or expired token',
+				this.extractLang(request),
+			);
 		}
 	}
 
@@ -145,6 +172,7 @@ export class JwtAuthGuard implements CanActivate {
 	private async validateEntityStatus(
 		entity: AuthenticatedEntity,
 		entityType: EntityType,
+		lang?: string,
 	): Promise<void> {
 		if (entityType === 'User') {
 			// Add user-specific status checks if needed
@@ -161,13 +189,51 @@ export class JwtAuthGuard implements CanActivate {
 
 			// Check if admin account is locked
 			if (admin.isLocked) {
-				throw new UnauthorizedException('Administrator account is locked');
+				this.exceptionService.UnauthorizedException(
+					'auth.adminLocked',
+					'Administrator account is locked',
+					lang,
+				);
 			}
 
 			// Check if admin is active
 			if (!admin.isActive) {
-				throw new UnauthorizedException('Administrator account is not active');
+				this.exceptionService.UnauthorizedException(
+					'auth.adminInactive',
+					'Administrator account is not active',
+					lang,
+				);
 			}
 		}
+	}
+
+	private buildAuthContext(entity: AuthenticatedEntity, entityType: EntityType): AuthContext {
+		const role = this.resolveRole(entity);
+
+		return {
+			actorId: entity.id,
+			actorRole: role,
+			entityType,
+		};
+	}
+
+	private resolveRole(entity: AuthenticatedEntity): UserRole {
+		if (entity instanceof AdministratorEntity) {
+			return entity.role === AdminRole.SUPER_ADMIN ? UserRole.SUPER_ADMIN : UserRole.ADMIN;
+		}
+
+		if (entity instanceof InstructorEntity) {
+			return UserRole.INSTRUCTOR;
+		}
+
+		return UserRole.USER;
+	}
+
+	private extractLang(request: Request): string | undefined {
+		const acceptLanguage = request.headers['accept-language'];
+		if (Array.isArray(acceptLanguage)) {
+			return acceptLanguage[0];
+		}
+		return acceptLanguage;
 	}
 }
