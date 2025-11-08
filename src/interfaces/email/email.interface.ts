@@ -1,4 +1,4 @@
-export interface EmailRecipientOptions<T = Record<string, any> | Record<string, any>[]> {
+export interface EmailRecipientOptions<T = Record<string, unknown> | Record<string, unknown>[]> {
 	to: string;
 	subject: string;
 	body?: T;

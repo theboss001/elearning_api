@@ -66,8 +66,9 @@ export class UserLogInHandler implements ICommandHandler<UserLogInCommand, Login
 				relations: ['country'],
 			});
 
-			// eslint-disable-next-line @typescript-eslint/no-unused-vars
-			const { password, ...sub } = user;
+			// Create a shallow copy of user and remove password explicitly
+			const sub = { ...user };
+			delete sub.password;
 			const payload = { sub, email: user.email, entityType: user.getSubjectType() };
 
 			const token = await this.jwtService.generateAccessToken(payload);

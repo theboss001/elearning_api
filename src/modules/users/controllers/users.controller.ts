@@ -14,7 +14,7 @@ import { ApiTags, ApiOperation, ApiResponse, ApiParam, ApiQuery } from '@nestjs/
 import { CurrentLanguage } from 'src/decorators';
 import { UserEntity } from '@entities/user.entity';
 import { UpdateUserCommand, DeleteUserCommand } from '../commands';
-import { UpdateUserDto } from '../dto';
+import { UpdateUserRequestDto } from '../dto';
 import {
 	GetUserByIdQuery,
 	GetUserByEmailQuery,
@@ -56,11 +56,10 @@ export class UsersController {
 	@ApiResponse({ status: 500, description: 'Internal server error' })
 	async updateUser(
 		@Param('id') userId: string,
-		@Body() body: UpdateUserDto,
+		@Body() body: UpdateUserRequestDto,
 		@CurrentLanguage() lang?: string,
 	): Promise<UserEntity> {
-		const updateUserData = { user: body };
-		const command = new UpdateUserCommand(userId, updateUserData, lang);
+		const command = new UpdateUserCommand(userId, body, lang);
 		return this.commandBus.execute(command);
 	}
 

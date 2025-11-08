@@ -1,6 +1,7 @@
 export * from './verify-user-email.dto';
 export * from './create-user.dto';
 export * from './update-user.dto';
+export * from './update-user-request.dto';
 export * from './delete-user.dto';
 export * from './update-user-password.dto';
 export * from './update-user-profile.dto';

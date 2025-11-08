@@ -33,7 +33,7 @@ export class CreateUserHandler implements ICommandHandler<CreateUserCommand, Use
 					this.logger.warn(`User with email ${userData.user.email} already exists`);
 					await this.exceptionService.ConflictException(
 						'common.user.alreadyExists',
-						`User already exists`,
+						`User with email ${userData.user.email} already exists`,
 						lang,
 					);
 				}

@@ -89,10 +89,11 @@ export class RolesGuard implements CanActivate {
 	}
 
 	/**
-	 * Determine user's role based on entity type and properties
+	 * Determine user's role based on entity type
+	 * Uses instanceof checks for type safety
 	 */
 	private getUserRole(user: UserEntity | InstructorEntity | AdministratorEntity): UserRole {
-		// Check if administrator
+		// Check if administrator (must be checked before UserEntity)
 		if (user instanceof AdministratorEntity) {
 			// Map administrator roles to UserRole
 			if (user.role === AdminRole.SUPER_ADMIN) {
@@ -101,8 +102,8 @@ export class RolesGuard implements CanActivate {
 			return UserRole.ADMIN;
 		}
 
-		// Check if instructor
-		if (user instanceof InstructorEntity || 'yearsOfExperience' in user) {
+		// Check if instructor (must be checked before UserEntity)
+		if (user instanceof InstructorEntity) {
 			return UserRole.INSTRUCTOR;
 		}
 
@@ -111,7 +112,7 @@ export class RolesGuard implements CanActivate {
 			return UserRole.USER;
 		}
 
-		// Default to USER
+		// Default to USER if entity type is unknown
 		return UserRole.USER;
 	}
 }

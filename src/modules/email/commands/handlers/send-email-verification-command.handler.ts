@@ -10,7 +10,7 @@ import { AppTranslationService } from '@services/i18n';
 
 @CommandHandler(SendEmailVerificationCommand)
 export class SendEmailVerificationCommandHandler
-	implements ICommandHandler<SendEmailVerificationCommand, Record<string, unknown> | void>
+	implements ICommandHandler<SendEmailVerificationCommand, void>
 {
 	private readonly logger: Logger = new Logger(SendEmailVerificationCommandHandler.name);
 
@@ -23,7 +23,7 @@ export class SendEmailVerificationCommandHandler
 		private readonly appTranslationService: AppTranslationService,
 	) {}
 
-	async execute(command: SendEmailVerificationCommand): Promise<Record<string, unknown> | void> {
+	async execute(command: SendEmailVerificationCommand): Promise<void> {
 		const { email, userId, lang } = command;
 
 		const payload = { sub: userId, email };

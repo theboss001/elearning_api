@@ -24,7 +24,7 @@ export class CreateActivityLogTable1762460738040 implements MigrationInterface {
         CREATE TABLE activity_log (
             id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
             created_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-            updated_at timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+            updated_at timestamp NULL,
             deleted_at timestamp NULL,
             subject varchar(100) NOT NULL,
             subject_id uuid NOT NULL,
