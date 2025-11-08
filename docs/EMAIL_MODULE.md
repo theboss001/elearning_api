@@ -5,6 +5,7 @@
 The Email Module provides a robust, production-ready email delivery system for the e-learning platform. Built on Resend's modern email infrastructure, the module offers template-based email composition, internationalization support, and seamless integration with the platform's event-driven architecture. The module is designed for extensibility, allowing easy integration of additional email providers while maintaining a consistent interface.
 
 **Business Value:**
+
 - **User Communication**: Automated email notifications for user lifecycle events
 - **Security**: Email verification and security notifications
 - **Internationalization**: Multi-language email support for global user base
@@ -35,7 +36,7 @@ The Email Module provides a robust, production-ready email delivery system for t
 
 The Email Module follows a provider-agnostic architecture with template-based rendering:
 
-```
+```ini
 ┌─────────────────────────────────────────────────────────────┐
 │                    Application Layer                          │
 │  (Command Handlers, Event Handlers, Controllers)             │
@@ -91,6 +92,7 @@ The Email Module follows a provider-agnostic architecture with template-based re
 The primary email service implementation using Resend as the email provider.
 
 **Key Responsibilities:**
+
 1. **Email Sending**: Send emails via Resend API
 2. **Template Rendering**: Compile and render Handlebars templates
 3. **Translation**: Translate template content based on user language
@@ -104,10 +106,12 @@ The primary email service implementation using Resend as the email provider.
 Sends an email with the provided options.
 
 **Parameters:**
+
 - `options`: Required email options (to, subject, template, body, lang, etc.)
 - `extraArgs`: Additional data that bypasses translation (e.g., verification links)
 
 **Flow:**
+
 1. Validates required fields (to, subject, template)
 2. Merges body with extraArgs
 3. Renders template with translations
@@ -115,6 +119,7 @@ Sends an email with the provided options.
 5. Logs success or error
 
 **Example:**
+
 ```typescript
 await emailService.send({
   to: 'user@example.com',
@@ -135,6 +140,7 @@ await emailService.send({
 Renders a Handlebars template with translations.
 
 **Flow:**
+
 1. Translates template body values
 2. Registers Handlebars partials
 3. Loads template file
@@ -146,6 +152,7 @@ Renders a Handlebars template with translations.
 Translates a translation key to the specified language.
 
 **Features:**
+
 - Falls back to key if translation fails
 - Supports interpolation arguments
 - Logs warnings for missing translations
@@ -155,6 +162,7 @@ Translates a translation key to the specified language.
 Recursively translates all string values in template body.
 
 **Features:**
+
 - Handles nested objects
 - Preserves non-string values
 - Recursive translation for complex structures
@@ -166,22 +174,26 @@ Recursively translates all string values in template body.
 Abstract base class defining the email service interface.
 
 **Purpose:**
+
 - Enables provider-agnostic design
 - Defines contract for email implementations
 - Allows easy provider switching (Resend, SendGrid, AWS SES, etc.)
 
 **Abstract Properties:**
+
 - `from`: Email sender address
 - `client`: Email provider client instance
 - `apiKey`: Provider API key
 - `templatesDir`: Template directory path
 
 **Abstract Methods:**
+
 - `send()`: Send email implementation
 - `renderTemplate()`: Template rendering implementation
 - `translate()`: Translation implementation
 
 **Benefits:**
+
 - Easy to add new email providers
 - Consistent interface across providers
 - Testable with mock implementations
@@ -193,10 +205,12 @@ Abstract base class defining the email service interface.
 NestJS module that provides email functionality.
 
 **Providers:**
+
 - `ResendEmailService`: Main email service
 - `SendEmailVerificationCommandHandler`: Email verification handler
 
 **Imports:**
+
 - `EnvironmentConfigModule`: Configuration access
 - `AppTranslationModule`: Translation service
 - `ExceptionsModule`: Error handling
@@ -204,6 +218,7 @@ NestJS module that provides email functionality.
 - `CqrsModule`: Command/query support
 
 **Exports:**
+
 - `ResendEmailService`: Available for injection in other modules
 
 ### 4. SendEmailVerificationCommandHandler
@@ -213,12 +228,14 @@ NestJS module that provides email functionality.
 Command handler for sending email verification emails.
 
 **Responsibilities:**
+
 1. Generate email verification token
 2. Create verification link
 3. Prepare email content with translations
 4. Send verification email
 
 **Usage:**
+
 ```typescript
 await commandBus.execute(
   new SendEmailVerificationCommand(email, userId, lang)
@@ -226,6 +243,7 @@ await commandBus.execute(
 ```
 
 **Email Content:**
+
 - Subject: Localized verification subject
 - Template: `email-verification.hbs`
 - Body: Verification message with link
@@ -240,15 +258,18 @@ await commandBus.execute(
 The module includes several pre-built email templates:
 
 #### 1. email-verification.hbs
+
 **Purpose**: Email verification for new user accounts
 **Use Case**: User registration, email change
 **Key Features:**
+
 - Verification button with link
 - Fallback link text
 - Important security notice
 - Footer with support links
 
 **Template Variables:**
+
 - `header`: Email header text
 - `greeting`: Personalized greeting
 - `message`: Verification message
@@ -264,15 +285,18 @@ The module includes several pre-built email templates:
 - `privacyPolicy`: Privacy policy link
 
 #### 2. new-connection.hbs
+
 **Purpose**: Security notification for new login
 **Use Case**: User login event
 **Key Features:**
+
 - Connection details (IP, user-agent, device)
 - Security warning if suspicious
 - Action link to security settings
 - Footer with support information
 
 **Template Variables:**
+
 - `connectionTitle`: Notification title
 - `connectionMessage`: Security message
 - `actionUrl`: Security settings link
@@ -285,18 +309,22 @@ The module includes several pre-built email templates:
 - `deviceId`: Device identifier (from extraArgs)
 
 #### 3. welcome.hbs
+
 **Purpose**: Welcome email for new users
 **Use Case**: User registration completion
 **Key Features:**
+
 - Welcome message
 - Getting started information
 - Platform features overview
 - Support links
 
 #### 4. 2fa-onetime-code.hbs
+
 **Purpose**: Two-factor authentication code delivery
 **Use Case**: MFA login (future implementation)
 **Key Features:**
+
 - OTP code display
 - Security instructions
 - Expiration notice
@@ -343,9 +371,11 @@ All templates follow a consistent structure:
 **Location**: `src/modules/email/templates/partials/`
 
 #### styles.hbs
+
 Shared CSS styles for all email templates.
 
 **Features:**
+
 - Responsive design
 - Dark mode support
 - Brand colors
@@ -354,6 +384,7 @@ Shared CSS styles for all email templates.
 ### Template Development
 
 **Best Practices:**
+
 1. **Use Partials**: Share common elements (styles, header, footer)
 2. **Translation Keys**: Use translation keys, not hardcoded text
 3. **Responsive Design**: Ensure mobile-friendly layouts
@@ -361,6 +392,7 @@ Shared CSS styles for all email templates.
 5. **Testing**: Test across email clients (Gmail, Outlook, Apple Mail)
 
 **Adding New Templates:**
+
 1. Create `.hbs` file in `templates/` directory
 2. Use translation keys in template body
 3. Add translation keys to locale files
@@ -375,21 +407,25 @@ Shared CSS styles for all email templates.
 The email module integrates with the platform's i18n system for multi-language support.
 
 **How It Works:**
+
 1. Template body contains translation keys (e.g., `'common.email.welcome.greeting'`)
 2. `translateTemplateBody()` recursively translates all string values
 3. Translation service resolves keys to localized text
 4. Translated content is passed to Handlebars template
 
 **Translation Keys:**
+
 - Format: `category.subcategory.key`
 - Example: `common.email.verification.subject`
 - Fallback: Key itself if translation missing
 
 **Supported Languages:**
+
 - English (en) - Default
 - Additional languages via locale files
 
 **Example:**
+
 ```typescript
 // Template body with translation keys
 const body = {
@@ -412,6 +448,7 @@ await emailService.send({
 **Location**: `src/locales/{lang}/common.json`
 
 **Structure:**
+
 ```json
 {
   "email": {
@@ -600,6 +637,7 @@ export class MyModule {}
 The module uses Handlebars for template rendering with support for:
 
 **Basic Syntax:**
+
 ```handlebars
 {{variable}}           <!-- Output variable -->
 {{#if condition}}      <!-- Conditional block -->
@@ -608,6 +646,7 @@ The module uses Handlebars for template rendering with support for:
 ```
 
 **Conditional Rendering:**
+
 ```handlebars
 {{#if verificationLink}}
   <a href="{{verificationLink}}">Verify</a>
@@ -617,6 +656,7 @@ The module uses Handlebars for template rendering with support for:
 ```
 
 **Loops:**
+
 ```handlebars
 {{#each items}}
   <li>{{this.name}}</li>
@@ -624,6 +664,7 @@ The module uses Handlebars for template rendering with support for:
 ```
 
 **Partials:**
+
 ```handlebars
 {{> styles}}    <!-- Include styles partial -->
 {{> header}}    <!-- Include header partial -->
@@ -632,7 +673,7 @@ The module uses Handlebars for template rendering with support for:
 
 ### Template Organization
 
-```
+```ini
 src/modules/email/templates/
 ├── email-verification.hbs
 ├── welcome.hbs
@@ -647,6 +688,7 @@ src/modules/email/templates/
 **Creating a New Template:**
 
 1. **Create Template File:**
+
 ```handlebars
 <!-- src/modules/email/templates/custom-email.hbs -->
 <!DOCTYPE html>
@@ -664,6 +706,7 @@ src/modules/email/templates/
 ```
 
 2. **Add Translation Keys:**
+
 ```json
 // src/locales/en/common.json
 {
@@ -678,6 +721,7 @@ src/modules/email/templates/
 ```
 
 3. **Use Template:**
+
 ```typescript
 await emailService.send({
   to: 'user@example.com',
@@ -708,16 +752,18 @@ await emailService.send({
 Sends an email.
 
 **Parameters:**
+
 - `options`: Email options (required)
-  - `to`: Recipient email(s) (string or string[])
-  - `subject`: Email subject (string)
-  - `template`: Template name without extension (string)
-  - `body`: Template body data (object)
-  - `lang`: Language code (string, optional, default: 'en')
-  - `cc`: CC recipients (string or string[], optional)
-  - `bcc`: BCC recipients (string or string[], optional)
-  - `replyTo`: Reply-to address (string, optional)
-  - `attachments`: File attachments (array, optional)
+   - `to`: Recipient email(s) (string or string[])
+   - `subject`: Email subject (string)
+   - `template`: Template name without extension (string)
+   - `body`: Template body data (object)
+   - `lang`: Language code (string, optional, default: 'en')
+   - `cc`: CC recipients (string or string[], optional)
+   - `bcc`: BCC recipients (string or string[], optional)
+   - `replyTo`: Reply-to address (string, optional)
+   - `attachments`: File attachments (array, optional)
+
 - `extraArgs`: Additional data bypassing translation (object, optional)
 
 **Returns**: `Promise<void>`
@@ -729,6 +775,7 @@ Sends an email.
 Renders a Handlebars template.
 
 **Parameters:**
+
 - `template`: Template name without extension
 - `body`: Template data
 - `lang`: Language code
@@ -766,71 +813,81 @@ interface EmailRecipientOptions {
 ### 1. Email Content
 
 **DO:**
-- ✅ Use translation keys for all text
-- ✅ Keep subject lines concise (50 characters or less)
-- ✅ Use clear call-to-action buttons
-- ✅ Include unsubscribe links (for marketing emails)
-- ✅ Test emails across different clients
+
+-  Use translation keys for all text
+-  Keep subject lines concise (50 characters or less)
+-  Use clear call-to-action buttons
+-  Include unsubscribe links (for marketing emails)
+-  Test emails across different clients
 
 **DON'T:**
-- ❌ Hardcode text in templates
-- ❌ Use overly long subject lines
-- ❌ Include sensitive information
-- ❌ Use images without alt text
+
+-  Hardcode text in templates
+-  Use overly long subject lines
+-  Include sensitive information
+-  Use images without alt text
 
 ### 2. Template Design
 
 **DO:**
-- ✅ Use responsive design
-- ✅ Include fallback text for links
-- ✅ Use consistent branding
-- ✅ Test in multiple email clients
-- ✅ Use semantic HTML
+
+-  Use responsive design
+-  Include fallback text for links
+-  Use consistent branding
+-  Test in multiple email clients
+-  Use semantic HTML
 
 **DON'T:**
-- ❌ Rely on JavaScript (not supported in emails)
-- ❌ Use complex CSS (limited support)
-- ❌ Embed large images
-- ❌ Use external stylesheets
+
+-  Rely on JavaScript (not supported in emails)
+-  Use complex CSS (limited support)
+-  Embed large images
+-  Use external stylesheets
 
 ### 3. Error Handling
 
 **DO:**
-- ✅ Log email failures
-- ✅ Handle errors gracefully
-- ✅ Don't block user flows on email failures
-- ✅ Retry failed emails (future enhancement)
+
+- Log email failures
+- Handle errors gracefully
+- Don't block user flows on email failures
+- Retry failed emails (future enhancement)
 
 **DON'T:**
-- ❌ Throw errors that break user experience
-- ❌ Log sensitive information
-- ❌ Ignore email failures
+
+-  Throw errors that break user experience
+-  Log sensitive information
+-  Ignore email failures
 
 ### 4. Performance
 
 **DO:**
-- ✅ Send emails asynchronously
-- ✅ Use event-driven architecture
-- ✅ Batch similar emails when possible
-- ✅ Monitor email delivery rates
+
+-  Send emails asynchronously
+-  Use event-driven architecture
+-  Batch similar emails when possible
+-  Monitor email delivery rates
 
 **DON'T:**
-- ❌ Send emails synchronously in request handlers
-- ❌ Send duplicate emails
-- ❌ Overload email provider with requests
+
+-  Send emails synchronously in request handlers
+-  Send duplicate emails
+-  Overload email provider with requests
 
 ### 5. Security
 
 **DO:**
-- ✅ Validate email addresses
-- ✅ Sanitize template data
-- ✅ Use HTTPS for links
-- ✅ Verify email ownership before sending
+
+-  Validate email addresses
+-  Sanitize template data
+-  Use HTTPS for links
+-  Verify email ownership before sending
 
 **DON'T:**
-- ❌ Include sensitive tokens in email body
-- ❌ Send emails to unverified addresses
-- ❌ Expose API keys in logs
+
+-  Include sensitive tokens in email body
+-  Send emails to unverified addresses
+-  Expose API keys in logs
 
 ---
 
@@ -839,24 +896,28 @@ interface EmailRecipientOptions {
 ### High Priority
 
 1. **Email Queue System**
+
    - **Status**: Not implemented
    - **Impact**: Reliable email delivery, retry mechanism
    - **Effort**: High (7-10 days)
    - **Business Value**: Improved delivery rates, better reliability
 
 2. **Email Delivery Tracking**
+
    - **Status**: Basic sending, no tracking
    - **Impact**: Monitor delivery status, bounces, opens
    - **Effort**: Medium (4-5 days)
    - **Business Value**: Better insights, deliverability monitoring
 
 3. **Email Templates Management UI**
+
    - **Status**: File-based templates only
    - **Impact**: Non-technical users can update templates
    - **Effort**: High (10-14 days)
    - **Business Value**: Faster template updates, reduced developer dependency
 
 4. **Email Analytics Dashboard**
+
    - **Status**: No analytics
    - **Impact**: Track open rates, click rates, delivery rates
    - **Effort**: Medium (5-7 days)
@@ -865,24 +926,28 @@ interface EmailRecipientOptions {
 ### Medium Priority
 
 5. **A/B Testing Support**
+
    - **Status**: Not implemented
    - **Impact**: Optimize email content and design
    - **Effort**: Medium (5-7 days)
    - **Business Value**: Improved engagement rates
 
 6. **Email Scheduling**
+
    - **Status**: Immediate sending only
    - **Impact**: Schedule emails for optimal delivery times
    - **Effort**: Medium (3-4 days)
    - **Business Value**: Better engagement, timezone optimization
 
 7. **Email Personalization Engine**
+
    - **Status**: Basic variable substitution
    - **Impact**: Advanced personalization based on user data
    - **Effort**: High (7-10 days)
    - **Business Value**: Improved engagement, conversion rates
 
 8. **Multi-Provider Support**
+
    - **Status**: Resend only
    - **Impact**: Provider redundancy, cost optimization
    - **Effort**: Medium (5-7 days)
@@ -891,47 +956,55 @@ interface EmailRecipientOptions {
 ### Low Priority
 
 9. **Email Attachments Support**
+
    - **Status**: Interface exists, not fully implemented
    - **Impact**: Send files with emails
    - **Effort**: Low (1-2 days)
    - **Business Value**: Enhanced functionality
 
 10. **Email Preview System**
-    - **Status**: No preview
-    - **Impact**: Preview emails before sending
-    - **Effort**: Medium (3-4 days)
-    - **Business Value**: Quality assurance
+
+   - **Status**: No preview
+   - **Impact**: Preview emails before sending
+   - **Effort**: Medium (3-4 days)
+   - **Business Value**: Quality assurance
 
 11. **Email Template Versioning**
-    - **Status**: No versioning
-    - **Impact**: Track template changes, rollback capability
-    - **Effort**: Medium (4-5 days)
-    - **Business Value**: Change management, audit trail
+
+   - **Status**: No versioning
+   - **Impact**: Track template changes, rollback capability
+   - **Effort**: Medium (4-5 days)
+   - **Business Value**: Change management, audit trail
 
 12. **Email Unsubscribe Management**
-    - **Status**: Not implemented
-    - **Impact**: Compliance with email regulations
-    - **Effort**: Medium (3-4 days)
-    - **Business Value**: Legal compliance, user trust
+
+   - **Status**: Not implemented
+   - **Impact**: Compliance with email regulations
+   - **Effort**: Medium (3-4 days)
+   - **Business Value**: Legal compliance, user trust
 
 ### Recommended Implementation Roadmap
 
 **Phase 1 (Q1): Reliability**
+
 - Email queue system
 - Delivery tracking
 - Retry mechanism
 
 **Phase 2 (Q2): Analytics & Insights**
+
 - Email analytics dashboard
 - Delivery status monitoring
 - Open/click tracking
 
 **Phase 3 (Q3): Optimization**
+
 - A/B testing support
 - Email scheduling
 - Personalization engine
 
 **Phase 4 (Q4): Advanced Features**
+
 - Multi-provider support
 - Template management UI
 - Unsubscribe management
@@ -943,6 +1016,7 @@ interface EmailRecipientOptions {
 ### Current Performance Metrics
 
 **Email Sending:**
+
 - **Latency (P50)**: 200-500ms
 - **Latency (P95)**: 500-1000ms
 - **Latency (P99)**: 1000-2000ms
@@ -950,17 +1024,20 @@ interface EmailRecipientOptions {
 - **Success Rate**: 95-99% (depends on email validity)
 
 **Template Rendering:**
+
 - **Latency**: 10-50ms per template
 - **Memory**: Minimal overhead
 - **Cache**: Not implemented (future enhancement)
 
 **Translation:**
+
 - **Latency**: 1-5ms per translation key
 - **Cache**: Translation service caching (if implemented)
 
 ### Performance Breakdown
 
 **Email Sending Flow:**
+
 1. Validation: < 1ms
 2. Template rendering: 10-50ms
 3. Translation: 5-20ms (depends on number of keys)
@@ -968,6 +1045,7 @@ interface EmailRecipientOptions {
 5. Total: 200-2100ms
 
 **Bottlenecks:**
+
 - Resend API latency (network dependent)
 - Template rendering (for complex templates)
 - Translation (for many keys)
@@ -975,26 +1053,31 @@ interface EmailRecipientOptions {
 ### Optimization Recommendations
 
 1. **Async Email Sending**
-   - ✅ Already implemented (non-blocking)
-   - ✅ Use event-driven architecture
-   - ✅ Don't await email sending in request handlers
+
+   -  Already implemented (non-blocking)
+   -  Use event-driven architecture
+   -  Don't await email sending in request handlers
 
 2. **Template Caching**
+
    - **Recommendation**: Cache compiled Handlebars templates
    - **Expected Improvement**: 50-80% reduction in rendering time
    - **Implementation**: In-memory cache with TTL
 
 3. **Translation Caching**
+
    - **Recommendation**: Cache translation results
    - **Expected Improvement**: 70-90% reduction in translation time
    - **Implementation**: Use translation service caching
 
 4. **Email Queue**
+
    - **Recommendation**: Implement queue system for high-volume sending
    - **Expected Improvement**: Better throughput, retry mechanism
    - **Implementation**: Bull/BullMQ with Redis
 
 5. **Batch Sending**
+
    - **Recommendation**: Batch similar emails when possible
    - **Expected Improvement**: Reduced API calls
    - **Implementation**: Queue-based batching
@@ -1002,16 +1085,19 @@ interface EmailRecipientOptions {
 ### Scalability Considerations
 
 **Horizontal Scaling:**
-- ✅ Stateless service design enables easy scaling
-- ✅ Event-driven architecture supports distributed processing
-- ✅ Queue system (when implemented) enables worker scaling
+
+-  Stateless service design enables easy scaling
+-  Event-driven architecture supports distributed processing
+-  Queue system (when implemented) enables worker scaling
 
 **Rate Limiting:**
+
 - Resend rate limits: 100 emails/second (free tier), 10,000+ (paid)
 - Consider multiple Resend accounts for higher throughput
 - Implement rate limiting to respect provider limits
 
 **Performance Targets:**
+
 - **P50 Latency**: < 500ms (excluding Resend API)
 - **P95 Latency**: < 1000ms (excluding Resend API)
 - **P99 Latency**: < 2000ms (excluding Resend API)
@@ -1021,16 +1107,19 @@ interface EmailRecipientOptions {
 ### Load Testing Recommendations
 
 1. **Baseline Testing**
+
    - Test with 100 concurrent email sends
    - Measure latency and success rate
    - Identify bottlenecks
 
 2. **Stress Testing**
+
    - Gradually increase to 1,000+ concurrent sends
    - Monitor Resend API rate limits
    - Test queue system (when implemented)
 
 3. **Endurance Testing**
+
    - Run sustained load for 1+ hours
    - Monitor memory usage
    - Check for template rendering leaks
@@ -1039,16 +1128,16 @@ interface EmailRecipientOptions {
 
 | Feature | This Implementation | Industry Standard | Status |
 |---------|-------------------|-------------------|---------|
-| Template Engine | Handlebars | Handlebars/Mustache | ✅ Meets |
-| i18n Support | Full support | Recommended | ✅ Meets |
-| Provider Abstraction | BaseEmail class | Provider abstraction | ✅ Meets |
-| Async Sending | Event-driven | Required | ✅ Meets |
-| Queue System | Not implemented | Recommended | ❌ Missing |
-| Delivery Tracking | Not implemented | Recommended | ❌ Missing |
-| Analytics | Not implemented | Recommended | ❌ Missing |
-| A/B Testing | Not implemented | Optional | ❌ Missing |
-| Scheduling | Not implemented | Optional | ❌ Missing |
-| Attachments | Interface only | Optional | ⚠️ Partial |
+| Template Engine | Handlebars | Handlebars/Mustache |  Meets |
+| i18n Support | Full support | Recommended |  Meets |
+| Provider Abstraction | BaseEmail class | Provider abstraction |  Meets |
+| Async Sending | Event-driven | Required |  Meets |
+| Queue System | Not implemented | Recommended |  Missing |
+| Delivery Tracking | Not implemented | Recommended |  Missing |
+| Analytics | Not implemented | Recommended |  Missing |
+| A/B Testing | Not implemented | Optional |  Missing |
+| Scheduling | Not implemented | Optional |  Missing |
+| Attachments | Interface only | Optional |  Partial |
 
 **Overall Assessment**: The module provides a solid foundation with excellent template and i18n support. Key areas for enhancement include queue system, delivery tracking, and analytics.
 
@@ -1059,20 +1148,23 @@ interface EmailRecipientOptions {
 The Email Module provides a robust, production-ready email delivery system with strong template support, internationalization, and clean architecture. While core functionality is complete, there are opportunities for enhancement in reliability (queue system), analytics (delivery tracking), and optimization (caching, scheduling).
 
 **Key Strengths:**
-- ✅ Provider-agnostic architecture (BaseEmail)
-- ✅ Template-based design (Handlebars)
-- ✅ Full internationalization support
-- ✅ Event-driven integration
-- ✅ Comprehensive error handling
-- ✅ Clean, extensible codebase
+
+-  Provider-agnostic architecture (BaseEmail)
+-  Template-based design (Handlebars)
+-  Full internationalization support
+-  Event-driven integration
+-  Comprehensive error handling
+-  Clean, extensible codebase
 
 **Areas for Improvement:**
-- 🔄 Email queue system
-- 🔄 Delivery tracking and analytics
-- 🔄 Template caching
-- 🔄 Multi-provider support
+
+-  Email queue system
+-  Delivery tracking and analytics
+-  Template caching
+-  Multi-provider support
 
 **Business Impact:**
+
 - Enables automated user communication
 - Supports security notifications
 - Facilitates global user base (i18n)
