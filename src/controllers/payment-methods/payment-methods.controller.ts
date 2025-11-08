@@ -20,6 +20,7 @@ import {
 	ApiNotFoundResponse,
 	ApiOkResponse,
 	ApiCreatedResponse,
+	ApiBearerAuth,
 } from '@nestjs/swagger';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { CreatePaymentMethodCommand } from '@modules/payment-methods/commands/create-payment-method.command';
@@ -38,6 +39,7 @@ import { CurrentLanguage } from '../../decorators';
 import { PaymentMethodProvidersEnum, PaymentMethodTypeEnum } from '@enums/entities-enums';
 
 @ApiTags('payment-methods')
+@ApiBearerAuth('access-token')
 @Controller('payment-methods')
 export class PaymentMethodsController {
 	constructor(

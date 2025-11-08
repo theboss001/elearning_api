@@ -1,5 +1,6 @@
 import { Entity, Column, JoinColumn, OneToOne, ManyToOne } from 'typeorm';
-import { ApplicationEntity, OrderEntity } from '.';
+import { ApplicationEntity } from './application.entity';
+import { OrderEntity } from './order.entity';
 import { PaymentStatusEnum } from '@enums/entities-enums';
 import { PaymentMethodEntity } from './payment-method.entity';
 

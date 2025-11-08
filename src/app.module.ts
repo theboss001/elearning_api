@@ -22,11 +22,13 @@ import { UsersModule } from '@modules/users';
 import { AuthModule } from '@modules/auth/auth.module';
 import { EmailModule } from '@modules/email';
 import { ActivityLogModule } from '@modules/activity-log/activity-log.module';
+import { GuardsModule } from '@guards/guards.module';
 @Module({
 	imports: [
 		SentryModule.forRoot(),
 		CqrsModule,
 		AppConfigModule,
+		GuardsModule,
 		I18nConfigModule,
 		AppTranslationModule,
 		ExceptionsModule,

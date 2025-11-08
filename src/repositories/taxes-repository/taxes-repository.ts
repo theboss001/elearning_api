@@ -39,12 +39,12 @@ export class TaxesRepository
 		pagination?: PaginationOptions,
 	): Promise<TaxeEntity[] | PaginatedResult<TaxeEntity>> {
 		const queryBuilder = this.taxesRepository
-			.createQueryBuilder('tax')
-			.leftJoinAndSelect('tax.country', 'country');
+			.createQueryBuilder('taxe')
+			.leftJoinAndSelect('taxe.country', 'country');
 
 		if (filters) {
 			if (filters.countryId) {
-				queryBuilder.andWhere('tax.countryId = :countryId', {
+				queryBuilder.andWhere('taxe.country_id = :countryId', {
 					countryId: filters.countryId,
 				});
 			}
@@ -56,7 +56,7 @@ export class TaxesRepository
 			}
 
 			if (filters.rate !== undefined) {
-				queryBuilder.andWhere('tax.rate = :rate', {
+				queryBuilder.andWhere('taxe.rate = :rate', {
 					rate: filters.rate,
 				});
 			}
@@ -65,16 +65,17 @@ export class TaxesRepository
 				const now = new Date();
 				if (filters.isActive) {
 					queryBuilder.andWhere(
-						'(tax.validFrom IS NULL OR tax.validFrom <= :now) AND (tax.validTo IS NULL OR tax.validTo >= :now)',
+						'(taxe.validFrom IS NULL OR taxe.validFrom <= :now) AND (taxe.validTo IS NULL OR taxe.validTo >= :now)',
 						{ now },
 					);
 				} else {
-					queryBuilder.andWhere('(tax.validFrom > :now OR tax.validTo < :now)', { now });
+					// eslint-disable-next-line prettier/prettier
+					queryBuilder.andWhere('(taxe.validFrom > :now OR taxe.validTo < :now)', { now });
 				}
 			}
 		}
 
-		queryBuilder.orderBy('tax.rate', 'ASC');
+		queryBuilder.orderBy('taxe.rate', 'ASC');
 
 		if (pagination?.page && pagination?.limit) {
 			const offset = (pagination.page - 1) * pagination.limit;
@@ -100,10 +101,10 @@ export class TaxesRepository
 	 */
 	async getTaxesByCountryCode(countryCode: string): Promise<TaxeEntity[]> {
 		return await this.taxesRepository
-			.createQueryBuilder('tax')
+			.createQueryBuilder('taxe')
 			.leftJoinAndSelect('tax.country', 'country')
 			.where('country.code = :countryCode', { countryCode })
-			.orderBy('tax.rate', 'ASC')
+			.orderBy('taxe.rate', 'ASC')
 			.getMany();
 	}
 
@@ -113,14 +114,14 @@ export class TaxesRepository
 	async getActiveTaxesByCountry(countryId: string): Promise<TaxeEntity[]> {
 		const now = new Date();
 		return await this.taxesRepository
-			.createQueryBuilder('tax')
-			.leftJoinAndSelect('tax.country', 'country')
-			.where('tax.countryId = :countryId', { countryId })
+			.createQueryBuilder('taxe')
+			.leftJoinAndSelect('taxe.country', 'country')
+			.where('taxe.countryId = :countryId', { countryId })
 			.andWhere(
-				'(tax.validFrom IS NULL OR tax.validFrom <= :now) AND (tax.validTo IS NULL OR tax.validTo >= :now)',
+				'(taxe.validFrom IS NULL OR taxe.validFrom <= :now) AND (taxe.validTo IS NULL OR taxe.validTo >= :now)',
 				{ now },
 			)
-			.orderBy('tax.rate', 'ASC')
+			.orderBy('taxe.rate', 'ASC')
 			.getMany();
 	}
 

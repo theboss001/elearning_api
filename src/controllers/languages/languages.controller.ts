@@ -6,11 +6,13 @@ import {
 	ApiBadRequestResponse,
 	ApiNotFoundResponse,
 	ApiOkResponse,
+	ApiBearerAuth,
 } from '@nestjs/swagger';
 import { I18n, I18nContext } from 'nestjs-i18n';
 import { LanguagesService } from '@modules/languages/languages.service';
 
 @ApiTags('languages')
+@ApiBearerAuth('access-token')
 @Controller('languages')
 export class LanguagesController {
 	constructor(private readonly languagesService: LanguagesService) {}

@@ -19,7 +19,7 @@ import {
 	PasswordValidationErrorResponse,
 } from '@interfaces/index';
 import { UserAuthDto } from '@modules/auth/dtos/user-auth.dto';
-import { CurrentLanguage } from 'src/decorators';
+import { CurrentLanguage, Public } from 'src/decorators';
 import { Request } from 'express';
 import { ExternalLoggableUserTypeEnum } from '@enums/user-type';
 import {
@@ -31,6 +31,7 @@ import {
 	ApiOperation,
 	ApiResponse,
 	ApiParam,
+	ApiBearerAuth,
 } from '@nestjs/swagger';
 import { UserEntity } from '@entities/user.entity';
 import {
@@ -42,6 +43,7 @@ import {
 } from '@modules/users';
 
 @ApiTags('Auth')
+@ApiBearerAuth('access-token')
 @Controller('auth')
 export class AuthController {
 	constructor(private readonly commandBus: CommandBus) {}
@@ -52,6 +54,7 @@ export class AuthController {
 	 * @param lang - The detected language in user environment
 	 * @returns  - The created user entity
 	 */
+	@Public()
 	@Post('/signup')
 	@HttpCode(HttpStatus.CREATED)
 	@ApiOperation({
@@ -87,6 +90,7 @@ export class AuthController {
 	 * @param lang - The detected language in user environment
 	 * @returns - The login response containing user information and tokens
 	 */
+	@Public()
 	@Post('/signin')
 	@HttpCode(200)
 	@ApiOperation({
@@ -157,6 +161,7 @@ export class AuthController {
 	 * @param lang - The detected language in user environment
 	 * @returns - A response indicating the result of the email verification
 	 */
+	@Public()
 	@Post(':id/verify-email')
 	@HttpCode(HttpStatus.OK)
 	@ApiOperation({ summary: 'Verify user email' })
@@ -186,6 +191,7 @@ export class AuthController {
 	}
 
 	@Put(':id/password')
+	@ApiBearerAuth('access-token')
 	@HttpCode(HttpStatus.OK)
 	@ApiOperation({ summary: 'Update user password' })
 	@ApiParam({

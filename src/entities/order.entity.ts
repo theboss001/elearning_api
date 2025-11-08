@@ -1,8 +1,11 @@
 import { Column, Entity, JoinColumn, ManyToOne, OneToMany, OneToOne, Index } from 'typeorm';
-import { ApplicationEntity, InvoiceEntity, PaymentEntity, UserEntity } from '.';
+import { ApplicationEntity } from './application.entity';
 import { CourseOrderEntity } from './course-order.entity';
 import { TransactionEntity } from './transaction.entity';
 import { OrderStatusEnum, FulfillmentStatusEnum } from '@enums/entities-enums';
+import { InvoiceEntity } from './invoice.entity';
+import { PaymentEntity } from './payment.entity';
+import { UserEntity } from './user.entity';
 
 @Entity({ name: 'order', comment: 'Any order the user makes' })
 export class OrderEntity extends ApplicationEntity {

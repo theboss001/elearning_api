@@ -22,6 +22,7 @@ import {
 	ApiOkResponse,
 	ApiCreatedResponse,
 	ApiConflictResponse,
+	ApiBearerAuth,
 } from '@nestjs/swagger';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { CurrentLanguage } from '../../decorators';
@@ -61,6 +62,7 @@ import {
 } from '@modules/instructors/commands';
 
 @ApiTags('instructors')
+@ApiBearerAuth('access-token')
 @Controller('instructors')
 export class InstructorsController {
 	constructor(

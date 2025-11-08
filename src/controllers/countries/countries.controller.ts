@@ -16,6 +16,7 @@ import {
 	ApiBadRequestResponse,
 	ApiNotFoundResponse,
 	ApiOkResponse,
+	ApiBearerAuth,
 } from '@nestjs/swagger';
 import { QueryBus } from '@nestjs/cqrs';
 import { I18nService, I18nLang } from 'nestjs-i18n';
@@ -38,6 +39,7 @@ import {
 } from '@modules/countries';
 
 @ApiTags('countries')
+@ApiBearerAuth('access-token')
 @Controller('countries')
 export class CountriesController {
 	constructor(

@@ -68,7 +68,7 @@ export class UserLogInHandler implements ICommandHandler<UserLogInCommand, Login
 
 			// eslint-disable-next-line @typescript-eslint/no-unused-vars
 			const { password, ...sub } = user;
-			const payload = { sub, email: user.email };
+			const payload = { sub, email: user.email, entityType: user.getSubjectType() };
 
 			const token = await this.jwtService.generateAccessToken(payload);
 

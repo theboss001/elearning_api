@@ -1,5 +1,8 @@
 import { Column, Entity, JoinColumn, ManyToOne, OneToMany } from 'typeorm';
-import { ApplicationEntity, CountryEntity } from '.';
+// Avoid barrel imports here to prevent circular dependency initialization issues.
+// Directly import required entities.
+import { ApplicationEntity } from './application.entity';
+import { CountryEntity } from './country.entity';
 import { CourseOrderEntity } from './course-order.entity';
 
 @Entity({ name: 'taxe', comment: 'Applied taxe' })

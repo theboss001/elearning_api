@@ -15,7 +15,6 @@ import {
 } from '@interfaces/app-environment';
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import path from 'node:path';
 
 export interface CompositeConfigServiceSchema
 	extends IAppValidationSchema,

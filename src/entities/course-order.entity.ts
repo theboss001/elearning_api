@@ -1,5 +1,6 @@
 import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm';
-import { ApplicationEntity, CourseEntity } from '.';
+import { ApplicationEntity } from './application.entity';
+import { CourseEntity } from './course.entity';
 import { OrderEntity } from './order.entity';
 import { TaxeEntity } from './taxe.entity';
 import { DiscountEntity } from './discount.entity';

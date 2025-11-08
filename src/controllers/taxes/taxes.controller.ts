@@ -22,6 +22,7 @@ import {
 	ApiNotFoundResponse,
 	ApiOkResponse,
 	ApiCreatedResponse,
+	ApiBearerAuth,
 } from '@nestjs/swagger';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { CreateTaxCommand } from '@modules/taxes/commands/create-tax.command';
@@ -32,6 +33,7 @@ import { GetTaxesByCountryQuery } from '@modules/taxes/queries/get-taxes-by-coun
 import { CreateTaxDto, UpdateTaxDto, TaxResponseDto } from '@modules/taxes/dto';
 
 @ApiTags('taxes')
+@ApiBearerAuth('access-token')
 @Controller('taxes')
 export class TaxesController {
 	constructor(

@@ -8,6 +8,7 @@ import {
 	ApiBody,
 	ApiNotFoundResponse,
 	ApiBadRequestResponse,
+	ApiBearerAuth,
 } from '@nestjs/swagger';
 import { QueryBus, CommandBus } from '@nestjs/cqrs';
 import { SetFeatureCommand } from '@modules/features/commands/set-feature.command';
@@ -22,6 +23,7 @@ import { IFeatureToggleConfig } from '@interfaces/features';
 import { CurrentLanguage } from '../../decorators';
 
 @ApiTags('features')
+@ApiBearerAuth('access-token')
 @Controller('features')
 export class FeaturesController {
 	constructor(

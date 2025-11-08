@@ -3,6 +3,7 @@ import { ExceptionsModule } from '@exceptions/Exceptions.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { UserEntity } from '@entities/user.entity';
 import { InstructorEntity } from '@entities/instructor.entity';
+import { AdministratorEntity } from '@entities/administrator.entity';
 import { AuthController } from '@controllers/auth';
 import { UserLoginSaga } from './sagas/user-login.saga';
 import { UserRepository } from '@repositories/user-repository';
@@ -26,7 +27,7 @@ const sagas = [UserLoginSaga];
 		CqrsModule,
 		ExceptionsModule,
 		AppTranslationModule,
-		TypeOrmModule.forFeature([UserEntity, InstructorEntity]),
+		TypeOrmModule.forFeature([UserEntity, InstructorEntity, AdministratorEntity]),
 		EmailModule,
 		AppJwtModule,
 		EnvironmentConfigModule,
