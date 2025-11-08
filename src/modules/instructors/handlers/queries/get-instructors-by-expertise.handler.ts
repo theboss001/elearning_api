@@ -37,7 +37,7 @@ export class GetInstructorsByExpertiseHandler
 				`Error fetching instructors by expertise: ${error.message}`,
 				error.stack,
 			);
-			await this.exceptionService.InternalServerErrorException(
+			this.exceptionService.InternalServerErrorException(
 				'common.error.internalServerError',
 				'Failed to fetch instructors by expertise',
 				lang,

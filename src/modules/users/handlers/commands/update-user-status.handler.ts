@@ -28,7 +28,7 @@ export class UpdateUserStatusHandler implements ICommandHandler<UpdateUserStatus
 				const existingUser = await this.userRepository.findById(userId);
 				if (!existingUser) {
 					this.logger.warn(`User with ID ${userId} not found`);
-					await this.exceptionService.NotFoundException(
+					this.exceptionService.NotFoundException(
 						'user.notFound',
 						`User with ID ${userId} does not exist`,
 						lang,
@@ -40,7 +40,7 @@ export class UpdateUserStatusHandler implements ICommandHandler<UpdateUserStatus
 			});
 		} catch (error) {
 			this.logger.error(`Error updating user status: ${error.message}`, error.stack);
-			await this.exceptionService.InternalServerErrorException(
+			this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				`Failed to update status for user ID ${userId}`,
 				lang,

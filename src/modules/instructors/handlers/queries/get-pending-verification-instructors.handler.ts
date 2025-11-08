@@ -25,7 +25,7 @@ export class GetPendingVerificationInstructorsHandler
 
 		if (instructors.length === 0) {
 			this.logger.warn('No pending verification instructors found');
-			await this.exceptionService.NotFoundException(
+			this.exceptionService.NotFoundException(
 				InstructorTranslationKeys[InstructorErrorCodes.NO_INSTRUCTORS_FOUND],
 				null,
 				lang,

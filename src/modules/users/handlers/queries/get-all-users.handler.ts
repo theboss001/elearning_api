@@ -30,7 +30,7 @@ export class GetAllUsersHandler implements IQueryHandler<GetAllUsersQuery, UserE
 				`Unexpected error in GetAllUsersHandler: ${error.message}`,
 				error.stack,
 			);
-			await this.exceptionService.InternalServerErrorException(
+			this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				`Failed to retrieve all users`,
 				lang,

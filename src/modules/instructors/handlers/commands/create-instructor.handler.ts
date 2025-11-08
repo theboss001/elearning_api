@@ -66,7 +66,7 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 				});
 				if (!user) {
 					this.logger.warn(`User ${userId} not found`);
-					await this.exceptionService.NotFoundException(
+					this.exceptionService.NotFoundException(
 						'user.notFound',
 						`User with ID ${userId} does not exist`,
 						lang,
@@ -81,7 +81,7 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 				});
 				if (!country) {
 					this.logger.warn(`Country ${countryId} not found`);
-					await this.exceptionService.NotFoundException(
+					this.exceptionService.NotFoundException(
 						'country.notFound',
 						`Country with ID ${countryId} does not exist`,
 						lang,
@@ -98,7 +98,7 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 
 				if (existingInstructor) {
 					this.logger.warn(`User ${userId} already has an instructor profile`);
-					await this.exceptionService.ConflictException(
+					this.exceptionService.ConflictException(
 						InstructorTranslationKeys[InstructorErrorCodes.USER_ALREADY_INSTRUCTOR],
 						undefined,
 						lang,
@@ -169,7 +169,7 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 						const existingIds = existingLanguages.map(l => l.id);
 						const invalidIds = languageIds.filter(id => !existingIds.includes(id));
 						this.logger.warn(`Invalid language IDs: ${invalidIds.join(', ')}`);
-						await this.exceptionService.BadRequestException(
+						this.exceptionService.BadRequestException(
 							'common.validation.invalidLanguageIds',
 							`Invalid language IDs: ${invalidIds.join(', ')}`,
 							lang,
@@ -208,7 +208,7 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 			// Handle unique constraint violations
 			if (error.code === '23505' || error.message?.includes('unique constraint')) {
 				if (error.message?.includes('instructorCode')) {
-					await this.exceptionService.ConflictException(
+					this.exceptionService.ConflictException(
 						InstructorTranslationKeys[
 							InstructorErrorCodes.INSTRUCTOR_CODE_ALREADY_EXISTS
 						],

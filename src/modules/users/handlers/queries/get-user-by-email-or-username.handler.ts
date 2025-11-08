@@ -32,7 +32,7 @@ export class GetUserByEmailOrUserNameHandler
 				`Unexpected error in GetUserByEmailOrUserNameHandler: ${error.message}`,
 				error.stack,
 			);
-			await this.exceptionService.InternalServerErrorException(
+			this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				`Failed to retrieve user with identifier ${identifier}`,
 				lang,

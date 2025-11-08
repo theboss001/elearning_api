@@ -30,7 +30,7 @@ export class GetUserByIdHandler implements IQueryHandler<GetUserByIdQuery, UserE
 				`Unexpected error in GetUserByIdHandler: ${error.message}`,
 				error.stack,
 			);
-			await this.exceptionService.InternalServerErrorException(
+			this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				`Failed to retrieve user by ID ${userId}`,
 				lang,

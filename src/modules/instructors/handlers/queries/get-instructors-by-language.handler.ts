@@ -41,7 +41,7 @@ export class GetInstructorsByLanguageHandler
 				`Error fetching instructors by language: ${error.message}`,
 				error.stack,
 			);
-			await this.exceptionService.InternalServerErrorException(
+			this.exceptionService.InternalServerErrorException(
 				'common.error.internalServerError',
 				'Failed to fetch instructors by language',
 				lang,

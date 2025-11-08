@@ -32,7 +32,7 @@ export class GetUserByUserNameHandler
 				`Unexpected error in GetUserByUserNameHandler: ${error.message}`,
 				error.stack,
 			);
-			await this.exceptionService.InternalServerErrorException(
+			this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				'Error getting user by username',
 				lang,

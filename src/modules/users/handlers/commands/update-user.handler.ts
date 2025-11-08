@@ -29,7 +29,7 @@ export class UpdateUserHandler implements ICommandHandler<UpdateUserCommand, voi
 				const existingUser = await this.userRepository.findById(userId);
 				if (!existingUser) {
 					this.logger.warn(`User with ID ${userId} not found`);
-					await this.exceptionService.NotFoundException(
+					this.exceptionService.NotFoundException(
 						'user.notFound',
 						`User with ID ${userId} does not exist`,
 						lang,
@@ -43,7 +43,7 @@ export class UpdateUserHandler implements ICommandHandler<UpdateUserCommand, voi
 					);
 					if (emailExists) {
 						this.logger.warn(`Email ${updateData.user.email} already exists`);
-						await this.exceptionService.ConflictException(
+						this.exceptionService.ConflictException(
 							'user.emailAlreadyExists',
 							`Email ${updateData.user.email} already exists`,
 							lang,
@@ -61,7 +61,7 @@ export class UpdateUserHandler implements ICommandHandler<UpdateUserCommand, voi
 					);
 					if (usernameExists) {
 						this.logger.warn(`Username ${updateData.user.userName} already exists`);
-						await this.exceptionService.ConflictException(
+						this.exceptionService.ConflictException(
 							'user.usernameAlreadyExists',
 							`Username ${updateData.user.userName} already exists`,
 							lang,
@@ -106,7 +106,7 @@ export class UpdateUserHandler implements ICommandHandler<UpdateUserCommand, voi
 				`Unexpected error in UpdateUserHandler: ${error.message}`,
 				error.stack,
 			);
-			await this.exceptionService.InternalServerErrorException(
+			this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				'Error updating user',
 				lang,

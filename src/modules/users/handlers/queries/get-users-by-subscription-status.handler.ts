@@ -32,7 +32,7 @@ export class GetUsersBySubscriptionStatusHandler
 				`Unexpected error in GetUsersBySubscriptionStatusHandler: ${error.message}`,
 				error.stack,
 			);
-			await this.exceptionService.InternalServerErrorException(
+			this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				`Failed to retrieve users with subscription status ${status}`,
 				lang,

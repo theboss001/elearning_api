@@ -31,7 +31,7 @@ export class BulkUpdateUsersHandler implements ICommandHandler<BulkUpdateUsersCo
 					const existingUser = await this.userRepository.findById(userId);
 					if (!existingUser) {
 						this.logger.warn(`User with ID ${userId} not found`);
-						await this.exceptionService.NotFoundException(
+						this.exceptionService.NotFoundException(
 							'user.notFound',
 							`User with ID ${userId} does not exist`,
 							lang,
@@ -65,7 +65,7 @@ export class BulkUpdateUsersHandler implements ICommandHandler<BulkUpdateUsersCo
 				`Unexpected error in BulkUpdateUsersHandler: ${error.message}`,
 				error.stack,
 			);
-			await this.exceptionService.InternalServerErrorException(
+			this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				'Error bulk updating users',
 				lang,

@@ -29,7 +29,7 @@ export class GetUserDemographicsHandler
 			return stats;
 		} catch (error) {
 			this.logger.error(`Error getting user demographics: ${error.message}`, error.stack);
-			await this.exceptionService.InternalServerErrorException(
+			this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				'Error getting user demographics',
 				lang,

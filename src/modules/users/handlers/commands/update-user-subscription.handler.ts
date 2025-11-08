@@ -30,7 +30,7 @@ export class UpdateUserSubscriptionHandler
 				const existingUser = await this.userRepository.findById(userId);
 				if (!existingUser) {
 					this.logger.warn(`User with ID ${userId} not found`);
-					await this.exceptionService.NotFoundException(
+					this.exceptionService.NotFoundException(
 						'user.notFound',
 						`User with ID ${userId} does not exist`,
 						lang,
@@ -47,7 +47,7 @@ export class UpdateUserSubscriptionHandler
 			});
 		} catch (error) {
 			this.logger.error(`Error updating user subscription: ${error.message}`, error.stack);
-			await this.exceptionService.InternalServerErrorException(
+			this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				`Failed to update subscription for user ID ${userId}`,
 				lang,

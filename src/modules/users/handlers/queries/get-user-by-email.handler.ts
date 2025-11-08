@@ -32,7 +32,7 @@ export class GetUserByEmailHandler
 				`Unexpected error in GetUserByEmailHandler: ${error.message}`,
 				error.stack,
 			);
-			await this.exceptionService.InternalServerErrorException(
+			this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				'Error getting user by email',
 				lang,

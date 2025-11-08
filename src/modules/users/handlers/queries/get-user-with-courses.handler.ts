@@ -24,7 +24,7 @@ export class GetUserWithCoursesHandler
 		// Input validation
 		if (!userId) {
 			this.logger.warn(`Missing required parameter: userId`);
-			await this.exceptionService.BadRequestException(
+			this.exceptionService.BadRequestException(
 				'user.idRequired',
 				'Missing required user ID',
 				lang,
@@ -42,7 +42,7 @@ export class GetUserWithCoursesHandler
 				`Unexpected error in GetUserWithCoursesHandler: ${error.message}`,
 				error.stack,
 			);
-			await this.exceptionService.InternalServerErrorException(
+			this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				`Failed to retrieve user with courses for ID ${userId}`,
 				lang,

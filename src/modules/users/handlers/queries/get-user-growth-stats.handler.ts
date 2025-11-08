@@ -24,7 +24,7 @@ export class GetUserGrowthStatsHandler
 		// Input validation
 		if (!startDate || !endDate) {
 			this.logger.warn(`Missing required parameters: startDate or endDate`);
-			await this.exceptionService.BadRequestException(
+			this.exceptionService.BadRequestException(
 				'user.growthStatsDateRequired',
 				'Missing required start or end date',
 				lang,
@@ -46,7 +46,7 @@ export class GetUserGrowthStatsHandler
 				`Unexpected error in GetUserGrowthStatsHandler: ${error.message}`,
 				error.stack,
 			);
-			await this.exceptionService.InternalServerErrorException(
+			this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				'Error getting user growth stats',
 				lang,

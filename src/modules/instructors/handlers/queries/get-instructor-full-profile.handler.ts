@@ -28,7 +28,7 @@ export class GetInstructorFullProfileHandler
 
 		if (!instructor) {
 			this.logger.warn(`Instructor with code ${instructorCode} not found`);
-			await this.exceptionService.NotFoundException(
+			this.exceptionService.NotFoundException(
 				InstructorTranslationKeys[InstructorErrorCodes.INSTRUCTOR_CODE_NOT_FOUND],
 				undefined,
 				lang,

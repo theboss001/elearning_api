@@ -21,7 +21,7 @@ export class SearchInstructorsHandler implements IQueryHandler<SearchInstructors
 
 		if (!searchTerm) {
 			this.logger.error(`Search term is empty`);
-			await this.exceptionService.BadRequestException(
+			this.exceptionService.BadRequestException(
 				'common.validation.searchTermRequired',
 				'Search term cannot be empty',
 				lang,
@@ -40,7 +40,7 @@ export class SearchInstructorsHandler implements IQueryHandler<SearchInstructors
 			return instructors;
 		} catch (error) {
 			this.logger.error(`Error searching instructors: ${error.message}`, error.stack);
-			await this.exceptionService.InternalServerErrorException(
+			this.exceptionService.InternalServerErrorException(
 				'common.error.internalServerError',
 				'Failed to search instructors',
 				lang,

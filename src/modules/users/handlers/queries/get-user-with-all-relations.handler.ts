@@ -28,7 +28,7 @@ export class GetUserWithAllRelationsHandler
 			const user = await this.userRepository.findById(userId);
 			if (!user) {
 				this.logger.warn(`User with ID ${userId} not found`);
-				await this.exceptionService.NotFoundException(
+				this.exceptionService.NotFoundException(
 					'user.notFound',
 					`User with ID ${userId} does not exist`,
 					lang,
@@ -39,7 +39,7 @@ export class GetUserWithAllRelationsHandler
 
 			if (!userWithRelations) {
 				this.logger.warn(`User with ID ${userId} not found with all relations`);
-				await this.exceptionService.NotFoundException(
+				this.exceptionService.NotFoundException(
 					'user.notFound',
 					`User with ID ${userId} does not exist`,
 					lang,
@@ -53,7 +53,7 @@ export class GetUserWithAllRelationsHandler
 				`Error getting user with all relations: ${error.message}`,
 				error.stack,
 			);
-			await this.exceptionService.InternalServerErrorException(
+			this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				`Failed to retrieve user with all relations for ID ${userId}`,
 				lang,

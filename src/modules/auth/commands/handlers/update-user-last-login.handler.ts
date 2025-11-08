@@ -27,7 +27,7 @@ export class UpdateUserLastLoginHandler
 				`Error updating last login for user ${userId}: ${error.message}`,
 				error.stack,
 			);
-			await this.exceptionService.InternalServerErrorException(
+			this.exceptionService.InternalServerErrorException(
 				'common.error.internalServerError',
 				null,
 				'en',

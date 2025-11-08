@@ -28,7 +28,7 @@ export class GetUserLearningProgressHandler
 			const user = await this.userRepository.findById(userId);
 			if (!user) {
 				this.logger.warn(`User with ID ${userId} not found`);
-				await this.exceptionService.NotFoundException(
+				this.exceptionService.NotFoundException(
 					'user.notFound',
 					`User with ID ${userId} does not exist`,
 					lang,

@@ -34,7 +34,7 @@ export class UpdateInstructorHandler implements ICommandHandler<UpdateInstructor
 
 			if (!instructor) {
 				this.logger.warn(`Instructor ${id} not found`);
-				await this.exceptionService.NotFoundException(
+				this.exceptionService.NotFoundException(
 					InstructorTranslationKeys[InstructorErrorCodes.INSTRUCTOR_NOT_FOUND],
 					undefined,
 					lang,
@@ -66,7 +66,7 @@ export class UpdateInstructorHandler implements ICommandHandler<UpdateInstructor
 						const existingIds = existingLanguages.map(l => l.id);
 						const invalidIds = languageIds.filter(id => !existingIds.includes(id));
 						this.logger.warn(`Invalid language IDs: ${invalidIds.join(', ')}`);
-						await this.exceptionService.BadRequestException(
+						this.exceptionService.BadRequestException(
 							'common.validation.invalidLanguageIds',
 							`Invalid language IDs: ${invalidIds.join(', ')}`,
 							lang,
@@ -91,7 +91,7 @@ export class UpdateInstructorHandler implements ICommandHandler<UpdateInstructor
 
 			if (!updatedInstructor) {
 				this.logger.error(`Failed to retrieve updated instructor ${id}`);
-				await this.exceptionService.NotFoundException(
+				this.exceptionService.NotFoundException(
 					InstructorTranslationKeys[InstructorErrorCodes.INSTRUCTOR_NOT_FOUND],
 					undefined,
 					lang,

@@ -30,7 +30,7 @@ export class GetLeaderboardHandler implements IQueryHandler<GetLeaderboardQuery,
 				`Unexpected error in GetLeaderboardHandler: ${error.message}`,
 				error.stack,
 			);
-			await this.exceptionService.InternalServerErrorException(
+			this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				'Error getting leaderboard',
 				lang,

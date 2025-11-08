@@ -34,7 +34,7 @@ export class UnfollowInstructorHandler implements ICommandHandler<UnfollowInstru
 
 			if (!instructor) {
 				this.logger.warn(`Instructor ${instructorId} not found`);
-				await this.exceptionService.NotFoundException(
+				this.exceptionService.NotFoundException(
 					InstructorTranslationKeys[InstructorErrorCodes.INSTRUCTOR_NOT_FOUND],
 					undefined,
 					lang,
@@ -45,7 +45,7 @@ export class UnfollowInstructorHandler implements ICommandHandler<UnfollowInstru
 			const user = await this.instructorsRepository.findUserById(userId, manager);
 			if (!user) {
 				this.logger.warn(`User ${userId} not found`);
-				await this.exceptionService.NotFoundException(
+				this.exceptionService.NotFoundException(
 					'user.notFound',
 					`User with ID ${userId} does not exist`,
 					lang,
@@ -61,7 +61,7 @@ export class UnfollowInstructorHandler implements ICommandHandler<UnfollowInstru
 
 			if (!isFollowing) {
 				this.logger.warn(`User ${userId} is not following instructor ${instructorId}`);
-				await this.exceptionService.BadRequestException(
+				this.exceptionService.BadRequestException(
 					'instructors.notFollowing',
 					`User is not following this instructor`,
 					lang,

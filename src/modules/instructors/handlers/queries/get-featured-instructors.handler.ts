@@ -24,7 +24,7 @@ export class GetFeaturedInstructorsHandler implements IQueryHandler<GetFeaturedI
 		const featuredInstructors = await this.instructorsRepository.getFeaturedInstructors(limit);
 		if (!featuredInstructors || featuredInstructors.length === 0) {
 			this.logger.warn(`No featured instructors found`);
-			await this.exceptionService.NotFoundException(
+			this.exceptionService.NotFoundException(
 				InstructorTranslationKeys[InstructorErrorCodes.NO_INSTRUCTORS_FOUND],
 				null,
 				lang,

@@ -31,7 +31,7 @@ export class CreateUserHandler implements ICommandHandler<CreateUserCommand, Use
 				const existingUser = await this.userRepository.findByEmail(userData.user.email);
 				if (existingUser) {
 					this.logger.warn(`User with email ${userData.user.email} already exists`);
-					await this.exceptionService.ConflictException(
+					this.exceptionService.ConflictException(
 						'common.user.alreadyExists',
 						`User with email ${userData.user.email} already exists`,
 						lang,
@@ -46,7 +46,7 @@ export class CreateUserHandler implements ICommandHandler<CreateUserCommand, Use
 						this.logger.warn(
 							`User with username ${userData.user.userName} already exists`,
 						);
-						await this.exceptionService.ConflictException(
+						this.exceptionService.ConflictException(
 							'common.user.usernameAlreadyExists',
 							`User with username ${userData.user.userName} already exists`,
 							lang,
@@ -81,7 +81,7 @@ export class CreateUserHandler implements ICommandHandler<CreateUserCommand, Use
 			});
 		} catch (error) {
 			this.logger.error(`Error creating user: ${error.message}`, error.stack);
-			await this.exceptionService.InternalServerErrorException(
+			this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				'Error creating user',
 				lang,

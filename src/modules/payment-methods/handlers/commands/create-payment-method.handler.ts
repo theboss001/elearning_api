@@ -22,7 +22,7 @@ export class CreatePaymentMethodHandler implements ICommandHandler<CreatePayment
 
 		if (!provider || !type) {
 			this.logger.warn(`Provider and type are required to create a payment method.`);
-			await this.exceptionService.BadRequestException(
+			this.exceptionService.BadRequestException(
 				'common.paymentMethods.missingProviderOrType',
 				null,
 				lang,
@@ -40,7 +40,7 @@ export class CreatePaymentMethodHandler implements ICommandHandler<CreatePayment
 				this.logger.warn(
 					`Payment method with provider ${provider} and type ${type} already exists.`,
 				);
-				await this.exceptionService.BadRequestException(
+				this.exceptionService.BadRequestException(
 					'common.paymentMethods.alreadyExists',
 					null,
 					lang,

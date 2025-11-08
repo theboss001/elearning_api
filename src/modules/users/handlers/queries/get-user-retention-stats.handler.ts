@@ -29,7 +29,7 @@ export class GetUserRetentionStatsHandler
 			return stats;
 		} catch (error) {
 			this.logger.error(`Error getting user retention stats: ${error.message}`, error.stack);
-			await this.exceptionService.InternalServerErrorException(
+			this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				'Error getting user retention stats',
 				lang,

@@ -25,7 +25,7 @@ export class GetUserReferralStatsHandler
 
 		if (!userId) {
 			this.logger.warn(`Missing required parameter: userId`);
-			await this.exceptionService.BadRequestException(
+			this.exceptionService.BadRequestException(
 				'user.idRequired',
 				'Missing required user ID',
 				lang,
@@ -38,7 +38,7 @@ export class GetUserReferralStatsHandler
 			return stats;
 		} catch (error) {
 			this.logger.error(`Error getting user referral stats: ${error.message}`, error.stack);
-			await this.exceptionService.InternalServerErrorException(
+			this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				'Error getting user referral stats',
 				lang,

@@ -35,7 +35,7 @@ export class GetAllPaymentMethodsWithCountriesHandler
 			this.logger.warn(
 				`No payment methods found with filters: ${JSON.stringify(filters)} and pagination: ${JSON.stringify(pagination)}`,
 			);
-			await this.exceptionService.NotFoundException(
+			this.exceptionService.NotFoundException(
 				'common.paymentMethods.notFoundMethods',
 				null,
 				lang,

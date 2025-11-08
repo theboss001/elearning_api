@@ -30,7 +30,7 @@ export class GetUsersByStatusHandler implements IQueryHandler<GetUsersByStatusQu
 				`Unexpected error in GetUsersByStatusHandler: ${error.message}`,
 				error.stack,
 			);
-			await this.exceptionService.InternalServerErrorException(
+			this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				'Error getting users by status',
 				lang,

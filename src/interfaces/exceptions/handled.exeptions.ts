@@ -2,122 +2,122 @@ import { HttpExceptionOptions } from '@nestjs/common';
 
 export interface IHandledExceptions {
 	BadRequestException(
-		message: string | Record<string, any>,
+		message: string | Record<string, unknown>,
 		options?: HttpExceptionOptions | string,
 		lang?: string,
-	): any;
+	): never;
 
 	UnauthorizedException(
-		message: string | Record<string, any>,
+		message: string | Record<string, unknown>,
 		options?: HttpExceptionOptions | string,
 		lang?: string,
-	): any;
+	): never;
 
 	NotFoundException(
-		message: string | Record<string, any>,
+		message: string | Record<string, unknown>,
 		options?: HttpExceptionOptions | string,
 		lang?: string,
-	): any;
+	): never;
 
 	ForbiddenException(
-		message: string | Record<string, any>,
+		message: string | Record<string, unknown>,
 		options?: HttpExceptionOptions | string,
 		lang?: string,
-	): any;
+	): never;
 
 	NotAcceptableException(
-		message: string | Record<string, any>,
+		message: string | Record<string, unknown>,
 		options?: HttpExceptionOptions | string,
 		lang?: string,
-	): any;
+	): never;
 
 	RequestTimeoutException(
-		message: string | Record<string, any>,
+		message: string | Record<string, unknown>,
 		options?: HttpExceptionOptions | string,
 		lang?: string,
-	): any;
+	): never;
 
 	ConflictException(
-		message: string | Record<string, any>,
+		message: string | Record<string, unknown>,
 		options?: HttpExceptionOptions | string,
 		lang?: string,
-	): any;
+	): never;
 
 	GoneException(
-		message: string | Record<string, any>,
+		message: string | Record<string, unknown>,
 		options?: HttpExceptionOptions | string,
 		lang?: string,
-	): any;
+	): never;
 
 	HttpVersionNotSupportedException(
-		message: string | Record<string, any>,
+		message: string | Record<string, unknown>,
 		options?: HttpExceptionOptions | string,
 		lang?: string,
-	): any;
+	): never;
 
 	PayloadTooLargeException(
-		message: string | Record<string, any>,
+		message: string | Record<string, unknown>,
 		options?: HttpExceptionOptions | string,
 		lang?: string,
-	): any;
+	): never;
 
 	UnsupportedMediaTypeException(
-		message: string,
+		message: string | Record<string, unknown>,
 		options?: HttpExceptionOptions | string,
 		lang?: string,
-	): any;
+	): never;
 
 	UnprocessableEntityException(
-		message: string,
+		message: string | Record<string, unknown>,
 		options?: HttpExceptionOptions | string,
 		lang?: string,
-	): any;
+	): never;
 
 	InternalServerErrorException(
-		message: string,
+		message: string | Record<string, unknown>,
 		options?: HttpExceptionOptions | string,
 		lang?: string,
-	): any;
+	): never;
 
 	NotImplementedException(
-		message: string,
+		message: string | Record<string, unknown>,
 		options?: HttpExceptionOptions | string,
 		lang?: string,
-	): any;
+	): never;
 
 	ImATeapotException(
-		message: string,
+		message: string | Record<string, unknown>,
 		options?: HttpExceptionOptions | string,
 		lang?: string,
-	): any;
+	): never;
 
 	MethodNotAllowedException(
-		message: string,
+		message: string | Record<string, unknown>,
 		options?: HttpExceptionOptions | string,
 		lang?: string,
-	): any;
+	): never;
 
 	BadGatewayException(
-		message: string,
+		message: string | Record<string, unknown>,
 		options?: HttpExceptionOptions | string,
 		lang?: string,
-	): any;
+	): never;
 
 	ServiceUnavailableException(
-		message: string,
+		message: string | Record<string, unknown>,
 		options?: HttpExceptionOptions | string,
 		lang?: string,
-	): any;
+	): never;
 
 	GatewayTimeoutException(
-		message: string,
+		message: string | Record<string, unknown>,
 		options?: HttpExceptionOptions | string,
 		lang?: string,
-	): any;
+	): never;
 
 	PreconditionFailedException(
-		message: string,
+		message: string | Record<string, unknown>,
 		options?: HttpExceptionOptions | string,
 		lang?: string,
-	): any;
+	): never;
 }

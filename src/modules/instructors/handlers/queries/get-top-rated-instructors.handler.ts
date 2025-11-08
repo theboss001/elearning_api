@@ -22,7 +22,7 @@ export class GetTopRatedInstructorsHandler implements IQueryHandler<GetTopRatedI
 		const instructors = await this.instructorsRepository.getTopRatedInstructors(limit);
 		if (!instructors || instructors.length === 0) {
 			this.logger.warn(`No top-rated instructors found`);
-			await this.exceptionService.NotFoundException(
+			this.exceptionService.NotFoundException(
 				InstructorTranslationKeys[InstructorErrorCodes.NO_INSTRUCTORS_FOUND],
 				null,
 				query.lang,
