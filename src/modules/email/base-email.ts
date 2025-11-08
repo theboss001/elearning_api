@@ -4,7 +4,7 @@ export abstract class BaseEmail {
 	/** "From" address for the email provider */
 	protected abstract from: string;
 	/** Client instance for the email provider */
-	protected abstract client: any;
+	protected abstract client: unknown;
 	/** API key for the email provider */
 	protected abstract apiKey: string;
 
@@ -23,7 +23,7 @@ export abstract class BaseEmail {
 	 */
 	protected abstract renderTemplate(
 		template: string,
-		body: Record<string, any>,
+		body: unknown,
 		lang: string,
 	): Promise<string>;
 
@@ -33,9 +33,5 @@ export abstract class BaseEmail {
 	 * @param lang - The language to translate to
 	 * @param args - Optional arguments for translation
 	 */
-	protected abstract translate(
-		key: string,
-		lang: string,
-		args?: Record<string, any>,
-	): Promise<string>;
+	protected abstract translate(key: string, lang: string, args?: unknown): Promise<string>;
 }

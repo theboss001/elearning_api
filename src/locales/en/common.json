@@ -160,16 +160,16 @@
 			"helpCenter": "Help Center",
 			"contactSupport": "Contact Support",
 			"privacyPolicy": "Privacy Policy"
-		},
-		"security": {
-			"newConnection": {
-				"subject": "New sign-in to your account",
-				"title": "New sign-in detected",
-				"message": "We noticed a new sign-in to your account. If this was you, no action is needed.",
-				"actionText": "Review account security",
-				"notHostWarning": "If this wasn't you, we recommend you secure your account immediately by changing your password and enabling two-factor authentication.",
-				"footerText": "This is a security notification. You are receiving it because your email is associated with an E‑Learning account."
-			}
+		}
+	},
+	"security": {
+		"newConnection": {
+			"subject": "New sign-in to your account",
+			"title": "New sign-in detected",
+			"message": "We noticed a new sign-in to your account. If this was you, no action is needed.",
+			"actionText": "Review account security",
+			"notHostWarning": "If this wasn't you, we recommend you secure your account immediately by changing your password and enabling two-factor authentication.",
+			"footerText": "This is a security notification. You are receiving it because your email is associated with an E‑Learning account."
 		}
 	}
 }

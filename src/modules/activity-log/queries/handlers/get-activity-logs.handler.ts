@@ -1,7 +1,7 @@
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
 import { Logger } from '@nestjs/common';
 import { GetActivityLogsQuery } from '../impl/get-activity-logs.query';
-import { ActivitylogRepository } from '@repositories/activity-log-repository';
+import { ActivityLogRepository } from '@repositories/activity-log-repository';
 import { ActivityLogEntity } from '@entities/activity-log.entity';
 import { PaginatedResult } from '@repositories/typeorm-repository';
 
@@ -15,7 +15,7 @@ export class GetActivityLogsHandler
 {
 	private readonly logger = new Logger(GetActivityLogsHandler.name);
 
-	constructor(private readonly activityLogRepository: ActivitylogRepository) {}
+	constructor(private readonly activityLogRepository: ActivityLogRepository) {}
 
 	async execute(
 		query: GetActivityLogsQuery,

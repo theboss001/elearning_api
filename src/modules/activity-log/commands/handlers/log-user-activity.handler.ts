@@ -1,13 +1,13 @@
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import { Logger } from '@nestjs/common';
 import { LogUserActivityCommand } from '../impl/log-user-activity.command';
-import { ActivitylogRepository } from '@repositories/activity-log-repository';
+import { ActivityLogRepository } from '@repositories/activity-log-repository';
 
 @CommandHandler(LogUserActivityCommand)
 export class LogUserActivityHandler implements ICommandHandler<LogUserActivityCommand, void> {
 	private readonly logger = new Logger(LogUserActivityHandler.name);
 
-	constructor(private readonly activityLogRepository: ActivitylogRepository) {}
+	constructor(private readonly activityLogRepository: ActivityLogRepository) {}
 
 	async execute(command: LogUserActivityCommand): Promise<void> {
 		const {

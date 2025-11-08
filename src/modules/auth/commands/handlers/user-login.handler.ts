@@ -38,7 +38,7 @@ export class UserLogInHandler implements ICommandHandler<UserLogInCommand, Login
 		try {
 			const user = await this.userRepository.findByEmail(email, true);
 			if (!user) {
-				this.logger.warn(`User does not exists!`);
+				this.logger.warn(`User does not exist!`);
 
 				return {
 					message: await this.translationService.translate('common.user.notFound', {

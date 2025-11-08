@@ -30,10 +30,10 @@ export class CreateUserHandler implements ICommandHandler<CreateUserCommand, Use
 			return await this.unitOfWork.executeInTransaction(async () => {
 				const existingUser = await this.userRepository.findByEmail(userData.user.email);
 				if (existingUser) {
-					this.logger.warn(`User already exists`);
+					this.logger.warn(`User with email ${userData.user.email} already exists`);
 					await this.exceptionService.ConflictException(
 						'common.user.alreadyExists',
-						`User  already exists`,
+						`User already exists`,
 						lang,
 					);
 				}

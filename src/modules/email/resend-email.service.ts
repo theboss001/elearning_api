@@ -116,7 +116,7 @@ export class ResendEmailService extends BaseEmail {
 	 */
 	protected async renderTemplate(
 		template: string,
-		body: Record<string, any>,
+		body: Record<string, unknown>,
 		lang: string,
 	): Promise<string> {
 		try {

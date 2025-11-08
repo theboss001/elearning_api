@@ -37,7 +37,7 @@ export interface IActivityLogCreateData {
 }
 
 @Injectable()
-export class ActivitylogRepository
+export class ActivityLogRepository
 	extends TypeormRepository<ActivityLogEntity>
 	implements IBaseRepository<ActivityLogEntity>
 {

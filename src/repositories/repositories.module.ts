@@ -9,7 +9,7 @@ import { CountriesRepository } from './countries-repository';
 import { FeaturesRepository } from './features-repository';
 import { InstructorsRepository } from './instructors-repository';
 import { UserRepository } from './user-repository';
-import { ActivitylogRepository } from './activity-log-repository';
+import { ActivityLogRepository } from './activity-log-repository';
 import { AdministratorRepository } from './administrator-repository';
 import { ApiKeyRepository } from './api-key-repository';
 
@@ -31,7 +31,7 @@ import { ApiKeyRepository } from './api-key-repository';
 		FeaturesRepository,
 		InstructorsRepository,
 		UserRepository,
-		ActivitylogRepository,
+		ActivityLogRepository,
 		AdministratorRepository,
 		ApiKeyRepository,
 	],
@@ -41,7 +41,7 @@ import { ApiKeyRepository } from './api-key-repository';
 		FeaturesRepository,
 		InstructorsRepository,
 		UserRepository,
-		ActivitylogRepository,
+		ActivityLogRepository,
 		AdministratorRepository,
 		ApiKeyRepository,
 	],
