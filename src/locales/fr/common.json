@@ -130,9 +130,47 @@
 		"usernameAlreadyExists": "Ce nom d'utilisateur est déjà utilisé",
 		"idRequired": "L'identifiant utilisateur est requis",
 		"growthStatsDateRequired": "La date de début ou de fin manquante",
-		"alreadyExists": "L'utilisateur existe déjà"
+		"alreadyExists": "L'utilisateur existe déjà",
+		"badCredentials": "L'addresse email ou le mot de passe est incorrect"
+
 	},
 	"country": {
 		"notFound": "Le pays n'a pas été trouvé"
+	},
+	"email": {
+		"missing_from_address": "L'adresse e-mail d'envoi n'est pas configurée. Veuillez contacter le support.",
+		"missing_to_address": "L'adresse e-mail de destination n'est pas configurée. Veuillez contacter le support.",
+		"missing_subject": "Le sujet de l'e-mail n'est pas configuré. Veuillez contacter le support.",
+		"missing_template": "Le modèle d'e-mail n'est pas configuré. Veuillez contacter le support.",
+		"missing_templates_dir": "Le répertoire des modèles d'e-mails n'est pas configuré. Veuillez contacter le support.",
+		"sending_failed": "L'envoi de l'e-mail a échoué. Veuillez réessayer plus tard.",
+		"emailHeader": "Vérifiez votre adresse e-mail",
+		"emailMessage": "Veuillez cliquer sur le lien ci-dessous pour vérifier votre adresse e-mail :",
+		"verificationLinkText": "Vérifier l'e-mail",
+		"verification": {
+			"subject": "Vérifiez votre adresse e-mail",
+			"header": "Vérifiez votre adresse e-mail",
+			"greeting": "Bonjour! 👋",
+			"message": "Merci de nous avoir rejoints! Pour finaliser votre inscription et sécuriser votre compte, veuillez vérifier votre adresse e-mail en cliquant sur le bouton ci-dessous.",
+			"buttonText": "Vérifier mon adresse e-mail",
+			"orCopyLink": "Ou copiez ce lien",
+			"linkFallbackMessage": "Si le bouton ne fonctionne pas, copiez et collez ce lien dans votre navigateur:",
+			"additionalMessage": "Ce lien de vérification expirera dans 24 heures pour des raisons de sécurité.",
+			"importantLabel": "⏰ Important:",
+			"footerText": "Si vous n'avez pas créé de compte chez nous, veuillez ignorer cet e-mail ou contacter notre équipe d'assistance si vous avez des préoccupations.",
+			"helpCenter": "Centre d'aide",
+			"contactSupport": "Contacter le support",
+			"privacyPolicy": "Politique de confidentialité"
+		},
+		"security": {
+			"newConnection": {
+				"subject": "Nouvelle connexion à votre compte",
+				"title": "Nouvelle connexion détectée",
+				"message": "Nous avons détecté une nouvelle connexion à votre compte. Si c'était vous, aucune action n'est requise.",
+				"actionText": "Vérifier la sécurité du compte",
+				"notHostWarning": "Si ce n'était pas vous, nous vous recommandons de sécuriser immédiatement votre compte en changeant votre mot de passe et en activant l'authentification à deux facteurs.",
+				"footerText": "Ceci est une notification de sécurité. Vous la recevez car votre adresse e-mail est associée à un compte E‑Learning."
+			}
+		}
 	}
 }

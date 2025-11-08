@@ -112,9 +112,46 @@
 		"usernameAlreadyExists": "Igama lomsebenzisi likhona kakade",
 		"idRequired": "I-ID yomsebenzisi edingekayo na-aghịrọ na-efu",
 		"growthStatsDateRequired": "Usuku lokuqala noma lokugcina oludingekayo na-aghịrọ na-efu",
-		"alreadyExists": "Umsebenzisi na-aghịrị"
+		"alreadyExists": "Umsebenzisi na-aghịrị",
+		"badCredentials": "I-imeyili na ƙasa na masu wanda"
 	},
 	"country": {
 		"notFound": "Izwe alifumanekanga"
+	},
+	"email": {
+		"missing_from_address": "Idilesi ye-imeyili ethi 'kusuka' ayilungiswanga. Sicela uxhumane nesevisi yokusekela.",
+		"missing_to_address": "Idilesi ye-imeyili ethi 'ku' ayilungiswanga. Sicela uxhumane nesevisi yokusekela.",
+		"missing_subject": "Isihloko se-imeyili asisethwanga. Sicela uxhumane nesevisi yokusekela.",
+		"missing_template": "Ithemplethi ye-imeyili ayisethwanga. Sicela uxhumane nesevisi yokusekela.",
+		"missing_templates_dir": "Ifolda yamathuluzi e-imeyili ayilungiswanga. Sicela uxhumane nesevisi yokusekela.",
+		"sending_failed": "Ukuthumela i-imeyili kwehlulekile. Sicela uzame futhi kamuva.",
+		"emailHeader": "Qinisekisa Ikheli Lakho Le-imeyili",
+		"emailMessage": "Sicela uchofoze isixhumanisi esingezansi ukuze uqinisekise ikheli lakho le-imeyili:",
+		"verificationLinkText": "Qinisekisa I-imeyili",
+		"verification": {
+			"subject": "Qinisekisa Ikheli Lakho Le-imeyili",
+			"header": "Qinisekisa Ikheli Lakho Le-imeyili",
+			"greeting": "Sawubona! 👋",
+			"message": "Siyabonga ngokujoyina nathi! Ukuze uqedele ukubhalisa kwakho futhi uvikele i-akhawunti yakho, sicela uqinisekise ikheli lakho le-imeyili ngokuchofoza inkinobho engezansi.",
+			"buttonText": "Qinisekisa Ikheli Le-imeyili",
+			"orCopyLink": "Noma kopisha lesi sixhumanisi",
+			"linkFallbackMessage": "Uma inkinobho ingasebenzi, kopisha lesi sixhumanisi bese usifaka kusiphequluli sakho:",
+			"additionalMessage": "Lesi sixhumanisi sokuqinisekisa sizophela emalini angu-24 ngenxa yezizathu zokuphepha.",
+			"importantLabel": "⏰ Kubalulekile:",
+			"footerText": "Uma ungadalanga i-akhawunti nathi, sicela ungakunaki le-imeyili noma uxhumane nethimba lethu lokusekela uma unokho okukhathazayo.",
+			"helpCenter": "Isikhungo Sosizo",
+			"contactSupport": "Xhumana Nokusekela",
+			"privacyPolicy": "Inqubomgomo Yobumfihlo"
+		},
+		"security": {
+			"newConnection": {
+				"subject": "Ukungena okusha ku-akhawunti yakho",
+				"title": "Kutholakale ukungena okusha",
+				"message": "Sithole ukungena okusha ku-akhawunti yakho. Uma ungowakho, akukho okudingekayo ukuthi wenze.",
+				"actionText": "Bheka ukuphepha kwe-akhawunti",
+				"notHostWarning": "Uma ungowakho, sincoma ukuthi uvikele i-akhawunti yakho ngokushesha ngokushintsha iphasiwedi yakho nokuvula ukuqinisekiswa kwezinto ezimbili.",
+				"footerText": "Lena isaziso sokuphepha. Uyithola ngoba ikheli lakho le-imeyili lixhunyiwe ku-akhawunti ye-E‑Learning."
+			}
+		}	
 	}
 }

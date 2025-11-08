@@ -1,4 +1,4 @@
-import { PayoutStatusEnum } from '@enums/entites-enums';
+import { PayoutStatusEnum } from '@enums/entities-enums';
 
 export interface IPayout {
 	id: string;

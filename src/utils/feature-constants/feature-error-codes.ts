@@ -73,7 +73,8 @@ export const FeatureErrorSeverity = {
 	CRITICAL: 'critical',
 } as const;
 
-export type FeatureErrorSeverityLevel = (typeof FeatureErrorSeverity)[keyof typeof FeatureErrorSeverity];
+export type FeatureErrorSeverityLevel =
+	(typeof FeatureErrorSeverity)[keyof typeof FeatureErrorSeverity];
 
 /**
  * Error severity mapping for different error codes

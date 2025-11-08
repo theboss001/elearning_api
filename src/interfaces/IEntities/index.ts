@@ -22,3 +22,4 @@ export * from './account.interface';
 export * from './payout.interface';
 export * from './transaction.interface';
 export * from './order.interface';
+export * from './activity-log.interface';

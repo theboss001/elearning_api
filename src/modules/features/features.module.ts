@@ -20,7 +20,14 @@ const QueryHandlers = [GetFeatureHandler, GetFeaturesHandler];
 @Module({
 	imports: [CqrsModule, TypeOrmModule.forFeature([FeatureEntity]), ExceptionsModule],
 	controllers: [FeaturesController],
-	providers: [FeaturesRepository, UnitOfWorkService, ...CommandHandlers, ...QueryHandlers, Reflector, FeatureAccessGuard],
+	providers: [
+		FeaturesRepository,
+		UnitOfWorkService,
+		...CommandHandlers,
+		...QueryHandlers,
+		Reflector,
+		FeatureAccessGuard,
+	],
 	exports: [FeaturesRepository],
 })
 export class FeaturesModule {}

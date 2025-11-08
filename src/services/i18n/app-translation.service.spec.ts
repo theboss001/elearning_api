@@ -52,7 +52,10 @@ describe('AppTranslationService', () => {
 
 			mockI18nService.translate.mockRejectedValue(new Error('Translation failed'));
 
-			const result = await service.translate(key, { lang, defaultValue });
+			const result = await service.translate(key, {
+				lang,
+				defaultValue,
+			});
 
 			expect(result).toBe(defaultValue);
 		});

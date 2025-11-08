@@ -7,7 +7,9 @@ import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
 
 @CommandHandler(UpdateUserSubscriptionCommand)
-export class UpdateUserSubscriptionHandler implements ICommandHandler<UpdateUserSubscriptionCommand, void> {
+export class UpdateUserSubscriptionHandler
+	implements ICommandHandler<UpdateUserSubscriptionCommand, void>
+{
 	private readonly logger = new Logger(UpdateUserSubscriptionHandler.name);
 
 	constructor(
@@ -28,9 +30,19 @@ export class UpdateUserSubscriptionHandler implements ICommandHandler<UpdateUser
 				const existingUser = await this.userRepository.findById(userId);
 				if (!existingUser) {
 					this.logger.warn(`User with ID ${userId} not found`);
-					await this.exceptionService.NotFoundException('user.notFound', `User with ID ${userId} does not exist`, lang);
+					await this.exceptionService.NotFoundException(
+						'user.notFound',
+						`User with ID ${userId} does not exist`,
+						lang,
+					);
 				}
-				await this.userRepository.updateSubscription(userId, planId, status, startDate, endDate);
+				await this.userRepository.updateSubscription(
+					userId,
+					planId,
+					status,
+					startDate,
+					endDate,
+				);
 				this.logger.log(`User subscription updated successfully for ID: ${userId}`);
 			});
 		} catch (error) {

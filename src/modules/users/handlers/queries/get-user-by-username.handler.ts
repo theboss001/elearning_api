@@ -7,7 +7,9 @@ import { AppProvidersTokens } from '@utils/app-constants';
 import { UserEntity } from '@entities/user.entity';
 
 @QueryHandler(GetUserByUserNameQuery)
-export class GetUserByUserNameHandler implements IQueryHandler<GetUserByUserNameQuery, UserEntity | null> {
+export class GetUserByUserNameHandler
+	implements IQueryHandler<GetUserByUserNameQuery, UserEntity | null>
+{
 	private readonly logger = new Logger(GetUserByUserNameHandler.name);
 
 	constructor(
@@ -26,8 +28,15 @@ export class GetUserByUserNameHandler implements IQueryHandler<GetUserByUserName
 			this.logger.log(`Query success: userName=${userName}, found=${!!user}`);
 			return user ?? null;
 		} catch (error) {
-			this.logger.error(`Unexpected error in GetUserByUserNameHandler: ${error.message}`, error.stack);
-			await this.exceptionService.InternalServerErrorException('error.internalServerError', 'Error getting user by username', lang);
+			this.logger.error(
+				`Unexpected error in GetUserByUserNameHandler: ${error.message}`,
+				error.stack,
+			);
+			await this.exceptionService.InternalServerErrorException(
+				'error.internalServerError',
+				'Error getting user by username',
+				lang,
+			);
 		}
 	}
 }

@@ -18,7 +18,7 @@ import {
 	InstructorVerificationStatusEnum,
 	InstructorStatusEnum,
 	InstructorEducationLevelEnum,
-} from '@enums/entites-enums';
+} from '@enums/entities-enums';
 import { UserEntity } from './user.entity';
 import { CourseEntity } from './course.entity';
 import { CountryEntity } from './country.entity';
@@ -48,10 +48,20 @@ export class InstructorEntity extends ApplicationEntity {
 	@Index()
 	instructorCode?: string;
 
-	@Column({ name: 'first_name', type: 'varchar', length: 100, nullable: false })
+	@Column({
+		name: 'first_name',
+		type: 'varchar',
+		length: 100,
+		nullable: false,
+	})
 	firstName: string;
 
-	@Column({ name: 'last_name', type: 'varchar', length: 100, nullable: false })
+	@Column({
+		name: 'last_name',
+		type: 'varchar',
+		length: 100,
+		nullable: false,
+	})
 	lastName: string;
 
 	@Column({ type: 'varchar', length: 255, nullable: true, select: false })
@@ -94,7 +104,12 @@ export class InstructorEntity extends ApplicationEntity {
 	@Column({ type: 'simple-array', nullable: false })
 	certifications: string[];
 
-	@Column({ name: 'experience_year', type: 'int', nullable: false, default: 0 })
+	@Column({
+		name: 'experience_year',
+		type: 'int',
+		nullable: false,
+		default: 0,
+	})
 	experienceYear: number;
 
 	@Column({ type: 'varchar', length: 100, nullable: true })
@@ -271,7 +286,11 @@ export class InstructorEntity extends ApplicationEntity {
 	})
 	aiQualityScore: number;
 
-	@Column({ name: 'onboarding_completed', type: 'boolean', default: false })
+	@Column({
+		name: 'onboarding_completed',
+		type: 'boolean',
+		default: false,
+	})
 	onboardingCompleted: boolean;
 
 	@OneToOne(() => UserEntity, { nullable: false })
@@ -282,7 +301,9 @@ export class InstructorEntity extends ApplicationEntity {
 	})
 	user: UserEntity;
 
-	@OneToOne(() => AccountEntity, account => account.instructor, { nullable: true })
+	@OneToOne(() => AccountEntity, account => account.instructor, {
+		nullable: true,
+	})
 	account?: AccountEntity;
 
 	@ManyToOne(() => CountryEntity, country => country.instructors, {
@@ -314,7 +335,9 @@ export class InstructorEntity extends ApplicationEntity {
 	})
 	languages: SupportedLanguageEntity[];
 
-	@ManyToMany(() => BadgeEntity, badge => badge.instructors, { nullable: true })
+	@ManyToMany(() => BadgeEntity, badge => badge.instructors, {
+		nullable: true,
+	})
 	badges?: BadgeEntity[];
 
 	@OneToMany(() => QuizEntity, quiz => quiz.createdByInstructor, {

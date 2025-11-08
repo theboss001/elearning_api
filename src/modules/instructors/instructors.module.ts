@@ -75,7 +75,12 @@ const QueryHandlers = [
  * - Updating instructor profiles (UpdateInstructorHandler)
  * - Follow/unfollow operations (FollowInstructorHandler, UnfollowInstructorHandler)
  */
-const CommandHandlers = [CreateInstructorHandler, UpdateInstructorHandler, FollowInstructorHandler, UnfollowInstructorHandler];
+const CommandHandlers = [
+	CreateInstructorHandler,
+	UpdateInstructorHandler,
+	FollowInstructorHandler,
+	UnfollowInstructorHandler,
+];
 
 /**
  * Instructors Module
@@ -113,7 +118,13 @@ const CommandHandlers = [CreateInstructorHandler, UpdateInstructorHandler, Follo
  * @exports InstructorsRepository - Exposed for use by other modules
  */
 @Module({
-	imports: [CqrsModule, TypeOrmModule.forFeature([InstructorEntity]), ExceptionsModule, RepositoriesModule, AppTranslationModule],
+	imports: [
+		CqrsModule,
+		TypeOrmModule.forFeature([InstructorEntity]),
+		ExceptionsModule,
+		RepositoriesModule,
+		AppTranslationModule,
+	],
 	controllers: [InstructorsController],
 	providers: [InstructorsRepository, ...QueryHandlers, ...CommandHandlers],
 	exports: [InstructorsRepository],

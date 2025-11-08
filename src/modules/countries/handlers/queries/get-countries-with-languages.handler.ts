@@ -5,10 +5,14 @@ import { CountryEntity } from '@entities/index';
 import { PaginatedResult } from '@repositories/typeorm-repository';
 
 @QueryHandler(GetCountriesWithLanguagesQuery)
-export class GetCountriesWithLanguagesHandler implements IQueryHandler<GetCountriesWithLanguagesQuery> {
+export class GetCountriesWithLanguagesHandler
+	implements IQueryHandler<GetCountriesWithLanguagesQuery>
+{
 	constructor(private readonly countriesRepository: CountriesRepository) {}
 
-	async execute(query: GetCountriesWithLanguagesQuery): Promise<CountryEntity[] | PaginatedResult<CountryEntity>> {
+	async execute(
+		query: GetCountriesWithLanguagesQuery,
+	): Promise<CountryEntity[] | PaginatedResult<CountryEntity>> {
 		const { filters, pagination } = query;
 		return await this.countriesRepository.getCountriesWithLanguages(filters, pagination);
 	}

@@ -33,7 +33,9 @@ export class GetInstructorStudentsHandler implements IQueryHandler<GetInstructor
 			);
 		}
 
-		this.logger.log(`Found ${instructor.students?.length || 0} students for instructor ${instructorId}`);
+		this.logger.log(
+			`Found ${instructor.students?.length || 0} students for instructor ${instructorId}`,
+		);
 		return instructor.students || [];
 	}
 }

@@ -6,7 +6,16 @@
 /**
  * Sensitive header fields that should be redacted
  */
-const SENSITIVE_HEADER_FIELDS = ['authorization', 'cookie', 'set-cookie', 'x-api-key', 'api-key', 'x-auth-token', 'x-csrf-token', 'x-xsrf-token'];
+const SENSITIVE_HEADER_FIELDS = [
+	'authorization',
+	'cookie',
+	'set-cookie',
+	'x-api-key',
+	'api-key',
+	'x-auth-token',
+	'x-csrf-token',
+	'x-xsrf-token',
+];
 
 /**
  * Sensitive body fields that should be redacted
@@ -72,7 +81,9 @@ export function sanitizeBody(body: unknown): unknown {
 		const lowerKey = key.toLowerCase();
 
 		// Check if field name matches sensitive patterns
-		const isSensitive = SENSITIVE_BODY_FIELDS.some(sensitiveField => lowerKey.includes(sensitiveField.toLowerCase()));
+		const isSensitive = SENSITIVE_BODY_FIELDS.some(sensitiveField =>
+			lowerKey.includes(sensitiveField.toLowerCase()),
+		);
 
 		if (isSensitive) {
 			sanitized[key] = '[REDACTED]';

@@ -1,7 +1,18 @@
-import { FindOptionsWhere, FindManyOptions, FindOneOptions, UpdateResult, DeleteResult, DeepPartial } from 'typeorm';
+import {
+	FindOptionsWhere,
+	FindManyOptions,
+	FindOneOptions,
+	UpdateResult,
+	DeleteResult,
+	DeepPartial,
+} from 'typeorm';
 import { UserEntity } from '@entities/user.entity';
 import { PaginationOptions, PaginatedResult } from '../typeorm-repository/typeorm-repository';
-import { UserActivationStatusEnum, SubscriptionStatusEnum, SchoolLevelEnum } from '@enums/entites-enums';
+import {
+	UserActivationStatusEnum,
+	SubscriptionStatusEnum,
+	SchoolLevelEnum,
+} from '@enums/entities-enums';
 import { UserCourseEntity } from '@entities/user-course.entity';
 import { CertificateEntity } from '@entities/certificate.entity';
 import { OrderEntity } from '@entities/order.entity';
@@ -128,14 +139,25 @@ export interface UpdateUserData {
 
 export interface IUserRepository {
 	// Base CRUD Operations (inherited from IBaseRepository)
-	findAll(options?: FindManyOptions<UserEntity> & PaginationOptions): Promise<UserEntity[] | PaginatedResult<UserEntity>>;
+	findAll(
+		options?: FindManyOptions<UserEntity> & PaginationOptions,
+	): Promise<UserEntity[] | PaginatedResult<UserEntity>>;
 	findById(id: string, options?: FindOneOptions<UserEntity>): Promise<UserEntity | null>;
-	findOne(criteria: FindOptionsWhere<UserEntity>, options?: FindOneOptions<UserEntity>): Promise<UserEntity | null>;
-	findBy(criteria: FindOptionsWhere<UserEntity>, options?: FindManyOptions<UserEntity>): Promise<UserEntity[]>;
+	findOne(
+		criteria: FindOptionsWhere<UserEntity>,
+		options?: FindOneOptions<UserEntity>,
+	): Promise<UserEntity | null>;
+	findBy(
+		criteria: FindOptionsWhere<UserEntity>,
+		options?: FindManyOptions<UserEntity>,
+	): Promise<UserEntity[]>;
 	create(entityData: DeepPartial<UserEntity>): Promise<UserEntity>;
 	createMany(entitiesData: DeepPartial<UserEntity>[]): Promise<UserEntity[]>;
 	updateById(id: string, updateData: DeepPartial<UserEntity>): Promise<UserEntity | null>;
-	updateBy(criteria: FindOptionsWhere<UserEntity>, updateData: DeepPartial<UserEntity>): Promise<UpdateResult>;
+	updateBy(
+		criteria: FindOptionsWhere<UserEntity>,
+		updateData: DeepPartial<UserEntity>,
+	): Promise<UpdateResult>;
 	deleteById(id: string): Promise<DeleteResult>;
 	deleteBy(criteria: FindOptionsWhere<UserEntity>): Promise<DeleteResult>;
 	softDeleteById(id: string): Promise<UpdateResult>;
@@ -164,7 +186,13 @@ export interface IUserRepository {
 	unsuspendUser(userId: string): Promise<void>;
 
 	// Subscription Management Methods
-	updateSubscription(userId: string, planId: string, status: SubscriptionStatusEnum, startDate?: Date, endDate?: Date): Promise<void>;
+	updateSubscription(
+		userId: string,
+		planId: string,
+		status: SubscriptionStatusEnum,
+		startDate?: Date,
+		endDate?: Date,
+	): Promise<void>;
 	cancelSubscription(userId: string): Promise<void>;
 	pauseSubscription(userId: string): Promise<void>;
 	resumeSubscription(userId: string): Promise<void>;
@@ -195,7 +223,10 @@ export interface IUserRepository {
 
 	// Profile & Preferences Methods
 	updateProfile(userId: string, profileData: Partial<UserProfile>): Promise<void>;
-	updateNotificationPreferences(userId: string, preferences: Record<string, boolean>): Promise<void>;
+	updateNotificationPreferences(
+		userId: string,
+		preferences: Record<string, boolean>,
+	): Promise<void>;
 	updatePrivacySettings(userId: string, settings: Record<string, boolean>): Promise<void>;
 	updateLearningGoals(userId: string, goals: string[]): Promise<void>;
 	updatePreferredLanguage(userId: string, language: string): Promise<void>;
@@ -216,7 +247,10 @@ export interface IUserRepository {
 	exportUserData(userId: string): Promise<UserDataExport>;
 
 	// Advanced Query Methods
-	findUsersByCountry(countryId: string, options?: FindManyOptions<UserEntity>): Promise<UserEntity[]>;
+	findUsersByCountry(
+		countryId: string,
+		options?: FindManyOptions<UserEntity>,
+	): Promise<UserEntity[]>;
 	findUsersBySchoolLevel(schoolLevel: SchoolLevelEnum): Promise<UserEntity[]>;
 	findUsersBySubscriptionStatus(status: SubscriptionStatusEnum): Promise<UserEntity[]>;
 	findUsersByActivationStatus(status: UserActivationStatusEnum): Promise<UserEntity[]>;
@@ -234,7 +268,10 @@ export interface IUserRepository {
 
 	// Bulk Operations Methods
 	bulkUpdateStatus(userIds: string[], status: UserActivationStatusEnum): Promise<void>;
-	bulkUpdateSubscription(userIds: string[], subscriptionData: Partial<SubscriptionData>): Promise<void>;
+	bulkUpdateSubscription(
+		userIds: string[],
+		subscriptionData: Partial<SubscriptionData>,
+	): Promise<void>;
 	bulkDeleteUsers(userIds: string[]): Promise<void>;
 	bulkSoftDeleteUsers(userIds: string[]): Promise<void>;
 	bulkExportUsers(userIds: string[]): Promise<UserDataExport[]>;

@@ -1,4 +1,17 @@
-import { Controller, Get, Post, Put, Delete, Param, Body, Query, ParseIntPipe, DefaultValuePipe, HttpException, HttpStatus } from '@nestjs/common';
+import {
+	Controller,
+	Get,
+	Post,
+	Put,
+	Delete,
+	Param,
+	Body,
+	Query,
+	ParseIntPipe,
+	DefaultValuePipe,
+	HttpException,
+	HttpStatus,
+} from '@nestjs/common';
 import {
 	ApiTags,
 	ApiOperation,
@@ -9,6 +22,7 @@ import {
 	ApiNotFoundResponse,
 	ApiOkResponse,
 	ApiCreatedResponse,
+	ApiBearerAuth,
 } from '@nestjs/swagger';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { CreateTaxCommand } from '@modules/taxes/commands/create-tax.command';
@@ -19,6 +33,7 @@ import { GetTaxesByCountryQuery } from '@modules/taxes/queries/get-taxes-by-coun
 import { CreateTaxDto, UpdateTaxDto, TaxResponseDto } from '@modules/taxes/dto';
 
 @ApiTags('taxes')
+@ApiBearerAuth('access-token')
 @Controller('taxes')
 export class TaxesController {
 	constructor(
@@ -48,7 +63,9 @@ export class TaxesController {
 	})
 	async createTax(@Body() createTaxDto: CreateTaxDto) {
 		const { countryId, rate, validFrom, validTo } = createTaxDto;
-		return await this.commandBus.execute(new CreateTaxCommand(countryId, rate, validFrom, validTo));
+		return await this.commandBus.execute(
+			new CreateTaxCommand(countryId, rate, validFrom, validTo),
+		);
 	}
 
 	/**
@@ -95,8 +112,10 @@ export class TaxesController {
 		example: true,
 	})
 	async getAllTaxes(
-		@Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
-		@Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,
+		@Query('page', new DefaultValuePipe(1), ParseIntPipe)
+		page: number,
+		@Query('limit', new DefaultValuePipe(10), ParseIntPipe)
+		limit: number,
 		@Query('countryCode') countryCode?: string,
 		@Query('rate') rate?: string,
 		@Query('isActive') isActive?: string,
@@ -166,7 +185,9 @@ export class TaxesController {
 	})
 	async updateTax(@Param('id') id: string, @Body() updateTaxDto: UpdateTaxDto) {
 		const { rate, validFrom, validTo } = updateTaxDto;
-		const result = await this.commandBus.execute(new UpdateTaxCommand(id, rate, validFrom, validTo));
+		const result = await this.commandBus.execute(
+			new UpdateTaxCommand(id, rate, validFrom, validTo),
+		);
 
 		if (!result) {
 			throw new HttpException('Tax not found', HttpStatus.NOT_FOUND);

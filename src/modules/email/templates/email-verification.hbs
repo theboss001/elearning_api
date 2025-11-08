@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<title>Email Verification</title>
+		{{> styles}}
+	</head>
+	<body>
+		<div class="email-wrapper">
+			<div class="container container--card">
+				<!-- Header Section -->
+				<div class="header header--gradient">
+					<div class="logo">✓</div>
+					<h1>{{header}}</h1>
+				</div>
+
+				<!-- Content Section -->
+				<div class="content content--padded">
+					<div class="greeting">{{greeting}}</div>
+					
+					<div class="message">
+						<p>{{message}}</p>
+					</div>
+
+					{{#if verificationLink}}
+					<!-- CTA Button -->
+					<div class="cta-section">
+						<a href="{{verificationLink}}" class="button button--cta">{{verificationLinkText}}</a>
+					</div>
+
+					<!-- Divider -->
+					<div class="divider">
+						<span>{{orCopyLink}}</span>
+					</div>
+
+					<!-- Link Fallback -->
+					<div class="link-fallback">
+						<p>{{linkFallbackMessage}}</p>
+						<div class="link-text">{{verificationLink}}</div>
+					</div>
+					{{/if}}
+
+					<!-- Additional Information -->
+					{{#if additionalMessage}}
+					<div class="additional-info">
+						<p><strong>{{importantLabel}}</strong> {{additionalMessage}}</p>
+					</div>
+					{{/if}}
+				</div>
+
+				<!-- Footer Section -->
+				<div class="footer">
+					<div class="footer-text">
+						{{footerText}}
+					</div>
+					<div class="footer-links">
+						<a href="#">{{helpCenter}}</a>
+						<a href="#">{{contactSupport}}</a>
+						<a href="#">{{privacyPolicy}}</a>
+					</div>
+					<div class="social-icons">
+						<a href="#" title="Facebook">f</a>
+						<a href="#" title="Twitter">t</a>
+						<a href="#" title="LinkedIn">in</a>
+						<a href="#" title="Instagram">i</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</body>
+</html>

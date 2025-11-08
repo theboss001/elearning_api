@@ -60,7 +60,13 @@ export interface IFeaturesToggle {
 	 * @param enabled - The enabled state to set.
 	 * @param description - An optional description for the feature.
 	 */
-	setFeature(key: string, scope: Scope, state: State, enabled: boolean, description?: string): Promise<void>;
+	setFeature(
+		key: string,
+		scope: Scope,
+		state: State,
+		enabled: boolean,
+		description?: string,
+	): Promise<void>;
 
 	/**
 	 * Delete a feature by its key.
@@ -126,5 +132,10 @@ export interface IFeaturesToggle {
 	 * @param state - The state to filter features by.
 	 * @param type - The type to filter features by.
 	 */
-	getFeatures(scope: Scope, enabled: boolean, state: State, type: FeatureType): Promise<IFeatureToggleConfig[]>;
+	getFeatures(
+		scope: Scope,
+		enabled: boolean,
+		state: State,
+		type: FeatureType,
+	): Promise<IFeatureToggleConfig[]>;
 }

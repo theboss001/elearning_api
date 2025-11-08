@@ -1,0 +1,24 @@
+<html>
+	<head>
+		{{> styles}}
+	</head>
+	<body>
+		<div class="container">
+			<div class="header header--warning">{{connectionTitle}}</div>
+			<div class="content">
+				<p>{{connectionMessage}}</p>
+				{{#if actionUrl}}
+					<a href="{{actionUrl}}" class="button button--warning">{{actionText}}</a>
+				{{/if}}
+				<p style="margin-top: 20px; color: #c0392b;" >
+					{{#if notHost}}
+						{{notHostWarning}}
+					{{/if}}
+				</p>
+			</div>
+			<div class="footer">
+				{{footerText}}
+			</div>
+		</div>
+	</body>
+</html>

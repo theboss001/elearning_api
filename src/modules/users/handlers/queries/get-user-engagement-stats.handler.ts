@@ -7,7 +7,9 @@ import { AppProvidersTokens } from '@utils/app-constants';
 import { EngagementStats } from '@repositories/user-repository/user-repository.interface';
 
 @QueryHandler(GetUserEngagementStatsQuery)
-export class GetUserEngagementStatsHandler implements IQueryHandler<GetUserEngagementStatsQuery, EngagementStats> {
+export class GetUserEngagementStatsHandler
+	implements IQueryHandler<GetUserEngagementStatsQuery, EngagementStats>
+{
 	private readonly logger = new Logger(GetUserEngagementStatsHandler.name);
 
 	constructor(

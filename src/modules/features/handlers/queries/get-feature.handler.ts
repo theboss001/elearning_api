@@ -7,7 +7,9 @@ import { FeatureExceptionsService } from '@exceptions/feature-exceptions.service
 import { FeatureTranslationKeys, FeatureErrorCodes } from '@utils/feature-constants';
 
 @QueryHandler(GetFeatureQuery)
-export class GetFeatureHandler implements IQueryHandler<GetFeatureQuery, IFeatureToggleConfig | undefined> {
+export class GetFeatureHandler
+	implements IQueryHandler<GetFeatureQuery, IFeatureToggleConfig | undefined>
+{
 	constructor(
 		private readonly featuresRepository: FeaturesRepository,
 		private readonly featureExceptions: FeatureExceptionsService,

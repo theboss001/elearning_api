@@ -112,9 +112,46 @@
 		"usernameAlreadyExists": "Nombre de usuario ya utilizado",
 		"idRequired": "ID de usuario requerida faltante",
 		"growthStatsDateRequired": "Fecha de inicio o fin requerida faltante",
-		"alreadyExists": "Usuario ya registrado"
+		"alreadyExists": "Usuario ya registrado",
+		"badCredentials": "Email o contraseña inválidos"
 	},
 	"country": {
 		"notFound": "País no encontrado"
+	},
+	"email": {
+		"missing_from_address": "La dirección de correo electrónico 'de' no está configurada. Por favor, contacte al soporte.",
+		"missing_to_address": "La dirección de correo electrónico 'a' no está configurada. Por favor, contacte al soporte.",
+		"missing_subject": "El asunto del correo electrónico no está configurado. Por favor, contacte al soporte.",
+		"missing_template": "La plantilla de correo electrónico no está configurada. Por favor, contacte al soporte.",
+		"missing_templates_dir": "El directorio de plantillas de correo electrónico no está configurado. Por favor, contacte al soporte.",
+		"sending_failed": "El envío del correo electrónico falló. Por favor, intente nuevamente más tarde.",
+		"emailHeader": "Verifica tu dirección de correo electrónico",
+		"emailMessage": "Por favor, haz clic en el siguiente enlace para verificar tu dirección de correo electrónico:",
+		"verificationLinkText": "Verificar correo electrónico",
+		"verification": {
+			"subject": "Verifica tu dirección de correo electrónico",
+			"header": "Verifica tu dirección de correo electrónico",
+			"greeting": "¡Hola! 👋",
+			"message": "¡Gracias por unirte a nosotros! Para completar tu registro y asegurar tu cuenta, por favor verifica tu dirección de correo electrónico haciendo clic en el botón de abajo.",
+			"buttonText": "Verificar correo electrónico",
+			"orCopyLink": "O copia este enlace",
+			"linkFallbackMessage": "Si el botón no funciona, copia y pega este enlace en tu navegador:",
+			"additionalMessage": "Este enlace de verificación expirará en 24 horas por razones de seguridad.",
+			"importantLabel": "⏰ Importante:",
+			"footerText": "Si no creaste una cuenta con nosotros, por favor ignora este correo o contacta a nuestro equipo de soporte si tienes alguna preocupación.",
+			"helpCenter": "Centro de ayuda",
+			"contactSupport": "Contactar soporte",
+			"privacyPolicy": "Política de privacidad"
+		},
+		"security": {
+			"newConnection": {
+				"subject": "Nuevo inicio de sesión en tu cuenta",
+				"title": "Nuevo inicio de sesión detectado",
+				"message": "Hemos detectado un nuevo inicio de sesión en tu cuenta. Si fuiste tú, no necesitas realizar ninguna acción.",
+				"actionText": "Revisar la seguridad de la cuenta",
+				"notHostWarning": "Si no fuiste tú, te recomendamos asegurar tu cuenta de inmediato cambiando tu contraseña y habilitando la autenticación en dos factores.",
+				"footerText": "Esta es una notificación de seguridad. La recibes porque tu correo electrónico está asociado a una cuenta de E‑Learning."
+			}
+		}
 	}
 }

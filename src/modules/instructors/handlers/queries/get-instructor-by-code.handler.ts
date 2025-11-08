@@ -36,7 +36,10 @@ export class GetInstructorByCodeHandler implements IQueryHandler<GetInstructorBy
 			this.logger.log(`Retrieved instructor with code: ${instructorCode} successfully`);
 			return instructor;
 		} catch (error) {
-			this.logger.error(`Error retrieving instructor with code ${instructorCode}: ${error.message}`, error.stack);
+			this.logger.error(
+				`Error retrieving instructor with code ${instructorCode}: ${error.message}`,
+				error.stack,
+			);
 			await this.exceptionService.InternalServerErrorException(
 				'common.error.internalServerError',
 				`Failed to retrieve instructor with code ${instructorCode}`,

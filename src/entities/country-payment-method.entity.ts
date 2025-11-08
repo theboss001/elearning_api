@@ -1,5 +1,6 @@
 import { Column, Entity, JoinColumn, ManyToOne, Index } from 'typeorm';
-import { ApplicationEntity, CountryEntity } from '.';
+import { ApplicationEntity } from './application.entity';
+import { CountryEntity } from './country.entity';
 import { PaymentMethodEntity } from './payment-method.entity';
 
 @Entity({ name: 'country_payment_method' })

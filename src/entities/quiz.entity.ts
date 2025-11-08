@@ -1,6 +1,6 @@
 import { Entity, Column, ManyToOne, OneToMany, JoinColumn } from 'typeorm';
 import { ApplicationEntity } from './application.entity';
-import { QuizTypeEnum, QuizDifficultyEnum, QuizStatusEnum } from '@enums/entites-enums';
+import { QuizTypeEnum, QuizDifficultyEnum, QuizStatusEnum } from '@enums/entities-enums';
 import { InstructorEntity } from './instructor.entity';
 import { UserQuizEntity } from './user-quiz.entity';
 import { CourseEntity } from './course.entity';
@@ -39,10 +39,22 @@ export class QuizEntity extends ApplicationEntity {
 	})
 	status: QuizStatusEnum;
 
-	@Column({ name: 'duration_minutes', type: 'int', nullable: true, comment: 'Quiz duration in minutes' })
+	@Column({
+		name: 'duration_minutes',
+		type: 'int',
+		nullable: true,
+		comment: 'Quiz duration in minutes',
+	})
 	durationMinutes: number;
 
-	@Column({ name: 'passing_score', type: 'decimal', precision: 5, scale: 2, nullable: true, comment: 'Minimum score to pass (percentage)' })
+	@Column({
+		name: 'passing_score',
+		type: 'decimal',
+		precision: 5,
+		scale: 2,
+		nullable: true,
+		comment: 'Minimum score to pass (percentage)',
+	})
 	passingScore: number;
 
 	@Column({ name: 'total_questions', type: 'int', default: 0 })
@@ -54,22 +66,51 @@ export class QuizEntity extends ApplicationEntity {
 	@Column({ name: 'is_timed', type: 'boolean', default: false })
 	isTimed: boolean;
 
-	@Column({ name: 'is_randomized', type: 'boolean', default: false, comment: 'Randomize question order' })
+	@Column({
+		name: 'is_randomized',
+		type: 'boolean',
+		default: false,
+		comment: 'Randomize question order',
+	})
 	isRandomized: boolean;
 
-	@Column({ name: 'show_answers', type: 'boolean', default: true, comment: 'Show correct answers after completion' })
+	@Column({
+		name: 'show_answers',
+		type: 'boolean',
+		default: true,
+		comment: 'Show correct answers after completion',
+	})
 	showAnswers: boolean;
 
-	@Column({ name: 'max_attempts', type: 'int', nullable: true, comment: 'Maximum number of attempts allowed' })
+	@Column({
+		name: 'max_attempts',
+		type: 'int',
+		nullable: true,
+		comment: 'Maximum number of attempts allowed',
+	})
 	maxAttempts: number;
 
-	@Column({ name: 'instructor_id', type: 'uuid', nullable: true, comment: 'Instructor who created the quiz' })
+	@Column({
+		name: 'instructor_id',
+		type: 'uuid',
+		nullable: true,
+		comment: 'Instructor who created the quiz',
+	})
 	instructorId?: string;
 
-	@Column({ name: 'course_id', type: 'uuid', nullable: true, comment: 'Course this quiz belongs to (optional for instructor evaluations)' })
+	@Column({
+		name: 'course_id',
+		type: 'uuid',
+		nullable: true,
+		comment: 'Course this quiz belongs to (optional for instructor evaluations)',
+	})
 	courseId?: string;
 
-	@Column({ type: 'simple-json', nullable: true, comment: 'Additional metadata' })
+	@Column({
+		type: 'simple-json',
+		nullable: true,
+		comment: 'Additional metadata',
+	})
 	metadata?: Record<string, unknown>;
 
 	@ManyToOne(() => InstructorEntity, instructor => instructor.quizzes, {

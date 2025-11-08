@@ -16,7 +16,12 @@ export type State = 'deprecated' | 'beta' | 'stable' | 'experimental' | 'removed
  * Type of the feature
  * Represents the different categories a feature can belong to.
  */
-export type FeatureType = 'permission' | 'release' | 'operational' | 'infrastructure' | 'ops_safety';
+export type FeatureType =
+	| 'permission'
+	| 'release'
+	| 'operational'
+	| 'infrastructure'
+	| 'ops_safety';
 
 /**
  * Feature toggle map

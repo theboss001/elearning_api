@@ -29,7 +29,9 @@ export class LanguagesService {
 	async getAllLanguages(targetLang: string): Promise<LanguageResponse> {
 		try {
 			const languages = await this.getSupportedLanguages();
-			const message = await this.appTranslationService.translate('common.success.retrieved', { lang: targetLang });
+			const message = await this.appTranslationService.translate('common.success.retrieved', {
+				lang: targetLang,
+			});
 
 			return {
 				success: true,
@@ -55,7 +57,9 @@ export class LanguagesService {
 				.filter(code => code && code.length > 0)
 				.filter((code, index, array) => array.indexOf(code) === index); // Remove duplicates
 
-			const message = await this.appTranslationService.translate('common.success.retrieved', { lang: targetLang });
+			const message = await this.appTranslationService.translate('common.success.retrieved', {
+				lang: targetLang,
+			});
 
 			return {
 				success: true,
@@ -75,7 +79,9 @@ export class LanguagesService {
 	async getCurrentLanguage(targetLang: string): Promise<LanguageResponse> {
 		try {
 			const currentLang = 'en'; // Default language
-			const message = await this.appTranslationService.translate('common.success.retrieved', { lang: targetLang });
+			const message = await this.appTranslationService.translate('common.success.retrieved', {
+				lang: targetLang,
+			});
 
 			return {
 				success: true,
@@ -102,7 +108,9 @@ export class LanguagesService {
 				throw new Error('Language not found');
 			}
 
-			const message = await this.appTranslationService.translate('common.success.retrieved', { lang: targetLang });
+			const message = await this.appTranslationService.translate('common.success.retrieved', {
+				lang: targetLang,
+			});
 
 			return {
 				success: true,
@@ -122,7 +130,9 @@ export class LanguagesService {
 		try {
 			const language = await this.getLanguageByIsoCode(code);
 			const isSupported = !!language;
-			const message = await this.appTranslationService.translate('common.success.retrieved', { lang: targetLang });
+			const message = await this.appTranslationService.translate('common.success.retrieved', {
+				lang: targetLang,
+			});
 
 			return {
 				success: true,
@@ -145,7 +155,14 @@ export class LanguagesService {
 		// Get distinct languages by ISO code to avoid duplicates from multiple countries
 		return await this.languageRepository
 			.createQueryBuilder('language')
-			.select(['language.id', 'language.name', 'language.nameLocal', 'language.iso6391', 'language.iso6392', 'language.iso6393'])
+			.select([
+				'language.id',
+				'language.name',
+				'language.nameLocal',
+				'language.iso6391',
+				'language.iso6392',
+				'language.iso6393',
+			])
 			.distinctOn(['language.iso6391'])
 			.orderBy('language.iso6391', 'ASC')
 			.getMany();

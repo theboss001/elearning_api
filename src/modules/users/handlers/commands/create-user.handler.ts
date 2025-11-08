@@ -6,7 +6,8 @@ import { UnitOfWorkService } from '@repositories/unit-of-work';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
 import { UserEntity } from '@entities/user.entity';
-import { SubscriptionStatusEnum } from '@enums/entites-enums';
+import { SubscriptionStatusEnum } from '@enums/entities-enums';
+import { UserRegistrationEvent } from '@modules/users/events';
 
 @CommandHandler(CreateUserCommand)
 export class CreateUserHandler implements ICommandHandler<CreateUserCommand, UserEntity> {
@@ -27,7 +28,6 @@ export class CreateUserHandler implements ICommandHandler<CreateUserCommand, Use
 
 		try {
 			return await this.unitOfWork.executeInTransaction(async () => {
-				// Check if user already exists
 				const existingUser = await this.userRepository.findByEmail(userData.user.email);
 				if (existingUser) {
 					this.logger.warn(`User with email ${userData.user.email} already exists`);
@@ -38,11 +38,14 @@ export class CreateUserHandler implements ICommandHandler<CreateUserCommand, Use
 					);
 				}
 
-				// Check if username already exists
 				if (userData.user.userName) {
-					const existingByUsername = await this.userRepository.findByUserName(userData.user.userName);
+					const existingByUsername = await this.userRepository.findByUserName(
+						userData.user.userName,
+					);
 					if (existingByUsername) {
-						this.logger.warn(`User with username ${userData.user.userName} already exists`);
+						this.logger.warn(
+							`User with username ${userData.user.userName} already exists`,
+						);
 						await this.exceptionService.ConflictException(
 							'common.user.usernameAlreadyExists',
 							`User with username ${userData.user.userName} already exists`,
@@ -53,12 +56,10 @@ export class CreateUserHandler implements ICommandHandler<CreateUserCommand, Use
 
 				const user = await this.userRepository.create(userData.user);
 
-				// Update profile if provided
 				if (userData.profile) {
 					await this.userRepository.updateProfile(user.id, userData.profile);
 				}
 
-				// Update subscription if provided
 				if (userData.subscription) {
 					await this.userRepository.updateSubscription(
 						user.id,
@@ -69,12 +70,22 @@ export class CreateUserHandler implements ICommandHandler<CreateUserCommand, Use
 					);
 				}
 
+				// Get the user with country relation for the event
+				const userWithCountry = await this.userRepository.findById(user.id, {
+					relations: ['country'],
+				});
+
 				this.logger.log(`User created successfully with ID: ${user.id}`);
+				this.eventBus.publish(new UserRegistrationEvent(userWithCountry || user, lang));
 				return user;
 			});
 		} catch (error) {
 			this.logger.error(`Error creating user: ${error.message}`, error.stack);
-			await this.exceptionService.InternalServerErrorException('error.internalServerError', 'Error creating user', lang);
+			await this.exceptionService.InternalServerErrorException(
+				'error.internalServerError',
+				'Error creating user',
+				lang,
+			);
 		}
 	}
 }

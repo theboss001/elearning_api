@@ -112,9 +112,46 @@
 		"usernameAlreadyExists": "Aha onye ọrụ na-aghịrị",
 		"idRequired": "ID onye ọrụ achọrọ na-efu",
 		"growthStatsDateRequired": "Ụbọchị mmalite ma ọ bụ njedebe achọrọ na-efu",
-		"alreadyExists": "Onye ọrụ na-aghịrị"
+		"alreadyExists": "Onye ọrụ na-aghịrị",
+		"badCredentials": "Email na ƙasa na masu wanda"
 	},
 	"country": {
-		"notFound": "Country not found"
+		"notFound": "Achọtaghị mba"
+	},
+	"email": {
+		"missing_from_address": "Adreesị ozi-e 'si' adịghị edozi. Biko kpọtụrụ nkwado.",
+		"missing_to_address": "Adreesị ozi-e 'na' adịghị edozi. Biko kpọtụrụ nkwado.",
+		"missing_subject": "Isiokwu ozi-e adịghị edozi. Biko kpọtụrụ nkwado.",
+		"missing_template": "Ụdị ozi-e adịghị edozi. Biko kpọtụrụ nkwado.",
+		"missing_templates_dir": "Ngalaba ụdị ozi-e adịghị edozi. Biko kpọtụrụ nkwado.",
+		"sending_failed": "Iziga ozi-e agaghị emezu. Biko nwalee ọzọ mgbe e mesịrị.",
+		"emailHeader": "Nyochaa Adreesị Ozi-e Gị",
+		"emailMessage": "Biko pịa njikọ dị n'okpuru iji nyochaa adreesị ozi-e gị:",
+		"verificationLinkText": "Nyochaa Ozi-e",
+		"verification": {
+			"subject": "Nyochaa Adreesị Ozi-e Gị",
+			"header": "Nyochaa Adreesị Ozi-e Gị",
+			"greeting": "Ndewo! 👋",
+			"message": "Daalụ maka ịbịa sonyere anyị! Iji mechaa ndebanye aha gị na chekwaa akaụntụ gị, biko nyochaa adreesị ozi-e gị site na ịpị bọtịnụ dị n'okpuru.",
+			"buttonText": "Nyochaa Adreesị Ozi-e",
+			"orCopyLink": "Ma ọ bụ detuo njikọ a",
+			"linkFallbackMessage": "Ọ bụrụ na bọtịnụ adịghị arụ ọrụ, detuo ma tụnye njikọ a na ihe nchọgharị gị:",
+			"additionalMessage": "Njikọ nyocha a ga-agwụ n'ime awa 24 maka nchekwa.",
+			"importantLabel": "⏰ Mkpa:",
+			"footerText": "Ọ bụrụ na ị mepụtaghị akaụntụ na anyị, biko leghara ozi-e a anya ma ọ bụ kpọtụrụ ndị otu nkwado anyị ma ọ bụrụ na ị nwere nchegbu.",
+			"helpCenter": "Ụlọ Enyemaka",
+			"contactSupport": "Kpọtụrụ Nkwado",
+			"privacyPolicy": "Amụma Nzuzo"
+		},
+		"security": {
+			"newConnection": {
+				"subject": "Nbanye ọhụrụ na akaụntụ gị",
+				"title": "Achọpụtara nbanye ọhụrụ",
+				"message": "Anyị hụrụ nbanye ọhụrụ na akaụntụ gị. Ọ bụrụ na ị bụ onye mere ya, ihe ọ bụla achọghị ime.",
+				"actionText": "Nyochaa nchekwa akaụntụ",
+				"notHostWarning": "Ọ bụrụ na ọ bụghị gị mere ya, anyị na-akwado ka ị chekwaa akaụntụ gị ozugbo site n’ịgbanwe okwuntughe gị na ịgbakwunye nnọchi abụọ.",
+				"footerText": "Nke a bụ ozi nchedo. Ị nwetara ya n’ihi na email gị jikọtara na akaụntụ E‑Learning."
+			}
+		}
 	}
 }

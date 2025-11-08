@@ -1,4 +1,11 @@
-import { I18nOptions, I18nJsonLoader, AcceptLanguageResolver, QueryResolver, CookieResolver, HeaderResolver } from 'nestjs-i18n';
+import {
+	I18nOptions,
+	I18nJsonLoader,
+	AcceptLanguageResolver,
+	QueryResolver,
+	CookieResolver,
+	HeaderResolver,
+} from 'nestjs-i18n';
 import { join } from 'path';
 
 export const i18nConfig: I18nOptions = {

@@ -1,4 +1,8 @@
-import { TransactionTypeEnum, TransactionCategoryEnum, TransactionStatusEnum } from '@enums/entites-enums';
+import {
+	TransactionTypeEnum,
+	TransactionCategoryEnum,
+	TransactionStatusEnum,
+} from '@enums/entities-enums';
 
 export interface ITransaction {
 	id: string;

@@ -5,10 +5,14 @@ import { PaginatedResult } from '@repositories/typeorm-repository';
 import { CountryEntity } from '@entities/index';
 
 @QueryHandler(GetCountriesWithPaymentMethodsQuery)
-export class GetCountriesWithPaymentMethodsHandler implements IQueryHandler<GetCountriesWithPaymentMethodsQuery> {
+export class GetCountriesWithPaymentMethodsHandler
+	implements IQueryHandler<GetCountriesWithPaymentMethodsQuery>
+{
 	constructor(private readonly countriesRepository: CountriesRepository) {}
 
-	async execute(query: GetCountriesWithPaymentMethodsQuery): Promise<CountryEntity[] | PaginatedResult<CountryEntity>> {
+	async execute(
+		query: GetCountriesWithPaymentMethodsQuery,
+	): Promise<CountryEntity[] | PaginatedResult<CountryEntity>> {
 		const { filters, pagination } = query;
 		return await this.countriesRepository.getCountriesWithPaymentMethods(filters, pagination);
 	}

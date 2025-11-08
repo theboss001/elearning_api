@@ -27,7 +27,11 @@ export class GetActiveUsersHandler implements IQueryHandler<GetActiveUsersQuery,
 			return users;
 		} catch (error) {
 			this.logger.error(`Error getting active users: ${error.message}`, error.stack);
-			await this.exceptionService.InternalServerErrorException('error.internalServerError', 'Error getting active users', lang);
+			await this.exceptionService.InternalServerErrorException(
+				'error.internalServerError',
+				'Error getting active users',
+				lang,
+			);
 		}
 	}
 }

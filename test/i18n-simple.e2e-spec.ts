@@ -36,7 +36,10 @@ describe('I18n Simple (e2e)', () => {
 
 	describe('GET /', () => {
 		it('should return welcome message in English by default', () => {
-			return request(app.getHttpServer()).get('/').expect(200).expect('Welcome to E-Learning API');
+			return request(app.getHttpServer())
+				.get('/')
+				.expect(200)
+				.expect('Welcome to E-Learning API');
 		});
 
 		it('should return welcome message in French when Accept-Language is fr', () => {
@@ -56,7 +59,11 @@ describe('I18n Simple (e2e)', () => {
 		});
 
 		it('should return welcome message in German when Accept-Language is de', () => {
-			return request(app.getHttpServer()).get('/').set('Accept-Language', 'de').expect(200).expect('Willkommen zur E-Learning API');
+			return request(app.getHttpServer())
+				.get('/')
+				.set('Accept-Language', 'de')
+				.expect(200)
+				.expect('Willkommen zur E-Learning API');
 		});
 
 		it('should return welcome message in Arabic when Accept-Language is ar', () => {
@@ -76,7 +83,11 @@ describe('I18n Simple (e2e)', () => {
 		});
 
 		it('should return welcome message in Yoruba when Accept-Language is yo', () => {
-			return request(app.getHttpServer()).get('/').set('Accept-Language', 'yo').expect(200).expect('Kaabo si E-Learning API');
+			return request(app.getHttpServer())
+				.get('/')
+				.set('Accept-Language', 'yo')
+				.expect(200)
+				.expect('Kaabo si E-Learning API');
 		});
 	});
 
@@ -136,7 +147,9 @@ describe('I18n Simple (e2e)', () => {
 				.expect(res => {
 					expect(res.body.success).toBe(true);
 					expect(res.body.language).toBe('ar');
-					expect(res.body.translations.welcome).toBe('مرحباً بك في واجهة برمجة التطبيقات للتعلم الإلكتروني');
+					expect(res.body.translations.welcome).toBe(
+						'مرحباً بك في واجهة برمجة التطبيقات للتعلم الإلكتروني',
+					);
 					expect(res.body.translations.hello).toBe('مرحباً');
 				});
 		});
@@ -166,7 +179,11 @@ describe('I18n Simple (e2e)', () => {
 		});
 
 		it('should return welcome message in Lingala when Accept-Language is ln', () => {
-			return request(app.getHttpServer()).get('/').set('Accept-Language', 'ln').expect(200).expect('Boyei na E-Learning API');
+			return request(app.getHttpServer())
+				.get('/')
+				.set('Accept-Language', 'ln')
+				.expect(200)
+				.expect('Boyei na E-Learning API');
 		});
 	});
 
@@ -226,7 +243,9 @@ describe('I18n Simple (e2e)', () => {
 				.expect(res => {
 					expect(res.body.success).toBe(true);
 					expect(res.body.language).toBe('ar');
-					expect(res.body.translations.welcome).toBe('مرحباً بك في واجهة برمجة التطبيقات للتعلم الإلكتروني');
+					expect(res.body.translations.welcome).toBe(
+						'مرحباً بك في واجهة برمجة التطبيقات للتعلم الإلكتروني',
+					);
 					expect(res.body.translations.hello).toBe('مرحباً');
 				});
 		});

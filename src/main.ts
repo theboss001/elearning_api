@@ -13,7 +13,6 @@ async function bootstrap() {
 	const app = await NestFactory.create(AppModule);
 
 	const port = parseInt(process.env.APP_PORT, 10) || 3000;
-	// Enable cookie parser for language detection
 	app.use(cookieParser());
 
 	// Global validation pipe
@@ -42,8 +41,25 @@ async function bootstrap() {
 		.addTag('users', 'User management')
 		.addTag('courses', 'Course management')
 		.addTag('certificates', 'Certificate management')
+		.addBearerAuth(
+			{
+				type: 'http',
+				scheme: 'bearer',
+				bearerFormat: 'JWT',
+				in: 'header',
+				name: 'Authorization',
+				description: 'Paste your access token. Example: Bearer eyJhbGciOi...',
+			},
+			'access-token',
+		)
+		.addSecurity('apiKey', {
+			type: 'apiKey',
+			in: 'header',
+			name: 'x-api-key',
+			description: 'Provide your API key in the x-api-key header',
+		})
 		.addServer(`http://localhost:${port}`, 'Development server')
-		.addServer('https://api.yolo.com', 'Production server')
+		.addServer('https://elearning-api-3ixa.onrender.com', 'Production server')
 		.build();
 
 	const document = SwaggerModule.createDocument(app, config);

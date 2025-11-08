@@ -15,7 +15,7 @@ import {
 	InstructorVerificationStatusEnum,
 	InstructorStatusEnum,
 	InstructorEducationLevelEnum,
-} from '@enums/entites-enums';
+} from '@enums/entities-enums';
 import { DataSource, EntityManager } from 'typeorm';
 
 @CommandHandler(CreateInstructorCommand)
@@ -61,14 +61,24 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 		try {
 			return await this.unitOfWork.executeInTransaction(async manager => {
 				// Validate that the user exists
-				const user = await manager.findOne(UserEntity, { where: { id: userId } });
+				const user = await manager.findOne(UserEntity, {
+					where: { id: userId },
+				});
 				if (!user) {
 					this.logger.warn(`User ${userId} not found`);
-					await this.exceptionService.NotFoundException('user.notFound', `User with ID ${userId} does not exist`, lang);
+					await this.exceptionService.NotFoundException(
+						'user.notFound',
+						`User with ID ${userId} does not exist`,
+						lang,
+					);
 				}
 
 				// Validate that the country exists
-				const country = await manager.findOne(CountryEntity, { where: { id: countryId } });
+				const country = await manager.findOne(CountryEntity, {
+					where: {
+						id: countryId,
+					},
+				});
 				if (!country) {
 					this.logger.warn(`Country ${countryId} not found`);
 					await this.exceptionService.NotFoundException(
@@ -150,7 +160,9 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 					const languageRepo = manager.getRepository(SupportedLanguageEntity);
 					const existingLanguages = await languageRepo
 						.createQueryBuilder('lang')
-						.where('lang.id IN (:...languageIds)', { languageIds })
+						.where('lang.id IN (:...languageIds)', {
+							languageIds,
+						})
 						.getMany();
 
 					if (existingLanguages.length !== languageIds.length) {
@@ -175,12 +187,16 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 
 				// Return created instructor with relations
 				const createdInstructor = await manager.findOne(InstructorEntity, {
-					where: { id: savedInstructor.id },
+					where: {
+						id: savedInstructor.id,
+					},
 					relations: ['country', 'languages', 'user'],
 				});
 
 				if (!createdInstructor) {
-					this.logger.error(`Failed to retrieve created instructor ${savedInstructor.id}`);
+					this.logger.error(
+						`Failed to retrieve created instructor ${savedInstructor.id}`,
+					);
 					throw new Error('Failed to retrieve created instructor');
 				}
 
@@ -193,7 +209,9 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 			if (error.code === '23505' || error.message?.includes('unique constraint')) {
 				if (error.message?.includes('instructorCode')) {
 					await this.exceptionService.ConflictException(
-						InstructorTranslationKeys[InstructorErrorCodes.INSTRUCTOR_CODE_ALREADY_EXISTS],
+						InstructorTranslationKeys[
+							InstructorErrorCodes.INSTRUCTOR_CODE_ALREADY_EXISTS
+						],
 						undefined,
 						lang,
 					);
@@ -234,11 +252,15 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 			});
 
 			if (!existing) {
-				this.logger.debug(`Generated instructor code: ${instructorCode} on attempt ${attempt}`);
+				this.logger.debug(
+					`Generated instructor code: ${instructorCode} on attempt ${attempt}`,
+				);
 				return instructorCode;
 			}
 
-			this.logger.warn(`Instructor code ${instructorCode} collision on attempt ${attempt}/${maxRetries} (rare event)`);
+			this.logger.warn(
+				`Instructor code ${instructorCode} collision on attempt ${attempt}/${maxRetries} (rare event)`,
+			);
 
 			// Small delay before retry to reduce collision probability
 			if (attempt < maxRetries) {

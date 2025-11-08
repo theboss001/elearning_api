@@ -14,13 +14,24 @@ export class UserQuizEntity extends ApplicationEntity {
 	@Column({ name: 'quiz_id', type: 'uuid', nullable: false })
 	quizId: string;
 
-	@Column({ type: 'decimal', precision: 5, scale: 2, nullable: true, comment: 'Score achieved (percentage)' })
+	@Column({
+		type: 'decimal',
+		precision: 5,
+		scale: 2,
+		nullable: true,
+		comment: 'Score achieved (percentage)',
+	})
 	score: number;
 
 	@Column({ name: 'points_earned', type: 'int', default: 0 })
 	pointsEarned: number;
 
-	@Column({ name: 'time_taken_minutes', type: 'int', nullable: true, comment: 'Time taken to complete in minutes' })
+	@Column({
+		name: 'time_taken_minutes',
+		type: 'int',
+		nullable: true,
+		comment: 'Time taken to complete in minutes',
+	})
 	timeTakenMinutes: number;
 
 	@Column({ name: 'attempt_number', type: 'int', default: 1 })
@@ -38,7 +49,11 @@ export class UserQuizEntity extends ApplicationEntity {
 	@Column({ name: 'completed_at', type: 'timestamp', nullable: true })
 	completedAt: Date;
 
-	@Column({ type: 'simple-json', nullable: true, comment: 'User answers and detailed results' })
+	@Column({
+		type: 'simple-json',
+		nullable: true,
+		comment: 'User answers and detailed results',
+	})
 	answers: Record<string, unknown>;
 
 	@ManyToOne(() => UserEntity, user => user.quizResponses, {

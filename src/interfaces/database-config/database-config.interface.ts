@@ -1,4 +1,12 @@
-export type LogLevel = 'query' | 'migration' | 'info' | 'warn' | 'info' | 'schema' | 'error' | 'log';
+export type LogLevel =
+	| 'query'
+	| 'migration'
+	| 'info'
+	| 'warn'
+	| 'info'
+	| 'schema'
+	| 'error'
+	| 'log';
 
 export interface IDatabaseConfig {
 	host: string;

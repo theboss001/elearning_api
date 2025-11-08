@@ -7,7 +7,9 @@ import { AppProvidersTokens } from '@utils/app-constants';
 import { GrowthStats } from '@repositories/user-repository/user-repository.interface';
 
 @QueryHandler(GetUserGrowthStatsQuery)
-export class GetUserGrowthStatsHandler implements IQueryHandler<GetUserGrowthStatsQuery, GrowthStats> {
+export class GetUserGrowthStatsHandler
+	implements IQueryHandler<GetUserGrowthStatsQuery, GrowthStats>
+{
 	private readonly logger = new Logger(GetUserGrowthStatsHandler.name);
 
 	constructor(
@@ -22,17 +24,28 @@ export class GetUserGrowthStatsHandler implements IQueryHandler<GetUserGrowthSta
 		// Input validation
 		if (!startDate || !endDate) {
 			this.logger.warn(`Missing required parameters: startDate or endDate`);
-			await this.exceptionService.BadRequestException('user.growthStatsDateRequired', 'Missing required start or end date', lang);
+			await this.exceptionService.BadRequestException(
+				'user.growthStatsDateRequired',
+				'Missing required start or end date',
+				lang,
+			);
 		}
 
-		this.logger.log(`Getting user growth stats from ${startDate?.toISOString()} to ${endDate?.toISOString()}`);
+		this.logger.log(
+			`Getting user growth stats from ${startDate?.toISOString()} to ${endDate?.toISOString()}`,
+		);
 
 		try {
 			const stats = await this.userRepository.getUserGrowthStats(startDate, endDate);
-			this.logger.log(`Query success: startDate=${startDate?.toISOString()}, endDate=${endDate?.toISOString()}`);
+			this.logger.log(
+				`Query success: startDate=${startDate?.toISOString()}, endDate=${endDate?.toISOString()}`,
+			);
 			return stats;
 		} catch (error) {
-			this.logger.error(`Unexpected error in GetUserGrowthStatsHandler: ${error.message}`, error.stack);
+			this.logger.error(
+				`Unexpected error in GetUserGrowthStatsHandler: ${error.message}`,
+				error.stack,
+			);
 			await this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				'Error getting user growth stats',

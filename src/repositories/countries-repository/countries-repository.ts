@@ -2,7 +2,11 @@ import { Repository, FindOptionsWhere } from 'typeorm';
 import { CountryEntity } from '../../entities/country.entity';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { TypeormRepository, PaginationOptions, PaginatedResult } from '@repositories/typeorm-repository';
+import {
+	TypeormRepository,
+	PaginationOptions,
+	PaginatedResult,
+} from '@repositories/typeorm-repository';
 import { IBaseRepository } from '@repositories/base-repository/base-repository.interface';
 
 export interface CountryFilters {
@@ -14,7 +18,10 @@ export interface CountryFilters {
 }
 
 @Injectable()
-export class CountriesRepository extends TypeormRepository<CountryEntity> implements IBaseRepository<CountryEntity> {
+export class CountriesRepository
+	extends TypeormRepository<CountryEntity>
+	implements IBaseRepository<CountryEntity>
+{
 	constructor(
 		@InjectRepository(CountryEntity)
 		private readonly countriesRepository: Repository<CountryEntity>,
@@ -25,7 +32,10 @@ export class CountriesRepository extends TypeormRepository<CountryEntity> implem
 	/**
 	 * Get all countries with optional filtering and pagination
 	 */
-	async getAllCountries(filters?: CountryFilters, pagination?: PaginationOptions): Promise<CountryEntity[] | PaginatedResult<CountryEntity>> {
+	async getAllCountries(
+		filters?: CountryFilters,
+		pagination?: PaginationOptions,
+	): Promise<CountryEntity[] | PaginatedResult<CountryEntity>> {
 		const queryBuilder = this.countriesRepository.createQueryBuilder('country');
 
 		if (filters) {
@@ -164,9 +174,12 @@ export class CountriesRepository extends TypeormRepository<CountryEntity> implem
 	async searchCountries(searchTerm: string, limit: number = 10): Promise<CountryEntity[]> {
 		return await this.countriesRepository
 			.createQueryBuilder('country')
-			.where('(country.name ILIKE :search OR country.nameLocal ILIKE :search OR country.code ILIKE :search)', {
-				search: `%${searchTerm}%`,
-			})
+			.where(
+				'(country.name ILIKE :search OR country.nameLocal ILIKE :search OR country.code ILIKE :search)',
+				{
+					search: `%${searchTerm}%`,
+				},
+			)
 			.orderBy('country.name', 'ASC')
 			.limit(limit)
 			.getMany();
@@ -245,7 +258,9 @@ export class CountriesRepository extends TypeormRepository<CountryEntity> implem
 		filters?: CountryFilters,
 		pagination?: PaginationOptions,
 	): Promise<CountryEntity[] | PaginatedResult<CountryEntity>> {
-		const queryBuilder = this.countriesRepository.createQueryBuilder('country').leftJoinAndSelect('country.taxes', 'tax');
+		const queryBuilder = this.countriesRepository
+			.createQueryBuilder('country')
+			.leftJoinAndSelect('country.taxes', 'tax');
 
 		if (filters) {
 			if (filters.continent) {
@@ -373,7 +388,15 @@ export class CountriesRepository extends TypeormRepository<CountryEntity> implem
 	async getCountryWithAllRelations(code: string): Promise<CountryEntity | null> {
 		return await this.countriesRepository.findOne({
 			where: { code } as FindOptionsWhere<CountryEntity>,
-			relations: ['languages', 'languages.language', 'taxes', 'paymentMethods', 'paymentMethods.paymentMethod', 'users', 'courses'],
+			relations: [
+				'languages',
+				'languages.language',
+				'taxes',
+				'paymentMethods',
+				'paymentMethods.paymentMethod',
+				'users',
+				'courses',
+			],
 		});
 	}
 

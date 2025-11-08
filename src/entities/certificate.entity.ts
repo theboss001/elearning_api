@@ -2,7 +2,7 @@ import { Entity, OneToMany, OneToOne, Column } from 'typeorm';
 import { ApplicationEntity } from './application.entity';
 import { UserCertificateEntity } from './user-certificate.entity';
 import { UserCourseEntity } from './user-course.entity';
-import { CertificateLevelEnum, CertificateTypeEnum } from '@enums/entites-enums';
+import { CertificateLevelEnum, CertificateTypeEnum } from '@enums/entities-enums';
 
 @Entity({ name: 'certificate', comment: 'Certificate attached to a course' })
 export class CertificateEntity extends ApplicationEntity {

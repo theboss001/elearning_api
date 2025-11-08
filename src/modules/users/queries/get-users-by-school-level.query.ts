@@ -1,4 +1,4 @@
-import { SchoolLevelEnum } from '@enums/entites-enums';
+import { SchoolLevelEnum } from '@enums/entities-enums';
 
 export class GetUsersBySchoolLevelQuery {
 	constructor(

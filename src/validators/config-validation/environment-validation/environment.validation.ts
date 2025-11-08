@@ -1,5 +1,13 @@
 import { plainToInstance } from 'class-transformer';
-import { IsNumber, Max, Min, validateSync, IsString, IsNotEmpty, IsOptional } from 'class-validator';
+import {
+	IsNumber,
+	Max,
+	Min,
+	validateSync,
+	IsString,
+	IsNotEmpty,
+	IsOptional,
+} from 'class-validator';
 import { APP_ENVIRONMENT, NODE_ENVIRONMENT } from '@enums/app-environment';
 import { IAppEnvironment, IAppValidationSchema } from '@interfaces/app-environment';
 
@@ -42,6 +50,14 @@ class AppEnvironmentVariable implements IAppValidationSchema {
 	@IsString()
 	@IsOptional()
 	appContact: string;
+
+	@IsString()
+	@IsOptional()
+	resendEmailFrom?: string;
+
+	@IsString()
+	@IsOptional()
+	resendApiKey?: string;
 }
 
 export function validateEnvironment(config: Record<string, unknown>): IAppEnvironment {

@@ -7,7 +7,9 @@ import { AppProvidersTokens } from '@utils/app-constants';
 import { UserEntity } from '@entities/user.entity';
 
 @QueryHandler(GetUsersBySchoolLevelQuery)
-export class GetUsersBySchoolLevelHandler implements IQueryHandler<GetUsersBySchoolLevelQuery, UserEntity[]> {
+export class GetUsersBySchoolLevelHandler
+	implements IQueryHandler<GetUsersBySchoolLevelQuery, UserEntity[]>
+{
 	private readonly logger = new Logger(GetUsersBySchoolLevelHandler.name);
 
 	constructor(

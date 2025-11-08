@@ -112,9 +112,46 @@
     "usernameAlreadyExists": "Orukọ olumulo ti wa tẹlẹ",
     "idRequired": "ID olumulo ti a nilo ko wa na-aghịrọ na-efu",
     "growthStatsDateRequired": "Ọjọ ibẹrẹ tabi ipari ti a nilo ko wa na-aghịrọ na-efu",
-    "alreadyExists": "Olumulo na-aghịrị"
+    "alreadyExists": "Olumulo na-aghịrị",
+	"badCredentials": "Imeeli na ƙasa na masu wanda"
   },
   "country": {
     "notFound": "A ko ri orilẹ-ede"
-  }
+  },
+  "email": {
+		"missing_from_address": "Adirẹsi imeeli 'lati' ko ṣeto. Jọwọ kan si atilẹyin.",
+		"missing_to_address": "Adirẹsi imeeli 'si' ko ṣeto. Jọwọ kan si atilẹyin.",
+		"missing_subject": "Kókòrò imeeli ko ṣeto. Jọwọ kan si atilẹyin.",
+		"missing_template": "A ko ṣeto àwòrán imeeli. Jọwọ kan si atilẹyin.",
+		"missing_templates_dir": "A ko ṣeto itọsọna awọn àwòrán imeeli. Jọwọ kan si atilẹyin.",
+		"sending_failed": "Fifiranṣẹ imeeli kuna. Jọwọ gbiyanju lẹẹkansi nigbamii.",
+		"emailHeader": "Jẹrisi Adirẹsi Imeeli Rẹ",
+		"emailMessage": "Jọwọ tẹ ọna asopọ ni isalẹ lati jẹrisi adirẹsi imeeli rẹ:",
+		"verificationLinkText": "Jẹrisi Imeeli",
+		"verification": {
+			"subject": "Jẹrisi Adirẹsi Imeeli Rẹ",
+			"header": "Jẹrisi Adirẹsi Imeeli Rẹ",
+			"greeting": "Bawo ni! 👋",
+			"message": "O ṣeun fun didapo mọ wa! Lati pari iforukọsilẹ rẹ ati lati ṣe aabo akọọlẹ rẹ, jọwọ jẹrisi adirẹsi imeeli rẹ nipa titẹ bọtini ni isalẹ.",
+			"buttonText": "Jẹrisi Adirẹsi Imeeli",
+			"orCopyLink": "Tabi daakọ ọna asopọ yii",
+			"linkFallbackMessage": "Ti bọtini ko ba ṣiṣẹ, daakọ ati lẹ ọna asopọ yii sinu aṣawakiri rẹ:",
+			"additionalMessage": "Ọna asopọ ijẹrisi yii yoo pari ni wakati 24 fun awọn idi aabo.",
+			"importantLabel": "⏰ Pataki:",
+			"footerText": "Ti o ko ṣẹda akọọlẹ pẹlu wa, jọwọ foju imeeli yii fo tabi kan si ẹgbẹ atilẹyin wa ti o ba ni awọn ibakcdun.",
+			"helpCenter": "Ile-iṣẹ Iranlọwọ",
+			"contactSupport": "Kan si Atilẹyin",
+			"privacyPolicy": "Eto Imulo Aṣiri"
+		},
+		"security": {
+			"newConnection": {
+				"subject": "Iwọle tuntun si akọọlẹ rẹ",
+				"title": "A ti ṣe awari iwọle tuntun",
+				"message": "A ti ṣe awari iwọle tuntun si akọọlẹ rẹ. Ti iwọ ni, ko si iṣe ti o nilo.",
+				"actionText": "Ṣayẹwo aabo akọọlẹ",
+				"notHostWarning": "Ti kii ṣe iwọ ni, a ṣeduro pe ki o ṣe aabo akọọlẹ rẹ lẹsẹkẹsẹ nipa yiyipada ọrọ igbaniwọle rẹ ati ṣiṣi idaniloju meji.",
+				"footerText": "Eyi jẹ ifitonileti aabo. O gba nitori adirẹsi imeeli rẹ ni asopọ pẹlu akọọlẹ E‑Learning."
+			}
+		}
+	}
 }
