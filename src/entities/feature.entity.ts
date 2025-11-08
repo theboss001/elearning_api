@@ -1,8 +1,12 @@
-import { ScopeEnum, StateEnum, FeatureTypeEnum } from '@enums/entites-enums';
+import { ScopeEnum, StateEnum, FeatureTypeEnum } from '@enums/entities-enums';
 import { ApplicationEntity } from './application.entity';
 import { Column, Entity, Index } from 'typeorm';
 
-@Entity({ name: 'feature', schema: 'config', comment: 'Feature toggles for application functionalities' })
+@Entity({
+	name: 'feature',
+	schema: 'config',
+	comment: 'Feature toggles for application functionalities',
+})
 export class FeatureEntity extends ApplicationEntity {
 	@Column({ type: 'varchar' })
 	@Index({ unique: true })

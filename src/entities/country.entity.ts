@@ -6,13 +6,19 @@ import { CountryCourseEntity } from './country-course.entity';
 import { CountryPaymentMethodEntity } from './country-payment-method.entity';
 import { TaxeEntity } from './taxe.entity';
 import { InstructorEntity } from './instructor.entity';
+import { ActivityLogEntity } from './activity-log.entity';
 
 @Entity({ name: 'country', comment: 'country table' })
 export class CountryEntity extends ApplicationEntity {
 	@Column({ type: 'varchar', length: 100, nullable: true })
 	name?: string;
 
-	@Column({ name: 'name_local', type: 'varchar', length: 100, nullable: true })
+	@Column({
+		name: 'name_local',
+		type: 'varchar',
+		length: 100,
+		nullable: true,
+	})
 	nameLocal?: string;
 
 	@Column({ type: 'char', length: 2, nullable: true })
@@ -49,7 +55,12 @@ export class CountryEntity extends ApplicationEntity {
 	})
 	capitalLongitude?: number;
 
-	@Column({ type: 'varchar', length: 100, nullable: true, default: 'USD' })
+	@Column({
+		type: 'varchar',
+		length: 100,
+		nullable: true,
+		default: 'USD',
+	})
 	currency?: string;
 
 	@Column({
@@ -60,7 +71,12 @@ export class CountryEntity extends ApplicationEntity {
 	})
 	currencyLocal?: string;
 
-	@Column({ name: 'currency_code', type: 'char', length: 3, nullable: true })
+	@Column({
+		name: 'currency_code',
+		type: 'char',
+		length: 3,
+		nullable: true,
+	})
 	currencyCode?: string;
 
 	@Column({
@@ -129,7 +145,12 @@ export class CountryEntity extends ApplicationEntity {
 	@Column({ type: 'varchar', length: 10, nullable: true })
 	tld?: string;
 
-	@Column({ name: 'vehicle_code', type: 'varchar', length: 10, nullable: true })
+	@Column({
+		name: 'vehicle_code',
+		type: 'varchar',
+		length: 10,
+		nullable: true,
+	})
 	vehicleCode?: string;
 
 	@OneToMany(() => CountrySupportedLanguageEntity, countryLang => countryLang.country)
@@ -156,4 +177,7 @@ export class CountryEntity extends ApplicationEntity {
 		onUpdate: 'NO ACTION',
 	})
 	taxes: TaxeEntity[];
+
+	@OneToMany(() => ActivityLogEntity, activityLog => activityLog.country)
+	activityLogs: ActivityLogEntity[];
 }

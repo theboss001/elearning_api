@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsNotEmpty, IsEnum } from 'class-validator';
-import { UserActivationStatusEnum } from '@enums/entites-enums';
+import { UserActivationStatusEnum } from '@enums/entities-enums';
 
 export class GetUsersByStatusDto {
 	@ApiProperty({

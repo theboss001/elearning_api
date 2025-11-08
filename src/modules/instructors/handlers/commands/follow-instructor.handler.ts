@@ -27,7 +27,10 @@ export class FollowInstructorHandler implements ICommandHandler<FollowInstructor
 
 		return await this.unitOfWork.executeInTransaction(async manager => {
 			// Validate instructor exists
-			const instructor = await this.instructorsRepository.findInstructorWithFollowers(instructorId, manager);
+			const instructor = await this.instructorsRepository.findInstructorWithFollowers(
+				instructorId,
+				manager,
+			);
 
 			if (!instructor) {
 				this.logger.warn(`Instructor ${instructorId} not found`);
@@ -42,11 +45,19 @@ export class FollowInstructorHandler implements ICommandHandler<FollowInstructor
 			const user = await this.instructorsRepository.findUserById(userId, manager);
 			if (!user) {
 				this.logger.warn(`User ${userId} not found`);
-				await this.exceptionService.NotFoundException('user.notFound', `User with ID ${userId} does not exist`, lang);
+				await this.exceptionService.NotFoundException(
+					'user.notFound',
+					`User with ID ${userId} does not exist`,
+					lang,
+				);
 			}
 
 			// Check if user is already following this instructor
-			const isAlreadyFollowing = await this.instructorsRepository.isUserFollowingInstructor(instructorId, userId, manager);
+			const isAlreadyFollowing = await this.instructorsRepository.isUserFollowingInstructor(
+				instructorId,
+				userId,
+				manager,
+			);
 
 			if (isAlreadyFollowing) {
 				this.logger.warn(`User ${userId} is already following instructor ${instructorId}`);
@@ -65,7 +76,9 @@ export class FollowInstructorHandler implements ICommandHandler<FollowInstructor
 
 			this.logger.log(`User ${userId} successfully followed instructor ${instructorId}`);
 
-			const message = await this.translationService.translate('instructors.followSuccess', { lang });
+			const message = await this.translationService.translate('instructors.followSuccess', {
+				lang,
+			});
 
 			return {
 				message,

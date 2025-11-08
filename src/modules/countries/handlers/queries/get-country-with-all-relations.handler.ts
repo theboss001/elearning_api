@@ -4,7 +4,9 @@ import { CountriesRepository } from '@repositories/countries-repository';
 import { CountryEntity } from '@entities/index';
 
 @QueryHandler(GetCountryWithAllRelationsQuery)
-export class GetCountryWithAllRelationsHandler implements IQueryHandler<GetCountryWithAllRelationsQuery> {
+export class GetCountryWithAllRelationsHandler
+	implements IQueryHandler<GetCountryWithAllRelationsQuery>
+{
 	constructor(private readonly countriesRepository: CountriesRepository) {}
 
 	async execute(query: GetCountryWithAllRelationsQuery): Promise<CountryEntity | null> {

@@ -1,4 +1,4 @@
-import { PaymentMethodProvidersEnum, PaymentMethodTypeEnum } from '@enums/entites-enums';
+import { PaymentMethodProvidersEnum, PaymentMethodTypeEnum } from '@enums/entities-enums';
 import { ApiProperty } from '@nestjs/swagger';
 import { IsEnum, IsBoolean, IsOptional } from 'class-validator';
 

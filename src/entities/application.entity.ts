@@ -1,4 +1,9 @@
-import { PrimaryGeneratedColumn, CreateDateColumn, UpdateDateColumn, DeleteDateColumn } from 'typeorm';
+import {
+	PrimaryGeneratedColumn,
+	CreateDateColumn,
+	UpdateDateColumn,
+	DeleteDateColumn,
+} from 'typeorm';
 import { IApplicationEntity } from '@interfaces/IEntities';
 
 export abstract class ApplicationEntity implements IApplicationEntity {
@@ -13,4 +18,8 @@ export abstract class ApplicationEntity implements IApplicationEntity {
 
 	@DeleteDateColumn({ name: 'deleted_at', nullable: true })
 	deletedAt?: Date;
+
+	getSubjectType(): string {
+		return this.constructor.name.replace('Entity', '');
+	}
 }

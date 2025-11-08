@@ -2,10 +2,16 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { UnitOfWorkService } from './unit-of-work';
 import { CountryEntity, FeatureEntity, InstructorEntity, UserEntity } from '@entities/index';
+import { ActivityLogEntity } from '@entities/activity-log.entity';
+import { AdministratorEntity } from '@entities/administrator.entity';
+import { ApiKeyEntity } from '@entities/api-key.entity';
 import { CountriesRepository } from './countries-repository';
 import { FeaturesRepository } from './features-repository';
 import { InstructorsRepository } from './instructors-repository';
 import { UserRepository } from './user-repository';
+import { ActivityLogRepository } from './activity-log-repository';
+import { AdministratorRepository } from './administrator-repository';
+import { ApiKeyRepository } from './api-key-repository';
 
 @Module({
 	imports: [
@@ -14,7 +20,9 @@ import { UserRepository } from './user-repository';
 			FeatureEntity,
 			InstructorEntity,
 			UserEntity,
-			// Add other entities here as needed
+			ActivityLogEntity,
+			AdministratorEntity,
+			ApiKeyEntity,
 		]),
 	],
 	providers: [
@@ -23,7 +31,9 @@ import { UserRepository } from './user-repository';
 		FeaturesRepository,
 		InstructorsRepository,
 		UserRepository,
-		// Add other repositories here as needed
+		ActivityLogRepository,
+		AdministratorRepository,
+		ApiKeyRepository,
 	],
 	exports: [
 		UnitOfWorkService,
@@ -31,7 +41,9 @@ import { UserRepository } from './user-repository';
 		FeaturesRepository,
 		InstructorsRepository,
 		UserRepository,
-		// Add other repositories here as needed
+		ActivityLogRepository,
+		AdministratorRepository,
+		ApiKeyRepository,
 	],
 })
 export class RepositoriesModule {}

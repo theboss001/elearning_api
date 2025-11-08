@@ -4,7 +4,7 @@ import {
 	InstructorVerificationStatusEnum,
 	InstructorStatusEnum,
 	InstructorEducationLevelEnum,
-} from '@enums/entites-enums/instructor.enum';
+} from '@enums/entities-enums/instructor.enum';
 
 /**
  * DTO for instructor response

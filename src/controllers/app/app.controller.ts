@@ -2,6 +2,7 @@ import { Controller, Get, Query } from '@nestjs/common';
 import { AppService } from '../../app.service';
 import { I18nService, I18nLang } from 'nestjs-i18n';
 import { ApiTags, ApiOperation, ApiQuery } from '@nestjs/swagger';
+import { Public } from 'src/decorators';
 
 @ApiTags('app')
 @Controller()
@@ -13,6 +14,7 @@ export class AppController {
 
 	@Get()
 	@ApiOperation({ summary: 'Get welcome message' })
+	@Public()
 	async getHello(@I18nLang() lang: string): Promise<string> {
 		const message = await this.i18nService.translate('common.welcome', {
 			lang,
@@ -22,6 +24,7 @@ export class AppController {
 
 	@Get('i18n-test')
 	@ApiOperation({ summary: 'Test i18n functionality' })
+	@Public()
 	@ApiQuery({
 		name: 'lang',
 		required: false,

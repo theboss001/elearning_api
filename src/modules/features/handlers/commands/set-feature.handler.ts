@@ -3,7 +3,7 @@ import { SetFeatureCommand } from '../../commands/set-feature.command';
 import { FeaturesRepository } from '@repositories/features-repository';
 import { FeatureSetEvent } from '../../events/feature-set.event';
 import { UnitOfWorkService } from '@repositories/unit-of-work';
-import { ScopeEnum, StateEnum, FeatureTypeEnum } from '@enums/entites-enums';
+import { ScopeEnum, StateEnum, FeatureTypeEnum } from '@enums/entities-enums';
 import { FeatureExceptionsService } from '@exceptions/feature-exceptions.service';
 
 @CommandHandler(SetFeatureCommand)
@@ -21,7 +21,12 @@ export class SetFeatureHandler implements ICommandHandler<SetFeatureCommand, voi
 		const existingFeature = await this.featuresRepository.getFeatureByKey(key);
 
 		if (existingFeature) {
-			await this.featureExceptionService.featureAlreadyExistsException(key, undefined, undefined, lang);
+			await this.featureExceptionService.featureAlreadyExistsException(
+				key,
+				undefined,
+				undefined,
+				lang,
+			);
 			return;
 		}
 

@@ -1,4 +1,4 @@
-import { UserActivationStatusEnum } from '@enums/entites-enums';
+import { UserActivationStatusEnum } from '@enums/entities-enums';
 
 export class GetUsersByStatusQuery {
 	constructor(

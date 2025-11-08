@@ -175,7 +175,10 @@ export interface IFeatureSubscriber {
 	 * @param context - Access context information
 	 * @returns Promise<IFeatureAccessResult> - Validation result
 	 */
-	validateFeatureAccess(featureKey: string, context: IFeatureAccessContext): Promise<IFeatureAccessResult>;
+	validateFeatureAccess(
+		featureKey: string,
+		context: IFeatureAccessContext,
+	): Promise<IFeatureAccessResult>;
 
 	/**
 	 * Record feature access attempt
@@ -191,7 +194,11 @@ export interface IFeatureSubscriber {
 	 * @param context - Access context information
 	 * @returns Promise<boolean> - Whether feature is enabled
 	 */
-	isFeatureEnabled(featureKey: string, scope: Scope, context: IFeatureAccessContext): Promise<boolean>;
+	isFeatureEnabled(
+		featureKey: string,
+		scope: Scope,
+		context: IFeatureAccessContext,
+	): Promise<boolean>;
 
 	/**
 	 * Get feature configuration if accessible
@@ -199,7 +206,10 @@ export interface IFeatureSubscriber {
 	 * @param context - Access context information
 	 * @returns Promise<IFeatureAccessResult> - Feature configuration or denial reason
 	 */
-	getFeatureConfig(featureKey: string, context: IFeatureAccessContext): Promise<IFeatureAccessResult>;
+	getFeatureConfig(
+		featureKey: string,
+		context: IFeatureAccessContext,
+	): Promise<IFeatureAccessResult>;
 
 	/**
 	 * Validate feature state (e.g., not deprecated or removed)
@@ -215,7 +225,10 @@ export interface IFeatureSubscriber {
 	 * @param timeRange - Time range for analytics
 	 * @returns Promise<IFeatureAnalytics> - Usage analytics data
 	 */
-	getFeatureAnalytics(featureKey: string, timeRange?: { from: Date; to: Date }): Promise<IFeatureAnalytics>;
+	getFeatureAnalytics(
+		featureKey: string,
+		timeRange?: { from: Date; to: Date },
+	): Promise<IFeatureAnalytics>;
 }
 
 /**

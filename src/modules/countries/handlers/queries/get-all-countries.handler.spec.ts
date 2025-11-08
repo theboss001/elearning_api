@@ -9,7 +9,7 @@ describe('GetAllCountriesHandler', () => {
 	let handler: GetAllCountriesHandler;
 	let countriesRepository: jest.Mocked<CountriesRepository>;
 
-	const mockCountry: CountryEntity = {
+	const mockCountry = {
 		id: 'test-id',
 		name: 'Test Country',
 		code: 'TC',
@@ -17,14 +17,11 @@ describe('GetAllCountriesHandler', () => {
 		region: 'Test Region',
 		currencyCode: 'TCD',
 		isLandlocked: false,
-		createAt: new Date(),
-		updatedAt: new Date(),
-		deletedAt: null,
 		languages: [],
 		users: [],
 		paymentMethods: [],
 		taxes: [],
-	} as CountryEntity;
+	} as unknown as CountryEntity;
 
 	const mockPaginatedResult: PaginatedResult<CountryEntity> = {
 		data: [mockCountry],

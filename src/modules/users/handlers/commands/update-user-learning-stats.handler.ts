@@ -7,7 +7,9 @@ import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
 
 @CommandHandler(UpdateUserLearningStatsCommand)
-export class UpdateUserLearningStatsHandler implements ICommandHandler<UpdateUserLearningStatsCommand, void> {
+export class UpdateUserLearningStatsHandler
+	implements ICommandHandler<UpdateUserLearningStatsCommand, void>
+{
 	private readonly logger = new Logger(UpdateUserLearningStatsHandler.name);
 
 	constructor(

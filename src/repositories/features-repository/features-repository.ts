@@ -2,9 +2,13 @@ import { Repository, FindOptionsWhere } from 'typeorm';
 import { FeatureEntity } from '../../entities/feature.entity';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { TypeormRepository, PaginationOptions, PaginatedResult } from '@repositories/typeorm-repository';
+import {
+	TypeormRepository,
+	PaginationOptions,
+	PaginatedResult,
+} from '@repositories/typeorm-repository';
 import { IBaseRepository } from '@repositories/base-repository/base-repository.interface';
-import { ScopeEnum, StateEnum, FeatureTypeEnum } from '@enums/entites-enums';
+import { ScopeEnum, StateEnum, FeatureTypeEnum } from '@enums/entities-enums';
 
 export interface FeatureFilters {
 	scope?: ScopeEnum;
@@ -15,7 +19,10 @@ export interface FeatureFilters {
 }
 
 @Injectable()
-export class FeaturesRepository extends TypeormRepository<FeatureEntity> implements IBaseRepository<FeatureEntity> {
+export class FeaturesRepository
+	extends TypeormRepository<FeatureEntity>
+	implements IBaseRepository<FeatureEntity>
+{
 	constructor(
 		@InjectRepository(FeatureEntity)
 		private readonly featuresRepository: Repository<FeatureEntity>,
@@ -26,30 +33,44 @@ export class FeaturesRepository extends TypeormRepository<FeatureEntity> impleme
 	/**
 	 * Get all features with optional filtering and pagination
 	 */
-	async getAllFeatures(filters?: FeatureFilters, pagination?: PaginationOptions): Promise<FeatureEntity[] | PaginatedResult<FeatureEntity>> {
+	async getAllFeatures(
+		filters?: FeatureFilters,
+		pagination?: PaginationOptions,
+	): Promise<FeatureEntity[] | PaginatedResult<FeatureEntity>> {
 		const queryBuilder = this.featuresRepository.createQueryBuilder('feature');
 
 		if (filters) {
 			if (filters.scope) {
-				queryBuilder.andWhere('feature.scope = :scope', { scope: filters.scope });
+				queryBuilder.andWhere('feature.scope = :scope', {
+					scope: filters.scope,
+				});
 			}
 
 			if (filters.state) {
-				queryBuilder.andWhere('feature.state = :state', { state: filters.state });
+				queryBuilder.andWhere('feature.state = :state', {
+					state: filters.state,
+				});
 			}
 
 			if (filters.type) {
-				queryBuilder.andWhere('feature.type = :type', { type: filters.type });
+				queryBuilder.andWhere('feature.type = :type', {
+					type: filters.type,
+				});
 			}
 
 			if (filters.enabled !== undefined) {
-				queryBuilder.andWhere('feature.enabled = :enabled', { enabled: filters.enabled });
+				queryBuilder.andWhere('feature.enabled = :enabled', {
+					enabled: filters.enabled,
+				});
 			}
 
 			if (filters.search) {
-				queryBuilder.andWhere('(feature.key ILIKE :search OR feature.description ILIKE :search)', {
-					search: `%${filters.search}%`,
-				});
+				queryBuilder.andWhere(
+					'(feature.key ILIKE :search OR feature.description ILIKE :search)',
+					{
+						search: `%${filters.search}%`,
+					},
+				);
 			}
 		}
 
@@ -124,7 +145,10 @@ export class FeaturesRepository extends TypeormRepository<FeatureEntity> impleme
 	/**
 	 * Get features by scope and enabled status
 	 */
-	async getFeaturesByScopeAndEnabled(scope: ScopeEnum, enabled: boolean): Promise<FeatureEntity[]> {
+	async getFeaturesByScopeAndEnabled(
+		scope: ScopeEnum,
+		enabled: boolean,
+	): Promise<FeatureEntity[]> {
 		return await this.findBy({ scope, enabled } as FindOptionsWhere<FeatureEntity>, {
 			order: { key: 'ASC' },
 		});
@@ -142,7 +166,10 @@ export class FeaturesRepository extends TypeormRepository<FeatureEntity> impleme
 	/**
 	 * Get features by scope and type
 	 */
-	async getFeaturesByScopeAndType(scope: ScopeEnum, type: FeatureTypeEnum): Promise<FeatureEntity[]> {
+	async getFeaturesByScopeAndType(
+		scope: ScopeEnum,
+		type: FeatureTypeEnum,
+	): Promise<FeatureEntity[]> {
 		return await this.findBy({ scope, type } as FindOptionsWhere<FeatureEntity>, {
 			order: { key: 'ASC' },
 		});
@@ -152,27 +179,43 @@ export class FeaturesRepository extends TypeormRepository<FeatureEntity> impleme
 	 * Get enabled features by scope
 	 */
 	async getEnabledFeaturesByScope(scope: ScopeEnum): Promise<FeatureEntity[]> {
-		return await this.findBy({ scope, enabled: true } as FindOptionsWhere<FeatureEntity>, {
-			order: { key: 'ASC' },
-		});
+		return await this.findBy(
+			{
+				scope,
+				enabled: true,
+			} as FindOptionsWhere<FeatureEntity>,
+			{
+				order: { key: 'ASC' },
+			},
+		);
 	}
 
 	/**
 	 * Get stable features only
 	 */
 	async getStableFeatures(): Promise<FeatureEntity[]> {
-		return await this.findBy({ state: StateEnum.STABLE } as FindOptionsWhere<FeatureEntity>, {
-			order: { key: 'ASC' },
-		});
+		return await this.findBy(
+			{
+				state: StateEnum.STABLE,
+			} as FindOptionsWhere<FeatureEntity>,
+			{
+				order: { key: 'ASC' },
+			},
+		);
 	}
 
 	/**
 	 * Get beta features only
 	 */
 	async getBetaFeatures(): Promise<FeatureEntity[]> {
-		return await this.findBy({ state: StateEnum.BETA } as FindOptionsWhere<FeatureEntity>, {
-			order: { key: 'ASC' },
-		});
+		return await this.findBy(
+			{
+				state: StateEnum.BETA,
+			} as FindOptionsWhere<FeatureEntity>,
+			{
+				order: { key: 'ASC' },
+			},
+		);
 	}
 
 	/**
@@ -180,7 +223,10 @@ export class FeaturesRepository extends TypeormRepository<FeatureEntity> impleme
 	 */
 	async isFeatureEnabled(key: string): Promise<boolean> {
 		const feature = await this.featuresRepository.findOne({
-			where: { key, enabled: true } as FindOptionsWhere<FeatureEntity>,
+			where: {
+				key,
+				enabled: true,
+			} as FindOptionsWhere<FeatureEntity>,
 		});
 		return !!feature;
 	}
@@ -233,7 +279,9 @@ export class FeaturesRepository extends TypeormRepository<FeatureEntity> impleme
 			.groupBy('feature.type')
 			.getRawMany();
 
-		const enabledCount = await this.count({ enabled: true } as FindOptionsWhere<FeatureEntity>);
+		const enabledCount = await this.count({
+			enabled: true,
+		} as FindOptionsWhere<FeatureEntity>);
 		const disabledCount = total - enabledCount;
 
 		return {
@@ -274,7 +322,10 @@ export class FeaturesRepository extends TypeormRepository<FeatureEntity> impleme
 			const updated = await this.updateById(existingFeature.id, featureData);
 			return updated!;
 		} else {
-			return await this.create({ key, ...featureData } as Partial<FeatureEntity>);
+			return await this.create({
+				key,
+				...featureData,
+			} as Partial<FeatureEntity>);
 		}
 	}
 
@@ -282,7 +333,10 @@ export class FeaturesRepository extends TypeormRepository<FeatureEntity> impleme
 	 * Enable feature by key
 	 */
 	async enableFeature(key: string): Promise<boolean> {
-		const result = await this.featuresRepository.update({ key } as FindOptionsWhere<FeatureEntity>, { enabled: true });
+		const result = await this.featuresRepository.update(
+			{ key } as FindOptionsWhere<FeatureEntity>,
+			{ enabled: true },
+		);
 		return result.affected! > 0;
 	}
 
@@ -290,7 +344,10 @@ export class FeaturesRepository extends TypeormRepository<FeatureEntity> impleme
 	 * Disable feature by key
 	 */
 	async disableFeature(key: string): Promise<boolean> {
-		const result = await this.featuresRepository.update({ key } as FindOptionsWhere<FeatureEntity>, { enabled: false });
+		const result = await this.featuresRepository.update(
+			{ key } as FindOptionsWhere<FeatureEntity>,
+			{ enabled: false },
+		);
 		return result.affected! > 0;
 	}
 
@@ -298,7 +355,10 @@ export class FeaturesRepository extends TypeormRepository<FeatureEntity> impleme
 	 * Update feature state by key
 	 */
 	async updateFeatureState(key: string, state: StateEnum): Promise<boolean> {
-		const result = await this.featuresRepository.update({ key } as FindOptionsWhere<FeatureEntity>, { state });
+		const result = await this.featuresRepository.update(
+			{ key } as FindOptionsWhere<FeatureEntity>,
+			{ state },
+		);
 		return result.affected! > 0;
 	}
 

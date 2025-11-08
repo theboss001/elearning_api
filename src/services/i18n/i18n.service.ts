@@ -86,11 +86,17 @@ export class AppI18nService {
 		try {
 			// Try to translate with requested language
 			if (lang && (await this.isLanguageSupported(lang))) {
-				return await this.translate(key, { lang, args });
+				return await this.translate(key, {
+					lang,
+					args,
+				});
 			}
 
 			// Fallback to default language
-			return await this.translate(key, { lang: fallbackLang, args });
+			return await this.translate(key, {
+				lang: fallbackLang,
+				args,
+			});
 		} catch (error) {
 			this.logger.warn(`Translation with fallback failed for key: ${key}`, error);
 			return key;

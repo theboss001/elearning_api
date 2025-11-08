@@ -44,7 +44,12 @@ export class CreateTaxHandler implements ICommandHandler<CreateTaxCommand> {
 			}
 
 			// Create the tax within the transaction
-			return await this.taxesRepository.createTaxForCountry(countryId, rate, validFrom, validTo);
+			return await this.taxesRepository.createTaxForCountry(
+				countryId,
+				rate,
+				validFrom,
+				validTo,
+			);
 		});
 	}
 }

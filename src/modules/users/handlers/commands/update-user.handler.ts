@@ -5,7 +5,7 @@ import { UserRepository } from '@repositories/user-repository';
 import { UnitOfWorkService } from '@repositories/unit-of-work';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
-import { SubscriptionStatusEnum } from '@enums/entites-enums';
+import { SubscriptionStatusEnum } from '@enums/entities-enums';
 
 @CommandHandler(UpdateUserCommand)
 export class UpdateUserHandler implements ICommandHandler<UpdateUserCommand, void> {
@@ -29,12 +29,18 @@ export class UpdateUserHandler implements ICommandHandler<UpdateUserCommand, voi
 				const existingUser = await this.userRepository.findById(userId);
 				if (!existingUser) {
 					this.logger.warn(`User with ID ${userId} not found`);
-					await this.exceptionService.NotFoundException('user.notFound', `User with ID ${userId} does not exist`, lang);
+					await this.exceptionService.NotFoundException(
+						'user.notFound',
+						`User with ID ${userId} does not exist`,
+						lang,
+					);
 				}
 
 				// Check for email conflicts if email is being updated
 				if (updateData.user?.email && updateData.user.email !== existingUser.email) {
-					const emailExists = await this.userRepository.findByEmail(updateData.user.email);
+					const emailExists = await this.userRepository.findByEmail(
+						updateData.user.email,
+					);
 					if (emailExists) {
 						this.logger.warn(`Email ${updateData.user.email} already exists`);
 						await this.exceptionService.ConflictException(
@@ -46,8 +52,13 @@ export class UpdateUserHandler implements ICommandHandler<UpdateUserCommand, voi
 				}
 
 				// Check for username conflicts if username is being updated
-				if (updateData.user?.userName && updateData.user.userName !== existingUser.userName) {
-					const usernameExists = await this.userRepository.findByUserName(updateData.user.userName);
+				if (
+					updateData.user?.userName &&
+					updateData.user.userName !== existingUser.userName
+				) {
+					const usernameExists = await this.userRepository.findByUserName(
+						updateData.user.userName,
+					);
 					if (usernameExists) {
 						this.logger.warn(`Username ${updateData.user.userName} already exists`);
 						await this.exceptionService.ConflictException(
@@ -91,8 +102,15 @@ export class UpdateUserHandler implements ICommandHandler<UpdateUserCommand, voi
 				this.logger.log(`User updated successfully with ID: ${userId}`);
 			});
 		} catch (error) {
-			this.logger.error(`Unexpected error in UpdateUserHandler: ${error.message}`, error.stack);
-			await this.exceptionService.InternalServerErrorException('error.internalServerError', 'Error updating user', lang);
+			this.logger.error(
+				`Unexpected error in UpdateUserHandler: ${error.message}`,
+				error.stack,
+			);
+			await this.exceptionService.InternalServerErrorException(
+				'error.internalServerError',
+				'Error updating user',
+				lang,
+			);
 		}
 	}
 }

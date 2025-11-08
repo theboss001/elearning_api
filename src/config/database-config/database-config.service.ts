@@ -1,6 +1,11 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { TypeOrmModuleOptions } from '@nestjs/typeorm';
-import { IDatabaseConfig, IDatabaseConfigService, IDatabaseValidationSchema, LogLevel } from '@interfaces/database-config';
+import {
+	IDatabaseConfig,
+	IDatabaseConfigService,
+	IDatabaseValidationSchema,
+	LogLevel,
+} from '@interfaces/database-config';
 import { ConfigService } from '@nestjs/config';
 import { EnvironmentConfigService } from '@config/environment-config/environment-config.service';
 import { AppProvidersTokens } from '@utils/app-constants';
@@ -77,7 +82,9 @@ export class DatabaseConfigService implements IDatabaseConfigService<IDatabaseCo
 		const isProduction = this.environmentService.getNodeEnv() === 'production';
 
 		// Check if SSL is explicitly enabled via environment variable
-		const sslEnabled = this.configService.get<string | boolean>('DATABASE_SSL', { infer: true });
+		const sslEnabled = this.configService.get<string | boolean>('DATABASE_SSL', {
+			infer: true,
+		});
 
 		if (sslEnabled === 'false' || sslEnabled === false) {
 			return false;
@@ -93,30 +100,40 @@ export class DatabaseConfigService implements IDatabaseConfigService<IDatabaseCo
 			} = {};
 
 			// Check for explicit rejectUnauthorized setting
-			const rejectUnauthorized = this.configService.get<string | boolean>('DATABASE_SSL_REJECT_UNAUTHORIZED', {
-				infer: true,
-			});
+			const rejectUnauthorized = this.configService.get<string | boolean>(
+				'DATABASE_SSL_REJECT_UNAUTHORIZED',
+				{
+					infer: true,
+				},
+			);
 			if (rejectUnauthorized !== undefined) {
-				sslConfig.rejectUnauthorized = rejectUnauthorized === 'true' || rejectUnauthorized === true;
+				sslConfig.rejectUnauthorized =
+					rejectUnauthorized === 'true' || rejectUnauthorized === true;
 			} else {
 				// Default to false for production (common for managed PostgreSQL services like Render)
 				sslConfig.rejectUnauthorized = false;
 			}
 
 			// Add CA certificate if provided
-			const ca = this.configService.get<string>('DATABASE_SSL_CA', { infer: true });
+			const ca = this.configService.get<string>('DATABASE_SSL_CA', {
+				infer: true,
+			});
 			if (ca) {
 				sslConfig.ca = ca;
 			}
 
 			// Add client certificate if provided
-			const cert = this.configService.get<string>('DATABASE_SSL_CERT', { infer: true });
+			const cert = this.configService.get<string>('DATABASE_SSL_CERT', {
+				infer: true,
+			});
 			if (cert) {
 				sslConfig.cert = cert;
 			}
 
 			// Add client key if provided
-			const key = this.configService.get<string>('DATABASE_SSL_KEY', { infer: true });
+			const key = this.configService.get<string>('DATABASE_SSL_KEY', {
+				infer: true,
+			});
 			if (key) {
 				sslConfig.key = key;
 			}
@@ -258,7 +275,7 @@ export class DatabaseConfigService implements IDatabaseConfigService<IDatabaseCo
 			password: this.getPassword(),
 			synchronize: this.getSynchronize(),
 			autoLoadEntities: true,
-			migrations: [__dirname + '/../../migrations/**'],
+			migrations: [__dirname + '/../../database/migrations/**'],
 			migrationsRun: true,
 			migrationsTableName: 'migrations',
 			migrationsTransactionMode: 'all',
@@ -266,6 +283,7 @@ export class DatabaseConfigService implements IDatabaseConfigService<IDatabaseCo
 			subscribers: [__dirname + '/../../subscribers/*.subscriber.{ts,js}'],
 			logging: this.getLogging(),
 			cache: false,
+			schema: 'public',
 		};
 
 		// Add SSL configuration if enabled (for PostgreSQL, SSL goes in extra.ssl)

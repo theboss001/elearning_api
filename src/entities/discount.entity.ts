@@ -1,5 +1,5 @@
 import { Column, Entity, OneToMany } from 'typeorm';
-import { ApplicationEntity } from '.';
+import { ApplicationEntity } from './application.entity';
 import { CourseOrderEntity } from './course-order.entity';
 
 @Entity({

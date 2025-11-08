@@ -3,7 +3,7 @@ import { QueryBus } from '@nestjs/cqrs';
 import { ApiTags, ApiOperation, ApiResponse, ApiParam, ApiQuery } from '@nestjs/swagger';
 import { CurrentLanguage } from 'src/decorators';
 import { UserEntity } from '@entities/user.entity';
-import { UserActivationStatusEnum, SchoolLevelEnum } from '@enums/entites-enums';
+import { UserActivationStatusEnum, SchoolLevelEnum } from '@enums/entities-enums';
 
 import {
 	SearchUsersQuery,
@@ -26,9 +26,26 @@ export class UsersSearchController {
 		summary: 'Search users',
 		description: 'Search users by name, email, or username with pagination options',
 	})
-	@ApiQuery({ name: 'searchTerm', description: 'Search term (minimum 2 characters)', type: 'string', example: 'john' })
-	@ApiQuery({ name: 'limit', description: 'Maximum number of results', type: 'number', required: false, example: 10 })
-	@ApiQuery({ name: 'offset', description: 'Number of results to skip', type: 'number', required: false, example: 0 })
+	@ApiQuery({
+		name: 'searchTerm',
+		description: 'Search term (minimum 2 characters)',
+		type: 'string',
+		example: 'john',
+	})
+	@ApiQuery({
+		name: 'limit',
+		description: 'Maximum number of results',
+		type: 'number',
+		required: false,
+		example: 10,
+	})
+	@ApiQuery({
+		name: 'offset',
+		description: 'Number of results to skip',
+		type: 'number',
+		required: false,
+		example: 0,
+	})
 	@ApiQuery({
 		name: 'fields',
 		description: 'Fields to search in (comma-separated)',
@@ -37,7 +54,10 @@ export class UsersSearchController {
 		example: 'firstName,lastName,email',
 	})
 	@ApiResponse({ status: 200, description: 'Users found' })
-	@ApiResponse({ status: 400, description: 'Bad request - search term too short' })
+	@ApiResponse({
+		status: 400,
+		description: 'Bad request - search term too short',
+	})
 	@ApiResponse({ status: 500, description: 'Internal server error' })
 	async searchUsers(
 		@Query('searchTerm') searchTerm: string,
@@ -57,70 +77,121 @@ export class UsersSearchController {
 
 	@Get('by-country/:countryCode')
 	@ApiOperation({ summary: 'Get users by country' })
-	@ApiParam({ name: 'countryCode', description: 'Country code', type: 'string' })
+	@ApiParam({
+		name: 'countryCode',
+		description: 'Country code',
+		type: 'string',
+	})
 	@ApiResponse({ status: 200, description: 'Users found' })
 	@ApiResponse({ status: 500, description: 'Internal server error' })
-	async getUsersByCountry(@Param('countryCode') countryCode: string, @CurrentLanguage() lang?: string): Promise<UserEntity[]> {
+	async getUsersByCountry(
+		@Param('countryCode') countryCode: string,
+		@CurrentLanguage() lang?: string,
+	): Promise<UserEntity[]> {
 		const query = new GetUsersByCountryQuery(countryCode, lang);
 		return this.queryBus.execute(query);
 	}
 
 	@Get('by-status/:status')
 	@ApiOperation({ summary: 'Get users by status' })
-	@ApiParam({ name: 'status', description: 'User status', type: 'string' })
+	@ApiParam({
+		name: 'status',
+		description: 'User status',
+		type: 'string',
+	})
 	@ApiResponse({ status: 200, description: 'Users found' })
 	@ApiResponse({ status: 500, description: 'Internal server error' })
-	async getUsersByStatus(@Param('status') status: string, @CurrentLanguage() lang?: string): Promise<UserEntity[]> {
+	async getUsersByStatus(
+		@Param('status') status: string,
+		@CurrentLanguage() lang?: string,
+	): Promise<UserEntity[]> {
 		const query = new GetUsersByStatusQuery(status as UserActivationStatusEnum, lang);
 		return this.queryBus.execute(query);
 	}
 
 	@Get('by-school-level/:schoolLevel')
 	@ApiOperation({ summary: 'Get users by school level' })
-	@ApiParam({ name: 'schoolLevel', description: 'School level', type: 'string' })
+	@ApiParam({
+		name: 'schoolLevel',
+		description: 'School level',
+		type: 'string',
+	})
 	@ApiResponse({ status: 200, description: 'Users found' })
 	@ApiResponse({ status: 500, description: 'Internal server error' })
-	async getUsersBySchoolLevel(@Param('schoolLevel') schoolLevel: string, @CurrentLanguage() lang?: string): Promise<UserEntity[]> {
+	async getUsersBySchoolLevel(
+		@Param('schoolLevel') schoolLevel: string,
+		@CurrentLanguage() lang?: string,
+	): Promise<UserEntity[]> {
 		const query = new GetUsersBySchoolLevelQuery(schoolLevel as SchoolLevelEnum, lang);
 		return this.queryBus.execute(query);
 	}
 
 	@Get('active')
 	@ApiOperation({ summary: 'Get active users' })
-	@ApiQuery({ name: 'days', description: 'Number of days', type: 'number' })
+	@ApiQuery({
+		name: 'days',
+		description: 'Number of days',
+		type: 'number',
+	})
 	@ApiResponse({ status: 200, description: 'Active users found' })
 	@ApiResponse({ status: 500, description: 'Internal server error' })
-	async getActiveUsers(@Query('days') days: number, @CurrentLanguage() lang?: string): Promise<UserEntity[]> {
+	async getActiveUsers(
+		@Query('days') days: number,
+		@CurrentLanguage() lang?: string,
+	): Promise<UserEntity[]> {
 		const query = new GetActiveUsersQuery(days, lang);
 		return this.queryBus.execute(query);
 	}
 
 	@Get('inactive')
 	@ApiOperation({ summary: 'Get inactive users' })
-	@ApiQuery({ name: 'daysSinceLastActive', description: 'Days since last active', type: 'number' })
+	@ApiQuery({
+		name: 'daysSinceLastActive',
+		description: 'Days since last active',
+		type: 'number',
+	})
 	@ApiResponse({ status: 200, description: 'Inactive users found' })
 	@ApiResponse({ status: 500, description: 'Internal server error' })
-	async getInactiveUsers(@Query('daysSinceLastActive') daysSinceLastActive: number, @CurrentLanguage() lang?: string): Promise<UserEntity[]> {
+	async getInactiveUsers(
+		@Query('daysSinceLastActive') daysSinceLastActive: number,
+		@CurrentLanguage() lang?: string,
+	): Promise<UserEntity[]> {
 		const query = new GetInactiveUsersQuery(daysSinceLastActive, lang);
 		return this.queryBus.execute(query);
 	}
 
 	@Get('leaderboard')
 	@ApiOperation({ summary: 'Get leaderboard' })
-	@ApiQuery({ name: 'limit', description: 'Limit number of results', type: 'number', required: false })
+	@ApiQuery({
+		name: 'limit',
+		description: 'Limit number of results',
+		type: 'number',
+		required: false,
+	})
 	@ApiResponse({ status: 200, description: 'Leaderboard data' })
 	@ApiResponse({ status: 500, description: 'Internal server error' })
-	async getLeaderboard(@Query('limit') limit?: number, @CurrentLanguage() lang?: string): Promise<UserEntity[]> {
+	async getLeaderboard(
+		@Query('limit') limit?: number,
+		@CurrentLanguage() lang?: string,
+	): Promise<UserEntity[]> {
 		const query = new GetLeaderboardQuery(limit, lang);
 		return this.queryBus.execute(query);
 	}
 
 	@Get('top-performers')
 	@ApiOperation({ summary: 'Get top performers' })
-	@ApiQuery({ name: 'limit', description: 'Limit number of results', type: 'number', required: false })
+	@ApiQuery({
+		name: 'limit',
+		description: 'Limit number of results',
+		type: 'number',
+		required: false,
+	})
 	@ApiResponse({ status: 200, description: 'Top performers data' })
 	@ApiResponse({ status: 500, description: 'Internal server error' })
-	async getTopPerformers(@Query('limit') limit?: number, @CurrentLanguage() lang?: string): Promise<UserEntity[]> {
+	async getTopPerformers(
+		@Query('limit') limit?: number,
+		@CurrentLanguage() lang?: string,
+	): Promise<UserEntity[]> {
 		const query = new GetTopPerformersQuery(limit, lang);
 		return this.queryBus.execute(query);
 	}

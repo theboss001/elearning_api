@@ -8,7 +8,9 @@ import { PaginatedResult } from '@repositories/typeorm-repository';
 export class GetAllCountriesHandler implements IQueryHandler<GetAllCountriesQuery> {
 	constructor(private readonly countriesRepository: CountriesRepository) {}
 
-	async execute(query: GetAllCountriesQuery): Promise<CountryEntity[] | PaginatedResult<CountryEntity>> {
+	async execute(
+		query: GetAllCountriesQuery,
+	): Promise<CountryEntity[] | PaginatedResult<CountryEntity>> {
 		const { filters, pagination } = query;
 		return await this.countriesRepository.getAllCountries(filters, pagination);
 	}

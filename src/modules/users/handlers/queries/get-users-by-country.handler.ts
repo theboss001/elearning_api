@@ -7,7 +7,9 @@ import { AppProvidersTokens } from '@utils/app-constants';
 import { UserEntity } from '@entities/user.entity';
 
 @QueryHandler(GetUsersByCountryQuery)
-export class GetUsersByCountryHandler implements IQueryHandler<GetUsersByCountryQuery, UserEntity[]> {
+export class GetUsersByCountryHandler
+	implements IQueryHandler<GetUsersByCountryQuery, UserEntity[]>
+{
 	private readonly logger = new Logger(GetUsersByCountryHandler.name);
 
 	constructor(
@@ -27,7 +29,11 @@ export class GetUsersByCountryHandler implements IQueryHandler<GetUsersByCountry
 			return users;
 		} catch (error) {
 			this.logger.error(`Error getting users by country: ${error.message}`, error.stack);
-			await this.exceptionService.InternalServerErrorException('error.internalServerError', 'Error getting users by country', lang);
+			await this.exceptionService.InternalServerErrorException(
+				'error.internalServerError',
+				'Error getting users by country',
+				lang,
+			);
 		}
 	}
 }

@@ -73,7 +73,21 @@ export class LanguageDetectionMiddleware implements NestMiddleware {
 	 * Get the first supported language from the list
 	 */
 	private getSupportedLanguage(languages: string[]): string {
-		const supportedLanguages = ['en', 'fr', 'es', 'de', 'ar', 'sw', 'am', 'yo', 'ig', 'ha', 'zu', 'af', 'ln'];
+		const supportedLanguages = [
+			'en',
+			'fr',
+			'es',
+			'de',
+			'ar',
+			'sw',
+			'am',
+			'yo',
+			'ig',
+			'ha',
+			'zu',
+			'af',
+			'ln',
+		];
 
 		for (const lang of languages) {
 			const normalizedLang = this.normalizeLanguageCode(lang);

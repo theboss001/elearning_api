@@ -1,0 +1,20 @@
+<html>
+	<head>
+		{{> styles}}
+	</head>
+	<body>
+		<div class="container">
+			<div class="header header--primary">{{welcomeTitle}}</div>
+			<div class="content">
+				<p>{{welcomeMessage}}</p>
+                <p>{{additionalMessage}}</p>
+				{{#if actionUrl}}
+					<a href="{{actionUrl}}" class="button button--primary">{{actionText}}</a>
+				{{/if}}
+			</div>
+			<div class="footer">
+				{{footerText}}
+			</div>
+		</div>
+	</body>
+</html>

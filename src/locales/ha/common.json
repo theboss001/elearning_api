@@ -112,9 +112,46 @@
     "usernameAlreadyExists": "Sunan mai amfani ya riga ya wanzu",
     "idRequired": "ID na mai amfani da ake bukata mank",
     "growthStatsDateRequired": "Ranar farko ko ƙarshe da ake bukata mank",
-    "alreadyExists": "Mai amfani ya riga ya wanzu"
+    "alreadyExists": "Mai amfani ya riga ya wanzu",
+	"badCredentials": "Imel na ƙasa na masu wanda"
   },
   "country": {
     "notFound": "Ba a sami ƙasa ba"
-  }
+  },
+  "email": {
+		"missing_from_address": "Adireshin imel ɗin 'daga' ba a saita shi ba. Da fatan za a tuntuɓi tallafi.",
+		"missing_to_address": "Adireshin imel ɗin 'zuwa' ba a saita shi ba. Da fatan za a tuntuɓi tallafi.",
+		"missing_subject": "Batutuwan imel ba a saita shi ba. Da fatan za a tuntuɓi tallafi.",
+		"missing_template": "Samfurin imel ba a saita shi ba. Da fatan za a tuntuɓi tallafi.",
+		"missing_templates_dir": "Babban fayil ɗin samfuran imel ba a saita shi ba. Da fatan za a tuntuɓi tallafi.",
+		"sending_failed": "Aika imel ya gaza. Da fatan za a sake gwadawa daga baya.",
+		"emailHeader": "Tabbatar da Adireshin Imel ɗinku",
+		"emailMessage": "Da fatan za a danna mahaɗin da ke ƙasa don tabbatar da adireshin imel ɗinku:",
+		"verificationLinkText": "Tabbatar da Imel",
+		"verification": {
+			"subject": "Tabbatar da Adireshin Imel ɗinku",
+			"header": "Tabbatar da Adireshin Imel ɗinku",
+			"greeting": "Sannu! 👋",
+			"message": "Mun gode da shigowa tare da mu! Don kammala rajistar ku da kare asusunku, da fatan za a tabbatar da adireshin imel ɗinku ta hanyar danna maɓallin da ke ƙasa.",
+			"buttonText": "Tabbatar da Adireshin Imel",
+			"orCopyLink": "Ko kwafi wannan hanyar haɗin",
+			"linkFallbackMessage": "Idan maɓallin bai yi aiki ba, kwafi wannan hanyar haɗin kuma liƙa shi a cikin mai binciken ku:",
+			"additionalMessage": "Wannan hanyar haɗin tabbatarwa zai ƙare cikin sa'o'i 24 saboda dalilan tsaro.",
+			"importantLabel": "⏰ Muhimmi:",
+			"footerText": "Idan ba ku ƙirƙiri asusu tare da mu ba, da fatan za a yi watsi da wannan imel ko ku tuntuɓi ƙungiyar tallafi idan kuna da damuwa.",
+			"helpCenter": "Cibiyar Taimako",
+			"contactSupport": "Tuntuɓi Tallafi",
+			"privacyPolicy": "Manufar Sirri"
+		},
+		"security": {
+			"newConnection": {
+				"subject": "An shiga sabon na'ura zuwa asusunka",
+				"title": "An gano sabon shiga",
+				"message": "Mun lura da sabon shiga zuwa asusunka. Idan kai ne, babu abin da za ka yi.",
+				"actionText": "Duba tsaron asusu",
+				"notHostWarning": "Idan ba kai bane, muna ba da shawarar ka kare asusunka nan da nan ta hanyar canza kalmar sirri da kunna tabbatarwa sau biyu.",
+				"footerText": "Wannan saƙon tsaro ne. Kana karɓarsa ne saboda imel ɗinka yana da alaƙa da asusun E‑Learning."
+			}
+		}
+	}
 }

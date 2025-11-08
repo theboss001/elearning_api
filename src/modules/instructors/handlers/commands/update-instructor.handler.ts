@@ -57,7 +57,9 @@ export class UpdateInstructorHandler implements ICommandHandler<UpdateInstructor
 					const languageRepo = manager.getRepository(SupportedLanguageEntity);
 					const existingLanguages = await languageRepo
 						.createQueryBuilder('lang')
-						.where('lang.id IN (:...languageIds)', { languageIds })
+						.where('lang.id IN (:...languageIds)', {
+							languageIds,
+						})
 						.getMany();
 
 					if (existingLanguages.length !== languageIds.length) {

@@ -7,7 +7,9 @@ import { AppProvidersTokens } from '@utils/app-constants';
 import { LearningProgress } from '@repositories/user-repository/user-repository.interface';
 
 @QueryHandler(GetUserLearningProgressQuery)
-export class GetUserLearningProgressHandler implements IQueryHandler<GetUserLearningProgressQuery, LearningProgress> {
+export class GetUserLearningProgressHandler
+	implements IQueryHandler<GetUserLearningProgressQuery, LearningProgress>
+{
 	private readonly logger = new Logger(GetUserLearningProgressHandler.name);
 
 	constructor(
@@ -37,7 +39,10 @@ export class GetUserLearningProgressHandler implements IQueryHandler<GetUserLear
 			this.logger.log(`Retrieved learning progress for user ID: ${userId}`);
 			return progress;
 		} catch (error) {
-			this.logger.error(`Error getting user learning progress: ${error.message}`, error.stack);
+			this.logger.error(
+				`Error getting user learning progress: ${error.message}`,
+				error.stack,
+			);
 			throw error;
 		}
 	}

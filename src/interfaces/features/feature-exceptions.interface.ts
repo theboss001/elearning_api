@@ -10,7 +10,11 @@ export interface IFeatureExceptions {
 	 * @param options - Optons to be passed to the exception
 	 * @param lang - language to translate the message into
 	 */
-	noFeaturesDefinedException(message?: string, options?: HttpExceptionOptions | string, lang?: string): Promise<void>;
+	noFeaturesDefinedException(
+		message?: string,
+		options?: HttpExceptionOptions | string,
+		lang?: string,
+	): Promise<void>;
 
 	/**
 	 * Throw when a specific feature is not found
@@ -19,7 +23,12 @@ export interface IFeatureExceptions {
 	 * @param options - the option to be passed to the exception
 	 * @param lang - language to translate the message into
 	 */
-	featureNotFoundException(featureKey: string, message: string, options?: HttpExceptionOptions | string, lang?: string): Promise<void>;
+	featureNotFoundException(
+		featureKey: string,
+		message: string,
+		options?: HttpExceptionOptions | string,
+		lang?: string,
+	): Promise<void>;
 
 	/**
 	 * Throw when a feature is disabled or not available
@@ -28,7 +37,12 @@ export interface IFeatureExceptions {
 	 * @param options - Additional exception options
 	 * @param lang - Language for translation
 	 */
-	featureDisabledException(featureKey: string, message: string, options?: HttpExceptionOptions | string, lang?: string): Promise<void>;
+	featureDisabledException(
+		featureKey: string,
+		message: string,
+		options?: HttpExceptionOptions | string,
+		lang?: string,
+	): Promise<void>;
 
 	/**
 	 * Throw when a feature is not available in the user's scope (country, region, etc.)
@@ -85,7 +99,12 @@ export interface IFeatureExceptions {
 	 * @param options - Additional exception options
 	 * @param lang - Language for translation
 	 */
-	featureValidationException(featureKey: string, message: string, options?: HttpExceptionOptions | string, lang?: string): Promise<void>;
+	featureValidationException(
+		featureKey: string,
+		message: string,
+		options?: HttpExceptionOptions | string,
+		lang?: string,
+	): Promise<void>;
 
 	/**
 	 * Throw when feature configuration is invalid or missing
@@ -94,7 +113,12 @@ export interface IFeatureExceptions {
 	 * @param options - Additional exception options
 	 * @param lang - Language for translation
 	 */
-	featureConfigurationException(featureKey: string, message: string, options?: HttpExceptionOptions | string, lang?: string): Promise<void>;
+	featureConfigurationException(
+		featureKey: string,
+		message: string,
+		options?: HttpExceptionOptions | string,
+		lang?: string,
+	): Promise<void>;
 
 	/**
 	 * Throw when trying to create a feature that already exists
@@ -103,7 +127,17 @@ export interface IFeatureExceptions {
 	 * @param options - The options to be passed to the exception
 	 * @param lang - Language for translation
 	 */
-	featureAlreadyExistsException(featureKey: string, message?: string, options?: HttpExceptionOptions | string, lang?: string): Promise<void>;
+	featureAlreadyExistsException(
+		featureKey: string,
+		message?: string,
+		options?: HttpExceptionOptions | string,
+		lang?: string,
+	): Promise<void>;
 
-	invalidKeyFormat(featureKey: string, message?: string, options?: HttpExceptionOptions | string, lang?: string): Promise<void>;
+	invalidKeyFormat(
+		featureKey: string,
+		message?: string,
+		options?: HttpExceptionOptions | string,
+		lang?: string,
+	): Promise<void>;
 }

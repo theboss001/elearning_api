@@ -8,7 +8,9 @@ import { PaginatedResult } from '@repositories/typeorm-repository';
 export class GetCountriesWithTaxesHandler implements IQueryHandler<GetCountriesWithTaxesQuery> {
 	constructor(private readonly countriesRepository: CountriesRepository) {}
 
-	async execute(query: GetCountriesWithTaxesQuery): Promise<CountryEntity[] | PaginatedResult<CountryEntity>> {
+	async execute(
+		query: GetCountriesWithTaxesQuery,
+	): Promise<CountryEntity[] | PaginatedResult<CountryEntity>> {
 		const { filters, pagination } = query;
 		return await this.countriesRepository.getCountriesWithTaxes(filters, pagination);
 	}

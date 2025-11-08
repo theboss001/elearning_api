@@ -1,6 +1,17 @@
 import { IDatabaseConfig } from '@interfaces/database-config';
 import { plainToInstance } from 'class-transformer';
-import { IsString, IsNumber, Max, Min, validateSync, IsBoolean, IsArray, IsObject, IsNotEmpty, IsOptional } from 'class-validator';
+import {
+	IsString,
+	IsNumber,
+	Max,
+	Min,
+	validateSync,
+	IsBoolean,
+	IsArray,
+	IsObject,
+	IsNotEmpty,
+	IsOptional,
+} from 'class-validator';
 
 class DatabaseConfigVariables implements IDatabaseConfig {
 	@IsString()
@@ -142,7 +153,10 @@ class DatabaseConfigVariables implements IDatabaseConfig {
 
 	@IsObject()
 	@IsOptional()
-	queryCache?: { duration: number; type: 'redis' | 'memory' | 'database' };
+	queryCache?: {
+		duration: number;
+		type: 'redis' | 'memory' | 'database';
+	};
 
 	@IsOptional()
 	extra?: any;

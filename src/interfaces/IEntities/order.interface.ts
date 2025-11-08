@@ -1,4 +1,4 @@
-import { OrderStatusEnum, FulfillmentStatusEnum } from '@enums/entites-enums';
+import { OrderStatusEnum, FulfillmentStatusEnum } from '@enums/entities-enums';
 
 export interface IOrder {
 	// Order Identification

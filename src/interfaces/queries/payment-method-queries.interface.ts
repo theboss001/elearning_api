@@ -1,5 +1,5 @@
 import { PaginationOptions } from './pagination.interface';
-import { PaymentMethodProvidersEnum, PaymentMethodTypeEnum } from '@enums/entites-enums';
+import { PaymentMethodProvidersEnum, PaymentMethodTypeEnum } from '@enums/entities-enums';
 
 export interface PaymentMethodFilters {
 	provider?: PaymentMethodProvidersEnum;

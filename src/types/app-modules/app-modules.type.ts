@@ -2,7 +2,9 @@ import { Type, DynamicModule, ForwardReference, Abstract, Provider } from '@nest
 
 export type ProvidersType = Provider[];
 
-export type ImportsType = Array<Type<any> | DynamicModule | Promise<DynamicModule> | ForwardReference>;
+export type ImportsType = Array<
+	Type<any> | DynamicModule | Promise<DynamicModule> | ForwardReference
+>;
 
 export type ControllersType = Type<any>[];
 

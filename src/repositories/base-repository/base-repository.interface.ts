@@ -1,4 +1,11 @@
-import { FindOptionsWhere, FindManyOptions, FindOneOptions, UpdateResult, DeleteResult, DeepPartial } from 'typeorm';
+import {
+	FindOptionsWhere,
+	FindManyOptions,
+	FindOneOptions,
+	UpdateResult,
+	DeleteResult,
+	DeepPartial,
+} from 'typeorm';
 import { ApplicationEntity } from '@entities/application.entity';
 import { PaginationOptions, PaginatedResult } from '../typeorm-repository/typeorm-repository';
 

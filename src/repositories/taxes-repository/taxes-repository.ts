@@ -2,7 +2,11 @@ import { Repository } from 'typeorm';
 import { TaxeEntity } from '../../entities/taxe.entity';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { TypeormRepository, PaginationOptions, PaginatedResult } from '@repositories/typeorm-repository';
+import {
+	TypeormRepository,
+	PaginationOptions,
+	PaginatedResult,
+} from '@repositories/typeorm-repository';
 
 // Export PaginationOptions for use in other modules
 export { PaginationOptions } from '@repositories/typeorm-repository';
@@ -16,7 +20,10 @@ export interface TaxFilters {
 }
 
 @Injectable()
-export class TaxesRepository extends TypeormRepository<TaxeEntity> implements IBaseRepository<TaxeEntity> {
+export class TaxesRepository
+	extends TypeormRepository<TaxeEntity>
+	implements IBaseRepository<TaxeEntity>
+{
 	constructor(
 		@InjectRepository(TaxeEntity)
 		private readonly taxesRepository: Repository<TaxeEntity>,
@@ -27,12 +34,17 @@ export class TaxesRepository extends TypeormRepository<TaxeEntity> implements IB
 	/**
 	 * Get all taxes with optional filtering and pagination
 	 */
-	async getAllTaxes(filters?: TaxFilters, pagination?: PaginationOptions): Promise<TaxeEntity[] | PaginatedResult<TaxeEntity>> {
-		const queryBuilder = this.taxesRepository.createQueryBuilder('tax').leftJoinAndSelect('tax.country', 'country');
+	async getAllTaxes(
+		filters?: TaxFilters,
+		pagination?: PaginationOptions,
+	): Promise<TaxeEntity[] | PaginatedResult<TaxeEntity>> {
+		const queryBuilder = this.taxesRepository
+			.createQueryBuilder('taxe')
+			.leftJoinAndSelect('taxe.country', 'country');
 
 		if (filters) {
 			if (filters.countryId) {
-				queryBuilder.andWhere('tax.countryId = :countryId', {
+				queryBuilder.andWhere('taxe.country_id = :countryId', {
 					countryId: filters.countryId,
 				});
 			}
@@ -44,7 +56,7 @@ export class TaxesRepository extends TypeormRepository<TaxeEntity> implements IB
 			}
 
 			if (filters.rate !== undefined) {
-				queryBuilder.andWhere('tax.rate = :rate', {
+				queryBuilder.andWhere('taxe.rate = :rate', {
 					rate: filters.rate,
 				});
 			}
@@ -53,16 +65,17 @@ export class TaxesRepository extends TypeormRepository<TaxeEntity> implements IB
 				const now = new Date();
 				if (filters.isActive) {
 					queryBuilder.andWhere(
-						'(tax.validFrom IS NULL OR tax.validFrom <= :now) AND (tax.validTo IS NULL OR tax.validTo >= :now)',
+						'(taxe.validFrom IS NULL OR taxe.validFrom <= :now) AND (taxe.validTo IS NULL OR taxe.validTo >= :now)',
 						{ now },
 					);
 				} else {
-					queryBuilder.andWhere('(tax.validFrom > :now OR tax.validTo < :now)', { now });
+					// eslint-disable-next-line prettier/prettier
+					queryBuilder.andWhere('(taxe.validFrom > :now OR taxe.validTo < :now)', { now });
 				}
 			}
 		}
 
-		queryBuilder.orderBy('tax.rate', 'ASC');
+		queryBuilder.orderBy('taxe.rate', 'ASC');
 
 		if (pagination?.page && pagination?.limit) {
 			const offset = (pagination.page - 1) * pagination.limit;
@@ -88,10 +101,10 @@ export class TaxesRepository extends TypeormRepository<TaxeEntity> implements IB
 	 */
 	async getTaxesByCountryCode(countryCode: string): Promise<TaxeEntity[]> {
 		return await this.taxesRepository
-			.createQueryBuilder('tax')
+			.createQueryBuilder('taxe')
 			.leftJoinAndSelect('tax.country', 'country')
 			.where('country.code = :countryCode', { countryCode })
-			.orderBy('tax.rate', 'ASC')
+			.orderBy('taxe.rate', 'ASC')
 			.getMany();
 	}
 
@@ -101,18 +114,26 @@ export class TaxesRepository extends TypeormRepository<TaxeEntity> implements IB
 	async getActiveTaxesByCountry(countryId: string): Promise<TaxeEntity[]> {
 		const now = new Date();
 		return await this.taxesRepository
-			.createQueryBuilder('tax')
-			.leftJoinAndSelect('tax.country', 'country')
-			.where('tax.countryId = :countryId', { countryId })
-			.andWhere('(tax.validFrom IS NULL OR tax.validFrom <= :now) AND (tax.validTo IS NULL OR tax.validTo >= :now)', { now })
-			.orderBy('tax.rate', 'ASC')
+			.createQueryBuilder('taxe')
+			.leftJoinAndSelect('taxe.country', 'country')
+			.where('taxe.countryId = :countryId', { countryId })
+			.andWhere(
+				'(taxe.validFrom IS NULL OR taxe.validFrom <= :now) AND (taxe.validTo IS NULL OR taxe.validTo >= :now)',
+				{ now },
+			)
+			.orderBy('taxe.rate', 'ASC')
 			.getMany();
 	}
 
 	/**
 	 * Create a new tax for a country
 	 */
-	async createTaxForCountry(countryId: string, rate: number, validFrom?: Date, validTo?: Date): Promise<TaxeEntity> {
+	async createTaxForCountry(
+		countryId: string,
+		rate: number,
+		validFrom?: Date,
+		validTo?: Date,
+	): Promise<TaxeEntity> {
 		const tax = this.taxesRepository.create({
 			countryId,
 			rate,

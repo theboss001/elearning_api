@@ -13,7 +13,10 @@ const DatabaseConfigProviders: ProvidersType = [
 	},
 ];
 
-const DatabaseConfigImports: ImportsType = [ConfigModule.forFeature(databaseConfig), EnvironmentConfigModule];
+const DatabaseConfigImports: ImportsType = [
+	ConfigModule.forFeature(databaseConfig),
+	EnvironmentConfigModule,
+];
 
 const DatabaseConfigExports = [AppProvidersTokens.APP_DATABASE_CONFIG_SERVICE];
 

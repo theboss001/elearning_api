@@ -1,3 +1,6 @@
+export * from './activity-log.entity';
+export * from './administrator.entity';
+export * from './api-key.entity';
 export * from './application.entity';
 export * from './badge.entity';
 export * from './certificate.entity';

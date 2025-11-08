@@ -9,7 +9,9 @@ import { CountryPaymentMethodEntity } from '@entities/country-payment-method.ent
 import { AppTranslationService } from '@services/i18n/app-translation.service';
 
 @CommandHandler(RemovePaymentMethodFromCountryCommand)
-export class RemovePaymentMethodFromCountryHandler implements ICommandHandler<RemovePaymentMethodFromCountryCommand> {
+export class RemovePaymentMethodFromCountryHandler
+	implements ICommandHandler<RemovePaymentMethodFromCountryCommand>
+{
 	private readonly logger = new Logger(RemovePaymentMethodFromCountryHandler.name);
 	constructor(
 		private readonly paymentMethodsRepository: PaymentMethodsRepository,
@@ -30,11 +32,17 @@ export class RemovePaymentMethodFromCountryHandler implements ICommandHandler<Re
 			});
 			if (!paymentMethodExists) {
 				this.logger.warn(`Payment method with ID ${paymentMethodId} not found`);
-				await this.exceptionService.NotFoundException('common.paymentMethods.notFound', null, lang);
+				await this.exceptionService.NotFoundException(
+					'common.paymentMethods.notFound',
+					null,
+					lang,
+				);
 			}
 
 			// Check if association exists
-			this.logger.log(`Checking if association between payment method ${paymentMethodId} and country ${countryId} exists`);
+			this.logger.log(
+				`Checking if association between payment method ${paymentMethodId} and country ${countryId} exists`,
+			);
 			const association = await manager.getRepository(CountryPaymentMethodEntity).findOne({
 				where: {
 					paymentMethodId,
@@ -43,18 +51,34 @@ export class RemovePaymentMethodFromCountryHandler implements ICommandHandler<Re
 			});
 
 			if (!association) {
-				this.logger.warn(`Association between payment method ${paymentMethodId} and country ${countryId} not found`);
-				await this.exceptionService.NotFoundException('common.paymentMethods.associationNotFound', null, lang);
+				this.logger.warn(
+					`Association between payment method ${paymentMethodId} and country ${countryId} not found`,
+				);
+				await this.exceptionService.NotFoundException(
+					'common.paymentMethods.associationNotFound',
+					null,
+					lang,
+				);
 			}
 
 			// Remove the association within the transaction
-			this.logger.log(`Removing association between payment method ${paymentMethodId} and country ${countryId}`);
-			await this.paymentMethodsRepository.removePaymentMethodFromCountry(paymentMethodId, countryId);
-			this.logger.log(`Successfully removed association between payment method ${paymentMethodId} and country ${countryId}`);
+			this.logger.log(
+				`Removing association between payment method ${paymentMethodId} and country ${countryId}`,
+			);
+			await this.paymentMethodsRepository.removePaymentMethodFromCountry(
+				paymentMethodId,
+				countryId,
+			);
+			this.logger.log(
+				`Successfully removed association between payment method ${paymentMethodId} and country ${countryId}`,
+			);
 		});
 
 		// Return translated success message
-		const message = await this.translationService.translate('common.paymentMethods.associationRemoved', { lang });
+		const message = await this.translationService.translate(
+			'common.paymentMethods.associationRemoved',
+			{ lang },
+		);
 		return { message };
 	}
 }

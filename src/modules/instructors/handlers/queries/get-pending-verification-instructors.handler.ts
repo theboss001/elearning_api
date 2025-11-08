@@ -8,7 +8,9 @@ import { AppProvidersTokens } from '@utils/app-constants';
 import { InstructorErrorCodes, InstructorTranslationKeys } from '@utils/instructor-constants';
 
 @QueryHandler(GetPendingVerificationInstructorsQuery)
-export class GetPendingVerificationInstructorsHandler implements IQueryHandler<GetPendingVerificationInstructorsQuery> {
+export class GetPendingVerificationInstructorsHandler
+	implements IQueryHandler<GetPendingVerificationInstructorsQuery>
+{
 	private readonly logger = new Logger(GetPendingVerificationInstructorsHandler.name);
 	constructor(
 		private readonly instructorsRepository: InstructorsRepository,

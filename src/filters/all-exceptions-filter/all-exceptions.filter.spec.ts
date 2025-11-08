@@ -179,8 +179,14 @@ describe('AllExceptionsFilter', () => {
 				query: {},
 				body: {
 					users: [
-						{ username: 'user1', password: 'pass1' },
-						{ username: 'user2', password: 'pass2' },
+						{
+							username: 'user1',
+							password: 'pass1',
+						},
+						{
+							username: 'user2',
+							password: 'pass2',
+						},
 					],
 				},
 			};
@@ -204,8 +210,14 @@ describe('AllExceptionsFilter', () => {
 				expect.objectContaining({
 					body: expect.objectContaining({
 						users: expect.arrayContaining([
-							expect.objectContaining({ username: 'user1', password: '[REDACTED]' }),
-							expect.objectContaining({ username: 'user2', password: '[REDACTED]' }),
+							expect.objectContaining({
+								username: 'user1',
+								password: '[REDACTED]',
+							}),
+							expect.objectContaining({
+								username: 'user2',
+								password: '[REDACTED]',
+							}),
 						]),
 					}),
 				}),

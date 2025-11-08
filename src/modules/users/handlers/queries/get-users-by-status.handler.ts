@@ -26,8 +26,15 @@ export class GetUsersByStatusHandler implements IQueryHandler<GetUsersByStatusQu
 			this.logger.log(`Query success: status=${status}, count=${users.length}`);
 			return users ?? [];
 		} catch (error) {
-			this.logger.error(`Unexpected error in GetUsersByStatusHandler: ${error.message}`, error.stack);
-			await this.exceptionService.InternalServerErrorException('error.internalServerError', 'Error getting users by status', lang);
+			this.logger.error(
+				`Unexpected error in GetUsersByStatusHandler: ${error.message}`,
+				error.stack,
+			);
+			await this.exceptionService.InternalServerErrorException(
+				'error.internalServerError',
+				'Error getting users by status',
+				lang,
+			);
 		}
 	}
 }

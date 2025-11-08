@@ -138,7 +138,9 @@ export async function seedTestCountries(dataSource: DataSource): Promise<void> {
 			await countryRepository.save(country);
 			console.log(`✅ Created test country: ${countryData.name} (${countryData.code})`);
 		} else {
-			console.log(`ℹ️  Test country already exists: ${countryData.name} (${countryData.code})`);
+			console.log(
+				`ℹ️  Test country already exists: ${countryData.name} (${countryData.code})`,
+			);
 		}
 	}
 
@@ -153,24 +155,37 @@ export async function seedTestCountries(dataSource: DataSource): Promise<void> {
 			await languageRepository.save(language);
 			console.log(`Created test language: ${languageData.name} (${languageData.iso6391})`);
 		} else {
-			console.log(`Test language already exists: ${languageData.name} (${languageData.iso6391})`);
+			console.log(
+				`Test language already exists: ${languageData.name} (${languageData.iso6391})`,
+			);
 		}
 	}
 
 	// Create country-language associations
-	const france = await countryRepository.findOne({ where: { code: 'FR' } });
-	const germany = await countryRepository.findOne({ where: { code: 'DE' } });
+	const france = await countryRepository.findOne({
+		where: { code: 'FR' },
+	});
+	const germany = await countryRepository.findOne({
+		where: { code: 'DE' },
+	});
 	const usa = await countryRepository.findOne({ where: { code: 'US' } });
 
-	const french = await languageRepository.findOne({ where: { iso6391: 'fr' } });
-	const german = await languageRepository.findOne({ where: { iso6391: 'de' } });
+	const french = await languageRepository.findOne({
+		where: { iso6391: 'fr' },
+	});
+	const german = await languageRepository.findOne({
+		where: { iso6391: 'de' },
+	});
 	const english = await languageRepository.findOne({
 		where: { iso6391: 'en' },
 	});
 
 	if (france && french) {
 		const existingAssociation = await countryLanguageRepository.findOne({
-			where: { countryId: france.id, languageId: french.id },
+			where: {
+				countryId: france.id,
+				languageId: french.id,
+			},
 		});
 		if (!existingAssociation) {
 			const association = countryLanguageRepository.create({
@@ -184,7 +199,10 @@ export async function seedTestCountries(dataSource: DataSource): Promise<void> {
 
 	if (germany && german) {
 		const existingAssociation = await countryLanguageRepository.findOne({
-			where: { countryId: germany.id, languageId: german.id },
+			where: {
+				countryId: germany.id,
+				languageId: german.id,
+			},
 		});
 		if (!existingAssociation) {
 			const association = countryLanguageRepository.create({
@@ -198,7 +216,10 @@ export async function seedTestCountries(dataSource: DataSource): Promise<void> {
 
 	if (usa && english) {
 		const existingAssociation = await countryLanguageRepository.findOne({
-			where: { countryId: usa.id, languageId: english.id },
+			where: {
+				countryId: usa.id,
+				languageId: english.id,
+			},
 		});
 		if (!existingAssociation) {
 			const association = countryLanguageRepository.create({

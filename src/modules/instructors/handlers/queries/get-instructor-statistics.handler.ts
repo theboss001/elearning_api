@@ -38,10 +38,15 @@ export class GetInstructorStatisticsHandler implements IQueryHandler<GetInstruct
 				topExpertiseAreas: stats.byExpertiseArea,
 			};
 
-			this.logger.log(`Successfully fetched instructor statistics: ${stats.total} total instructors`);
+			this.logger.log(
+				`Successfully fetched instructor statistics: ${stats.total} total instructors`,
+			);
 			return mappedStats;
 		} catch (error) {
-			this.logger.error(`Error fetching instructor statistics: ${error.message}`, error.stack);
+			this.logger.error(
+				`Error fetching instructor statistics: ${error.message}`,
+				error.stack,
+			);
 			await this.exceptionService.InternalServerErrorException(
 				'common.error.internalServerError',
 				'Failed to fetch instructor statistics',

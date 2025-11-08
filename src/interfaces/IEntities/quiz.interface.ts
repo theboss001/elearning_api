@@ -1,4 +1,4 @@
-import { QuizTypeEnum, QuizDifficultyEnum, QuizStatusEnum } from '@enums/entites-enums';
+import { QuizTypeEnum, QuizDifficultyEnum, QuizStatusEnum } from '@enums/entities-enums';
 
 export interface IQuiz {
 	// Basic Information

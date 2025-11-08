@@ -124,8 +124,14 @@ describe('Sanitize Utility', () => {
 
 			expect(result).toEqual({
 				users: [
-					{ username: 'john', password: '[REDACTED]' },
-					{ username: 'jane', password: '[REDACTED]' },
+					{
+						username: 'john',
+						password: '[REDACTED]',
+					},
+					{
+						username: 'jane',
+						password: '[REDACTED]',
+					},
 				],
 			});
 		});

@@ -7,7 +7,9 @@ import { AppProvidersTokens } from '@utils/app-constants';
 import { UserEntity } from '@entities/user.entity';
 
 @QueryHandler(GetUserByEmailOrUserNameQuery)
-export class GetUserByEmailOrUserNameHandler implements IQueryHandler<GetUserByEmailOrUserNameQuery, UserEntity | null> {
+export class GetUserByEmailOrUserNameHandler
+	implements IQueryHandler<GetUserByEmailOrUserNameQuery, UserEntity | null>
+{
 	private readonly logger = new Logger(GetUserByEmailOrUserNameHandler.name);
 
 	constructor(
@@ -26,7 +28,10 @@ export class GetUserByEmailOrUserNameHandler implements IQueryHandler<GetUserByE
 			this.logger.log(`Query success: identifier=${identifier}, found=${!!user}`);
 			return user ?? null;
 		} catch (error) {
-			this.logger.error(`Unexpected error in GetUserByEmailOrUserNameHandler: ${error.message}`, error.stack);
+			this.logger.error(
+				`Unexpected error in GetUserByEmailOrUserNameHandler: ${error.message}`,
+				error.stack,
+			);
 			await this.exceptionService.InternalServerErrorException(
 				'error.internalServerError',
 				`Failed to retrieve user with identifier ${identifier}`,

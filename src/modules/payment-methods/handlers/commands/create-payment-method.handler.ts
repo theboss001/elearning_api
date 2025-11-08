@@ -22,7 +22,11 @@ export class CreatePaymentMethodHandler implements ICommandHandler<CreatePayment
 
 		if (!provider || !type) {
 			this.logger.warn(`Provider and type are required to create a payment method.`);
-			await this.exceptionService.BadRequestException('common.paymentMethods.missingProviderOrType', null, lang);
+			await this.exceptionService.BadRequestException(
+				'common.paymentMethods.missingProviderOrType',
+				null,
+				lang,
+			);
 		}
 		// Use Unit of Work for transaction management
 		return await this.unitOfWork.executeInTransaction(async _manager => {
@@ -33,13 +37,23 @@ export class CreatePaymentMethodHandler implements ICommandHandler<CreatePayment
 			});
 
 			if (existingPaymentMethod) {
-				this.logger.warn(`Payment method with provider ${provider} and type ${type} already exists.`);
-				await this.exceptionService.BadRequestException('common.paymentMethods.alreadyExists', null, lang);
+				this.logger.warn(
+					`Payment method with provider ${provider} and type ${type} already exists.`,
+				);
+				await this.exceptionService.BadRequestException(
+					'common.paymentMethods.alreadyExists',
+					null,
+					lang,
+				);
 			}
 
 			// Create the payment method within the transaction
 			this.logger.log(`Creating payment method with provider ${provider} and type ${type}.`);
-			return await this.paymentMethodsRepository.createPaymentMethod(provider, type, isActivated);
+			return await this.paymentMethodsRepository.createPaymentMethod(
+				provider,
+				type,
+				isActivated,
+			);
 		});
 	}
 }

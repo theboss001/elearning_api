@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsUUID, IsNotEmpty, IsString, IsDateString } from 'class-validator';
-import { SubscriptionStatusEnum } from '@enums/entites-enums';
+import { SubscriptionStatusEnum } from '@enums/entities-enums';
 
 export class UpdateUserSubscriptionDto {
 	@ApiProperty({

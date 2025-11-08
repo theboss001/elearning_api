@@ -119,5 +119,41 @@
 	},
 	"country": {
 		"notFound": "Land nie gevind nie"
+	},
+	"email": {
+		"missing_from_address": "Die 'van' e-pos adres is nie gekonfigureer nie. Kontak asseblief ondersteuning.",
+		"missing_to_address": "Die 'na' e-pos adres is nie gekonfigureer nie. Kontak asseblief ondersteuning.",
+		"missing_subject": "Die e-pos onderwerp is nie gekonfigureer nie. Kontak asseblief ondersteuning.",
+		"missing_template": "Die e-pos sjabloon is nie gekonfigureer nie. Kontak asseblief ondersteuning.",
+		"sending_failed": "E-pos stuur het misluk. Probeer asseblief later weer.",
+		"missing_templates_dir": "Die e-pos sjablone gids is nie gekonfigureer nie. Kontak asseblief ondersteuning.",
+		"emailHeader": "Verifieer jou e-pos adres",
+		"emailMessage": "Klik op die skakel hieronder om jou e-pos adres te verifieer:",
+		"verificationLinkText": "Verifieer E-pos",
+		"verification": {
+			"subject": "Verifieer jou e-pos adres",
+			"header": "Verifieer jou e-pos adres",
+			"greeting": "Hallo! 👋",
+			"message": "Dankie dat jy by ons aangesluit het! Om jou registrasie te voltooi en jou rekening te beveilig, verifieer asseblief jou e-pos adres deur op die knoppie hieronder te klik.",
+			"buttonText": "Verifieer E-pos Adres",
+			"orCopyLink": "Of kopieer hierdie skakel",
+			"linkFallbackMessage": "As die knoppie nie werk nie, kopieer en plak hierdie skakel in jou blaaier:",
+			"additionalMessage": "Hierdie verifikasie skakel sal binne 24 uur verval vir sekuriteitsredes.",
+			"importantLabel": "⏰ Belangrik:",
+			"footerText": "As jy nie 'n rekening by ons geskep het nie, ignoreer asseblief hierdie e-pos of kontak ons ondersteuningspan as jy bekommerd is.",
+			"helpCenter": "Hulpsentrum",
+			"contactSupport": "Kontak Ondersteuning",
+			"privacyPolicy": "Privaatheidsbeleid"
+		},
+		"security": {
+			"newConnection": {
+				"subject": "Nuwe aanmelding by jou rekening",
+				"title": "Nuwe aanmelding opgespoor",
+				"message": "Ons het 'n nuwe aanmelding by jou rekening opgemerk. As dit jy was, hoef jy niks te doen nie.",
+				"actionText": "Hersien rekeningsekuriteit",
+				"notHostWarning": "As dit nie jy was nie, beveel ons aan dat jy jou rekening dadelik beveilig deur jou wagwoord te verander en tweefaktor-verifikasie te aktiveer.",
+				"footerText": "Dit is 'n sekuriteitskennisgewing. Jy ontvang dit omdat jou e-pos aan 'n E‑Learning rekening gekoppel is."
+			}
+		}
 	}
 }

@@ -2,13 +2,20 @@ import { Repository, FindOptionsWhere, EntityManager } from 'typeorm';
 import { InstructorEntity } from '@entities/instructor.entity';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { TypeormRepository, PaginationOptions, PaginatedResult } from '@repositories/typeorm-repository';
+import {
+	TypeormRepository,
+	PaginationOptions,
+	PaginatedResult,
+} from '@repositories/typeorm-repository';
 import { IBaseRepository } from '@repositories/base-repository/base-repository.interface';
 import { InstructorFilters } from '@interfaces/queries';
-import { InstructorVerificationStatusEnum, InstructorStatusEnum } from '@enums/entites-enums';
+import { InstructorVerificationStatusEnum, InstructorStatusEnum } from '@enums/entities-enums';
 
 @Injectable()
-export class InstructorsRepository extends TypeormRepository<InstructorEntity> implements IBaseRepository<InstructorEntity> {
+export class InstructorsRepository
+	extends TypeormRepository<InstructorEntity>
+	implements IBaseRepository<InstructorEntity>
+{
 	constructor(
 		@InjectRepository(InstructorEntity)
 		private readonly instructorsRepository: Repository<InstructorEntity>,
@@ -135,7 +142,9 @@ export class InstructorsRepository extends TypeormRepository<InstructorEntity> i
 	 */
 	async getInstructorByCode(instructorCode: string): Promise<InstructorEntity | null> {
 		return await this.instructorsRepository.findOne({
-			where: { instructorCode } as FindOptionsWhere<InstructorEntity>,
+			where: {
+				instructorCode,
+			} as FindOptionsWhere<InstructorEntity>,
 			relations: ['country', 'languages', 'badges', 'courses'],
 		});
 	}
@@ -149,7 +158,9 @@ export class InstructorsRepository extends TypeormRepository<InstructorEntity> i
 	): Promise<InstructorEntity[] | PaginatedResult<InstructorEntity>> {
 		const queryBuilder = this.instructorsRepository
 			.createQueryBuilder('instructor')
-			.where('instructor.countryId = :countryId', { countryId })
+			.where('instructor.countryId = :countryId', {
+				countryId,
+			})
 			.orderBy('instructor.averageCourseRating', 'DESC');
 
 		if (pagination?.page && pagination?.limit) {
@@ -186,7 +197,9 @@ export class InstructorsRepository extends TypeormRepository<InstructorEntity> i
 	async getFeaturedInstructors(limit?: number): Promise<InstructorEntity[]> {
 		const queryBuilder = this.instructorsRepository
 			.createQueryBuilder('instructor')
-			.where('instructor.featured = :featured', { featured: true })
+			.where('instructor.featured = :featured', {
+				featured: true,
+			})
 			.andWhere('instructor.verificationStatus = :verified', {
 				verified: InstructorVerificationStatusEnum.VERIFIED,
 			})
@@ -210,7 +223,9 @@ export class InstructorsRepository extends TypeormRepository<InstructorEntity> i
 				verified: InstructorVerificationStatusEnum.VERIFIED,
 			})
 			.andWhere('instructor.averageCourseRating IS NOT NULL')
-			.andWhere('instructor.totalReviews >= :minReviews', { minReviews: 5 })
+			.andWhere('instructor.totalReviews >= :minReviews', {
+				minReviews: 5,
+			})
 			.orderBy('instructor.averageCourseRating', 'DESC')
 			.addOrderBy('instructor.totalReviews', 'DESC')
 			.limit(limit)
@@ -222,8 +237,19 @@ export class InstructorsRepository extends TypeormRepository<InstructorEntity> i
 	 */
 	async getInstructorFullProfile(instructorCode: string): Promise<InstructorEntity | null> {
 		return await this.instructorsRepository.findOne({
-			where: { instructorCode } as FindOptionsWhere<InstructorEntity>,
-			relations: ['country', 'languages', 'badges', 'courses', 'quizzes', 'students', 'followers', 'user'],
+			where: {
+				instructorCode,
+			} as FindOptionsWhere<InstructorEntity>,
+			relations: [
+				'country',
+				'languages',
+				'badges',
+				'courses',
+				'quizzes',
+				'students',
+				'followers',
+				'user',
+			],
 		});
 	}
 
@@ -407,7 +433,11 @@ export class InstructorsRepository extends TypeormRepository<InstructorEntity> i
 	/**
 	 * Update instructor verification status
 	 */
-	async updateVerificationStatus(id: string, status: InstructorVerificationStatusEnum, reason?: string): Promise<InstructorEntity | null> {
+	async updateVerificationStatus(
+		id: string,
+		status: InstructorVerificationStatusEnum,
+		reason?: string,
+	): Promise<InstructorEntity | null> {
 		const updateData: Partial<InstructorEntity> = {
 			verificationStatus: status,
 		};
@@ -430,14 +460,22 @@ export class InstructorsRepository extends TypeormRepository<InstructorEntity> i
 	 * Increment instructor followers count
 	 */
 	async incrementFollowersCount(id: string): Promise<void> {
-		await this.instructorsRepository.increment({ id } as FindOptionsWhere<InstructorEntity>, 'followersCount', 1);
+		await this.instructorsRepository.increment(
+			{ id } as FindOptionsWhere<InstructorEntity>,
+			'followersCount',
+			1,
+		);
 	}
 
 	/**
 	 * Decrement instructor followers count
 	 */
 	async decrementFollowersCount(id: string): Promise<void> {
-		await this.instructorsRepository.decrement({ id } as FindOptionsWhere<InstructorEntity>, 'followersCount', 1);
+		await this.instructorsRepository.decrement(
+			{ id } as FindOptionsWhere<InstructorEntity>,
+			'followersCount',
+			1,
+		);
 	}
 
 	/**
@@ -496,7 +534,10 @@ export class InstructorsRepository extends TypeormRepository<InstructorEntity> i
 	/**
 	 * Find instructor with followers relation
 	 */
-	async findInstructorWithFollowers(id: string, manager?: EntityManager): Promise<InstructorEntity | null> {
+	async findInstructorWithFollowers(
+		id: string,
+		manager?: EntityManager,
+	): Promise<InstructorEntity | null> {
 		const repo = manager ? manager.getRepository(InstructorEntity) : this.instructorsRepository;
 		return await repo.findOne({
 			where: { id },
@@ -507,7 +548,11 @@ export class InstructorsRepository extends TypeormRepository<InstructorEntity> i
 	/**
 	 * Check if a user is following an instructor
 	 */
-	async isUserFollowingInstructor(instructorId: string, userId: string, manager?: EntityManager): Promise<boolean> {
+	async isUserFollowingInstructor(
+		instructorId: string,
+		userId: string,
+		manager?: EntityManager,
+	): Promise<boolean> {
 		const instructor = await this.findInstructorWithFollowers(instructorId, manager);
 		if (!instructor) return false;
 		return instructor.followers?.some(follower => follower.id === userId) || false;
@@ -516,17 +561,33 @@ export class InstructorsRepository extends TypeormRepository<InstructorEntity> i
 	/**
 	 * Add a follower to an instructor
 	 */
-	async addFollowerToInstructor(instructorId: string, userId: string, manager?: EntityManager): Promise<void> {
+	async addFollowerToInstructor(
+		instructorId: string,
+		userId: string,
+		manager?: EntityManager,
+	): Promise<void> {
 		const repo = manager || this.instructorsRepository;
-		await repo.createQueryBuilder().relation(InstructorEntity, 'followers').of(instructorId).add(userId);
+		await repo
+			.createQueryBuilder()
+			.relation(InstructorEntity, 'followers')
+			.of(instructorId)
+			.add(userId);
 	}
 
 	/**
 	 * Remove a follower from an instructor
 	 */
-	async removeFollowerFromInstructor(instructorId: string, userId: string, manager?: EntityManager): Promise<void> {
+	async removeFollowerFromInstructor(
+		instructorId: string,
+		userId: string,
+		manager?: EntityManager,
+	): Promise<void> {
 		const repo = manager || this.instructorsRepository;
-		await repo.createQueryBuilder().relation(InstructorEntity, 'followers').of(instructorId).remove(userId);
+		await repo
+			.createQueryBuilder()
+			.relation(InstructorEntity, 'followers')
+			.of(instructorId)
+			.remove(userId);
 	}
 
 	/**
@@ -534,17 +595,19 @@ export class InstructorsRepository extends TypeormRepository<InstructorEntity> i
 	 */
 	async findUserById(id: string, manager?: EntityManager): Promise<unknown | null> {
 		const UserEntity = (await import('@entities/user.entity')).UserEntity;
-		const repo = manager ? manager.getRepository(UserEntity) : this.instructorsRepository.manager.getRepository(UserEntity);
+		const repo = manager
+			? manager.getRepository(UserEntity)
+			: this.instructorsRepository.manager.getRepository(UserEntity);
 		return await repo.findOne({ where: { id } });
 	}
 
 	/**
 	 * Maps camelCase field names to database column names (snake_case)
-	 * 
+	 *
 	 * @private
 	 * @param {string} field - The camelCase field name from the API
 	 * @returns {string} The corresponding database column name in snake_case
-	 * 
+	 *
 	 * @example
 	 * ```typescript
 	 * this.mapFieldToColumn('averageRating') // returns 'averageCourseRating'
@@ -558,29 +621,29 @@ export class InstructorsRepository extends TypeormRepository<InstructorEntity> i
 			// Rating fields
 			averageRating: 'averageCourseRating',
 			rating: 'averageCourseRating',
-			
+
 			// Student fields
 			totalStudents: 'totalStudents',
 			students: 'totalStudents',
-			
+
 			// Course fields
 			totalCourses: 'totalCourses',
 			courses: 'totalCourses',
 			publishedCourses: 'publishedCourses',
-			
+
 			// Experience fields
 			experienceYear: 'experienceYear',
 			experience: 'experienceYear',
-			
+
 			// Dates
 			createdAt: 'createdAt',
 			updatedAt: 'updatedAt',
 			lastLoginAt: 'lastLoginAt',
-			
+
 			// Name fields
 			firstName: 'firstName',
 			lastName: 'lastName',
-			
+
 			// Other fields
 			revenue: 'revenue',
 			monthlyEarnings: 'monthlyEarnings',

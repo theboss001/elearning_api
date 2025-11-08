@@ -7,7 +7,9 @@ import { AppProvidersTokens } from '@utils/app-constants';
 import { ReferralStats } from '@repositories/user-repository/user-repository.interface';
 
 @QueryHandler(GetUserReferralStatsQuery)
-export class GetUserReferralStatsHandler implements IQueryHandler<GetUserReferralStatsQuery, ReferralStats> {
+export class GetUserReferralStatsHandler
+	implements IQueryHandler<GetUserReferralStatsQuery, ReferralStats>
+{
 	private readonly logger = new Logger(GetUserReferralStatsHandler.name);
 
 	constructor(
@@ -23,7 +25,11 @@ export class GetUserReferralStatsHandler implements IQueryHandler<GetUserReferra
 
 		if (!userId) {
 			this.logger.warn(`Missing required parameter: userId`);
-			await this.exceptionService.BadRequestException('user.idRequired', 'Missing required user ID', lang);
+			await this.exceptionService.BadRequestException(
+				'user.idRequired',
+				'Missing required user ID',
+				lang,
+			);
 		}
 
 		try {

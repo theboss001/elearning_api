@@ -4,14 +4,22 @@ import { AccountEntity } from './account.entity';
 import { TransactionEntity } from './transaction.entity';
 import { InvoiceEntity } from './invoice.entity';
 import { PaymentMethodEntity } from './payment-method.entity';
-import { PayoutStatusEnum } from '@enums/entites-enums';
+import { PayoutStatusEnum } from '@enums/entities-enums';
 import { IPayout } from '@interfaces/index';
 
-@Entity({ name: 'payout', comment: 'Tracks instructor withdrawals and revenue payouts' })
+@Entity({
+	name: 'payout',
+	comment: 'Tracks instructor withdrawals and revenue payouts',
+})
 export class PayoutEntity extends ApplicationEntity implements IPayout {
 	// Identification
 	@Index()
-	@Column({ name: 'payout_reference', type: 'varchar', length: 100, unique: true })
+	@Column({
+		name: 'payout_reference',
+		type: 'varchar',
+		length: 100,
+		unique: true,
+	})
 	payoutReference: string;
 
 	@Index()
@@ -29,16 +37,33 @@ export class PayoutEntity extends ApplicationEntity implements IPayout {
 	@Column({ type: 'varchar', length: 10, default: 'USD' })
 	currency: string;
 
-	@Column({ name: 'exchange_rate', type: 'decimal', precision: 10, scale: 6, nullable: true })
+	@Column({
+		name: 'exchange_rate',
+		type: 'decimal',
+		precision: 10,
+		scale: 6,
+		nullable: true,
+	})
 	exchangeRate?: number;
 
-	@Column({ name: 'original_amount', type: 'decimal', precision: 12, scale: 2, nullable: true })
+	@Column({
+		name: 'original_amount',
+		type: 'decimal',
+		precision: 12,
+		scale: 2,
+		nullable: true,
+	})
 	originalAmount?: number;
 
 	@Column({ type: 'decimal', precision: 12, scale: 2, default: 0 })
 	fees: number;
 
-	@Column({ name: 'net_amount', type: 'decimal', precision: 12, scale: 2 })
+	@Column({
+		name: 'net_amount',
+		type: 'decimal',
+		precision: 12,
+		scale: 2,
+	})
 	netAmount: number;
 
 	// Status & Processing
@@ -53,7 +78,11 @@ export class PayoutEntity extends ApplicationEntity implements IPayout {
 	status: PayoutStatusEnum;
 
 	@Index()
-	@Column({ name: 'requested_at', type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' })
+	@Column({
+		name: 'requested_at',
+		type: 'timestamp',
+		default: () => 'CURRENT_TIMESTAMP',
+	})
 	requestedAt: Date;
 
 	@Column({ name: 'processed_at', type: 'timestamp', nullable: true })
@@ -66,7 +95,11 @@ export class PayoutEntity extends ApplicationEntity implements IPayout {
 	@Column({ name: 'recipient_email', type: 'varchar', length: 255 })
 	recipientEmail: string;
 
-	@Column({ name: 'recipient_account_info', type: 'simple-json', nullable: true })
+	@Column({
+		name: 'recipient_account_info',
+		type: 'simple-json',
+		nullable: true,
+	})
 	recipientAccountInfo?: Record<string, string>;
 
 	// Processing & Approval
@@ -90,15 +123,30 @@ export class PayoutEntity extends ApplicationEntity implements IPayout {
 
 	// External Reference
 	@Index()
-	@Column({ name: 'external_transaction_id', type: 'varchar', length: 255, nullable: true })
+	@Column({
+		name: 'external_transaction_id',
+		type: 'varchar',
+		length: 255,
+		nullable: true,
+	})
 	externalTransactionId?: string;
 
 	@Index()
-	@Column({ name: 'batch_id', type: 'varchar', length: 100, nullable: true })
+	@Column({
+		name: 'batch_id',
+		type: 'varchar',
+		length: 100,
+		nullable: true,
+	})
 	batchId?: string;
 
 	// Verification
-	@Column({ name: 'verification_status', type: 'varchar', length: 50, default: 'pending' })
+	@Column({
+		name: 'verification_status',
+		type: 'varchar',
+		length: 50,
+		default: 'pending',
+	})
 	verificationStatus: string;
 
 	@Column({ name: 'verification_attempts', type: 'int', default: 0 })
@@ -121,10 +169,21 @@ export class PayoutEntity extends ApplicationEntity implements IPayout {
 	maxRetries: number;
 
 	// Tax Compliance
-	@Column({ name: 'tax_withheld', type: 'decimal', precision: 12, scale: 2, nullable: true })
+	@Column({
+		name: 'tax_withheld',
+		type: 'decimal',
+		precision: 12,
+		scale: 2,
+		nullable: true,
+	})
 	taxWithheld?: number;
 
-	@Column({ name: 'tax_reporting_id', type: 'varchar', length: 100, nullable: true })
+	@Column({
+		name: 'tax_reporting_id',
+		type: 'varchar',
+		length: 100,
+		nullable: true,
+	})
 	taxReportingId?: string;
 
 	// References
@@ -142,7 +201,9 @@ export class PayoutEntity extends ApplicationEntity implements IPayout {
 	@JoinColumn({ name: 'payment_method_id', referencedColumnName: 'id' })
 	paymentMethod: PaymentMethodEntity;
 
-	@OneToOne(() => InvoiceEntity, invoice => invoice.payout, { nullable: true })
+	@OneToOne(() => InvoiceEntity, invoice => invoice.payout, {
+		nullable: true,
+	})
 	@JoinColumn({ name: 'invoice_id', referencedColumnName: 'id' })
 	invoice?: InvoiceEntity;
 

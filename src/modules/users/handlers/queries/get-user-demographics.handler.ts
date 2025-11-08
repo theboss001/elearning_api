@@ -7,7 +7,9 @@ import { AppProvidersTokens } from '@utils/app-constants';
 import { DemographicsStats } from '@repositories/user-repository/user-repository.interface';
 
 @QueryHandler(GetUserDemographicsQuery)
-export class GetUserDemographicsHandler implements IQueryHandler<GetUserDemographicsQuery, DemographicsStats> {
+export class GetUserDemographicsHandler
+	implements IQueryHandler<GetUserDemographicsQuery, DemographicsStats>
+{
 	private readonly logger = new Logger(GetUserDemographicsHandler.name);
 
 	constructor(

@@ -34,7 +34,8 @@ export const InstructorTranslationKeys: Record<InstructorErrorCodes, string> = {
 	[InstructorErrorCodes.INVALID_INSTRUCTOR_CODE]: 'common.instructors.invalidCode',
 	[InstructorErrorCodes.INSTRUCTOR_VALIDATION_ERROR]: 'common.instructors.validationError',
 	[InstructorErrorCodes.USER_ALREADY_INSTRUCTOR]: 'common.instructors.userAlreadyInstructor',
-	[InstructorErrorCodes.INVALID_VERIFICATION_STATUS]: 'common.instructors.invalidVerificationStatus',
+	[InstructorErrorCodes.INVALID_VERIFICATION_STATUS]:
+		'common.instructors.invalidVerificationStatus',
 	[InstructorErrorCodes.INVALID_EDUCATION_LEVEL]: 'common.instructors.invalidEducationLevel',
 	[InstructorErrorCodes.MINIMUM_RATING_NOT_MET]: 'common.instructors.minimumRatingNotMet',
 	[InstructorErrorCodes.NO_INSTRUCTORS_FOUND]: 'common.instructors.noInstructorsFound',

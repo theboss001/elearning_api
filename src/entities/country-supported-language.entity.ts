@@ -9,7 +9,10 @@ import { Column, Entity, JoinColumn, ManyToOne, Unique } from 'typeorm';
 	comment: 'Any language spoken in a country',
 })
 @Unique(['countryId', 'languageId'])
-export class CountrySupportedLanguageEntity extends ApplicationEntity implements ICountrySupportedLanguage {
+export class CountrySupportedLanguageEntity
+	extends ApplicationEntity
+	implements ICountrySupportedLanguage
+{
 	@Column({ name: 'country_id', type: 'uuid' })
 	countryId: string;
 

@@ -8,7 +8,9 @@ import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
 
 @QueryHandler(GetInstructorsByLanguageQuery)
-export class GetInstructorsByLanguageHandler implements IQueryHandler<GetInstructorsByLanguageQuery> {
+export class GetInstructorsByLanguageHandler
+	implements IQueryHandler<GetInstructorsByLanguageQuery>
+{
 	private readonly logger = new Logger(GetInstructorsByLanguageHandler.name);
 
 	constructor(
@@ -17,20 +19,28 @@ export class GetInstructorsByLanguageHandler implements IQueryHandler<GetInstruc
 		private readonly exceptionService: ExceptionsService,
 	) {}
 
-	async execute(query: GetInstructorsByLanguageQuery): Promise<InstructorEntity[] | PaginatedResult<InstructorEntity>> {
+	async execute(
+		query: GetInstructorsByLanguageQuery,
+	): Promise<InstructorEntity[] | PaginatedResult<InstructorEntity>> {
 		const { languageId, pagination, lang } = query;
 
 		this.logger.log(`Fetching instructors for language: ${languageId}`);
 
 		try {
-			const instructors = await this.instructorsRepository.getInstructorsByLanguage(languageId, pagination);
+			const instructors = await this.instructorsRepository.getInstructorsByLanguage(
+				languageId,
+				pagination,
+			);
 
 			const count = Array.isArray(instructors) ? instructors.length : instructors.total;
 			this.logger.log(`Found ${count} instructors for language ${languageId}`);
 
 			return instructors;
 		} catch (error) {
-			this.logger.error(`Error fetching instructors by language: ${error.message}`, error.stack);
+			this.logger.error(
+				`Error fetching instructors by language: ${error.message}`,
+				error.stack,
+			);
 			await this.exceptionService.InternalServerErrorException(
 				'common.error.internalServerError',
 				'Failed to fetch instructors by language',

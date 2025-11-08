@@ -100,7 +100,10 @@ export class UnitOfWorkService implements IUnitOfWork {
 			}
 
 			const end = Date.now();
-			this.logger.error(`Transaction failed after ${end - start}ms: ${error.message}`, error.stack);
+			this.logger.error(
+				`Transaction failed after ${end - start}ms: ${error.message}`,
+				error.stack,
+			);
 			throw error;
 		}
 	}

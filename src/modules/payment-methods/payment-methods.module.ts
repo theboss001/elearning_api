@@ -40,7 +40,12 @@ const QueryHandlers = [
 ];
 
 @Module({
-	imports: [CqrsModule, TypeOrmModule.forFeature([PaymentMethodEntity, CountryPaymentMethodEntity]), ExceptionsModule, AppTranslationModule],
+	imports: [
+		CqrsModule,
+		TypeOrmModule.forFeature([PaymentMethodEntity, CountryPaymentMethodEntity]),
+		ExceptionsModule,
+		AppTranslationModule,
+	],
 	controllers: [PaymentMethodsController],
 	providers: [PaymentMethodsRepository, UnitOfWorkService, ...CommandHandlers, ...QueryHandlers],
 	exports: [PaymentMethodsRepository],
