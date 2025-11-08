@@ -144,16 +144,16 @@
 			"helpCenter": "Hulpsentrum",
 			"contactSupport": "Kontak Ondersteuning",
 			"privacyPolicy": "Privaatheidsbeleid"
-		}
-	},
-	"security": {
-		"newConnection": {
-			"subject": "Nuwe aanmelding by jou rekening",
-			"title": "Nuwe aanmelding opgespoor",
-			"message": "Ons het 'n nuwe aanmelding by jou rekening opgemerk. As dit jy was, hoef jy niks te doen nie.",
-			"actionText": "Hersien rekeningsekuriteit",
-			"notHostWarning": "As dit nie jy was nie, beveel ons aan dat jy jou rekening dadelik beveilig deur jou wagwoord te verander en tweefaktor-verifikasie te aktiveer.",
-			"footerText": "Dit is 'n sekuriteitskennisgewing. Jy ontvang dit omdat jou e-pos aan 'n E‑Learning rekening gekoppel is."
+		},
+		"security": {
+			"newConnection": {
+				"subject": "Nuwe aanmelding by jou rekening",
+				"title": "Nuwe aanmelding opgespoor",
+				"message": "Ons het 'n nuwe aanmelding by jou rekening opgemerk. As dit jy was, hoef jy niks te doen nie.",
+				"actionText": "Hersien rekeningsekuriteit",
+				"notHostWarning": "As dit nie jy was nie, beveel ons aan dat jy jou rekening dadelik beveilig deur jou wagwoord te verander en tweefaktor-verifikasie te aktiveer.",
+				"footerText": "Dit is 'n sekuriteitskennisgewing. Jy ontvang dit omdat jou e-pos aan 'n E‑Learning rekening gekoppel is."
+			}
 		}
 	}
 }

@@ -11,6 +11,7 @@ import { databaseConfig } from './database-config/database.config';
 import { AppJwtConfig, AppJwtModule } from './app-jwt';
 import { apiConsumersConfig } from './api-consumers-config';
 import { emailProviderConfig } from './email-provider-config';
+import { apiKeyConfig } from './api-key-config';
 
 export const AppConfigModuleProviders: ProvidersType = [
 	{
@@ -45,6 +46,7 @@ export const AppConfigModuleImports: ImportsType = [
 			AppJwtConfig,
 			apiConsumersConfig,
 			emailProviderConfig,
+			apiKeyConfig,
 		],
 	}),
 ];

@@ -77,3 +77,13 @@ export interface IAppJwtEnvironmentConfig<T extends IJwtConfig> {
 	getJwtEmailVerificationTokenExpiresIn(): T['emailVerificationTokenExpiresIn'];
 	getJwtPasswordResetTokenExpiresIn(): T['passwordResetTokenExpiresIn'];
 }
+
+export interface IApiKeyConfig {
+	internalApiKey: string;
+}
+
+export interface IApiKeyValidationSchema extends IApiKeyConfig {}
+
+export interface IAppApiKeyEnvironmentConfig<T extends IApiKeyConfig> {
+	getInternalApiKey(): T['internalApiKey'];
+}

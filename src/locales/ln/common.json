@@ -160,16 +160,16 @@
 			"helpCenter": "Esika ya Lisalisi",
 			"contactSupport": "Benisa Lisalisi",
 			"privacyPolicy": "Mobeko ya Bozindo"
-		}
-	},
-	"security": {
-		"newConnection": {
-			"subject": "Kokota sika na konte na yo",
-			"title": "Kokota sika emonani",
-			"message": "Tomoni kokota sika na konte na yo. Soki ezali yo, osengeli kosala eloko te.",
-			"actionText": "Talela libateli ya konte",
-			"notHostWarning": "Soki ezali yo te, tosengi obatela konte na yo sik'oyo na kobongola mot de passe mpe kotia vérification ya mibale.",
-			"footerText": "Oyo ezali nsango ya libateli. Ozui yango mpo adrese na yo ya email ekangami na konte ya E‑Learning."
+		},
+		"security": {
+			"newConnection": {
+				"subject": "Kokota sika na konte na yo",
+				"title": "Kokota sika emonani",
+				"message": "Tomoni kokota sika na konte na yo. Soki ezali yo, osengeli kosala eloko te.",
+				"actionText": "Talela libateli ya konte",
+				"notHostWarning": "Soki ezali yo te, tosengi obatela konte na yo sik'oyo na kobongola mot de passe mpe kotia vérification ya mibale.",
+				"footerText": "Oyo ezali nsango ya libateli. Ozui yango mpo adrese na yo ya email ekangami na konte ya E‑Learning."
+			}
 		}
 	}
 }

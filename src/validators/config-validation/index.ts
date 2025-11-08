@@ -10,9 +10,12 @@ import {
 	IEmailProviderConfig,
 	IAppApiConsumersEnvironmentConfig,
 	IApiConsumersConfig,
+	IAppApiKeyEnvironmentConfig,
+	IApiKeyConfig,
 } from '@interfaces/app-environment';
 import { IDatabaseConfig } from '@interfaces/database-config';
 import { IFeaturesToggleConfig } from '@interfaces/features';
+import { validateApiKey } from './api-key';
 
 export * from './environment-validation';
 export * from './database-validation';
@@ -20,6 +23,7 @@ export * from './feature-validation';
 export * from './email-provider-validation';
 export * from './jwt-validation';
 export * from './api-consumers';
+export * from './api-key';
 
 export class AppConfigValidators {
 	environment: typeof validateEnvironment;
@@ -28,6 +32,7 @@ export class AppConfigValidators {
 	jwt: typeof validateJwt;
 	emailProvider: typeof validateEmailProvider;
 	apiConsumers: typeof validateApiConsumersConfig;
+	apiKey: typeof validateApiKey;
 
 	constructor() {
 		this.environment = validateEnvironment;
@@ -36,6 +41,7 @@ export class AppConfigValidators {
 		this.jwt = validateJwt;
 		this.emailProvider = validateEmailProvider;
 		this.apiConsumers = validateApiConsumersConfig;
+		this.apiKey = validateApiKey;
 	}
 
 	/**
@@ -49,11 +55,17 @@ export class AppConfigValidators {
 		this.validateFeaturesToggle(config);
 		this.validateJwt(config);
 		this.validateEmailProvider(config);
+		this.validateApiConsumersConfig(config);
+		this.validateApiKey(config);
 
 		return {
 			environment: this.environment(config),
 			database: this.database(config),
-			featuresToogle: this.featuresToggle(config),
+			featuresToggle: this.featuresToggle(config),
+			jwt: this.jwt(config),
+			emailProvider: this.emailProvider(config),
+			apiConsumers: this.apiConsumers(config),
+			apiKey: this.apiKey(config),
 		};
 	}
 
@@ -113,5 +125,13 @@ export class AppConfigValidators {
 		return this.apiConsumers(
 			config,
 		) as unknown as IAppApiConsumersEnvironmentConfig<IApiConsumersConfig>;
+	}
+
+	/**	 * Validate the API key config
+	 * @param config - The config to validate
+	 * @returns - the validated config
+	 */
+	validateApiKey(config: Record<string, unknown>): IAppApiKeyEnvironmentConfig<IApiKeyConfig> {
+		return this.apiKey(config) as unknown as IAppApiKeyEnvironmentConfig<IApiKeyConfig>;
 	}
 }

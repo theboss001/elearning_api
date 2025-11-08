@@ -12,6 +12,9 @@ import {
 	IEmailProviderValidationSchema,
 	IAppEmailProviderEnvironmentConfig,
 	IEmailProviderConfig,
+	IApiKeyValidationSchema,
+	IAppApiKeyEnvironmentConfig,
+	IApiKeyConfig,
 } from '@interfaces/app-environment';
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
@@ -20,7 +23,8 @@ export interface CompositeConfigServiceSchema
 	extends IAppValidationSchema,
 		IJwtValidationSchema,
 		IApiConsumersValidationSchema,
-		IEmailProviderValidationSchema {}
+		IEmailProviderValidationSchema,
+		IApiKeyValidationSchema {}
 
 @Injectable()
 export class EnvironmentConfigService
@@ -28,9 +32,17 @@ export class EnvironmentConfigService
 		IAppEnvironmentConfigService<IAppEnvironment>,
 		IAppJwtEnvironmentConfig<IJwtConfig>,
 		IAppApiConsumersEnvironmentConfig<IApiConsumersConfig>,
-		IAppEmailProviderEnvironmentConfig<IEmailProviderConfig>
+		IAppEmailProviderEnvironmentConfig<IEmailProviderConfig>,
+		IAppApiKeyEnvironmentConfig<IApiKeyConfig>
 {
 	constructor(private readonly configService: ConfigService<CompositeConfigServiceSchema>) {}
+
+	getInternalApiKey(): string {
+		return this.configService.get<string>(`apiKey.internalApiKey`, {
+			infer: true,
+		});
+	}
+
 	getTemplatesDir(): string {
 		return this.configService.get<string>(`email.templatesDir`, {
 			infer: true,

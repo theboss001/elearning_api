@@ -142,16 +142,16 @@
 			"helpCenter": "Isikhungo Sosizo",
 			"contactSupport": "Xhumana Nokusekela",
 			"privacyPolicy": "Inqubomgomo Yobumfihlo"
-		}
-	},
-	"security": {
-		"newConnection": {
-			"subject": "Ukungena okusha ku-akhawunti yakho",
-			"title": "Kutholakale ukungena okusha",
-			"message": "Sithole ukungena okusha ku-akhawunti yakho. Uma ungowakho, akukho okudingekayo ukuthi wenze.",
-			"actionText": "Bheka ukuphepha kwe-akhawunti",
-			"notHostWarning": "Uma ungowakho, sincoma ukuthi uvikele i-akhawunti yakho ngokushesha ngokushintsha iphasiwedi yakho nokuvula ukuqinisekiswa kwezinto ezimbili.",
-			"footerText": "Lena isaziso sokuphepha. Uyithola ngoba ikheli lakho le-imeyili lixhunyiwe ku-akhawunti ye-E‑Learning."
-		}
-	}	
+		},
+		"security": {
+			"newConnection": {
+				"subject": "Ukungena okusha ku-akhawunti yakho",
+				"title": "Kutholakale ukungena okusha",
+				"message": "Sithole ukungena okusha ku-akhawunti yakho. Uma ungowakho, akukho okudingekayo ukuthi wenze.",
+				"actionText": "Bheka ukuphepha kwe-akhawunti",
+				"notHostWarning": "Uma ungowakho, sincoma ukuthi uvikele i-akhawunti yakho ngokushesha ngokushintsha iphasiwedi yakho nokuvula ukuqinisekiswa kwezinto ezimbili.",
+				"footerText": "Lena isaziso sokuphepha. Uyithola ngoba ikheli lakho le-imeyili lixhunyiwe ku-akhawunti ye-E‑Learning."
+			}
+		}	
+	}
 }

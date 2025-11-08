@@ -142,8 +142,7 @@
 		"helpCenter": "Kituo cha Msaada",
 		"contactSupport": "Wasiliana na Msaada",
 		"privacyPolicy": "Sera ya Faragha"
-	}
-  },
+	},
 	"security": {
 		"newConnection": {
 			"subject": "Kuingia Kwenye Akaunti Yako Kwenye Kifaa Kipya",
@@ -154,4 +153,5 @@
 			"footerText": "Hii ni taarifa ya usalama. Unapokea hii kwa sababu barua pepe yako imeunganishwa na akaunti ya E‑Learning."
 		}
 	}
+  }
 }

@@ -142,16 +142,16 @@
 			"helpCenter": "Cibiyar Taimako",
 			"contactSupport": "Tuntuɓi Tallafi",
 			"privacyPolicy": "Manufar Sirri"
-		}
-	},
-	"security": {
-		"newConnection": {
-			"subject": "An shiga sabon na'ura zuwa asusunka",
-			"title": "An gano sabon shiga",
-			"message": "Mun lura da sabon shiga zuwa asusunka. Idan kai ne, babu abin da za ka yi.",
-			"actionText": "Duba tsaron asusu",
-			"notHostWarning": "Idan ba kai bane, muna ba da shawarar ka kare asusunka nan da nan ta hanyar canza kalmar sirri da kunna tabbatarwa sau biyu.",
-			"footerText": "Wannan saƙon tsaro ne. Kana karɓarsa ne saboda imel ɗinka yana da alaƙa da asusun E‑Learning."
+		},
+		"security": {
+			"newConnection": {
+				"subject": "An shiga sabon na'ura zuwa asusunka",
+				"title": "An gano sabon shiga",
+				"message": "Mun lura da sabon shiga zuwa asusunka. Idan kai ne, babu abin da za ka yi.",
+				"actionText": "Duba tsaron asusu",
+				"notHostWarning": "Idan ba kai bane, muna ba da shawarar ka kare asusunka nan da nan ta hanyar canza kalmar sirri da kunna tabbatarwa sau biyu.",
+				"footerText": "Wannan saƙon tsaro ne. Kana karɓarsa ne saboda imel ɗinka yana da alaƙa da asusun E‑Learning."
+			}
 		}
 	}
 }

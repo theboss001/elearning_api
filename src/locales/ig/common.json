@@ -142,16 +142,16 @@
 			"helpCenter": "Ụlọ Enyemaka",
 			"contactSupport": "Kpọtụrụ Nkwado",
 			"privacyPolicy": "Amụma Nzuzo"
-		}
-	},
-	"security": {
-		"newConnection": {
-			"subject": "Nbanye ọhụrụ na akaụntụ gị",
-			"title": "Achọpụtara nbanye ọhụrụ",
-			"message": "Anyị hụrụ nbanye ọhụrụ na akaụntụ gị. Ọ bụrụ na ị bụ onye mere ya, ihe ọ bụla achọghị ime.",
-			"actionText": "Nyochaa nchekwa akaụntụ",
-			"notHostWarning": "Ọ bụrụ na ọ bụghị gị mere ya, anyị na-akwado ka ị chekwaa akaụntụ gị ozugbo site n’ịgbanwe okwuntughe gị na ịgbakwunye nnọchi abụọ.",
-			"footerText": "Nke a bụ ozi nchedo. Ị nwetara ya n’ihi na email gị jikọtara na akaụntụ E‑Learning."
+		},
+		"security": {
+			"newConnection": {
+				"subject": "Nbanye ọhụrụ na akaụntụ gị",
+				"title": "Achọpụtara nbanye ọhụrụ",
+				"message": "Anyị hụrụ nbanye ọhụrụ na akaụntụ gị. Ọ bụrụ na ị bụ onye mere ya, ihe ọ bụla achọghị ime.",
+				"actionText": "Nyochaa nchekwa akaụntụ",
+				"notHostWarning": "Ọ bụrụ na ọ bụghị gị mere ya, anyị na-akwado ka ị chekwaa akaụntụ gị ozugbo site n’ịgbanwe okwuntughe gị na ịgbakwunye nnọchi abụọ.",
+				"footerText": "Nke a bụ ozi nchedo. Ị nwetara ya n’ihi na email gị jikọtara na akaụntụ E‑Learning."
+			}
 		}
 	}
 }

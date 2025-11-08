@@ -2,6 +2,7 @@ import { Injectable, ExecutionContext, UnauthorizedException, CanActivate } from
 import { Request } from 'express';
 import { Reflector } from '@nestjs/core';
 import { IS_PUBLIC_KEY } from 'src/decorators/public.decorator';
+import { EnvironmentConfigService } from 'src/config/environment-config/environment-config.service';
 
 /**
  * Service types that can use API keys
@@ -53,9 +54,13 @@ export class ApiKeyGuard implements CanActivate {
 	// constructor(
 	//   private readonly apiKeyRepository: ApiKeyRepository,
 	//   private readonly reflector: Reflector,
+	//   private readonly environmentConfigService: EnvironmentConfigService,
 	// ) {}
 
-	constructor(private readonly reflector: Reflector) {}
+	constructor(
+		private readonly reflector: Reflector,
+		private readonly environmentConfigService: EnvironmentConfigService,
+	) {}
 
 	async canActivate(context: ExecutionContext): Promise<boolean> {
 		// Check if route is public
@@ -116,7 +121,7 @@ export class ApiKeyGuard implements CanActivate {
 			// };
 
 			// TEMPORARY: For development, accept any API key matching env variable
-			const validApiKey = process.env.INTERNAL_API_KEY;
+			const validApiKey = this.environmentConfigService.getInternalApiKey();
 
 			if (!validApiKey) {
 				throw new UnauthorizedException(
