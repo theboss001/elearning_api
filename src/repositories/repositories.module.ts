@@ -19,6 +19,7 @@ import { InstructorsRepository } from './instructors-repository';
 import { UserRepository } from './user-repository';
 import { ActivityLogRepository } from './activity-log-repository';
 import { ApiKeyRepository } from './api-key-repository';
+import { InstructorOnboardingGateway } from '@modules/instructors/services/instructor-onboarding.gateway';
 
 @Module({
 	imports: [
@@ -43,6 +44,7 @@ import { ApiKeyRepository } from './api-key-repository';
 		UserRepository,
 		ActivityLogRepository,
 		ApiKeyRepository,
+		InstructorOnboardingGateway,
 	],
 	exports: [
 		UnitOfWorkService,
@@ -52,6 +54,7 @@ import { ApiKeyRepository } from './api-key-repository';
 		UserRepository,
 		ActivityLogRepository,
 		ApiKeyRepository,
+		InstructorOnboardingGateway,
 	],
 })
 export class RepositoriesModule {}

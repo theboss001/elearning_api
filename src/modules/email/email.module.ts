@@ -5,9 +5,15 @@ import { AppTranslationModule } from '@services/i18n';
 import { ExceptionsModule } from '@exceptions/Exceptions.module';
 import { AppJwtModule } from '@config/app-jwt';
 import { CqrsModule } from '@nestjs/cqrs';
-import { SendEmailVerificationCommandHandler } from './commands';
+import {
+	SendEmailVerificationCommandHandler,
+	SendInstructorWelcomeEmailCommandHandler,
+} from './commands';
 
-const commandsHandlers = [SendEmailVerificationCommandHandler];
+const commandsHandlers = [
+	SendEmailVerificationCommandHandler,
+	SendInstructorWelcomeEmailCommandHandler,
+];
 const queriesHandlers = [];
 
 @Module({

@@ -27,6 +27,22 @@ export class InstructorsRepository
 		return new InstructorsRepository(manager.getRepository(InstructorProfileEntity));
 	}
 
+	async findByUserId(
+		userId: string,
+		options?: {
+			loadRelations?: boolean;
+		},
+	): Promise<InstructorProfileEntity | null> {
+		const relations = options?.loadRelations ? ['user', 'languages', 'country', 'badges'] : [];
+
+		return this.instructorsRepository.findOne({
+			where: {
+				user: { id: userId },
+			},
+			relations,
+		});
+	}
+
 	async findByEmailOrContactEmail(
 		email: string,
 		options?: { loadRelations?: boolean },

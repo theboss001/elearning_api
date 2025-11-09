@@ -25,7 +25,7 @@ export class CreateUserHandler implements ICommandHandler<CreateUserCommand, Use
 	) {}
 
 	async execute(command: CreateUserCommand): Promise<UserEntity> {
-		const { userData, lang } = command;
+		const { userData, lang, options } = command;
 
 		this.logger.log(`Creating user with email: ${userData.user.email}`);
 
@@ -109,7 +109,9 @@ export class CreateUserHandler implements ICommandHandler<CreateUserCommand, Use
 				});
 
 				this.logger.log(`User created successfully with ID: ${user.id}`);
-				this.eventBus.publish(new UserRegistrationEvent(userWithCountry || user, lang));
+				if (options?.sendRegistrationEvent !== false) {
+					this.eventBus.publish(new UserRegistrationEvent(userWithCountry || user, lang));
+				}
 				return user;
 			});
 		} catch (error) {

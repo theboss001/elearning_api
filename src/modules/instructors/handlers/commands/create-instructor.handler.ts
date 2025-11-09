@@ -1,4 +1,4 @@
-import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
+import { CommandHandler, EventBus, ICommandHandler } from '@nestjs/cqrs';
 import { Inject, Logger } from '@nestjs/common';
 import { CreateInstructorCommand } from '../../commands/create-instructor.command';
 import { InstructorsRepository } from '@repositories/instructors-repository';
@@ -19,6 +19,8 @@ import {
 } from '@enums/entities-enums';
 import { EntityManager } from 'typeorm';
 import { randomBytes } from 'crypto';
+import { InstructorProfileCreatedEvent } from '@modules/instructors/events/cmd/instructor-profile-created.event';
+import { InstructorProfileCreationFailedEvent } from '@modules/instructors/events/cmd/instructor-profile-creation-failed.event';
 
 @CommandHandler(CreateInstructorCommand)
 export class CreateInstructorHandler implements ICommandHandler<CreateInstructorCommand> {
@@ -29,6 +31,7 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 		private readonly unitOfWork: UnitOfWorkService,
 		private readonly userRepository: UserRepository,
 		private readonly countriesRepository: CountriesRepository,
+		private readonly eventBus: EventBus,
 		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
 		private readonly exceptionService: ExceptionsService,
 	) {}
@@ -242,6 +245,10 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 					throw new Error('Failed to retrieve created instructor');
 				}
 
+				this.eventBus.publish(
+					new InstructorProfileCreatedEvent(createdInstructor, userId, lang),
+				);
+
 				return createdInstructor;
 			});
 		} catch (error) {
@@ -259,6 +266,10 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 					);
 				}
 			}
+
+			this.eventBus.publish(
+				new InstructorProfileCreationFailedEvent(userId, error.message, lang),
+			);
 
 			// Re-throw other errors
 			throw error;

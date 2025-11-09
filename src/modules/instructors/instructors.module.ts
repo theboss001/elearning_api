@@ -37,6 +37,10 @@ import {
 import { ExceptionsModule } from '@exceptions/Exceptions.module';
 import { RepositoriesModule } from '@repositories/repositories.module';
 import { AppJwtModule } from '@config/app-jwt';
+import { EnvironmentConfigModule } from '@config/environment-config';
+import { InstructorProfileCreatedEventHandler } from './events/handlers/instructor-profile-created-event.handler';
+import { InstructorProfileCreationFailedEventHandler } from './events/handlers/instructor-profile-creation-failed-event.handler';
+import { InstructorsSaga } from './instructors.saga';
 
 /**
  * Array of all Query Handlers for instructor-related read operations
@@ -90,6 +94,11 @@ const CommandHandlers = [
 	UnfollowInstructorHandler,
 ];
 
+const EventHandlers = [
+	InstructorProfileCreatedEventHandler,
+	InstructorProfileCreationFailedEventHandler,
+];
+
 /**
  * Instructors Module
  *
@@ -132,6 +141,7 @@ const CommandHandlers = [
 		ExceptionsModule,
 		RepositoriesModule,
 		AppTranslationModule,
+		EnvironmentConfigModule,
 		AppJwtModule,
 	],
 	controllers: [
@@ -140,7 +150,13 @@ const CommandHandlers = [
 		InstructorsAdminController,
 		InstructorsFollowController,
 	],
-	providers: [InstructorsRepository, ...QueryHandlers, ...CommandHandlers],
+	providers: [
+		InstructorsRepository,
+		...QueryHandlers,
+		...CommandHandlers,
+		...EventHandlers,
+		InstructorsSaga,
+	],
 	exports: [InstructorsRepository],
 })
 export class InstructorsModule {}
