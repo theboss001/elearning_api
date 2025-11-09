@@ -59,15 +59,13 @@ export class ApiKeyGuard implements CanActivate {
 
 	async canActivate(context: ExecutionContext): Promise<boolean> {
 		const request = context.switchToHttp().getRequest<Request>();
-		const isPublic = this.reflector.getAllAndOverride<boolean>(IS_PUBLIC_KEY, [
-			context.getHandler(),
-			context.getClass(),
-		]);
 
-		if (isPublic) {
+		// If already authenticated via JWT, allow
+		if (request['user']) {
 			return true;
 		}
 
+		// Otherwise, validate API key
 		const apiKey = this.extractApiKey(request);
 
 		if (!apiKey) {

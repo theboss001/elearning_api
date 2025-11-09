@@ -23,21 +23,23 @@ import { ExceptionsService } from '@exceptions/exceptions.service';
 type EntityType = 'User' | 'Instructor' | 'Administrator';
 
 /**
- * JWT Authentication Guard
+ * Unified Authentication Guard
  *
- * Validates JWT access tokens and attaches authenticated user/instructor/admin to request.
+ * Supports two authentication strategies in cascade:
+ * 1. JWT Bearer tokens (for users/instructors/admins)
+ * 2. API Keys (for services - delegates to ApiKeyGuard)
  *
  * Flow:
  * 1. Check if route is marked as @Public() - skip auth if true
- * 2. Extract Bearer token from Authorization header
- * 3. Validate token using AppJwtService
- * 4. Load entity from database based on entityType (User, Instructor, Administrator)
- * 5. Attach entity to request.user
+ * 2. If Bearer token present → validate JWT and attach user
+ * 3. If x-api-key header present → delegate to ApiKeyGuard
+ * 4. If neither present → 401 Unauthorized
  *
  * Usage:
- * - Apply globally in main.ts: app.useGlobalGuards(new JwtAuthGuard())
- * - Or per route: @UseGuards(JwtAuthGuard)
- * - Skip auth: @Public()
+ * - Applied globally via APP_GUARD
+ * - Routes with @UseGuards(ApiKeyGuard) accept JWT OR API Key
+ * - Routes without ApiKeyGuard accept only JWT
+ * - Skip all auth: @Public()
  */
 @Injectable()
 export class JwtAuthGuard implements CanActivate {
@@ -62,18 +64,32 @@ export class JwtAuthGuard implements CanActivate {
 		}
 
 		const request = context.switchToHttp().getRequest<Request>();
-		const token = this.extractTokenFromHeader(request);
 
-		if (!token) {
-			this.exceptionService.UnauthorizedException(
-				'common.auth.missingToken',
-				'Missing authentication token',
-				this.extractLang(request),
-			);
+		// Strategy 1: Try JWT authentication
+		const bearerToken = this.extractTokenFromHeader(request);
+		if (bearerToken) {
+			return this.validateJwtToken(request, bearerToken);
 		}
 
+		// Strategy 2: Delegate to ApiKeyGuard if x-api-key present
+		const apiKey = this.extractApiKey(request);
+		if (apiKey) {
+			return true; // Let ApiKeyGuard handle validation
+		}
+
+		// No authentication provided
+		this.exceptionService.UnauthorizedException(
+			'common.auth.missingToken',
+			'Authentication required. Provide Bearer token or x-api-key header.',
+			this.extractLang(request),
+		);
+	}
+
+	/**
+	 * Validate JWT Bearer token
+	 */
+	private async validateJwtToken(request: Request, token: string): Promise<boolean> {
 		try {
-			// Validate token and get payload
 			const payload = await this.jwtService.validateAccessToken(token);
 
 			if (!payload?.sub?.id) {
@@ -84,9 +100,7 @@ export class JwtAuthGuard implements CanActivate {
 				);
 			}
 
-			// Get entity type from token (defaults to 'User' for backward compatibility)
 			const entityType = (payload.entityType as EntityType) || 'User';
-
 			const user = await this.loadUser(payload.sub.id);
 
 			if (!user) {
@@ -105,13 +119,8 @@ export class JwtAuthGuard implements CanActivate {
 			return true;
 		} catch (error) {
 			if (error instanceof UnauthorizedException) {
-				this.exceptionService.UnauthorizedException(
-					'common.auth.invalidToken',
-					error.message,
-					this.extractLang(request),
-				);
+				throw error;
 			}
-
 			this.exceptionService.UnauthorizedException(
 				'common.auth.invalidToken',
 				'Invalid or expired token',
@@ -132,6 +141,13 @@ export class JwtAuthGuard implements CanActivate {
 
 		const [type, token] = authorization.split(' ');
 		return type === 'Bearer' ? token : undefined;
+	}
+
+	/**
+	 * Extract API key from x-api-key header
+	 */
+	private extractApiKey(request: Request): string | undefined {
+		return request.headers['x-api-key'] as string;
 	}
 
 	private async loadUser(id: string): Promise<UserEntity | null> {

@@ -4,17 +4,13 @@ import { I18nService } from 'nestjs-i18n';
 import { I18nPath, I18nTranslations } from '../../generated/i18n.generated';
 import { ApplicationException, ApplicationExceptionMessage } from '../application.exception';
 
-@Catch()
+@Catch(ApplicationException)
 export class ApplicationExceptionFilter implements ExceptionFilter {
 	private readonly logger = new Logger(ApplicationExceptionFilter.name);
 
 	constructor(private readonly i18n: I18nService<I18nTranslations>) {}
 
-	async catch(exception: unknown, host: ArgumentsHost): Promise<void> {
-		if (!(exception instanceof ApplicationException)) {
-			throw exception;
-		}
-
+	async catch(exception: ApplicationException, host: ArgumentsHost): Promise<void> {
 		const ctx = host.switchToHttp();
 		const response = ctx.getResponse<Response>();
 		const request = ctx.getRequest<Request>();
