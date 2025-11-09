@@ -421,6 +421,16 @@ export class InitialDatabaseWithRbac1762637141659 implements MigrationInterface 
 		await queryRunner.query(
 			`COMMENT ON TABLE "api_key" IS 'API keys for service authentication'`,
 		);
+		await queryRunner.query(`CREATE SCHEMA IF NOT EXISTS "config"`);
+		await queryRunner.query(
+			`CREATE TYPE "config"."feature_scope_enum" AS ENUM('user_level', 'region_level', 'country_level', 'global', 'random')`,
+		);
+		await queryRunner.query(
+			`CREATE TYPE "config"."feature_state_enum" AS ENUM('deprecated', 'beta', 'stable', 'experimental', 'removed')`,
+		);
+		await queryRunner.query(
+			`CREATE TYPE "config"."feature_type_enum" AS ENUM('permission', 'release', 'operational', 'infrastructure', 'ops_safety')`,
+		);
 		await queryRunner.query(
 			`CREATE TABLE "config"."feature" ("id" uuid NOT NULL DEFAULT uuid_generate_v4(), "created_at" TIMESTAMP NOT NULL DEFAULT now(), "updated_at" TIMESTAMP DEFAULT now(), "deleted_at" TIMESTAMP, "key" character varying NOT NULL, "scope" "config"."feature_scope_enum" NOT NULL, "state" "config"."feature_state_enum" NOT NULL, "type" "config"."feature_type_enum" NOT NULL, "enabled" boolean NOT NULL DEFAULT false, "description" text, CONSTRAINT "PK_03930932f909ca4be8e33d16a2d" PRIMARY KEY ("id"))`,
 		);
@@ -858,6 +868,10 @@ export class InitialDatabaseWithRbac1762637141659 implements MigrationInterface 
 		await queryRunner.query(`DROP INDEX "config"."IDX_41c4d85d40dac957165301a4be"`);
 		await queryRunner.query(`DROP INDEX "config"."IDX_d4c0dcbc7a2c14e22d840761db"`);
 		await queryRunner.query(`DROP TABLE "config"."feature"`);
+		await queryRunner.query(`DROP TYPE "config"."feature_type_enum"`);
+		await queryRunner.query(`DROP TYPE "config"."feature_state_enum"`);
+		await queryRunner.query(`DROP TYPE "config"."feature_scope_enum"`);
+		await queryRunner.query(`DROP SCHEMA IF EXISTS "config"`);
 		await queryRunner.query(`COMMENT ON TABLE "api_key" IS NULL`);
 		await queryRunner.query(`DROP INDEX "public"."IDX_fb080786c16de6ace7ed0b69f7"`);
 		await queryRunner.query(`DROP INDEX "public"."IDX_859aa10a63837b088fcdb7507c"`);
