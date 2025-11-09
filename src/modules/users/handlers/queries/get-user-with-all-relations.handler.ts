@@ -4,6 +4,7 @@ import { GetUserWithAllRelationsQuery } from '../../queries/get-user-with-all-re
 import { UserRepository } from '@repositories/user-repository';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
+import { assertAdminAccess } from '@utils/auth/authorization.util';
 import { UserEntity } from '@entities/user.entity';
 
 @QueryHandler(GetUserWithAllRelationsQuery)
@@ -19,7 +20,9 @@ export class GetUserWithAllRelationsHandler
 	) {}
 
 	async execute(query: GetUserWithAllRelationsQuery): Promise<UserEntity | null> {
-		const { userId, lang } = query;
+		const { userId, lang, authContext } = query;
+
+		assertAdminAccess(authContext, this.exceptionService, lang);
 
 		this.logger.log(`Getting user with all relations for ID: ${userId}`);
 
@@ -28,7 +31,7 @@ export class GetUserWithAllRelationsHandler
 			const user = await this.userRepository.findById(userId);
 			if (!user) {
 				this.logger.warn(`User with ID ${userId} not found`);
-				await this.exceptionService.NotFoundException(
+				this.exceptionService.NotFoundException(
 					'user.notFound',
 					`User with ID ${userId} does not exist`,
 					lang,
@@ -39,7 +42,7 @@ export class GetUserWithAllRelationsHandler
 
 			if (!userWithRelations) {
 				this.logger.warn(`User with ID ${userId} not found with all relations`);
-				await this.exceptionService.NotFoundException(
+				this.exceptionService.NotFoundException(
 					'user.notFound',
 					`User with ID ${userId} does not exist`,
 					lang,
@@ -53,8 +56,8 @@ export class GetUserWithAllRelationsHandler
 				`Error getting user with all relations: ${error.message}`,
 				error.stack,
 			);
-			await this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+			this.exceptionService.InternalServerErrorException(
+				'common.error.internalServerError',
 				`Failed to retrieve user with all relations for ID ${userId}`,
 				lang,
 			);

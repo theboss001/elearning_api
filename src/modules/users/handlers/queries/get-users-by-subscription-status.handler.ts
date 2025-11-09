@@ -4,6 +4,7 @@ import { GetUsersBySubscriptionStatusQuery } from '../../queries/get-users-by-su
 import { UserRepository } from '@repositories/user-repository';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
+import { assertAdminAccess } from '@utils/auth/authorization.util';
 import { UserEntity } from '@entities/user.entity';
 
 @QueryHandler(GetUsersBySubscriptionStatusQuery)
@@ -19,7 +20,9 @@ export class GetUsersBySubscriptionStatusHandler
 	) {}
 
 	async execute(query: GetUsersBySubscriptionStatusQuery): Promise<UserEntity[]> {
-		const { status, lang } = query;
+		const { status, lang, authContext } = query;
+
+		assertAdminAccess(authContext, this.exceptionService, lang);
 
 		this.logger.log(`Getting users by subscription status: ${status}`);
 
@@ -32,8 +35,8 @@ export class GetUsersBySubscriptionStatusHandler
 				`Unexpected error in GetUsersBySubscriptionStatusHandler: ${error.message}`,
 				error.stack,
 			);
-			await this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+			this.exceptionService.InternalServerErrorException(
+				'common.error.internalServerError',
 				`Failed to retrieve users with subscription status ${status}`,
 				lang,
 			);

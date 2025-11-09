@@ -106,15 +106,23 @@
     "unfollowSuccess": "Umeacha kufuata mwalimu kwa mafanikio"
   },
   "user": {
-    "notFound": "Mtumiaji na-aghịrị",
+    "notFound": "Mtumiaji hakupatikana",
     "emailAlreadyVerified": "Barua pepe imethibitishwa tayari",
-    "emailAlreadyExists": "Barua pepe ipo tayari",
-    "usernameAlreadyExists": "Jina la mtumiaji lipo tayari",
-    "idRequired": "Kitambulisho cha mtumiaji kinachohitajika na-aghịrọ na-efu",
-    "growthStatsDateRequired": "Tarehe ya mwanzo au ya mwisho inayohitajika na-aghịrọ na-efu",
-    "alreadyExists": "Mtumiaji na-aghịrị",
-	"badCredentials": "Barua pepe na ƙasa na masu wanda"
+    "emailAlreadyExists": "Barua pepe tayari ipo",
+    "usernameAlreadyExists": "Jina la mtumiaji tayari lipo",
+    "idRequired": "Kitambulisho cha mtumiaji kinahitajika",
+    "growthStatsDateRequired": "Tarehe ya kuanza au kumaliza inakosekana",
+    "alreadyExists": "Mtumiaji tayari yupo",
+	"badCredentials": "Barua pepe au nenosiri si sahihi"
   },
+  "auth": {
+		"missingToken": "Tokeni ya uthibitishaji haipo",
+		"invalidTokenPayload": "Payload ya tokeni ya uthibitishaji si sahihi",
+		"entityNotFound": "Kitambulisho kilichothibitishwa hakipatikani",
+		"invalidToken": "Tokeni ya uthibitishaji si sahihi au imekwisha muda",
+		"adminLocked": "Akaunti ya msimamizi imefungwa",
+		"adminInactive": "Akaunti ya msimamizi haifanyi kazi"
+	},
   "country": {
     "notFound": "Nchi haijapatikana"
   },

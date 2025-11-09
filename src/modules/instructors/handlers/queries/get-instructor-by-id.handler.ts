@@ -2,7 +2,7 @@ import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
 import { Inject, Logger } from '@nestjs/common';
 import { GetInstructorByIdQuery } from '../../queries/get-instructor-by-id.query';
 import { InstructorsRepository } from '@repositories/instructors-repository';
-import { InstructorEntity } from '@entities/instructor.entity';
+import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
 import { InstructorErrorCodes, InstructorTranslationKeys } from '@utils/instructor-constants';
@@ -17,7 +17,7 @@ export class GetInstructorByIdHandler implements IQueryHandler<GetInstructorById
 		private readonly exceptionService: ExceptionsService,
 	) {}
 
-	async execute(query: GetInstructorByIdQuery): Promise<InstructorEntity> {
+	async execute(query: GetInstructorByIdQuery): Promise<InstructorProfileEntity> {
 		const { id, lang } = query;
 
 		try {
@@ -26,7 +26,7 @@ export class GetInstructorByIdHandler implements IQueryHandler<GetInstructorById
 
 			if (!instructor) {
 				this.logger.warn(`Instructor with ID ${id} not found`);
-				await this.exceptionService.NotFoundException(
+				this.exceptionService.NotFoundException(
 					InstructorTranslationKeys[InstructorErrorCodes.INSTRUCTOR_NOT_FOUND],
 					undefined,
 					lang,
@@ -37,7 +37,7 @@ export class GetInstructorByIdHandler implements IQueryHandler<GetInstructorById
 			return instructor;
 		} catch (error) {
 			this.logger.error(`Error retrieving instructor ${id}: ${error.message}`, error.stack);
-			await this.exceptionService.InternalServerErrorException(
+			this.exceptionService.InternalServerErrorException(
 				'common.error.internalServerError',
 				`Failed to retrieve instructor with ID ${id}`,
 				lang,

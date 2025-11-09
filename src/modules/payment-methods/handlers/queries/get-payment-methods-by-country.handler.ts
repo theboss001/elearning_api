@@ -26,7 +26,7 @@ export class GetPaymentMethodsByCountryHandler
 
 		if (!paymentMethods || paymentMethods.length === 0) {
 			this.logger.warn(`No payment methods found for country code: ${countryCode}`);
-			await this.exceptionService.NotFoundException(
+			this.exceptionService.NotFoundException(
 				'common.paymentMethods.notFoundForCountry',
 				null,
 				lang,

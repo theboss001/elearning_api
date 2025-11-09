@@ -1,165 +1,192 @@
+import { HttpExceptionOptions, HttpStatus, Injectable } from '@nestjs/common';
 import {
-	Injectable,
-	ForbiddenException,
-	NotFoundException,
-	BadRequestException,
-	UnauthorizedException,
-	HttpExceptionOptions,
-	ConflictException,
-} from '@nestjs/common';
-import { I18nService } from 'nestjs-i18n';
-import { FeatureErrorCodes, FeatureTranslationKeys } from '@utils/feature-constants';
+	FeatureErrorCode,
+	FeatureErrorCodes,
+	FeatureTranslationKeys,
+} from '@utils/feature-constants';
 import { IFeatureExceptions } from '@interfaces/features';
+import { ApplicationException } from './application.exception';
 
 @Injectable()
 export class FeatureExceptionsService implements IFeatureExceptions {
-	constructor(private readonly i18n: I18nService) {}
-
-	private async translate(
-		key: string,
-		args?: Record<string, unknown>,
+	private throwApplicationException(
+		status: HttpStatus,
+		defaultKey: FeatureErrorCode,
+		args: Record<string, unknown>,
+		message?: string,
+		options?: HttpExceptionOptions | string,
 		lang?: string,
-	): Promise<string> {
-		return (await this.i18n.translate(key, {
+	): never {
+		throw new ApplicationException({
+			status,
+			message: message || FeatureTranslationKeys[defaultKey],
+			code: defaultKey,
 			args,
 			lang,
-		})) as unknown as string;
+			options,
+			context: args,
+		});
 	}
 
-	// no alias; implement only the camelCase method defined in the interface
-
-	async featureDisabledException(
+	featureDisabledException(
 		featureKey: string,
 		message?: string,
-		options?: Record<string, unknown> | string,
+		options?: HttpExceptionOptions | string,
 		lang?: string,
-	): Promise<never> {
-		const translationKey =
-			message || FeatureTranslationKeys[FeatureErrorCodes.FEATURE_DISABLED];
-		const translated = await this.translate(translationKey, { feature: featureKey }, lang);
-		throw new ForbiddenException(translated, options);
+	): never {
+		return this.throwApplicationException(
+			HttpStatus.FORBIDDEN,
+			FeatureErrorCodes.FEATURE_DISABLED,
+			{ feature: featureKey },
+			message,
+			options,
+			lang,
+		);
 	}
 
-	async featureScopeException(
+	featureScopeException(
 		featureKey: string,
 		scope: string,
 		message?: string,
-		options?: Record<string, unknown> | string,
+		options?: HttpExceptionOptions | string,
 		lang?: string,
-	): Promise<never> {
-		const translationKey =
-			message || FeatureTranslationKeys[FeatureErrorCodes.FEATURE_SCOPE_DENIED];
-		const translated = await this.translate(
-			translationKey,
+	): never {
+		return this.throwApplicationException(
+			HttpStatus.FORBIDDEN,
+			FeatureErrorCodes.FEATURE_SCOPE_DENIED,
 			{ feature: featureKey, scope },
+			message,
+			options,
 			lang,
 		);
-		throw new ForbiddenException(translated, options);
 	}
 
-	async featureStateException(
+	featureStateException(
 		featureKey: string,
 		currentState: string,
 		message?: string,
-		options?: Record<string, unknown> | string,
+		options?: HttpExceptionOptions | string,
 		lang?: string,
-	): Promise<never> {
-		const translationKey =
-			message || FeatureTranslationKeys[FeatureErrorCodes.FEATURE_INVALID_STATE];
-		const translated = await this.translate(
-			translationKey,
+	): never {
+		return this.throwApplicationException(
+			HttpStatus.BAD_REQUEST,
+			FeatureErrorCodes.FEATURE_INVALID_STATE,
 			{ feature: featureKey, state: currentState },
+			message,
+			options,
 			lang,
 		);
-		throw new BadRequestException(translated, options);
 	}
 
-	async featurePermissionException(
+	featurePermissionException(
 		featureKey: string,
 		requiredPermission: string,
 		message?: string,
-		options?: Record<string, unknown> | string,
+		options?: HttpExceptionOptions | string,
 		lang?: string,
-	): Promise<never> {
-		const translationKey =
-			message || FeatureTranslationKeys[FeatureErrorCodes.FEATURE_PERMISSION_DENIED];
-		const translated = await this.translate(
-			translationKey,
+	): never {
+		return this.throwApplicationException(
+			HttpStatus.UNAUTHORIZED,
+			FeatureErrorCodes.FEATURE_PERMISSION_DENIED,
 			{ feature: featureKey, permission: requiredPermission },
+			message,
+			options,
 			lang,
 		);
-		throw new UnauthorizedException(translated, options);
 	}
 
-	async featureValidationException(
-		featureKey: string,
-		message?: string,
-		options?: Record<string, unknown> | string,
-		lang?: string,
-	): Promise<never> {
-		const translationKey =
-			message || FeatureTranslationKeys[FeatureErrorCodes.FEATURE_VALIDATION_ERROR];
-		const translated = await this.translate(translationKey, { feature: featureKey }, lang);
-		throw new BadRequestException(translated, options);
-	}
-
-	async featureConfigurationException(
-		featureKey: string,
-		message?: string,
-		options?: Record<string, unknown> | string,
-		lang?: string,
-	): Promise<never> {
-		const translationKey =
-			message || FeatureTranslationKeys[FeatureErrorCodes.FEATURE_CONFIGURATION_ERROR];
-		const translated = await this.translate(translationKey, { feature: featureKey }, lang);
-		throw new BadRequestException(translated, options);
-	}
-
-	async featureNotFoundException(
-		featureKey: string,
-		message?: string,
-		options?: Record<string, unknown> | string,
-		lang?: string,
-	): Promise<never> {
-		const translationKey =
-			message || FeatureTranslationKeys[FeatureErrorCodes.FEATURE_NOT_FOUND];
-		const translated = await this.translate(translationKey, { feature: featureKey }, lang);
-		throw new NotFoundException(translated, options);
-	}
-
-	async noFeaturesDefinedException(
-		message?: string,
-		options?: HttpExceptionOptions | string,
-		lang?: string,
-	): Promise<void> {
-		const translationKey =
-			message || FeatureTranslationKeys[FeatureErrorCodes.NO_FEATURES_DEFINED];
-		const translated = await this.translate(translationKey, {}, lang);
-
-		throw new NotFoundException(translated, options);
-	}
-
-	async featureAlreadyExistsException(
+	featureValidationException(
 		featureKey: string,
 		message?: string,
 		options?: HttpExceptionOptions | string,
 		lang?: string,
-	): Promise<void> {
-		const translationKey =
-			message || FeatureTranslationKeys[FeatureErrorCodes.FEATURE_ALREADY_EXISTS];
-		const translated = await this.translate(translationKey, { feature: featureKey }, lang);
-		throw new ConflictException(translated, options);
+	): never {
+		return this.throwApplicationException(
+			HttpStatus.BAD_REQUEST,
+			FeatureErrorCodes.FEATURE_VALIDATION_ERROR,
+			{ feature: featureKey },
+			message,
+			options,
+			lang,
+		);
 	}
 
-	async invalidKeyFormat(
+	featureConfigurationException(
 		featureKey: string,
 		message?: string,
 		options?: HttpExceptionOptions | string,
 		lang?: string,
-	): Promise<void> {
-		const translationKey =
-			message || FeatureTranslationKeys[FeatureErrorCodes.INVALID_KEY_FORMAT];
-		const translated = await this.translate(translationKey, { feature: featureKey }, lang);
-		throw new BadRequestException(translated, options);
+	): never {
+		return this.throwApplicationException(
+			HttpStatus.BAD_REQUEST,
+			FeatureErrorCodes.FEATURE_CONFIGURATION_ERROR,
+			{ feature: featureKey },
+			message,
+			options,
+			lang,
+		);
+	}
+
+	featureNotFoundException(
+		featureKey: string,
+		message?: string,
+		options?: HttpExceptionOptions | string,
+		lang?: string,
+	): never {
+		return this.throwApplicationException(
+			HttpStatus.NOT_FOUND,
+			FeatureErrorCodes.FEATURE_NOT_FOUND,
+			{ feature: featureKey },
+			message,
+			options,
+			lang,
+		);
+	}
+
+	noFeaturesDefinedException(
+		message?: string,
+		options?: HttpExceptionOptions | string,
+		lang?: string,
+	): never {
+		return this.throwApplicationException(
+			HttpStatus.NOT_FOUND,
+			FeatureErrorCodes.NO_FEATURES_DEFINED,
+			{},
+			message,
+			options,
+			lang,
+		);
+	}
+
+	featureAlreadyExistsException(
+		featureKey: string,
+		message?: string,
+		options?: HttpExceptionOptions | string,
+		lang?: string,
+	): never {
+		return this.throwApplicationException(
+			HttpStatus.CONFLICT,
+			FeatureErrorCodes.FEATURE_ALREADY_EXISTS,
+			{ feature: featureKey },
+			message,
+			options,
+			lang,
+		);
+	}
+
+	invalidKeyFormat(
+		featureKey: string,
+		message?: string,
+		options?: HttpExceptionOptions | string,
+		lang?: string,
+	): never {
+		return this.throwApplicationException(
+			HttpStatus.BAD_REQUEST,
+			FeatureErrorCodes.INVALID_KEY_FORMAT,
+			{ feature: featureKey },
+			message,
+			options,
+			lang,
+		);
 	}
 }

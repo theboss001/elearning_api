@@ -25,7 +25,7 @@ export class GetPaymentMethodWithCountriesHandler
 
 		if (!paymentMethod) {
 			this.logger.warn(`Payment method with ID ${id} not found`);
-			await this.exceptionService.NotFoundException(
+			this.exceptionService.NotFoundException(
 				'common.paymentMethods.notFound',
 				null,
 				lang,

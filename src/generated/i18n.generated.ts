@@ -16,6 +16,7 @@ export type I18nTranslations = {
             "forbidden": string;
             "internalServerError": string;
             "validationFailed": string;
+            "userDataRequired": string;
             "notAcceptable": string;
             "requestTimeout": string;
             "conflict": string;
@@ -48,6 +49,8 @@ export type I18nTranslations = {
             "tooLong": string;
             "invalidEmail": string;
             "invalidUrl": string;
+            "searchTermRequired": string;
+            "invalidLanguageIds": string;
         };
         "pagination": {
             "page": string;
@@ -106,6 +109,85 @@ export type I18nTranslations = {
             "alreadyExists": string;
             "invalidKeyFormat": string;
             "notFoundId": string;
+        };
+        "instructors": {
+            "title": string;
+            "notFound": string;
+            "codeNotFound": string;
+            "alreadyExists": string;
+            "codeAlreadyExists": string;
+            "notVerified": string;
+            "suspended": string;
+            "banned": string;
+            "inactive": string;
+            "invalidCode": string;
+            "validationError": string;
+            "userAlreadyInstructor": string;
+            "invalidVerificationStatus": string;
+            "invalidEducationLevel": string;
+            "minimumRatingNotMet": string;
+            "noInstructorsFound": string;
+            "alreadyFollowing": string;
+            "notFollowing": string;
+            "followSuccess": string;
+            "unfollowSuccess": string;
+        };
+        "user": {
+            "notFound": string;
+            "emailAlreadyVerified": string;
+            "emailAlreadyExists": string;
+            "usernameAlreadyExists": string;
+            "idRequired": string;
+            "growthStatsDateRequired": string;
+            "alreadyExists": string;
+            "badCredentials": string;
+        };
+        "auth": {
+            "missingToken": string;
+            "invalidTokenPayload": string;
+            "entityNotFound": string;
+            "invalidToken": string;
+            "adminLocked": string;
+            "adminInactive": string;
+        };
+        "country": {
+            "notFound": string;
+        };
+        "email": {
+            "missing_from_address": string;
+            "missing_to_address": string;
+            "missing_subject": string;
+            "missing_template": string;
+            "sending_failed": string;
+            "missing_templates_dir": string;
+            "emailHeader": string;
+            "emailMessage": string;
+            "verificationLinkText": string;
+            "verification": {
+                "subject": string;
+                "header": string;
+                "greeting": string;
+                "message": string;
+                "buttonText": string;
+                "orCopyLink": string;
+                "linkFallbackMessage": string;
+                "additionalMessage": string;
+                "importantLabel": string;
+                "footerText": string;
+                "helpCenter": string;
+                "contactSupport": string;
+                "privacyPolicy": string;
+            };
+            "security": {
+                "newConnection": {
+                    "subject": string;
+                    "title": string;
+                    "message": string;
+                    "actionText": string;
+                    "notHostWarning": string;
+                    "footerText": string;
+                };
+            };
         };
     };
 };

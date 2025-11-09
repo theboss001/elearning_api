@@ -1,4 +1,4 @@
-import { CountrySupportedLanguageEntity, InstructorEntity } from '@entities/index';
+import { CountrySupportedLanguageEntity, InstructorProfileEntity } from '@entities/index';
 export interface ICountry {
 	id: string;
 	name?: string;
@@ -27,5 +27,5 @@ export interface ICountry {
 	tld?: string;
 	vehicleCode?: string;
 	languages: CountrySupportedLanguageEntity[];
-	instructors?: InstructorEntity[];
+	instructors?: InstructorProfileEntity[];
 }

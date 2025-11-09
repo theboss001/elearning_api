@@ -1,7 +1,7 @@
-import { Controller, Get, Param, Query } from '@nestjs/common';
+import { Controller, Get, Param, Query, UseGuards } from '@nestjs/common';
 import { QueryBus } from '@nestjs/cqrs';
 import { ApiTags, ApiOperation, ApiResponse, ApiParam, ApiQuery } from '@nestjs/swagger';
-import { CurrentLanguage } from 'src/decorators';
+import { CurrentAuth, CurrentLanguage } from 'src/decorators';
 import { UserEntity } from '@entities/user.entity';
 import { UserActivationStatusEnum, SchoolLevelEnum } from '@enums/entities-enums';
 
@@ -15,8 +15,14 @@ import {
 	GetLeaderboardQuery,
 	GetTopPerformersQuery,
 } from '../queries';
+import { AdminGuard } from '@guards/admin.guard';
+import { RolesGuard, AppRole } from '@guards/roles.guard';
+import { Roles } from 'src/decorators/roles.decorator';
+import { AuthContext } from '@interfaces/auth';
 
 @ApiTags('Users - Search & Filters')
+@UseGuards(AdminGuard, RolesGuard)
+@Roles(AppRole.ADMIN)
 @Controller('users/search')
 export class UsersSearchController {
 	constructor(private readonly queryBus: QueryBus) {}
@@ -65,13 +71,14 @@ export class UsersSearchController {
 		@Query('offset') offset?: number,
 		@Query('fields') fields?: string,
 		@CurrentLanguage() lang?: string,
+		@CurrentAuth() auth?: AuthContext,
 	): Promise<UserEntity[]> {
 		const options = {
 			...(limit && { limit }),
 			...(offset && { offset }),
 			...(fields && { fields: fields.split(',') }),
 		};
-		const query = new SearchUsersQuery(searchTerm, options, lang);
+		const query = new SearchUsersQuery(searchTerm, options, lang, auth);
 		return this.queryBus.execute(query);
 	}
 
@@ -87,8 +94,9 @@ export class UsersSearchController {
 	async getUsersByCountry(
 		@Param('countryCode') countryCode: string,
 		@CurrentLanguage() lang?: string,
+		@CurrentAuth() auth?: AuthContext,
 	): Promise<UserEntity[]> {
-		const query = new GetUsersByCountryQuery(countryCode, lang);
+		const query = new GetUsersByCountryQuery(countryCode, lang, auth);
 		return this.queryBus.execute(query);
 	}
 
@@ -104,8 +112,9 @@ export class UsersSearchController {
 	async getUsersByStatus(
 		@Param('status') status: string,
 		@CurrentLanguage() lang?: string,
+		@CurrentAuth() auth?: AuthContext,
 	): Promise<UserEntity[]> {
-		const query = new GetUsersByStatusQuery(status as UserActivationStatusEnum, lang);
+		const query = new GetUsersByStatusQuery(status as UserActivationStatusEnum, lang, auth);
 		return this.queryBus.execute(query);
 	}
 
@@ -121,8 +130,9 @@ export class UsersSearchController {
 	async getUsersBySchoolLevel(
 		@Param('schoolLevel') schoolLevel: string,
 		@CurrentLanguage() lang?: string,
+		@CurrentAuth() auth?: AuthContext,
 	): Promise<UserEntity[]> {
-		const query = new GetUsersBySchoolLevelQuery(schoolLevel as SchoolLevelEnum, lang);
+		const query = new GetUsersBySchoolLevelQuery(schoolLevel as SchoolLevelEnum, lang, auth);
 		return this.queryBus.execute(query);
 	}
 
@@ -138,8 +148,9 @@ export class UsersSearchController {
 	async getActiveUsers(
 		@Query('days') days: number,
 		@CurrentLanguage() lang?: string,
+		@CurrentAuth() auth?: AuthContext,
 	): Promise<UserEntity[]> {
-		const query = new GetActiveUsersQuery(days, lang);
+		const query = new GetActiveUsersQuery(days, lang, auth);
 		return this.queryBus.execute(query);
 	}
 
@@ -155,8 +166,9 @@ export class UsersSearchController {
 	async getInactiveUsers(
 		@Query('daysSinceLastActive') daysSinceLastActive: number,
 		@CurrentLanguage() lang?: string,
+		@CurrentAuth() auth?: AuthContext,
 	): Promise<UserEntity[]> {
-		const query = new GetInactiveUsersQuery(daysSinceLastActive, lang);
+		const query = new GetInactiveUsersQuery(daysSinceLastActive, lang, auth);
 		return this.queryBus.execute(query);
 	}
 
@@ -173,8 +185,9 @@ export class UsersSearchController {
 	async getLeaderboard(
 		@Query('limit') limit?: number,
 		@CurrentLanguage() lang?: string,
+		@CurrentAuth() auth?: AuthContext,
 	): Promise<UserEntity[]> {
-		const query = new GetLeaderboardQuery(limit, lang);
+		const query = new GetLeaderboardQuery(limit, lang, auth);
 		return this.queryBus.execute(query);
 	}
 
@@ -191,8 +204,9 @@ export class UsersSearchController {
 	async getTopPerformers(
 		@Query('limit') limit?: number,
 		@CurrentLanguage() lang?: string,
+		@CurrentAuth() auth?: AuthContext,
 	): Promise<UserEntity[]> {
-		const query = new GetTopPerformersQuery(limit, lang);
+		const query = new GetTopPerformersQuery(limit, lang, auth);
 		return this.queryBus.execute(query);
 	}
 }

@@ -4,6 +4,7 @@ import { GetUserByUserNameQuery } from '../../queries/get-user-by-username.query
 import { UserRepository } from '@repositories/user-repository';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
+import { assertAdminAccess } from '@utils/auth/authorization.util';
 import { UserEntity } from '@entities/user.entity';
 
 @QueryHandler(GetUserByUserNameQuery)
@@ -19,7 +20,9 @@ export class GetUserByUserNameHandler
 	) {}
 
 	async execute(query: GetUserByUserNameQuery): Promise<UserEntity | null> {
-		const { userName, lang } = query;
+		const { userName, lang, authContext } = query;
+
+		assertAdminAccess(authContext, this.exceptionService, lang);
 
 		this.logger.log(`Getting user by username: ${userName}`);
 
@@ -32,8 +35,8 @@ export class GetUserByUserNameHandler
 				`Unexpected error in GetUserByUserNameHandler: ${error.message}`,
 				error.stack,
 			);
-			await this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+			this.exceptionService.InternalServerErrorException(
+				'common.error.internalServerError',
 				'Error getting user by username',
 				lang,
 			);

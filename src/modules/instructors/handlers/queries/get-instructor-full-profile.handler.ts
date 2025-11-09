@@ -2,7 +2,7 @@ import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
 import { Inject, Logger } from '@nestjs/common';
 import { GetInstructorFullProfileQuery } from '../../queries/get-instructor-full-profile.query';
 import { InstructorsRepository } from '@repositories/instructors-repository';
-import { InstructorEntity } from '@entities/instructor.entity';
+import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
 import { InstructorErrorCodes, InstructorTranslationKeys } from '@utils/instructor-constants';
@@ -19,7 +19,7 @@ export class GetInstructorFullProfileHandler
 		private readonly exceptionService: ExceptionsService,
 	) {}
 
-	async execute(query: GetInstructorFullProfileQuery): Promise<InstructorEntity> {
+	async execute(query: GetInstructorFullProfileQuery): Promise<InstructorProfileEntity> {
 		const { instructorCode, lang } = query;
 
 		this.logger.log(`Retrieving full profile for instructor with code: ${instructorCode}`);
@@ -28,7 +28,7 @@ export class GetInstructorFullProfileHandler
 
 		if (!instructor) {
 			this.logger.warn(`Instructor with code ${instructorCode} not found`);
-			await this.exceptionService.NotFoundException(
+			this.exceptionService.NotFoundException(
 				InstructorTranslationKeys[InstructorErrorCodes.INSTRUCTOR_CODE_NOT_FOUND],
 				undefined,
 				lang,

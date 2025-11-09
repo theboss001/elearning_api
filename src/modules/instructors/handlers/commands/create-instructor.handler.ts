@@ -1,4 +1,4 @@
-import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
+import { CommandHandler, EventBus, ICommandHandler } from '@nestjs/cqrs';
 import { Inject, Logger } from '@nestjs/common';
 import { CreateInstructorCommand } from '../../commands/create-instructor.command';
 import { InstructorsRepository } from '@repositories/instructors-repository';
@@ -6,17 +6,21 @@ import { UnitOfWorkService } from '@repositories/unit-of-work';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
 import { InstructorErrorCodes, InstructorTranslationKeys } from '@utils/instructor-constants';
-import { InstructorEntity } from '@entities/instructor.entity';
+import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
 import { SupportedLanguageEntity } from '@entities/supported-language.entity';
-import { UserEntity } from '@entities/user.entity';
-import { CountryEntity } from '@entities/country.entity';
+import { RoleEntity, RoleName } from '@entities/role.entity';
+import { UserRepository } from '@repositories/user-repository';
+import { CountriesRepository } from '@repositories/countries-repository';
 import {
 	InstructorAvailabilityStatusEnum,
 	InstructorVerificationStatusEnum,
 	InstructorStatusEnum,
 	InstructorEducationLevelEnum,
 } from '@enums/entities-enums';
-import { DataSource, EntityManager } from 'typeorm';
+import { EntityManager } from 'typeorm';
+import { randomBytes } from 'crypto';
+import { InstructorProfileCreatedEvent } from '@modules/instructors/events/cmd/instructor-profile-created.event';
+import { InstructorProfileCreationFailedEvent } from '@modules/instructors/events/cmd/instructor-profile-creation-failed.event';
 
 @CommandHandler(CreateInstructorCommand)
 export class CreateInstructorHandler implements ICommandHandler<CreateInstructorCommand> {
@@ -25,12 +29,14 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 	constructor(
 		private readonly instructorsRepository: InstructorsRepository,
 		private readonly unitOfWork: UnitOfWorkService,
+		private readonly userRepository: UserRepository,
+		private readonly countriesRepository: CountriesRepository,
+		private readonly eventBus: EventBus,
 		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
 		private readonly exceptionService: ExceptionsService,
-		private readonly dataSource: DataSource,
 	) {}
 
-	async execute(command: CreateInstructorCommand): Promise<InstructorEntity> {
+	async execute(command: CreateInstructorCommand): Promise<InstructorProfileEntity> {
 		const {
 			userId,
 			firstName,
@@ -52,7 +58,6 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 			languageIds,
 			availabilityStatus,
 			notes,
-			password,
 			lang,
 		} = command;
 
@@ -60,37 +65,53 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 
 		try {
 			return await this.unitOfWork.executeInTransaction(async manager => {
+				const transactionalInstructorRepository =
+					this.instructorsRepository.withManager(manager);
+				const transactionalUserRepository = this.userRepository.withManager(manager);
+				const transactionalCountriesRepository =
+					this.countriesRepository.withManager(manager);
+
 				// Validate that the user exists
-				const user = await manager.findOne(UserEntity, {
-					where: { id: userId },
+				const user = await transactionalUserRepository.findById(userId, {
+					relations: ['roles'],
 				});
 				if (!user) {
 					this.logger.warn(`User ${userId} not found`);
-					await this.exceptionService.NotFoundException(
+					return this.exceptionService.NotFoundException(
 						'user.notFound',
 						`User with ID ${userId} does not exist`,
 						lang,
-					);
+					) as never;
+				}
+
+				// Ensure user has instructor base role
+				if (!user.roles?.some(role => role.name === RoleName.INSTRUCTOR)) {
+					const instructorRole = await manager.findOne(RoleEntity, {
+						where: { name: RoleName.INSTRUCTOR },
+					});
+
+					if (!instructorRole) {
+						this.logger.error('Instructor base role not found in the system');
+						throw new Error('Instructor role not configured');
+					}
+
+					await transactionalUserRepository.assignRoles(userId, [RoleName.INSTRUCTOR]);
 				}
 
 				// Validate that the country exists
-				const country = await manager.findOne(CountryEntity, {
-					where: {
-						id: countryId,
-					},
-				});
+				const country = await transactionalCountriesRepository.findById(countryId);
 				if (!country) {
 					this.logger.warn(`Country ${countryId} not found`);
-					await this.exceptionService.NotFoundException(
+					return this.exceptionService.NotFoundException(
 						'country.notFound',
 						`Country with ID ${countryId} does not exist`,
 						lang,
-					);
+					) as never;
 				}
 
 				// Check if user already has an instructor profile
-				const userRepo = manager.getRepository(InstructorEntity);
-				const existingInstructor = await userRepo
+				const existingInstructor = await transactionalInstructorRepository
+					.getRepository()
 					.createQueryBuilder('instructor')
 					.innerJoin('instructor.user', 'user')
 					.where('user.id = :userId', { userId })
@@ -98,35 +119,57 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 
 				if (existingInstructor) {
 					this.logger.warn(`User ${userId} already has an instructor profile`);
-					await this.exceptionService.ConflictException(
+					return this.exceptionService.ConflictException(
 						InstructorTranslationKeys[InstructorErrorCodes.USER_ALREADY_INSTRUCTOR],
 						undefined,
 						lang,
-					);
+					) as never;
 				}
 
 				// Generate unique instructor code within transaction
 				const instructorCode = await this.generateInstructorCode(manager);
 
+				const normalizeStringArray = (input?: unknown[]): string[] =>
+					Array.isArray(input)
+						? input
+								.map(value =>
+									typeof value === 'string'
+										? value.trim()
+										: typeof value === 'number'
+											? value.toString()
+											: '',
+								)
+								.filter(value => value.length > 0)
+						: [];
+
+				const normalizedSpecializations = normalizeStringArray(specializations);
+				const normalizedCertifications = normalizeStringArray(certifications);
+				const normalizedContentPreferences = normalizeStringArray(contentFormatPreferences);
+				const normalizedExperienceYear =
+					typeof experienceYear === 'number' && Number.isFinite(experienceYear)
+						? experienceYear
+						: 0;
+				const normalizedProfilePictureUrl =
+					profilePictureUrl ?? user.profilePictureUrl ?? null;
+
 				// Create instructor entity
-				// Note: Authentication is handled through UserEntity, not InstructorEntity
-				const instructor = manager.create(InstructorEntity, {
+				// Note: Authentication is handled through UserEntity, not InstructorProfileEntity
+				const instructor = transactionalInstructorRepository.getRepository().create({
 					user: { id: userId },
 					instructorCode,
 					firstName,
 					lastName,
-					password: password ?? user.password,
-					profilePictureUrl,
+					profilePictureUrl: normalizedProfilePictureUrl,
 					expertiseArea,
-					specializations,
+					specializations: normalizedSpecializations,
 					countryId,
 					educationLevel: educationLevel as InstructorEducationLevelEnum,
-					certifications,
-					experienceYear,
+					certifications: normalizedCertifications,
+					experienceYear: normalizedExperienceYear,
 					bio,
 					timezone,
 					teachingStyle,
-					contentFormatPreferences: contentFormatPreferences || [],
+					contentFormatPreferences: normalizedContentPreferences,
 					contactEmail,
 					website,
 					socialLinks: socialLinks || {},
@@ -152,7 +195,9 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 					onboardingCompleted: false,
 				});
 
-				const savedInstructor = await manager.save(InstructorEntity, instructor);
+				const savedInstructor = await transactionalInstructorRepository
+					.getRepository()
+					.save(instructor);
 
 				// Associate languages if provided
 				if (languageIds && languageIds.length > 0) {
@@ -169,7 +214,7 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 						const existingIds = existingLanguages.map(l => l.id);
 						const invalidIds = languageIds.filter(id => !existingIds.includes(id));
 						this.logger.warn(`Invalid language IDs: ${invalidIds.join(', ')}`);
-						await this.exceptionService.BadRequestException(
+						this.exceptionService.BadRequestException(
 							'common.validation.invalidLanguageIds',
 							`Invalid language IDs: ${invalidIds.join(', ')}`,
 							lang,
@@ -178,7 +223,7 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 
 					await manager
 						.createQueryBuilder()
-						.relation(InstructorEntity, 'languages')
+						.relation(InstructorProfileEntity, 'languages')
 						.of(savedInstructor.id)
 						.add(languageIds);
 				}
@@ -186,12 +231,12 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 				this.logger.log(`Instructor created successfully with code: ${instructorCode}`);
 
 				// Return created instructor with relations
-				const createdInstructor = await manager.findOne(InstructorEntity, {
-					where: {
-						id: savedInstructor.id,
+				const createdInstructor = await transactionalInstructorRepository.findById(
+					savedInstructor.id,
+					{
+						relations: ['country', 'languages', 'user'],
 					},
-					relations: ['country', 'languages', 'user'],
-				});
+				);
 
 				if (!createdInstructor) {
 					this.logger.error(
@@ -199,6 +244,10 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 					);
 					throw new Error('Failed to retrieve created instructor');
 				}
+
+				this.eventBus.publish(
+					new InstructorProfileCreatedEvent(createdInstructor, userId, lang),
+				);
 
 				return createdInstructor;
 			});
@@ -208,7 +257,7 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 			// Handle unique constraint violations
 			if (error.code === '23505' || error.message?.includes('unique constraint')) {
 				if (error.message?.includes('instructorCode')) {
-					await this.exceptionService.ConflictException(
+					this.exceptionService.ConflictException(
 						InstructorTranslationKeys[
 							InstructorErrorCodes.INSTRUCTOR_CODE_ALREADY_EXISTS
 						],
@@ -217,6 +266,10 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 					);
 				}
 			}
+
+			this.eventBus.publish(
+				new InstructorProfileCreationFailedEvent(userId, error.message, lang),
+			);
 
 			// Re-throw other errors
 			throw error;
@@ -241,13 +294,12 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 
 		for (let attempt = 1; attempt <= maxRetries; attempt++) {
 			// Generate cryptographically random 4-digit number (0000-9999)
-			const randomBytes = await import('crypto').then(crypto => crypto.randomBytes(2));
-			const randomNumber = randomBytes.readUInt16BE(0) % 10000;
+			const randomNumber = randomBytes(2).readUInt16BE(0) % 10000;
 			const paddedNumber = String(randomNumber).padStart(4, '0');
 			const instructorCode = `INST-${year}-${paddedNumber}`;
 
 			// Check if this code already exists within the same transaction
-			const existing = await manager.getRepository(InstructorEntity).findOne({
+			const existing = await manager.getRepository(InstructorProfileEntity).findOne({
 				where: { instructorCode },
 			});
 

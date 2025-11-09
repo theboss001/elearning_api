@@ -1,7 +1,7 @@
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
 import { GetPendingVerificationInstructorsQuery } from '../../queries/get-pending-verification-instructors.query';
 import { InstructorsRepository } from '@repositories/instructors-repository';
-import { InstructorEntity } from '@entities/instructor.entity';
+import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { Inject, Logger } from '@nestjs/common';
 import { AppProvidersTokens } from '@utils/app-constants';
@@ -18,14 +18,14 @@ export class GetPendingVerificationInstructorsHandler
 		private readonly exceptionService: ExceptionsService,
 	) {}
 
-	async execute(command: GetPendingVerificationInstructorsQuery): Promise<InstructorEntity[]> {
+	async execute(command: GetPendingVerificationInstructorsQuery): Promise<InstructorProfileEntity[]> {
 		const { lang } = command;
 		this.logger.log(`Fetching pending verification instructors.`);
 		const instructors = await this.instructorsRepository.getPendingVerificationInstructors();
 
 		if (instructors.length === 0) {
 			this.logger.warn('No pending verification instructors found');
-			await this.exceptionService.NotFoundException(
+			this.exceptionService.NotFoundException(
 				InstructorTranslationKeys[InstructorErrorCodes.NO_INSTRUCTORS_FOUND],
 				null,
 				lang,

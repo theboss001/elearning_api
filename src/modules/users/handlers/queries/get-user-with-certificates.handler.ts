@@ -4,6 +4,7 @@ import { GetUserWithCertificatesQuery } from '../../queries/get-user-with-certif
 import { UserRepository } from '@repositories/user-repository';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
+import { assertAdminAccess } from '@utils/auth/authorization.util';
 import { UserEntity } from '@entities/user.entity';
 
 @QueryHandler(GetUserWithCertificatesQuery)
@@ -19,7 +20,9 @@ export class GetUserWithCertificatesHandler
 	) {}
 
 	async execute(query: GetUserWithCertificatesQuery): Promise<UserEntity | null> {
-		const { userId, lang } = query;
+		const { userId, lang, authContext } = query;
+
+		assertAdminAccess(authContext, this.exceptionService, lang);
 
 		this.logger.log(`Getting user with certificates for ID: ${userId}`);
 
@@ -32,8 +35,8 @@ export class GetUserWithCertificatesHandler
 				`Unexpected error in GetUserWithCertificatesHandler: ${error.message}`,
 				error.stack,
 			);
-			await this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+			this.exceptionService.InternalServerErrorException(
+				'common.error.internalServerError',
 				`Failed to retrieve user with certificates for ID ${userId}`,
 				lang,
 			);

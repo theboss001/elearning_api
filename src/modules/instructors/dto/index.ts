@@ -8,3 +8,4 @@ export * from './paginated-response.dto';
 export * from './create-instructor.dto';
 export * from './update-instructor.dto';
 export * from './follow-instructor.dto';
+export * from './instructor-performance.dto';

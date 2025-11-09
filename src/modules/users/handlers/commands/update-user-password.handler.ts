@@ -28,7 +28,7 @@ export class UpdateUserPasswordHandler implements ICommandHandler<UpdateUserPass
 				const existingUser = await this.userRepository.findById(userId);
 				if (!existingUser) {
 					this.logger.warn(`User with ID ${userId} not found`);
-					await this.exceptionService.NotFoundException(
+					this.exceptionService.NotFoundException(
 						'user.notFound',
 						`User with ID ${userId} does not exist`,
 						lang,
@@ -43,8 +43,8 @@ export class UpdateUserPasswordHandler implements ICommandHandler<UpdateUserPass
 				`Unexpected error in UpdateUserPasswordHandler: ${error.message}`,
 				error.stack,
 			);
-			await this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+			this.exceptionService.InternalServerErrorException(
+				'common.error.internalServerError',
 				'Error updating user password',
 				lang,
 			);

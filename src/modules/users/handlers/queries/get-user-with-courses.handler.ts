@@ -4,6 +4,7 @@ import { GetUserWithCoursesQuery } from '../../queries/get-user-with-courses.que
 import { UserRepository } from '@repositories/user-repository';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
+import { assertAdminAccess } from '@utils/auth/authorization.util';
 import { UserEntity } from '@entities/user.entity';
 
 @QueryHandler(GetUserWithCoursesQuery)
@@ -19,12 +20,14 @@ export class GetUserWithCoursesHandler
 	) {}
 
 	async execute(query: GetUserWithCoursesQuery): Promise<UserEntity | null> {
-		const { userId, lang } = query;
+		const { userId, lang, authContext } = query;
+
+		assertAdminAccess(authContext, this.exceptionService, lang);
 
 		// Input validation
 		if (!userId) {
 			this.logger.warn(`Missing required parameter: userId`);
-			await this.exceptionService.BadRequestException(
+			this.exceptionService.BadRequestException(
 				'user.idRequired',
 				'Missing required user ID',
 				lang,
@@ -42,8 +45,8 @@ export class GetUserWithCoursesHandler
 				`Unexpected error in GetUserWithCoursesHandler: ${error.message}`,
 				error.stack,
 			);
-			await this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+			this.exceptionService.InternalServerErrorException(
+				'common.error.internalServerError',
 				`Failed to retrieve user with courses for ID ${userId}`,
 				lang,
 			);

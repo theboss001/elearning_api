@@ -1,7 +1,7 @@
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
 import { GetTopRatedInstructorsQuery } from '../../queries/get-top-rated-instructors.query';
 import { InstructorsRepository } from '@repositories/instructors-repository';
-import { InstructorEntity } from '@entities/instructor.entity';
+import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
 import { Inject, Logger } from '@nestjs/common';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
@@ -16,13 +16,13 @@ export class GetTopRatedInstructorsHandler implements IQueryHandler<GetTopRatedI
 		private readonly exceptionService: ExceptionsService,
 	) {}
 
-	async execute(query: GetTopRatedInstructorsQuery): Promise<InstructorEntity[]> {
+	async execute(query: GetTopRatedInstructorsQuery): Promise<InstructorProfileEntity[]> {
 		const limit = query.pagination?.limit || 10;
 		this.logger.log(`Fetching top-rated instructors with limit: ${limit}`);
 		const instructors = await this.instructorsRepository.getTopRatedInstructors(limit);
 		if (!instructors || instructors.length === 0) {
 			this.logger.warn(`No top-rated instructors found`);
-			await this.exceptionService.NotFoundException(
+			this.exceptionService.NotFoundException(
 				InstructorTranslationKeys[InstructorErrorCodes.NO_INSTRUCTORS_FOUND],
 				null,
 				query.lang,

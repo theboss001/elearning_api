@@ -4,6 +4,7 @@ import { GetAllUsersQuery } from '../../queries/get-all-users.query';
 import { UserRepository } from '@repositories/user-repository';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
+import { assertAdminAccess } from '@utils/auth/authorization.util';
 import { UserEntity } from '@entities/user.entity';
 
 @QueryHandler(GetAllUsersQuery)
@@ -17,7 +18,9 @@ export class GetAllUsersHandler implements IQueryHandler<GetAllUsersQuery, UserE
 	) {}
 
 	async execute(query: GetAllUsersQuery): Promise<UserEntity[]> {
-		const { options, lang } = query;
+		const { options, lang, authContext } = query;
+
+		assertAdminAccess(authContext, this.exceptionService, lang);
 
 		this.logger.log('Getting all users');
 
@@ -30,8 +33,8 @@ export class GetAllUsersHandler implements IQueryHandler<GetAllUsersQuery, UserE
 				`Unexpected error in GetAllUsersHandler: ${error.message}`,
 				error.stack,
 			);
-			await this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+			this.exceptionService.InternalServerErrorException(
+				'common.error.internalServerError',
 				`Failed to retrieve all users`,
 				lang,
 			);

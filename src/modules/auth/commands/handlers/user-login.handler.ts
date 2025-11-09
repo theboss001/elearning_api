@@ -97,7 +97,7 @@ export class UserLogInHandler implements ICommandHandler<UserLogInCommand, Login
 			}
 
 			this.logger.error(`Authentication failed: ${error.message}`, error.stack);
-			await this.exceptionsService.UnauthorizedException(
+			this.exceptionsService.UnauthorizedException(
 				'common.user.badCredentials',
 				'Authentication failed',
 				lang,

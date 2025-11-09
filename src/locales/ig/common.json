@@ -106,14 +106,22 @@
 		"unfollowSuccess": "Ị kwụsịla iso onye nkuzi a"
 	},
 	"user": {
-		"notFound": "Onye ọrụ na-aghịrị",
-		"emailAlreadyVerified": "Email achọpụtala",
-		"emailAlreadyExists": "Email na-aghịrị",
-		"usernameAlreadyExists": "Aha onye ọrụ na-aghịrị",
-		"idRequired": "ID onye ọrụ achọrọ na-efu",
-		"growthStatsDateRequired": "Ụbọchị mmalite ma ọ bụ njedebe achọrọ na-efu",
-		"alreadyExists": "Onye ọrụ na-aghịrị",
-		"badCredentials": "Email na ƙasa na masu wanda"
+		"notFound": "E nwebeghị onye ọrụ",
+		"emailAlreadyVerified": "Emegharịrị email mbụ",
+		"emailAlreadyExists": "Email adịworị",
+		"usernameAlreadyExists": "Aha ọrụ adịworị",
+		"idRequired": "A chọrọ ID onye ọrụ",
+		"growthStatsDateRequired": "Ụbọchị mbido ma ọ bụ njedebe adịghị",
+		"alreadyExists": "Onye ọrụ adịworị",
+		"badCredentials": "Email ma ọ bụ paswọọdụ ezighi ezi"
+	},
+	"auth": {
+		"missingToken": "Token nkwenye adịghị",
+		"invalidTokenPayload": "Nkwupụta token nkwenye ezighi ezi",
+		"entityNotFound": "Enweghị ihe a kwadoro ahụrụ",
+		"invalidToken": "Token nkwenye ezighi ezi ma ọ bụ agwụla",
+		"adminLocked": "A kwụsịrị akaụntụ onye njikwa",
+		"adminInactive": "Akaụntụ onye njikwa anaghị arụ ọrụ"
 	},
 	"country": {
 		"notFound": "Achọtaghị mba"

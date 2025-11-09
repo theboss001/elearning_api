@@ -4,6 +4,7 @@ import { GetUserEngagementStatsQuery } from '../../queries/get-user-engagement-s
 import { UserRepository } from '@repositories/user-repository';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
+import { assertAdminAccess } from '@utils/auth/authorization.util';
 import { EngagementStats } from '@repositories/user-repository/user-repository.interface';
 
 @QueryHandler(GetUserEngagementStatsQuery)
@@ -19,7 +20,9 @@ export class GetUserEngagementStatsHandler
 	) {}
 
 	async execute(query: GetUserEngagementStatsQuery): Promise<EngagementStats> {
-		const { lang } = query;
+		const { lang, authContext } = query;
+
+		assertAdminAccess(authContext, this.exceptionService, lang);
 
 		this.logger.log('Getting user engagement stats');
 
@@ -29,8 +32,8 @@ export class GetUserEngagementStatsHandler
 			return stats;
 		} catch (error) {
 			this.logger.error(`Error getting user engagement stats: ${error.message}`, error.stack);
-			await this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+			this.exceptionService.InternalServerErrorException(
+				'common.error.internalServerError',
 				'Error getting user engagement stats',
 				lang,
 			);

@@ -5,6 +5,7 @@ import { UserRepository } from '@repositories/user-repository';
 import { UnitOfWorkService } from '@repositories/unit-of-work';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
+import { assertAdminAccess } from '@utils/auth/authorization.util';
 
 @CommandHandler(BulkUpdateUsersCommand)
 export class BulkUpdateUsersHandler implements ICommandHandler<BulkUpdateUsersCommand, void> {
@@ -18,7 +19,9 @@ export class BulkUpdateUsersHandler implements ICommandHandler<BulkUpdateUsersCo
 	) {}
 
 	async execute(command: BulkUpdateUsersCommand): Promise<void> {
-		const { userIds, updateData, lang } = command;
+		const { userIds, updateData, lang, authContext } = command;
+
+		assertAdminAccess(authContext, this.exceptionService, lang);
 
 		this.logger.log(
 			`Bulk updating ${userIds.length} users with data: ${JSON.stringify(updateData)}`,
@@ -31,7 +34,7 @@ export class BulkUpdateUsersHandler implements ICommandHandler<BulkUpdateUsersCo
 					const existingUser = await this.userRepository.findById(userId);
 					if (!existingUser) {
 						this.logger.warn(`User with ID ${userId} not found`);
-						await this.exceptionService.NotFoundException(
+						this.exceptionService.NotFoundException(
 							'user.notFound',
 							`User with ID ${userId} does not exist`,
 							lang,
@@ -65,8 +68,8 @@ export class BulkUpdateUsersHandler implements ICommandHandler<BulkUpdateUsersCo
 				`Unexpected error in BulkUpdateUsersHandler: ${error.message}`,
 				error.stack,
 			);
-			await this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+			this.exceptionService.InternalServerErrorException(
+				'common.error.internalServerError',
 				'Error bulk updating users',
 				lang,
 			);

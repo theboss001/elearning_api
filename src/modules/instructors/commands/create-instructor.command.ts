@@ -5,7 +5,7 @@
  * @description Creates a new instructor profile associated with an existing user.
  * The instructor will be created with PENDING verification status and ACTIVE status by default.
  * The 'featured' flag is always set to false on creation and can only be modified by admins.
- * Authentication is handled through the UserEntity, not the InstructorEntity.
+ * Authentication is handled through the UserEntity, not the InstructorProfileEntity.
  *
  * @example
  * ```typescript
@@ -43,19 +43,19 @@ export class CreateInstructorCommand {
 		/** Last name of the instructor */
 		public readonly lastName: string,
 		/** URL to the instructor's profile picture */
-		public readonly profilePictureUrl: string,
+		public readonly profilePictureUrl: string | undefined,
 		/** Primary area of expertise (e.g., 'Web Development', 'Data Science') */
 		public readonly expertiseArea: string,
 		/** Array of specialized skills or topics */
-		public readonly specializations: string[],
+		public readonly specializations: string[] | undefined,
 		/** ID of the country where the instructor is based */
 		public readonly countryId: string,
 		/** Education level (e.g., 'BACHELORS', 'MASTERS', 'PHD') */
 		public readonly educationLevel: string,
 		/** Array of professional certifications */
-		public readonly certifications: string[],
+		public readonly certifications: string[] | undefined,
 		/** Years of teaching/professional experience */
-		public readonly experienceYear: number,
+		public readonly experienceYear: number | undefined,
 		/** Optional biographical information about the instructor */
 		public readonly bio?: string,
 		/** Optional timezone (e.g., 'UTC', 'America/New_York') */
@@ -76,8 +76,6 @@ export class CreateInstructorCommand {
 		public readonly availabilityStatus?: string,
 		/** Optional administrative notes (internal use) */
 		public readonly notes?: string,
-		/** Optional user password for authentication */
-		public readonly password?: string,
 		/** Optional language code for i18n responses (e.g., 'en', 'fr') */
 		public readonly lang?: string,
 	) {}

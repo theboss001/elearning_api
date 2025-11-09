@@ -5,6 +5,7 @@ import { UserRepository } from '@repositories/user-repository';
 import { UnitOfWorkService } from '@repositories/unit-of-work';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
+import { assertAdminAccess } from '@utils/auth/authorization.util';
 
 @CommandHandler(UpdateUserProfileCommand)
 export class UpdateUserProfileHandler implements ICommandHandler<UpdateUserProfileCommand, void> {
@@ -18,7 +19,9 @@ export class UpdateUserProfileHandler implements ICommandHandler<UpdateUserProfi
 	) {}
 
 	async execute(command: UpdateUserProfileCommand): Promise<void> {
-		const { userId, profileData, lang } = command;
+		const { userId, profileData, lang, authContext } = command;
+
+		assertAdminAccess(authContext, this.exceptionService, lang);
 
 		this.logger.log(`Updating user profile for ID: ${userId}`);
 
@@ -28,7 +31,7 @@ export class UpdateUserProfileHandler implements ICommandHandler<UpdateUserProfi
 				const existingUser = await this.userRepository.findById(userId);
 				if (!existingUser) {
 					this.logger.warn(`User with ID ${userId} not found`);
-					await this.exceptionService.NotFoundException(
+					this.exceptionService.NotFoundException(
 						'user.notFound',
 						`User with ID ${userId} does not exist`,
 						lang,
@@ -40,8 +43,8 @@ export class UpdateUserProfileHandler implements ICommandHandler<UpdateUserProfi
 			});
 		} catch (error) {
 			this.logger.error(`Error updating user profile: ${error.message}`, error.stack);
-			await this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+			this.exceptionService.InternalServerErrorException(
+				'common.error.internalServerError',
 				`Failed to update profile for user ID ${userId}`,
 				lang,
 			);

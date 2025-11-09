@@ -4,6 +4,7 @@ import { GetUserByIdQuery } from '../../queries/get-user-by-id.query';
 import { UserRepository } from '@repositories/user-repository';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
+import { assertAdminAccess } from '@utils/auth/authorization.util';
 import { UserEntity } from '@entities/user.entity';
 
 @QueryHandler(GetUserByIdQuery)
@@ -17,7 +18,9 @@ export class GetUserByIdHandler implements IQueryHandler<GetUserByIdQuery, UserE
 	) {}
 
 	async execute(query: GetUserByIdQuery): Promise<UserEntity | null> {
-		const { userId, options, lang } = query;
+		const { userId, options, lang, authContext } = query;
+
+		assertAdminAccess(authContext, this.exceptionService, lang);
 
 		this.logger.log(`Getting user by ID: ${userId}`);
 
@@ -30,8 +33,8 @@ export class GetUserByIdHandler implements IQueryHandler<GetUserByIdQuery, UserE
 				`Unexpected error in GetUserByIdHandler: ${error.message}`,
 				error.stack,
 			);
-			await this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+			this.exceptionService.InternalServerErrorException(
+				'common.error.internalServerError',
 				`Failed to retrieve user by ID ${userId}`,
 				lang,
 			);

@@ -422,82 +422,68 @@ Query handler that processes activity log queries.
 
 **Location**: `src/modules/activity-log/sagas/activity-log.saga.ts`
 
-Event listeners that automatically log activities from domain events.
+Event listener that automatically logs activities from domain events using a centralized registry of event-to-activity mappers.
 
-**Sagas:**
+- **Generic pipeline**: A single saga consumes all domain events, delegating conversion to registered mappers.
+- **Registry-backed**: `ActivityLogEventRegistry` maintains a catalogue of `ActivityLogEventMapper` providers that translate domain events into `LogUserActivityCommand` instances.
+- **Extensible**: New events are supported by implementing and registering additional mappers without modifying the saga.
 
-#### `userRegistrationSaga`
+**Default Mappers:**
 
-**Listens To**: `UserRegistrationEvent`
+1. `UserRegistrationActivityLogMapper`
+   - Listens to `UserRegistrationEvent`
+   - Logs `CREATED` activity for the registered user
+   - Captures metadata: email, username, registration language
 
-**Logs**: User registration activity
+2. `UserLoginActivityLogMapper`
+   - Listens to `UserLogInEvent`
+   - Logs `LOGGED_IN` activity for the authenticated user
+   - Captures metadata: email, username, IP address, login timestamp, device, user-agent
 
-**Activity Data:**
-- Subject: User entity type
-- SubjectId: User ID
-- Action: `CREATED`
-- ActorType: `USER`
-- ActorId: User ID
-- Metadata: Email, username, registration language
+**Registering New Events:**
 
-**Example:**
 ```typescript
-// Automatically triggered on user registration
+@Injectable()
+export class CoursePublishedActivityLogMapper
+  implements ActivityLogEventMapper<CoursePublishedEvent>
 {
-  subject: "User",
-  subjectId: "user-uuid",
-  action: "CREATED",
-  actorType: "USER",
-  actorId: "user-uuid",
-  metadata: {
-    email: "user@example.com",
-    userName: "johndoe",
-    registrationLang: "en"
+  readonly eventType = CoursePublishedEvent;
+
+  toPayload(event: CoursePublishedEvent): ActivityLogEventPayload {
+    return {
+      subject: 'Course',
+      subjectId: event.course.id,
+      action: ActivityActionEnum.UPDATED,
+      countryId: event.course.countryId,
+      countryName: event.course.country?.name ?? 'Unknown',
+      actorType: ActorTypeEnum.INSTRUCTOR,
+      actorId: event.instructorId,
+      metadata: { courseName: event.course.name },
+    };
+  }
+}
+
+@Module({
+  providers: [
+    CoursePublishedActivityLogMapper,
+    {
+      provide: ACTIVITY_LOG_EVENT_MAPPERS,
+      useFactory: (mapper: CoursePublishedActivityLogMapper) => [mapper],
+      inject: [CoursePublishedActivityLogMapper],
+    },
+  ],
+})
+export class CoursesModule {
+  constructor(
+    registry: ActivityLogEventRegistry,
+    mapper: CoursePublishedActivityLogMapper,
+  ) {
+    registry.register(mapper);
   }
 }
 ```
 
-#### `userLoginSaga`
-
-**Listens To**: `UserLogInEvent`
-
-**Logs**: User login activity
-
-**Activity Data:**
-- Subject: User entity type
-- SubjectId: User ID
-- Action: `LOGGED_IN`
-- ActorType: `USER`
-- ActorId: User ID
-- Metadata: Email, username, IP address, login timestamp
-- Device: Device ID (if provided)
-- UserAgent: User agent string (if provided)
-
-**Example:**
-```typescript
-// Automatically triggered on user login
-{
-  subject: "User",
-  subjectId: "user-uuid",
-  action: "LOGGED_IN",
-  actorType: "USER",
-  actorId: "user-uuid",
-  metadata: {
-    email: "user@example.com",
-    userName: "johndoe",
-    ipAddress: "192.168.1.1",
-    loggedAt: "2025-01-27T10:30:00Z"
-  },
-  device: "device-uuid",
-  userAgent: "Mozilla/5.0..."
-}
-```
-
-**Key Features:**
-
-- **Automatic**: No manual logging required for registered events
-- **Event-Driven**: Loose coupling through events
-- **Extensible**: Easy to add new event listeners
+Once registered, the generic saga automatically converts `CoursePublishedEvent` instances into persisted activity logs.
 
 ---
 

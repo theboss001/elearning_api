@@ -34,7 +34,7 @@ export class FollowInstructorHandler implements ICommandHandler<FollowInstructor
 
 			if (!instructor) {
 				this.logger.warn(`Instructor ${instructorId} not found`);
-				await this.exceptionService.NotFoundException(
+				this.exceptionService.NotFoundException(
 					InstructorTranslationKeys[InstructorErrorCodes.INSTRUCTOR_NOT_FOUND],
 					undefined,
 					lang,
@@ -45,7 +45,7 @@ export class FollowInstructorHandler implements ICommandHandler<FollowInstructor
 			const user = await this.instructorsRepository.findUserById(userId, manager);
 			if (!user) {
 				this.logger.warn(`User ${userId} not found`);
-				await this.exceptionService.NotFoundException(
+				this.exceptionService.NotFoundException(
 					'user.notFound',
 					`User with ID ${userId} does not exist`,
 					lang,
@@ -61,7 +61,7 @@ export class FollowInstructorHandler implements ICommandHandler<FollowInstructor
 
 			if (isAlreadyFollowing) {
 				this.logger.warn(`User ${userId} is already following instructor ${instructorId}`);
-				await this.exceptionService.ConflictException(
+				this.exceptionService.ConflictException(
 					'instructors.alreadyFollowing',
 					`User is already following this instructor`,
 					lang,

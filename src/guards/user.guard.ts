@@ -41,7 +41,7 @@ export class UserGuard extends JwtAuthGuard {
 			throw new ForbiddenException('Authentication required');
 		}
 
-		// Check if it's a UserEntity (not InstructorEntity or Admin)
+		// Check if it's a UserEntity (not InstructorProfileEntity or Admin)
 		if (!(user instanceof UserEntity)) {
 			throw new ForbiddenException('This endpoint is only accessible to users');
 		}

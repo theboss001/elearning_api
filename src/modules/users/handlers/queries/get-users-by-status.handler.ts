@@ -4,6 +4,7 @@ import { GetUsersByStatusQuery } from '../../queries/get-users-by-status.query';
 import { UserRepository } from '@repositories/user-repository';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
+import { assertAdminAccess } from '@utils/auth/authorization.util';
 import { UserEntity } from '@entities/user.entity';
 
 @QueryHandler(GetUsersByStatusQuery)
@@ -17,7 +18,9 @@ export class GetUsersByStatusHandler implements IQueryHandler<GetUsersByStatusQu
 	) {}
 
 	async execute(query: GetUsersByStatusQuery): Promise<UserEntity[]> {
-		const { status, lang } = query;
+		const { status, lang, authContext } = query;
+
+		assertAdminAccess(authContext, this.exceptionService, lang);
 
 		this.logger.log(`Getting users by status: ${status}`);
 
@@ -30,8 +33,8 @@ export class GetUsersByStatusHandler implements IQueryHandler<GetUsersByStatusQu
 				`Unexpected error in GetUsersByStatusHandler: ${error.message}`,
 				error.stack,
 			);
-			await this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+			this.exceptionService.InternalServerErrorException(
+				'common.error.internalServerError',
 				'Error getting users by status',
 				lang,
 			);

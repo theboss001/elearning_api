@@ -1,8 +1,8 @@
 import { UserEntity } from '@entities/user.entity';
-import { Controller, Put, HttpCode, HttpStatus, Param, Body, Get } from '@nestjs/common';
+import { Controller, Put, HttpCode, HttpStatus, Param, Body, Get, UseGuards } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { ApiTags, ApiOperation, ApiParam, ApiResponse } from '@nestjs/swagger';
-import { CurrentLanguage } from 'src/decorators';
+import { CurrentAuth, CurrentLanguage } from 'src/decorators';
 import {
 	UpdateUserProfileCommand,
 	UpdateUserStatusCommand,
@@ -14,8 +14,14 @@ import {
 	GetUserWithCertificatesQuery,
 	GetUserWithCoursesQuery,
 } from '../queries';
+import { AdminGuard } from '@guards/admin.guard';
+import { RolesGuard, AppRole } from '@guards/roles.guard';
+import { Roles } from 'src/decorators/roles.decorator';
+import { AuthContext } from '@interfaces/auth';
 
 @ApiTags('Users - Profile Management')
+@UseGuards(AdminGuard, RolesGuard)
+@Roles(AppRole.ADMIN)
 @Controller('users/profile')
 export class UsersProfileController {
 	constructor(
@@ -41,8 +47,14 @@ export class UsersProfileController {
 		@Param('id') userId: string,
 		@Body() updateProfileDto: UpdateUserProfileDto,
 		@CurrentLanguage() lang?: string,
+		@CurrentAuth() auth?: AuthContext,
 	): Promise<UserEntity> {
-		const command = new UpdateUserProfileCommand(userId, updateProfileDto.profileData, lang);
+		const command = new UpdateUserProfileCommand(
+			userId,
+			updateProfileDto.profileData,
+			lang,
+			auth,
+		);
 		return this.commandBus.execute(command);
 	}
 
@@ -64,8 +76,9 @@ export class UsersProfileController {
 		@Param('id') userId: string,
 		@Body() updateStatusDto: UpdateUserStatusDto,
 		@CurrentLanguage() lang?: string,
+		@CurrentAuth() auth?: AuthContext,
 	): Promise<UserEntity> {
-		const command = new UpdateUserStatusCommand(userId, updateStatusDto.status, lang);
+		const command = new UpdateUserStatusCommand(userId, updateStatusDto.status, lang, auth);
 		return this.commandBus.execute(command);
 	}
 
@@ -85,11 +98,13 @@ export class UsersProfileController {
 	async bulkUpdateUsers(
 		@Body() bulkUpdateDto: BulkUpdateUsersDto,
 		@CurrentLanguage() lang?: string,
+		@CurrentAuth() auth?: AuthContext,
 	): Promise<UserEntity[]> {
 		const command = new BulkUpdateUsersCommand(
 			bulkUpdateDto.userIds,
 			bulkUpdateDto.updateData,
 			lang,
+			auth,
 		);
 		return this.commandBus.execute(command);
 	}
@@ -103,8 +118,9 @@ export class UsersProfileController {
 	async getUserWithAllRelations(
 		@Param('id') userId: string,
 		@CurrentLanguage() lang?: string,
+		@CurrentAuth() auth?: AuthContext,
 	): Promise<UserEntity | null> {
-		const query = new GetUserWithAllRelationsQuery(userId, lang);
+		const query = new GetUserWithAllRelationsQuery(userId, lang, auth);
 		return this.queryBus.execute(query);
 	}
 
@@ -120,8 +136,9 @@ export class UsersProfileController {
 	async getUserWithCertificates(
 		@Param('id') userId: string,
 		@CurrentLanguage() lang?: string,
+		@CurrentAuth() auth?: AuthContext,
 	): Promise<UserEntity | null> {
-		const query = new GetUserWithCertificatesQuery(userId, lang);
+		const query = new GetUserWithCertificatesQuery(userId, lang, auth);
 		return this.queryBus.execute(query);
 	}
 
@@ -134,8 +151,9 @@ export class UsersProfileController {
 	async getUserWithCourses(
 		@Param('id') userId: string,
 		@CurrentLanguage() lang?: string,
+		@CurrentAuth() auth?: AuthContext,
 	): Promise<UserEntity | null> {
-		const query = new GetUserWithCoursesQuery(userId, lang);
+		const query = new GetUserWithCoursesQuery(userId, lang, auth);
 		return this.queryBus.execute(query);
 	}
 }

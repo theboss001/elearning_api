@@ -10,7 +10,12 @@ import {
 	Req,
 } from '@nestjs/common';
 import { CommandBus } from '@nestjs/cqrs';
-import { UserLogInCommand } from '@modules/auth/commands/cmd';
+import {
+	InstructorLogInCommand,
+	UserLogInCommand,
+	InstructorSignupCommand,
+	InstructorSignupResult,
+} from '@modules/auth/commands/cmd';
 import {
 	IInstructor,
 	IUser,
@@ -19,6 +24,7 @@ import {
 	PasswordValidationErrorResponse,
 } from '@interfaces/index';
 import { UserAuthDto } from '@modules/auth/dtos/user-auth.dto';
+import { InstructorSignupDto } from '@modules/auth/dtos/instructor-signup.dto';
 import { CurrentLanguage, Public } from 'src/decorators';
 import { Request } from 'express';
 import { ExternalLoggableUserTypeEnum } from '@enums/user-type';
@@ -32,6 +38,7 @@ import {
 	ApiResponse,
 	ApiParam,
 	ApiBearerAuth,
+	ApiCreatedResponse,
 } from '@nestjs/swagger';
 import { UserEntity } from '@entities/user.entity';
 import {
@@ -55,7 +62,7 @@ export class AuthController {
 	 * @returns  - The created user entity
 	 */
 	@Public()
-	@Post('/signup')
+	@Post('/user/signup')
 	@HttpCode(HttpStatus.CREATED)
 	@ApiOperation({
 		summary: 'Create a new user',
@@ -82,6 +89,23 @@ export class AuthController {
 		};
 		const command = new CreateUserCommand(userData, lang);
 		return this.commandBus.execute(command);
+	}
+
+	@Public()
+	@Post('/instructor/signup')
+	@HttpCode(HttpStatus.CREATED)
+	@ApiOperation({
+		summary: 'Register a new instructor',
+		description:
+			'Creates both the user account and instructor profile in a single operation for self-service instructor onboarding.',
+	})
+	@ApiCreatedResponse({ description: 'Instructor account created successfully' })
+	@ApiBadRequestResponse({ description: 'Invalid payload or validation error' })
+	async createInstructorAccount(
+		@Body() signupDto: InstructorSignupDto,
+		@CurrentLanguage() lang?: string,
+	): Promise<InstructorSignupResult> {
+		return this.commandBus.execute(new InstructorSignupCommand(signupDto, lang));
 	}
 
 	/**
@@ -149,7 +173,13 @@ export class AuthController {
 		}
 
 		if (role === ExternalLoggableUserTypeEnum.INSTRUCTOR) {
-			throw new BadRequestException('Instructor login is not yet implemented');
+			return await this.commandBus.execute(
+				new InstructorLogInCommand(email, password, lang, {
+					ipAddress: ip,
+					userAgent,
+					deviceId,
+				}),
+			);
 		}
 
 		throw new BadRequestException('Invalid role');

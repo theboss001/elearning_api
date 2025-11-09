@@ -6,6 +6,7 @@ import { UnitOfWorkService } from '@repositories/unit-of-work';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
 import { SubscriptionStatusEnum } from '@enums/entities-enums';
+import { assertAdminAccess } from '@utils/auth/authorization.util';
 
 @CommandHandler(UpdateUserCommand)
 export class UpdateUserHandler implements ICommandHandler<UpdateUserCommand, void> {
@@ -19,7 +20,9 @@ export class UpdateUserHandler implements ICommandHandler<UpdateUserCommand, voi
 	) {}
 
 	async execute(command: UpdateUserCommand): Promise<void> {
-		const { userId, updateData, lang } = command;
+		const { userId, updateData, lang, authContext } = command;
+
+		assertAdminAccess(authContext, this.exceptionService, lang);
 
 		this.logger.log(`Updating user with ID: ${userId} and data: ${JSON.stringify(updateData)}`);
 
@@ -29,7 +32,7 @@ export class UpdateUserHandler implements ICommandHandler<UpdateUserCommand, voi
 				const existingUser = await this.userRepository.findById(userId);
 				if (!existingUser) {
 					this.logger.warn(`User with ID ${userId} not found`);
-					await this.exceptionService.NotFoundException(
+					this.exceptionService.NotFoundException(
 						'user.notFound',
 						`User with ID ${userId} does not exist`,
 						lang,
@@ -43,7 +46,7 @@ export class UpdateUserHandler implements ICommandHandler<UpdateUserCommand, voi
 					);
 					if (emailExists) {
 						this.logger.warn(`Email ${updateData.user.email} already exists`);
-						await this.exceptionService.ConflictException(
+						this.exceptionService.ConflictException(
 							'user.emailAlreadyExists',
 							`Email ${updateData.user.email} already exists`,
 							lang,
@@ -61,7 +64,7 @@ export class UpdateUserHandler implements ICommandHandler<UpdateUserCommand, voi
 					);
 					if (usernameExists) {
 						this.logger.warn(`Username ${updateData.user.userName} already exists`);
-						await this.exceptionService.ConflictException(
+						this.exceptionService.ConflictException(
 							'user.usernameAlreadyExists',
 							`Username ${updateData.user.userName} already exists`,
 							lang,
@@ -106,8 +109,8 @@ export class UpdateUserHandler implements ICommandHandler<UpdateUserCommand, voi
 				`Unexpected error in UpdateUserHandler: ${error.message}`,
 				error.stack,
 			);
-			await this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+			this.exceptionService.InternalServerErrorException(
+				'common.error.internalServerError',
 				'Error updating user',
 				lang,
 			);

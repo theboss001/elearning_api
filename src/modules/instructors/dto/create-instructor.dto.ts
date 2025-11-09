@@ -83,34 +83,37 @@ export class CreateInstructorDto {
 	@Transform(({ value }) => value?.trim())
 	bio?: string;
 
-	@ApiProperty({
+	@ApiPropertyOptional({
 		description: 'Profile picture URL',
 		example: 'https://example.com/profile.jpg',
 	})
+	@IsOptional()
 	@IsUrl()
-	profilePictureUrl: string;
+	profilePictureUrl?: string;
 
-	@ApiProperty({
+	@ApiPropertyOptional({
 		description: 'Expertise area',
 		example: 'Web Development',
 		maxLength: 255,
 	})
+	@IsOptional()
 	@IsString()
 	@MaxLength(255)
 	@Transform(({ value }) => value?.trim())
-	expertiseArea: string;
+	expertiseArea?: string;
 
-	@ApiProperty({
+	@ApiPropertyOptional({
 		description: 'Specializations',
 		example: ['JavaScript', 'React', 'Node.js'],
 		type: [String],
 	})
+	@IsOptional()
 	@IsArray()
 	@IsString({ each: true })
 	@Transform(({ value }) =>
 		Array.isArray(value) ? value.map((v: string) => v?.trim()).filter(Boolean) : value,
 	)
-	specializations: string[];
+	specializations?: string[];
 
 	@ApiProperty({
 		description: 'Country ID',
@@ -127,26 +130,28 @@ export class CreateInstructorDto {
 	@IsEnum(InstructorEducationLevelEnum)
 	educationLevel: InstructorEducationLevelEnum;
 
-	@ApiProperty({
+	@ApiPropertyOptional({
 		description: 'Certifications',
 		example: ['AWS Certified', 'Google Cloud Professional'],
 		type: [String],
 	})
+	@IsOptional()
 	@IsArray()
 	@IsString({ each: true })
 	@Transform(({ value }) =>
 		Array.isArray(value) ? value.map((v: string) => v?.trim()).filter(Boolean) : value,
 	)
-	certifications: string[];
+	certifications?: string[];
 
-	@ApiProperty({
+	@ApiPropertyOptional({
 		description: 'Years of experience',
 		example: 5,
 		minimum: 0,
 	})
+	@IsOptional()
 	@IsInt()
 	@Min(0)
-	experienceYear: number;
+	experienceYear?: number;
 
 	@ApiPropertyOptional({
 		description: 'Timezone',
@@ -234,15 +239,4 @@ export class CreateInstructorDto {
 	@IsString()
 	@Transform(({ value }) => value?.trim())
 	notes?: string;
-
-	@ApiPropertyOptional({
-		description: 'User password for authentication',
-		example: 'password123',
-	})
-	@IsOptional()
-	@IsString()
-	@MinLength(8)
-	@MaxLength(100)
-	@Transform(({ value }) => value?.trim())
-	password?: string;
 }

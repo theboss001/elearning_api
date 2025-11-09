@@ -1,11 +1,12 @@
 import { Injectable, ExecutionContext, ForbiddenException } from '@nestjs/common';
 import { JwtAuthGuard } from './jwt-auth.guard';
-import { InstructorEntity } from '@entities/instructor.entity';
+import { UserEntity } from '@entities/user.entity';
+import { RoleName } from '@entities/role.entity';
 
 /**
  * Instructor Guard
  *
- * Ensures the authenticated entity is an Instructor.
+ * Ensures the authenticated user has the INSTRUCTOR base role and an instructor profile.
  * Extends JwtAuthGuard to perform JWT validation first.
  *
  * Use Case: Endpoints that should only be accessible by instructors
@@ -15,10 +16,7 @@ import { InstructorEntity } from '@entities/instructor.entity';
  * ```typescript
  * @UseGuards(InstructorGuard)
  * @Post('courses')
- * async createCourse(
- *   @Body() courseDto: CreateCourseDto,
- *   @CurrentUser() instructor: InstructorEntity,
- * ) {
+ * async createCourse(@Body() courseDto: CreateCourseDto, @CurrentUser() user: UserEntity) {
  *   // Only instructors can create courses
  * }
  * ```
@@ -35,14 +33,17 @@ export class InstructorGuard extends JwtAuthGuard {
 
 		// Verify the authenticated entity is an Instructor
 		const request = context.switchToHttp().getRequest();
-		const instructor = request['user'];
+		const user = request['user'] as UserEntity | undefined;
 
-		if (!instructor) {
+		if (!user) {
 			throw new ForbiddenException('Authentication required');
 		}
 
-		// Check if it's an InstructorEntity
-		if (!(instructor instanceof InstructorEntity)) {
+		if (!user.roles?.some(role => role.name === RoleName.INSTRUCTOR)) {
+			throw new ForbiddenException('This endpoint is only accessible to instructors');
+		}
+
+		if (!user.instructorProfile) {
 			throw new ForbiddenException('This endpoint is only accessible to instructors');
 		}
 

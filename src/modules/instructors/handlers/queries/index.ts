@@ -14,3 +14,4 @@ export * from './get-instructor-followers.handler';
 export * from './get-instructors-by-language.handler';
 export * from './get-instructors-by-badge.handler';
 export * from './get-instructors-by-expertise.handler';
+export * from './get-instructor-performance.handler';

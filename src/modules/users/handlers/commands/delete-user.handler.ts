@@ -5,6 +5,7 @@ import { UserRepository } from '@repositories/user-repository';
 import { UnitOfWorkService } from '@repositories/unit-of-work';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
+import { assertAdminAccess } from '@utils/auth/authorization.util';
 
 @CommandHandler(DeleteUserCommand)
 export class DeleteUserHandler implements ICommandHandler<DeleteUserCommand, void> {
@@ -18,7 +19,9 @@ export class DeleteUserHandler implements ICommandHandler<DeleteUserCommand, voi
 	) {}
 
 	async execute(command: DeleteUserCommand): Promise<void> {
-		const { userId, lang } = command;
+		const { userId, lang, authContext } = command;
+
+		assertAdminAccess(authContext, this.exceptionService, lang);
 
 		this.logger.log(`Deleting user with ID: ${userId}`);
 
@@ -28,7 +31,7 @@ export class DeleteUserHandler implements ICommandHandler<DeleteUserCommand, voi
 				const existingUser = await this.userRepository.findById(userId);
 				if (!existingUser) {
 					this.logger.warn(`User with ID ${userId} not found`);
-					await this.exceptionService.NotFoundException(
+					this.exceptionService.NotFoundException(
 						'user.notFound',
 						`User with ID ${userId} does not exist`,
 						lang,

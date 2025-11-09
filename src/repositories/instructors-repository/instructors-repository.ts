@@ -1,5 +1,5 @@
 import { Repository, FindOptionsWhere, EntityManager } from 'typeorm';
-import { InstructorEntity } from '@entities/instructor.entity';
+import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import {
@@ -13,14 +13,60 @@ import { InstructorVerificationStatusEnum, InstructorStatusEnum } from '@enums/e
 
 @Injectable()
 export class InstructorsRepository
-	extends TypeormRepository<InstructorEntity>
-	implements IBaseRepository<InstructorEntity>
+	extends TypeormRepository<InstructorProfileEntity>
+	implements IBaseRepository<InstructorProfileEntity>
 {
 	constructor(
-		@InjectRepository(InstructorEntity)
-		private readonly instructorsRepository: Repository<InstructorEntity>,
+		@InjectRepository(InstructorProfileEntity)
+		private readonly instructorsRepository: Repository<InstructorProfileEntity>,
 	) {
 		super(instructorsRepository);
+	}
+
+	withManager(manager: EntityManager): InstructorsRepository {
+		return new InstructorsRepository(manager.getRepository(InstructorProfileEntity));
+	}
+
+	async findByUserId(
+		userId: string,
+		options?: {
+			loadRelations?: boolean;
+		},
+	): Promise<InstructorProfileEntity | null> {
+		const relations = options?.loadRelations ? ['user', 'languages', 'country', 'badges'] : [];
+
+		return this.instructorsRepository.findOne({
+			where: {
+				user: { id: userId },
+			},
+			relations,
+		});
+	}
+
+	async findByEmailOrContactEmail(
+		email: string,
+		options?: { loadRelations?: boolean },
+	): Promise<InstructorProfileEntity | null> {
+		const queryBuilder = this.instructorsRepository
+			.createQueryBuilder('instructor')
+			.leftJoinAndSelect('instructor.user', 'user')
+			.leftJoinAndSelect('user.roles', 'roles')
+			.leftJoinAndSelect('roles.permissions', 'rolePermissions')
+			.leftJoinAndSelect('user.adminRoles', 'adminRoles')
+			.leftJoinAndSelect('adminRoles.permissions', 'adminRolePermissions');
+
+		queryBuilder.addSelect('user.password');
+
+		if (options?.loadRelations) {
+			queryBuilder.leftJoinAndSelect('instructor.country', 'country');
+			queryBuilder.leftJoinAndSelect('instructor.languages', 'languages');
+			queryBuilder.leftJoinAndSelect('instructor.badges', 'badges');
+		}
+
+		return await queryBuilder
+			.where('LOWER(instructor.contact_email) = LOWER(:email)', { email })
+			.orWhere('LOWER(user.email) = LOWER(:email)', { email })
+			.getOne();
 	}
 
 	/**
@@ -29,7 +75,7 @@ export class InstructorsRepository
 	async getAllInstructors(
 		filters?: InstructorFilters,
 		pagination?: PaginationOptions,
-	): Promise<InstructorEntity[] | PaginatedResult<InstructorEntity>> {
+	): Promise<InstructorProfileEntity[] | PaginatedResult<InstructorProfileEntity>> {
 		const queryBuilder = this.instructorsRepository.createQueryBuilder('instructor');
 
 		if (filters) {
@@ -140,11 +186,11 @@ export class InstructorsRepository
 	/**
 	 * Get instructor by instructor code
 	 */
-	async getInstructorByCode(instructorCode: string): Promise<InstructorEntity | null> {
+	async getInstructorByCode(instructorCode: string): Promise<InstructorProfileEntity | null> {
 		return await this.instructorsRepository.findOne({
 			where: {
 				instructorCode,
-			} as FindOptionsWhere<InstructorEntity>,
+			} as FindOptionsWhere<InstructorProfileEntity>,
 			relations: ['country', 'languages', 'badges', 'courses'],
 		});
 	}
@@ -155,7 +201,7 @@ export class InstructorsRepository
 	async getInstructorsByCountry(
 		countryId: string,
 		pagination?: PaginationOptions,
-	): Promise<InstructorEntity[] | PaginatedResult<InstructorEntity>> {
+	): Promise<InstructorProfileEntity[] | PaginatedResult<InstructorProfileEntity>> {
 		const queryBuilder = this.instructorsRepository
 			.createQueryBuilder('instructor')
 			.where('instructor.countryId = :countryId', {
@@ -184,8 +230,8 @@ export class InstructorsRepository
 	/**
 	 * Get instructors by expertise area
 	 */
-	async getInstructorsByExpertise(expertiseArea: string): Promise<InstructorEntity[]> {
-		return await this.findBy({ expertiseArea } as FindOptionsWhere<InstructorEntity>, {
+	async getInstructorsByExpertise(expertiseArea: string): Promise<InstructorProfileEntity[]> {
+		return await this.findBy({ expertiseArea } as FindOptionsWhere<InstructorProfileEntity>, {
 			relations: ['country', 'badges'],
 			order: { averageCourseRating: 'DESC' },
 		});
@@ -194,7 +240,7 @@ export class InstructorsRepository
 	/**
 	 * Get featured instructors
 	 */
-	async getFeaturedInstructors(limit?: number): Promise<InstructorEntity[]> {
+	async getFeaturedInstructors(limit?: number): Promise<InstructorProfileEntity[]> {
 		const queryBuilder = this.instructorsRepository
 			.createQueryBuilder('instructor')
 			.where('instructor.featured = :featured', {
@@ -216,7 +262,7 @@ export class InstructorsRepository
 	/**
 	 * Get top-rated instructors
 	 */
-	async getTopRatedInstructors(limit: number = 10): Promise<InstructorEntity[]> {
+	async getTopRatedInstructors(limit: number = 10): Promise<InstructorProfileEntity[]> {
 		return await this.instructorsRepository
 			.createQueryBuilder('instructor')
 			.where('instructor.verificationStatus = :verified', {
@@ -235,11 +281,13 @@ export class InstructorsRepository
 	/**
 	 * Get instructor with full profile (all relations) by instructor code
 	 */
-	async getInstructorFullProfile(instructorCode: string): Promise<InstructorEntity | null> {
+	async getInstructorFullProfile(
+		instructorCode: string,
+	): Promise<InstructorProfileEntity | null> {
 		return await this.instructorsRepository.findOne({
 			where: {
 				instructorCode,
-			} as FindOptionsWhere<InstructorEntity>,
+			} as FindOptionsWhere<InstructorProfileEntity>,
 			relations: [
 				'country',
 				'languages',
@@ -256,9 +304,9 @@ export class InstructorsRepository
 	/**
 	 * Get instructor with courses
 	 */
-	async getInstructorWithCourses(id: string): Promise<InstructorEntity | null> {
+	async getInstructorWithCourses(id: string): Promise<InstructorProfileEntity | null> {
 		return await this.instructorsRepository.findOne({
-			where: { id } as FindOptionsWhere<InstructorEntity>,
+			where: { id } as FindOptionsWhere<InstructorProfileEntity>,
 			relations: ['courses', 'country'],
 		});
 	}
@@ -266,9 +314,9 @@ export class InstructorsRepository
 	/**
 	 * Get instructor with students
 	 */
-	async getInstructorWithStudents(id: string): Promise<InstructorEntity | null> {
+	async getInstructorWithStudents(id: string): Promise<InstructorProfileEntity | null> {
 		return await this.instructorsRepository.findOne({
-			where: { id } as FindOptionsWhere<InstructorEntity>,
+			where: { id } as FindOptionsWhere<InstructorProfileEntity>,
 			relations: ['students', 'country'],
 		});
 	}
@@ -276,9 +324,9 @@ export class InstructorsRepository
 	/**
 	 * Get instructor with followers
 	 */
-	async getInstructorWithFollowers(id: string): Promise<InstructorEntity | null> {
+	async getInstructorWithFollowers(id: string): Promise<InstructorProfileEntity | null> {
 		return await this.instructorsRepository.findOne({
-			where: { id } as FindOptionsWhere<InstructorEntity>,
+			where: { id } as FindOptionsWhere<InstructorProfileEntity>,
 			relations: ['followers', 'country'],
 		});
 	}
@@ -286,7 +334,10 @@ export class InstructorsRepository
 	/**
 	 * Search instructors by name or expertise
 	 */
-	async searchInstructors(searchTerm: string, limit: number = 10): Promise<InstructorEntity[]> {
+	async searchInstructors(
+		searchTerm: string,
+		limit: number = 10,
+	): Promise<InstructorProfileEntity[]> {
 		return await this.instructorsRepository
 			.createQueryBuilder('instructor')
 			.where(
@@ -304,11 +355,11 @@ export class InstructorsRepository
 	/**
 	 * Get instructors pending verification
 	 */
-	async getPendingVerificationInstructors(): Promise<InstructorEntity[]> {
+	async getPendingVerificationInstructors(): Promise<InstructorProfileEntity[]> {
 		return await this.findBy(
 			{
 				verificationStatus: InstructorVerificationStatusEnum.PENDING,
-			} as FindOptionsWhere<InstructorEntity>,
+			} as FindOptionsWhere<InstructorProfileEntity>,
 			{
 				relations: ['country'],
 				order: { createdAt: 'ASC' },
@@ -338,23 +389,23 @@ export class InstructorsRepository
 
 		const active = await this.count({
 			status: InstructorStatusEnum.ACTIVE,
-		} as FindOptionsWhere<InstructorEntity>);
+		} as FindOptionsWhere<InstructorProfileEntity>);
 
 		const verified = await this.count({
 			verificationStatus: InstructorVerificationStatusEnum.VERIFIED,
-		} as FindOptionsWhere<InstructorEntity>);
+		} as FindOptionsWhere<InstructorProfileEntity>);
 
 		const pending = await this.count({
 			verificationStatus: InstructorVerificationStatusEnum.PENDING,
-		} as FindOptionsWhere<InstructorEntity>);
+		} as FindOptionsWhere<InstructorProfileEntity>);
 
 		const rejected = await this.count({
 			verificationStatus: InstructorVerificationStatusEnum.REJECTED,
-		} as FindOptionsWhere<InstructorEntity>);
+		} as FindOptionsWhere<InstructorProfileEntity>);
 
 		const featured = await this.count({
 			featured: true,
-		} as FindOptionsWhere<InstructorEntity>);
+		} as FindOptionsWhere<InstructorProfileEntity>);
 
 		// Distribution by country
 		const countryStats = await this.instructorsRepository
@@ -437,8 +488,8 @@ export class InstructorsRepository
 		id: string,
 		status: InstructorVerificationStatusEnum,
 		reason?: string,
-	): Promise<InstructorEntity | null> {
-		const updateData: Partial<InstructorEntity> = {
+	): Promise<InstructorProfileEntity | null> {
+		const updateData: Partial<InstructorProfileEntity> = {
 			verificationStatus: status,
 		};
 
@@ -452,7 +503,10 @@ export class InstructorsRepository
 	/**
 	 * Update instructor featured status
 	 */
-	async updateFeaturedStatus(id: string, featured: boolean): Promise<InstructorEntity | null> {
+	async updateFeaturedStatus(
+		id: string,
+		featured: boolean,
+	): Promise<InstructorProfileEntity | null> {
 		return await this.updateById(id, { featured });
 	}
 
@@ -461,7 +515,7 @@ export class InstructorsRepository
 	 */
 	async incrementFollowersCount(id: string): Promise<void> {
 		await this.instructorsRepository.increment(
-			{ id } as FindOptionsWhere<InstructorEntity>,
+			{ id } as FindOptionsWhere<InstructorProfileEntity>,
 			'followersCount',
 			1,
 		);
@@ -472,7 +526,7 @@ export class InstructorsRepository
 	 */
 	async decrementFollowersCount(id: string): Promise<void> {
 		await this.instructorsRepository.decrement(
-			{ id } as FindOptionsWhere<InstructorEntity>,
+			{ id } as FindOptionsWhere<InstructorProfileEntity>,
 			'followersCount',
 			1,
 		);
@@ -484,7 +538,7 @@ export class InstructorsRepository
 	async getInstructorsByLanguage(
 		languageId: string,
 		pagination?: PaginationOptions,
-	): Promise<InstructorEntity[] | PaginatedResult<InstructorEntity>> {
+	): Promise<InstructorProfileEntity[] | PaginatedResult<InstructorProfileEntity>> {
 		const queryBuilder = this.instructorsRepository
 			.createQueryBuilder('instructor')
 			.innerJoin('instructor.languages', 'language')
@@ -512,7 +566,7 @@ export class InstructorsRepository
 	/**
 	 * Get instructors with specific badge
 	 */
-	async getInstructorsWithBadge(badgeId: string): Promise<InstructorEntity[]> {
+	async getInstructorsWithBadge(badgeId: string): Promise<InstructorProfileEntity[]> {
 		return await this.instructorsRepository
 			.createQueryBuilder('instructor')
 			.innerJoin('instructor.badges', 'badge')
@@ -537,8 +591,10 @@ export class InstructorsRepository
 	async findInstructorWithFollowers(
 		id: string,
 		manager?: EntityManager,
-	): Promise<InstructorEntity | null> {
-		const repo = manager ? manager.getRepository(InstructorEntity) : this.instructorsRepository;
+	): Promise<InstructorProfileEntity | null> {
+		const repo = manager
+			? manager.getRepository(InstructorProfileEntity)
+			: this.instructorsRepository;
 		return await repo.findOne({
 			where: { id },
 			relations: ['followers'],
@@ -569,7 +625,7 @@ export class InstructorsRepository
 		const repo = manager || this.instructorsRepository;
 		await repo
 			.createQueryBuilder()
-			.relation(InstructorEntity, 'followers')
+			.relation(InstructorProfileEntity, 'followers')
 			.of(instructorId)
 			.add(userId);
 	}
@@ -585,7 +641,7 @@ export class InstructorsRepository
 		const repo = manager || this.instructorsRepository;
 		await repo
 			.createQueryBuilder()
-			.relation(InstructorEntity, 'followers')
+			.relation(InstructorProfileEntity, 'followers')
 			.of(instructorId)
 			.remove(userId);
 	}
@@ -653,5 +709,13 @@ export class InstructorsRepository
 
 		// Return mapped column name or original field if no mapping exists
 		return fieldMap[field] || field;
+	}
+
+	async getInstructorPerformanceById(id: string): Promise<InstructorProfileEntity | null> {
+		return await this.instructorsRepository
+			.createQueryBuilder('instructor')
+			.addSelect('instructor.followersCount')
+			.where('instructor.id = :id', { id })
+			.getOne();
 	}
 }

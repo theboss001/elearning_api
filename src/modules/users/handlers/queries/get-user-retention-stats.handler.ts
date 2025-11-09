@@ -4,6 +4,7 @@ import { GetUserRetentionStatsQuery } from '../../queries/get-user-retention-sta
 import { UserRepository } from '@repositories/user-repository';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
+import { assertAdminAccess } from '@utils/auth/authorization.util';
 import { RetentionStats } from '@repositories/user-repository/user-repository.interface';
 
 @QueryHandler(GetUserRetentionStatsQuery)
@@ -19,7 +20,9 @@ export class GetUserRetentionStatsHandler
 	) {}
 
 	async execute(query: GetUserRetentionStatsQuery): Promise<RetentionStats> {
-		const { lang } = query;
+		const { lang, authContext } = query;
+
+		assertAdminAccess(authContext, this.exceptionService, lang);
 
 		this.logger.log('Getting user retention stats');
 
@@ -29,8 +32,8 @@ export class GetUserRetentionStatsHandler
 			return stats;
 		} catch (error) {
 			this.logger.error(`Error getting user retention stats: ${error.message}`, error.stack);
-			await this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+			this.exceptionService.InternalServerErrorException(
+				'common.error.internalServerError',
 				'Error getting user retention stats',
 				lang,
 			);

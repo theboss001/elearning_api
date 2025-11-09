@@ -134,6 +134,14 @@
 		"badCredentials": "L'addresse email ou le mot de passe est incorrect"
 
 	},
+	"auth": {
+		"missingToken": "Le jeton d'authentification est manquant",
+		"invalidTokenPayload": "La charge utile du jeton d'authentification est invalide",
+		"entityNotFound": "L'entité authentifiée est introuvable",
+		"invalidToken": "Le jeton d'authentification est invalide ou a expiré",
+		"adminLocked": "Le compte administrateur est verrouillé",
+		"adminInactive": "Le compte administrateur n'est pas actif"
+	},
 	"country": {
 		"notFound": "Le pays n'a pas été trouvé"
 	},

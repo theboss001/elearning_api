@@ -1,9 +1,14 @@
 import { Module } from '@nestjs/common';
 import { CqrsModule } from '@nestjs/cqrs';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { InstructorEntity } from '@entities/index';
+import { InstructorProfileEntity } from '@entities/index';
 import { InstructorsRepository } from '@repositories/instructors-repository';
-import { InstructorsController } from '@controllers/instructors';
+import {
+	InstructorsBrowseController,
+	InstructorsAdminController,
+	InstructorsProfileController,
+	InstructorsFollowController,
+} from '@controllers/instructors';
 import { AppTranslationModule } from '@services/i18n/app-translation.module';
 // Query and Command Handlers
 import {
@@ -23,6 +28,7 @@ import {
 	GetInstructorsByLanguageHandler,
 	GetInstructorsByBadgeHandler,
 	GetInstructorsByExpertiseHandler,
+	GetInstructorPerformanceHandler,
 	CreateInstructorHandler,
 	UpdateInstructorHandler,
 	FollowInstructorHandler,
@@ -30,6 +36,11 @@ import {
 } from './handlers';
 import { ExceptionsModule } from '@exceptions/Exceptions.module';
 import { RepositoriesModule } from '@repositories/repositories.module';
+import { AppJwtModule } from '@config/app-jwt';
+import { EnvironmentConfigModule } from '@config/environment-config';
+import { InstructorProfileCreatedEventHandler } from './events/handlers/instructor-profile-created-event.handler';
+import { InstructorProfileCreationFailedEventHandler } from './events/handlers/instructor-profile-creation-failed-event.handler';
+import { InstructorsSaga } from './instructors.saga';
 
 /**
  * Array of all Query Handlers for instructor-related read operations
@@ -62,6 +73,7 @@ const QueryHandlers = [
 	GetInstructorsByLanguageHandler,
 	GetInstructorsByBadgeHandler,
 	GetInstructorsByExpertiseHandler,
+	GetInstructorPerformanceHandler,
 ];
 
 /**
@@ -80,6 +92,11 @@ const CommandHandlers = [
 	UpdateInstructorHandler,
 	FollowInstructorHandler,
 	UnfollowInstructorHandler,
+];
+
+const EventHandlers = [
+	InstructorProfileCreatedEventHandler,
+	InstructorProfileCreationFailedEventHandler,
 ];
 
 /**
@@ -104,13 +121,13 @@ const CommandHandlers = [
  * - Comprehensive validation and error handling
  *
  * ## Domain Relationships
- * - InstructorEntity is an extension of UserEntity (role-based profile)
+ * - InstructorProfileEntity is an extension of UserEntity (role-based profile)
  * - Authentication is handled through UserEntity
  * - Instructors can teach courses, have students, earn badges, and be followed by users
  *
  * ## Dependencies
  * - **CqrsModule**: CQRS infrastructure (CommandBus, QueryBus)
- * - **TypeOrmModule**: Database access for InstructorEntity
+ * - **TypeOrmModule**: Database access for InstructorProfileEntity
  * - **ExceptionsModule**: Standardized exception handling with i18n
  * - **RepositoriesModule**: Shared repository services (UnitOfWork, etc.)
  * - **AppTranslationModule**: Multi-language translation service
@@ -120,13 +137,26 @@ const CommandHandlers = [
 @Module({
 	imports: [
 		CqrsModule,
-		TypeOrmModule.forFeature([InstructorEntity]),
+		TypeOrmModule.forFeature([InstructorProfileEntity]),
 		ExceptionsModule,
 		RepositoriesModule,
 		AppTranslationModule,
+		EnvironmentConfigModule,
+		AppJwtModule,
 	],
-	controllers: [InstructorsController],
-	providers: [InstructorsRepository, ...QueryHandlers, ...CommandHandlers],
+	controllers: [
+		InstructorsBrowseController,
+		InstructorsProfileController,
+		InstructorsAdminController,
+		InstructorsFollowController,
+	],
+	providers: [
+		InstructorsRepository,
+		...QueryHandlers,
+		...CommandHandlers,
+		...EventHandlers,
+		InstructorsSaga,
+	],
 	exports: [InstructorsRepository],
 })
 export class InstructorsModule {}

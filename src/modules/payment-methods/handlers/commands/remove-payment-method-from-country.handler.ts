@@ -32,7 +32,7 @@ export class RemovePaymentMethodFromCountryHandler
 			});
 			if (!paymentMethodExists) {
 				this.logger.warn(`Payment method with ID ${paymentMethodId} not found`);
-				await this.exceptionService.NotFoundException(
+				this.exceptionService.NotFoundException(
 					'common.paymentMethods.notFound',
 					null,
 					lang,
@@ -54,7 +54,7 @@ export class RemovePaymentMethodFromCountryHandler
 				this.logger.warn(
 					`Association between payment method ${paymentMethodId} and country ${countryId} not found`,
 				);
-				await this.exceptionService.NotFoundException(
+				this.exceptionService.NotFoundException(
 					'common.paymentMethods.associationNotFound',
 					null,
 					lang,

@@ -1,6 +1,6 @@
 import { Column, Entity, OneToMany, OneToOne, JoinColumn } from 'typeorm';
 import { ApplicationEntity } from './application.entity';
-import { InstructorEntity } from './instructor.entity';
+import { InstructorProfileEntity } from './instructor-profile.entity';
 import { TransactionEntity } from './transaction.entity';
 import { PayoutEntity } from './payout.entity';
 import { AccountStatusEnum } from '@enums/entities-enums';
@@ -11,8 +11,8 @@ import { IAccount } from '@interfaces/IEntities';
 	comment: 'Tracks financial balances for instructors',
 })
 export class AccountEntity extends ApplicationEntity implements IAccount {
-	@Column({ name: 'instructor_id', type: 'uuid', unique: true })
-	instructorId: string;
+	@Column({ name: 'instructor_profile_id', type: 'uuid', unique: true })
+	instructorProfileId: string;
 
 	@Column({ type: 'decimal', precision: 12, scale: 2, default: 0 })
 	balance: number;
@@ -33,9 +33,13 @@ export class AccountEntity extends ApplicationEntity implements IAccount {
 	})
 	status: AccountStatusEnum;
 
-	@OneToOne(() => InstructorEntity, instructor => instructor.account)
-	@JoinColumn({ name: 'instructor_id', referencedColumnName: 'id' })
-	instructor: InstructorEntity;
+	@OneToOne(() => InstructorProfileEntity, instructorProfile => instructorProfile.account)
+	@JoinColumn({
+		name: 'instructor_profile_id',
+		referencedColumnName: 'id',
+		foreignKeyConstraintName: 'fk_account_instructor_profile',
+	})
+	instructorProfile: InstructorProfileEntity;
 
 	@OneToMany(() => TransactionEntity, transaction => transaction.account)
 	transactions: TransactionEntity[];

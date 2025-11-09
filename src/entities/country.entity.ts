@@ -5,7 +5,7 @@ import { UserEntity } from './user.entity';
 import { CountryCourseEntity } from './country-course.entity';
 import { CountryPaymentMethodEntity } from './country-payment-method.entity';
 import { TaxeEntity } from './taxe.entity';
-import { InstructorEntity } from './instructor.entity';
+import { InstructorProfileEntity } from './instructor-profile.entity';
 import { ActivityLogEntity } from './activity-log.entity';
 
 @Entity({ name: 'country', comment: 'country table' })
@@ -21,7 +21,7 @@ export class CountryEntity extends ApplicationEntity {
 	})
 	nameLocal?: string;
 
-	@Column({ type: 'char', length: 2, nullable: true })
+	@Column({ type: 'char', length: 2, nullable: true, unique: true })
 	code?: string;
 
 	@Column({ name: 'area_sq_km', type: 'float', nullable: true })
@@ -159,10 +159,10 @@ export class CountryEntity extends ApplicationEntity {
 	@OneToMany(() => UserEntity, user => user.country)
 	users: UserEntity[];
 
-	@OneToMany(() => InstructorEntity, instructor => instructor.country, {
+	@OneToMany(() => InstructorProfileEntity, instructorProfile => instructorProfile.country, {
 		nullable: true,
 	})
-	instructors?: InstructorEntity[];
+	instructorProfiles?: InstructorProfileEntity[];
 
 	@OneToMany(() => CountryCourseEntity, countryCourse => countryCourse.course, {
 		nullable: true,

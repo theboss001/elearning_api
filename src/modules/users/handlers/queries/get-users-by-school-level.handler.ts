@@ -4,6 +4,7 @@ import { GetUsersBySchoolLevelQuery } from '../../queries/get-users-by-school-le
 import { UserRepository } from '@repositories/user-repository';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
+import { assertAdminAccess } from '@utils/auth/authorization.util';
 import { UserEntity } from '@entities/user.entity';
 
 @QueryHandler(GetUsersBySchoolLevelQuery)
@@ -19,7 +20,9 @@ export class GetUsersBySchoolLevelHandler
 	) {}
 
 	async execute(query: GetUsersBySchoolLevelQuery): Promise<UserEntity[]> {
-		const { schoolLevel, lang } = query;
+		const { schoolLevel, lang, authContext } = query;
+
+		assertAdminAccess(authContext, this.exceptionService, lang);
 
 		this.logger.log(`Getting users by school level: ${schoolLevel}`);
 
@@ -29,8 +32,8 @@ export class GetUsersBySchoolLevelHandler
 			return users;
 		} catch (error) {
 			this.logger.error(`Error getting users by school level: ${error.message}`, error.stack);
-			await this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+			this.exceptionService.InternalServerErrorException(
+				'common.error.internalServerError',
 				`Failed to retrieve users with school level ${schoolLevel}`,
 				lang,
 			);

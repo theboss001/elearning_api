@@ -125,13 +125,21 @@
   },
   "user": {
     "notFound": "المستخدم غير موجود",
-    "emailAlreadyVerified": "البريد الإلكتروني محقق بالفعل",
-    "emailAlreadyExists": "البريد الإلكتروني مستخدم بالفعل",
-    "usernameAlreadyExists": "اسم المستخدم مستخدم بالفعل",
-    "idRequired": "معرف المستخدم المطلوب مفقود",
-    "growthStatsDateRequired": "تاريخ البداية أو النهاية المطلوب مفقود",
-    "alreadyExists": "المستخدم مستخدم بالفعل",
-	"badCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة"
+    "emailAlreadyVerified": "تم التحقق من البريد الإلكتروني مسبقًا",
+    "emailAlreadyExists": "البريد الإلكتروني موجود بالفعل",
+    "usernameAlreadyExists": "اسم المستخدم موجود بالفعل",
+    "idRequired": "معرف المستخدم مطلوب",
+    "growthStatsDateRequired": "تاريخ البداية أو النهاية مفقود",
+    "alreadyExists": "المستخدم موجود بالفعل",
+    "badCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة"
+  },
+  "auth": {
+    "missingToken": "رمز المصادقة مفقود",
+    "invalidTokenPayload": "حمولة رمز المصادقة غير صالحة",
+    "entityNotFound": "لم يتم العثور على الكيان المصادق عليه",
+    "invalidToken": "رمز المصادقة غير صالح أو منتهي الصلاحية",
+    "adminLocked": "تم قفل حساب المسؤول",
+    "adminInactive": "حساب المسؤول غير نشط"
   },
   "country": {
     "notFound": "البلد غير موجود"

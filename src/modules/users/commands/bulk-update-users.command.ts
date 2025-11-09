@@ -1,5 +1,6 @@
 import { UserActivationStatusEnum } from '@enums/entities-enums';
 import { SubscriptionData } from '@repositories/user-repository/user-repository.interface';
+import { AuthContext } from '@interfaces/auth';
 
 export class BulkUpdateUsersCommand {
 	constructor(
@@ -9,5 +10,6 @@ export class BulkUpdateUsersCommand {
 			subscription?: Partial<SubscriptionData>;
 		},
 		public readonly lang?: string,
+		public readonly authContext?: AuthContext,
 	) {}
 }

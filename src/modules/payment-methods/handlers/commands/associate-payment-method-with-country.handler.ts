@@ -33,7 +33,7 @@ export class AssociatePaymentMethodWithCountryHandler
 			});
 			if (!paymentMethodExists) {
 				this.logger.warn(`Payment method with ID ${paymentMethodId} not found`);
-				await this.exceptionService.NotFoundException(
+				this.exceptionService.NotFoundException(
 					'common.paymentMethods.notFound',
 					null,
 					lang,
@@ -57,7 +57,7 @@ export class AssociatePaymentMethodWithCountryHandler
 				this.logger.warn(
 					`Payment method ${paymentMethodId} is already associated with country ${countryId}`,
 				);
-				await this.exceptionService.BadRequestException(
+				this.exceptionService.BadRequestException(
 					'common.paymentMethods.alreadyAssociated',
 					null,
 					lang,

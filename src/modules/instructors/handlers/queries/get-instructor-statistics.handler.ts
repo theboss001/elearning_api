@@ -47,7 +47,7 @@ export class GetInstructorStatisticsHandler implements IQueryHandler<GetInstruct
 				`Error fetching instructor statistics: ${error.message}`,
 				error.stack,
 			);
-			await this.exceptionService.InternalServerErrorException(
+			this.exceptionService.InternalServerErrorException(
 				'common.error.internalServerError',
 				'Failed to fetch instructor statistics',
 				lang,

@@ -4,6 +4,7 @@ import { GetUserByEmailOrUserNameQuery } from '../../queries/get-user-by-email-o
 import { UserRepository } from '@repositories/user-repository';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
+import { assertAdminAccess } from '@utils/auth/authorization.util';
 import { UserEntity } from '@entities/user.entity';
 
 @QueryHandler(GetUserByEmailOrUserNameQuery)
@@ -19,7 +20,9 @@ export class GetUserByEmailOrUserNameHandler
 	) {}
 
 	async execute(query: GetUserByEmailOrUserNameQuery): Promise<UserEntity | null> {
-		const { identifier, lang } = query;
+		const { identifier, lang, authContext } = query;
+
+		assertAdminAccess(authContext, this.exceptionService, lang);
 
 		this.logger.log(`Getting user by email or username: ${identifier}`);
 
@@ -32,8 +35,8 @@ export class GetUserByEmailOrUserNameHandler
 				`Unexpected error in GetUserByEmailOrUserNameHandler: ${error.message}`,
 				error.stack,
 			);
-			await this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+			this.exceptionService.InternalServerErrorException(
+				'common.error.internalServerError',
 				`Failed to retrieve user with identifier ${identifier}`,
 				lang,
 			);

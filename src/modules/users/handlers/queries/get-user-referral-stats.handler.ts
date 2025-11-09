@@ -4,6 +4,7 @@ import { GetUserReferralStatsQuery } from '../../queries/get-user-referral-stats
 import { UserRepository } from '@repositories/user-repository';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
+import { assertAdminAccess } from '@utils/auth/authorization.util';
 import { ReferralStats } from '@repositories/user-repository/user-repository.interface';
 
 @QueryHandler(GetUserReferralStatsQuery)
@@ -19,13 +20,15 @@ export class GetUserReferralStatsHandler
 	) {}
 
 	async execute(query: GetUserReferralStatsQuery): Promise<ReferralStats> {
-		const { userId, lang } = query;
+		const { userId, lang, authContext } = query;
+
+		assertAdminAccess(authContext, this.exceptionService, lang);
 
 		this.logger.log(`Getting referral stats for user ID: ${userId}`);
 
 		if (!userId) {
 			this.logger.warn(`Missing required parameter: userId`);
-			await this.exceptionService.BadRequestException(
+			this.exceptionService.BadRequestException(
 				'user.idRequired',
 				'Missing required user ID',
 				lang,
@@ -38,8 +41,8 @@ export class GetUserReferralStatsHandler
 			return stats;
 		} catch (error) {
 			this.logger.error(`Error getting user referral stats: ${error.message}`, error.stack);
-			await this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+			this.exceptionService.InternalServerErrorException(
+				'common.error.internalServerError',
 				'Error getting user referral stats',
 				lang,
 			);

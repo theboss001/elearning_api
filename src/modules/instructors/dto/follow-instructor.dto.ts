@@ -1,5 +1,5 @@
-import { ApiProperty } from '@nestjs/swagger';
-import { IsUUID } from 'class-validator';
+import { ApiPropertyOptional } from '@nestjs/swagger';
+import { IsUUID, IsOptional } from 'class-validator';
 
 /**
  * DTO for following an instructor
@@ -21,10 +21,11 @@ export class FollowInstructorDto {
 	 * @type {string}
 	 * @example 'a1b2c3d4-e5f6-7890-1234-567890abcdef'
 	 */
-	@ApiProperty({
+	@ApiPropertyOptional({
 		description: 'User ID who wants to follow the instructor',
 		example: 'a1b2c3d4-e5f6-7890-1234-567890abcdef',
 	})
+	@IsOptional()
 	@IsUUID()
-	userId: string;
+	userId?: string;
 }

@@ -5,6 +5,7 @@ import { UserRepository } from '@repositories/user-repository';
 import { UnitOfWorkService } from '@repositories/unit-of-work';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
+import { assertAdminAccess } from '@utils/auth/authorization.util';
 
 @CommandHandler(UpdateUserSubscriptionCommand)
 export class UpdateUserSubscriptionHandler
@@ -20,7 +21,9 @@ export class UpdateUserSubscriptionHandler
 	) {}
 
 	async execute(command: UpdateUserSubscriptionCommand): Promise<void> {
-		const { userId, planId, status, startDate, endDate, lang } = command;
+		const { userId, planId, status, startDate, endDate, lang, authContext } = command;
+
+		assertAdminAccess(authContext, this.exceptionService, lang);
 
 		this.logger.log(`Updating user subscription for ID: ${userId} to plan ${planId}`);
 
@@ -30,7 +33,7 @@ export class UpdateUserSubscriptionHandler
 				const existingUser = await this.userRepository.findById(userId);
 				if (!existingUser) {
 					this.logger.warn(`User with ID ${userId} not found`);
-					await this.exceptionService.NotFoundException(
+					this.exceptionService.NotFoundException(
 						'user.notFound',
 						`User with ID ${userId} does not exist`,
 						lang,
@@ -47,8 +50,8 @@ export class UpdateUserSubscriptionHandler
 			});
 		} catch (error) {
 			this.logger.error(`Error updating user subscription: ${error.message}`, error.stack);
-			await this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+			this.exceptionService.InternalServerErrorException(
+				'common.error.internalServerError',
 				`Failed to update subscription for user ID ${userId}`,
 				lang,
 			);

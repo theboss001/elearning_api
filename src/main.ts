@@ -4,8 +4,10 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { ValidationPipe } from '@nestjs/common';
 import { AppModule } from './app.module';
 import * as cookieParser from 'cookie-parser';
-import { I18nValidationExceptionFilter, I18nValidationPipe } from 'nestjs-i18n';
+import { I18nService, I18nValidationExceptionFilter, I18nValidationPipe } from 'nestjs-i18n';
 import './instrument';
+import { ApplicationExceptionFilter } from '@exceptions/filters/application-exception.filter';
+import { I18nTranslations } from './generated/i18n.generated';
 
 dotenv.config();
 
@@ -28,7 +30,8 @@ async function bootstrap() {
 		new I18nValidationPipe(),
 	);
 
-	app.useGlobalFilters(new I18nValidationExceptionFilter());
+	const i18n = app.get<I18nService<I18nTranslations>>(I18nService);
+	app.useGlobalFilters(new I18nValidationExceptionFilter(), new ApplicationExceptionFilter(i18n));
 
 	// Swagger Configuration
 	const config = new DocumentBuilder()
@@ -83,7 +86,9 @@ async function bootstrap() {
 	});
 
 	await app.listen(port);
+	// eslint-disable-next-line no-console
 	console.log(`🚀 Application started on http://localhost:${port}`);
+	// eslint-disable-next-line no-console
 	console.log(`📚 Swagger documentation available at http://localhost:${port}/api/docs`);
 }
 bootstrap();

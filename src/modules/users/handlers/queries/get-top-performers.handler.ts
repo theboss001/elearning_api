@@ -4,6 +4,7 @@ import { GetTopPerformersQuery } from '../../queries/get-top-performers.query';
 import { UserRepository } from '@repositories/user-repository';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
+import { assertAdminAccess } from '@utils/auth/authorization.util';
 import { UserEntity } from '@entities/user.entity';
 
 @QueryHandler(GetTopPerformersQuery)
@@ -17,7 +18,9 @@ export class GetTopPerformersHandler implements IQueryHandler<GetTopPerformersQu
 	) {}
 
 	async execute(query: GetTopPerformersQuery): Promise<UserEntity[]> {
-		const { limit, lang } = query;
+		const { limit, lang, authContext } = query;
+
+		assertAdminAccess(authContext, this.exceptionService, lang);
 
 		this.logger.log(`Getting top performers with limit: ${limit || 'default'}`);
 
@@ -27,8 +30,8 @@ export class GetTopPerformersHandler implements IQueryHandler<GetTopPerformersQu
 			return users ?? [];
 		} catch (error) {
 			this.logger.error(`Error getting top performers: ${error.message}`, error.stack);
-			await this.exceptionService.InternalServerErrorException(
-				'error.internalServerError',
+			this.exceptionService.InternalServerErrorException(
+				'common.error.internalServerError',
 				'Error getting top performers',
 				lang,
 			);
