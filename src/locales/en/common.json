@@ -42,7 +42,8 @@
 		"invalidEmail": "Invalid email format",
 		"invalidUrl": "Invalid URL format",
 		"searchTermRequired": "Search term is required",
-		"invalidLanguageIds": "Invalid language IDs provided"
+		"invalidLanguageIds": "Invalid language IDs provided",
+		"failed": "Validation failed"
 	},
 	"pagination": {
 		"page": "Page",

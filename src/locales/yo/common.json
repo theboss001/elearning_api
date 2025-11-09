@@ -24,7 +24,8 @@
 		"invalidEmail": "Iru imeeli ti ko tọ",
 		"invalidUrl": "Iru URL ti ko tọ",
 		"searchTermRequired": "Ọrọ wiwa nilo",
-		"invalidLanguageIds": "Awọn ID ede ti ko tọ ti a pese"
+		"invalidLanguageIds": "Awọn ID ede ti ko tọ ti a pese",
+		"failed": "Idaniloju kuna"
 	},
 	"pagination": {
 		"page": "Oju-iwe",

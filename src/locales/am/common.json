@@ -24,7 +24,8 @@
 		"invalidEmail": "የኢሜይል ቅርጸት የተሳሳተ",
 		"invalidUrl": "የURL ቅርጸት የተሳሳተ",
 		"searchTermRequired": "የፍለጋ ቃል ያስፈልጋል",
-		"invalidLanguageIds": "የተሳሳቱ የቋንቋ መለያዎች ቀርበዋል"
+		"invalidLanguageIds": "የተሳሳቱ የቋንቋ መለያዎች ቀርበዋል",
+		"failed": "ማረጋገጫ አልተሳካም"
 	},
 	"pagination": {
 		"page": "ገጽ",

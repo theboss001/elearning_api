@@ -25,7 +25,8 @@
 		"invalidEmail": "Ongeldige e-pos formaat",
 		"invalidUrl": "Ongeldige URL formaat",
 		"searchTermRequired": "Soekterm is vereis",
-		"invalidLanguageIds": "Ongeldige taal-ID's"
+		"invalidLanguageIds": "Ongeldige taal-ID's",
+		"failed": "Validasie het misluk"
 	},
 	"pagination": {
 		"page": "Bladsy",

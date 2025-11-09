@@ -30,8 +30,6 @@
     "test:integration": "NODE_ENV=test jest --config ./test/jest-e2e.json",
     "test:docker": "docker-compose -f docker-compose.test.yml up --build --abort-on-container-exit",
     "test:docker:clean": "docker-compose -f docker-compose.test.yml down -v && docker-compose -f docker-compose.test.yml up --build --abort-on-container-exit",
-    "db:setup": "bash scripts/setup-test-db.sh",
-    "db:clean": "bash scripts/clean-test-db.sh",
     "test:setup": "npm run db:setup && npm run test:e2e",
     "test:clean": "npm run db:clean && npm run test:e2e",
     "test:coverage:open": "open coverage/index.html",

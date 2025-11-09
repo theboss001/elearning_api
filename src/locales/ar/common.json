@@ -42,7 +42,8 @@
 		"invalidEmail": "تنسيق البريد الإلكتروني غير صحيح",
 		"invalidUrl": "تنسيق الرابط غير صحيح",
 		"searchTermRequired": "مصطلح البحث مطلوب",
-		"invalidLanguageIds": "معرفات اللغة المقدمة غير صحيحة"
+		"invalidLanguageIds": "معرفات اللغة المقدمة غير صحيحة",
+		"failed": "فشل التحقق"
 	},
 	"pagination": {
 		"page": "الصفحة",

@@ -24,7 +24,8 @@
 		"invalidEmail": "Ụdị email na-ezighị ezi",
 		"invalidUrl": "Ụdị URL na-ezighị ezi",
 		"searchTermRequired": "Okwu ọchụchọ bụ ihe dị mkpa",
-		"invalidLanguageIds": "ID asụsụ na-ezighị ezi enyere"
+		"invalidLanguageIds": "ID asụsụ na-ezighị ezi enyere",
+		"failed": "Nkwado dara"
 	},
 	"pagination": {
 		"page": "Ibe",

@@ -42,7 +42,8 @@
 		"invalidEmail": "Eza malamu te",
 		"invalidUrl": "Eza malamu te",
 		"searchTermRequired": "Liloba ya boluki esengeli",
-		"invalidLanguageIds": "ID ya malaka ezali malamu te"
+		"invalidLanguageIds": "ID ya malaka ezali malamu te",
+		"failed": "Kosenga mabe ya kotya"
 	},
 	"pagination": {
 		"page": "Mokanda",

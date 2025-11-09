@@ -34,36 +34,36 @@ export class AppController {
 		const testLang = lang || currentLang || 'en';
 
 		const translations = {
-			welcome: await this.i18nService.translate('common.welcome', {
+			welcome: this.i18nService.translate('common.welcome', {
 				lang: testLang,
 			}),
-			hello: await this.i18nService.translate('common.hello', {
+			hello: this.i18nService.translate('common.hello', {
 				lang: testLang,
 			}),
-			goodbye: await this.i18nService.translate('common.goodbye', {
+			goodbye: this.i18nService.translate('common.goodbye', {
 				lang: testLang,
 			}),
 			error: {
-				notFound: await this.i18nService.translate('common.error.notFound', {
+				notFound: this.i18nService.translate('common.error.notFound', {
 					lang: testLang,
 				}),
-				badRequest: await this.i18nService.translate('common.error.badRequest', {
+				badRequest: this.i18nService.translate('common.error.badRequest', {
 					lang: testLang,
 				}),
 			},
 			success: {
-				created: await this.i18nService.translate('common.success.created', {
+				created: this.i18nService.translate('common.success.created', {
 					lang: testLang,
 				}),
-				retrieved: await this.i18nService.translate('common.success.retrieved', {
+				retrieved: this.i18nService.translate('common.success.retrieved', {
 					lang: testLang,
 				}),
 			},
 			countries: {
-				title: await this.i18nService.translate('common.countries.title', {
+				title: this.i18nService.translate('common.countries.title', {
 					lang: testLang,
 				}),
-				notFound: await this.i18nService.translate('common.countries.notFound', {
+				notFound: this.i18nService.translate('common.countries.notFound', {
 					lang: testLang,
 				}),
 			},

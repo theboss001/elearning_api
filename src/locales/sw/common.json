@@ -24,7 +24,8 @@
 		"invalidEmail": "Muundo wa barua pepe sio sahihi",
 		"invalidUrl": "Muundo wa URL sio sahihi",
 		"searchTermRequired": "Neno la utafutaji linahitajika",
-		"invalidLanguageIds": "Vitambulisho vya lugha vinavyotolewa sio sahihi"
+		"invalidLanguageIds": "Vitambulisho vya lugha vinavyotolewa sio sahihi",
+		"failed": "Uthibitishaji umeshindwa"
 	},
 	"pagination": {
 		"page": "Ukurasa",

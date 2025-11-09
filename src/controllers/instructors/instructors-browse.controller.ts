@@ -1,4 +1,12 @@
-import { Controller, Get, Param, Query, DefaultValuePipe, ParseIntPipe } from '@nestjs/common';
+import {
+	Controller,
+	Get,
+	Param,
+	Query,
+	DefaultValuePipe,
+	ParseIntPipe,
+	UseGuards,
+} from '@nestjs/common';
 import {
 	ApiBadRequestResponse,
 	ApiOkResponse,
@@ -6,9 +14,10 @@ import {
 	ApiParam,
 	ApiQuery,
 	ApiTags,
+	ApiSecurity,
 } from '@nestjs/swagger';
 import { QueryBus } from '@nestjs/cqrs';
-import { Public, CurrentLanguage } from 'src/decorators';
+import { Public, CurrentLanguage, RequireServiceType } from 'src/decorators';
 import {
 	InstructorPaginatedResponseDto,
 	InstructorResponseDto,
@@ -28,13 +37,17 @@ import {
 	GetInstructorsByBadgeQuery,
 	GetInstructorsByExpertiseQuery,
 } from '@modules/instructors/queries';
+import { ApiKeyGuard } from '@guards/api-key.guard';
+import { ServiceType } from '@entities/api-key.entity';
 
 @ApiTags('instructors')
 @Controller('instructors')
 export class InstructorsBrowseController {
 	constructor(private readonly queryBus: QueryBus) {}
 
-	@Public()
+	@UseGuards(ApiKeyGuard)
+	@RequireServiceType(ServiceType.INTERNAL_SERVICE, ServiceType.AI_AGENT)
+	@ApiSecurity('apiKey')
 	@Get()
 	@ApiOperation({
 		summary: 'Get all instructors',
@@ -71,6 +84,9 @@ export class InstructorsBrowseController {
 		description: 'Minimum average rating',
 		example: 4,
 	})
+	@ApiSecurity('apiKey')
+	@UseGuards(ApiKeyGuard)
+	@RequireServiceType(ServiceType.INTERNAL_SERVICE)
 	async getAllInstructors(@Query() query: InstructorQueryDto, @CurrentLanguage() lang: string) {
 		const { page, limit, orderBy, orderDirection, ...filters } = query;
 		const pagination = { page, limit, orderBy, orderDirection };

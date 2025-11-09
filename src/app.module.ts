@@ -22,6 +22,8 @@ import { UsersModule } from '@modules/users';
 import { AuthModule } from '@modules/auth/auth.module';
 import { EmailModule } from '@modules/email';
 import { ActivityLogModule } from '@modules/activity-log/activity-log.module';
+import { RepositoriesModule } from '@repositories/repositories.module';
+import { EnvironmentConfigModule } from '@config/environment-config';
 import { GuardsModule } from '@guards/guards.module';
 @Module({
 	imports: [
@@ -29,6 +31,8 @@ import { GuardsModule } from '@guards/guards.module';
 		CqrsModule,
 		AppConfigModule,
 		GuardsModule,
+		RepositoriesModule,
+		EnvironmentConfigModule,
 		I18nConfigModule,
 		AppTranslationModule,
 		ExceptionsModule,

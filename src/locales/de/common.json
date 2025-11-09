@@ -24,7 +24,8 @@
 		"invalidEmail": "Ungültiges E-Mail-Format",
 		"invalidUrl": "Ungültiges URL-Format",
 		"searchTermRequired": "Suchbegriff ist erforderlich",
-		"invalidLanguageIds": "Ungültige Sprach-IDs angegeben"
+		"invalidLanguageIds": "Ungültige Sprach-IDs angegeben",
+		"failed": "Validierung fehlgeschlagen"
 	},
 	"pagination": {
 		"page": "Seite",
