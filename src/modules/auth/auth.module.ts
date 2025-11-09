@@ -20,6 +20,7 @@ import { UserLogInEventHandler } from './events';
 import { EmailModule } from '@modules/email';
 import { AppJwtModule } from '@config/app-jwt';
 import { EnvironmentConfigModule } from '@config/environment-config';
+import { RepositoriesModule } from '@repositories/repositories.module';
 
 //handlers imports
 const handlers = [
@@ -49,6 +50,7 @@ const sagas = [UserLoginSaga];
 		EmailModule,
 		AppJwtModule,
 		EnvironmentConfigModule,
+		RepositoriesModule,
 	],
 	controllers: [AuthController],
 	providers: [...handlers, ...sagas, ...events, UserRepository, InstructorsRepository],

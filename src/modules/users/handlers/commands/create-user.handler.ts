@@ -9,6 +9,7 @@ import { UserEntity } from '@entities/user.entity';
 import { RoleName } from '@entities/role.entity';
 import { SubscriptionStatusEnum } from '@enums/entities-enums';
 import { UserRegistrationEvent } from '@modules/users/events';
+import { CountriesRepository } from '@repositories/countries-repository';
 
 @CommandHandler(CreateUserCommand)
 export class CreateUserHandler implements ICommandHandler<CreateUserCommand, UserEntity> {
@@ -17,6 +18,7 @@ export class CreateUserHandler implements ICommandHandler<CreateUserCommand, Use
 	constructor(
 		private readonly userRepository: UserRepository,
 		private readonly unitOfWork: UnitOfWorkService,
+		private readonly countriesRepository: CountriesRepository,
 		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
 		private readonly exceptionService: ExceptionsService,
 		private readonly eventBus: EventBus,
@@ -28,8 +30,36 @@ export class CreateUserHandler implements ICommandHandler<CreateUserCommand, Use
 		this.logger.log(`Creating user with email: ${userData.user.email}`);
 
 		try {
-			return await this.unitOfWork.executeInTransaction(async () => {
-				const existingUser = await this.userRepository.findByEmail(userData.user.email);
+			return await this.unitOfWork.executeInTransaction(async manager => {
+				const transactionalUserRepository = this.userRepository.withManager(manager);
+				const transactionalCountriesRepository =
+					this.countriesRepository.withManager(manager);
+
+				const countryId = userData.user.countryId;
+
+				if (countryId) {
+					const country = await transactionalCountriesRepository.findById(countryId);
+
+					if (!country) {
+						this.logger.warn(`Country ${countryId} not found while creating user`);
+						this.exceptionService.NotFoundException(
+							'common.countries.notFound',
+							`Country with ID ${countryId} does not exist`,
+							lang,
+						);
+					}
+				} else {
+					this.logger.warn('User creation attempted without countryId');
+					this.exceptionService.BadRequestException(
+						'common.validation.countryIdRequired',
+						'countryId is required to create a user',
+						lang,
+					);
+				}
+
+				const existingUser = await transactionalUserRepository.findByEmail(
+					userData.user.email,
+				);
 				if (existingUser) {
 					this.logger.warn(`User with email ${userData.user.email} already exists`);
 					this.exceptionService.ConflictException(
@@ -40,7 +70,7 @@ export class CreateUserHandler implements ICommandHandler<CreateUserCommand, Use
 				}
 
 				if (userData.user.userName) {
-					const existingByUsername = await this.userRepository.findByUserName(
+					const existingByUsername = await transactionalUserRepository.findByUserName(
 						userData.user.userName,
 					);
 					if (existingByUsername) {
@@ -55,16 +85,16 @@ export class CreateUserHandler implements ICommandHandler<CreateUserCommand, Use
 					}
 				}
 
-				const user = await this.userRepository.create(userData.user);
+				const user = await transactionalUserRepository.create(userData.user);
 
-				await this.userRepository.assignRoles(user.id, [RoleName.STUDENT]);
+				await transactionalUserRepository.assignRoles(user.id, [RoleName.STUDENT]);
 
 				if (userData.profile) {
-					await this.userRepository.updateProfile(user.id, userData.profile);
+					await transactionalUserRepository.updateProfile(user.id, userData.profile);
 				}
 
 				if (userData.subscription) {
-					await this.userRepository.updateSubscription(
+					await transactionalUserRepository.updateSubscription(
 						user.id,
 						userData.subscription.subscriptionPlanId || '',
 						userData.subscription.subscriptionStatus || SubscriptionStatusEnum.TRIAL,
@@ -74,7 +104,7 @@ export class CreateUserHandler implements ICommandHandler<CreateUserCommand, Use
 				}
 
 				// Get the user with country relation for the event
-				const userWithCountry = await this.userRepository.findById(user.id, {
+				const userWithCountry = await transactionalUserRepository.findById(user.id, {
 					relations: ['country'],
 				});
 

@@ -13,11 +13,11 @@ export interface IInstructor {
 	lastName: string;
 	fullName?: string;
 	bio?: string;
-	profilePictureUrl: string;
-	expertiseArea: string;
-	specializations: string[];
-	certifications: string[];
-	experienceYear: number;
+	profilePictureUrl?: string;
+	expertiseArea?: string;
+	specializations?: string[];
+	certifications?: string[];
+	experienceYear?: number;
 	totalCourses: number;
 	publishedCourses: number;
 	draftCourses: number;

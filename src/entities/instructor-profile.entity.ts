@@ -63,9 +63,9 @@ export class InstructorProfileEntity extends ApplicationEntity {
 		name: 'profile_picture_url',
 		type: 'varchar',
 		length: 500,
-		nullable: false,
+		nullable: true,
 	})
-	profilePictureUrl: string;
+	profilePictureUrl?: string;
 
 	@Column({
 		name: 'expertise_area',

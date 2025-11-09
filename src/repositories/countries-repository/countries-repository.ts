@@ -1,4 +1,4 @@
-import { Repository, FindOptionsWhere } from 'typeorm';
+import { Repository, FindOptionsWhere, EntityManager } from 'typeorm';
 import { CountryEntity } from '../../entities/country.entity';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -27,6 +27,10 @@ export class CountriesRepository
 		private readonly countriesRepository: Repository<CountryEntity>,
 	) {
 		super(countriesRepository);
+	}
+
+	withManager(manager: EntityManager): CountriesRepository {
+		return new CountriesRepository(manager.getRepository(CountryEntity));
 	}
 
 	/**

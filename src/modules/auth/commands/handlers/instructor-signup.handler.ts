@@ -1,3 +1,4 @@
+import { BadRequestException } from '@nestjs/common';
 import { CommandBus, CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import {
 	InstructorSignupCommand,
@@ -9,35 +10,57 @@ import { CreateUserCommand } from '@modules/users/commands/create-user.command';
 import { CreateInstructorCommand } from '@modules/instructors/commands/create-instructor.command';
 import { UserEntity } from '@entities/user.entity';
 import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
+import { UnitOfWorkService } from '@repositories/unit-of-work';
 
 @CommandHandler(InstructorSignupCommand)
 export class InstructorSignupHandler
 	implements ICommandHandler<InstructorSignupCommand, InstructorSignupResult>
 {
-	constructor(private readonly commandBus: CommandBus) {}
+	constructor(
+		private readonly commandBus: CommandBus,
+		private readonly unitOfWork: UnitOfWorkService,
+	) {}
 
 	async execute(command: InstructorSignupCommand): Promise<InstructorSignupResult> {
 		const { payload, lang } = command;
 
-		const user = await this.createUser(payload, lang);
-		const instructor = await this.createInstructor(user, payload, lang);
+		if (!payload?.user) {
+			throw new BadRequestException({
+				message: 'common.validation.missingUserData',
+				error: 'InvalidInstructorSignupPayload',
+			});
+		}
 
-		return {
-			user: this.sanitizeUser(user),
-			instructor: this.sanitizeInstructor(instructor),
-		};
+		if (!payload?.profile) {
+			throw new BadRequestException({
+				message: 'common.validation.missingProfileData',
+				error: 'InvalidInstructorSignupPayload',
+			});
+		}
+
+		return this.unitOfWork.executeInTransaction(async () => {
+			const user = await this.createUser(payload, lang);
+			const instructor = await this.createInstructor(user, payload, lang);
+
+			return {
+				user: this.sanitizeUser(user),
+				instructor: this.sanitizeInstructor(instructor),
+			};
+		});
 	}
 
 	private async createUser(
 		signup: InstructorSignupCommand['payload'],
 		lang?: string,
 	): Promise<UserEntity> {
-		const userCommand = new CreateUserCommand(
-			{
-				user: signup.user,
-			},
-			lang,
-		);
+		if (!signup.user) {
+			throw new BadRequestException({
+				message: 'common.validation.missingUserData',
+				error: 'InvalidInstructorSignupPayload',
+			});
+		}
+
+		const userCommand = new CreateUserCommand({ user: signup.user }, lang);
 
 		return this.commandBus.execute(userCommand);
 	}
@@ -47,6 +70,13 @@ export class InstructorSignupHandler
 		signup: InstructorSignupCommand['payload'],
 		lang?: string,
 	): Promise<InstructorProfileEntity> {
+		if (!signup.profile) {
+			throw new BadRequestException({
+				message: 'common.validation.missingProfileData',
+				error: 'InvalidInstructorSignupPayload',
+			});
+		}
+
 		const profile = signup.profile;
 		const instructorCommand = new CreateInstructorCommand(
 			user.id,

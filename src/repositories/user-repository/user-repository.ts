@@ -1,4 +1,4 @@
-import { Repository, FindManyOptions, Between, MoreThan, LessThan } from 'typeorm';
+import { Repository, FindManyOptions, Between, MoreThan, LessThan, EntityManager } from 'typeorm';
 import { UserEntity } from '@entities/user.entity';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -32,6 +32,10 @@ export class UserRepository extends TypeormRepository<UserEntity> implements IUs
 		private readonly userRepository: Repository<UserEntity>,
 	) {
 		super(userRepository);
+	}
+
+	withManager(manager: EntityManager): UserRepository {
+		return new UserRepository(manager.getRepository(UserEntity));
 	}
 
 	async assignRoles(userId: string, roles: RoleName[]): Promise<void> {
