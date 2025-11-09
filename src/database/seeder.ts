@@ -3,6 +3,7 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from '../app.module';
 import { DataSource } from 'typeorm';
 import { CountriesSeed } from './seeds/countries-seed';
+import { RolesSeed } from './seeds/roles-seed';
 
 async function run() {
 	const app = await NestFactory.createApplicationContext(AppModule, {
@@ -13,6 +14,10 @@ async function run() {
 
 	try {
 		// eslint-disable-next-line no-console
+		console.log('Seeding base roles...');
+		await RolesSeed(dataSource);
+		console.log('Roles seed completed.');
+
 		console.log('Starting country seed...');
 		await CountriesSeed(dataSource);
 		// eslint-disable-next-line no-console
