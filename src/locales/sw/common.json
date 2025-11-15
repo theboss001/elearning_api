@@ -122,7 +122,8 @@
 		"entityNotFound": "Kitambulisho kilichothibitishwa hakipatikani",
 		"invalidToken": "Tokeni ya uthibitishaji si sahihi au imekwisha muda",
 		"adminLocked": "Akaunti ya msimamizi imefungwa",
-		"adminInactive": "Akaunti ya msimamizi haifanyi kazi"
+		"adminInactive": "Akaunti ya msimamizi haifanyi kazi",
+		"ambiguousAuth": "Uthibitishaji ambigua: tafadhali jaza token Bearer au header x-api-key, si wakati mmoja"
 	},
   "country": {
     "notFound": "Nchi haijapatikana"

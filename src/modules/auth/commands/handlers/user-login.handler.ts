@@ -66,10 +66,16 @@ export class UserLogInHandler implements ICommandHandler<UserLogInCommand, Login
 				relations: ['country'],
 			});
 
-			// Create a shallow copy of user and remove password explicitly
-			const sub = { ...user };
-			delete sub.password;
-			const payload = { sub, email: user.email, entityType: user.getSubjectType() };
+
+			const payload = {
+				sub: {
+					id: user.id,
+					email: user.email,
+					userName: user.userName,
+				},
+				email: user.email,
+				entityType: user.getSubjectType(),
+			};
 
 			const token = await this.jwtService.generateAccessToken(payload);
 
@@ -86,10 +92,14 @@ export class UserLogInHandler implements ICommandHandler<UserLogInCommand, Login
 					metadata?.deviceId,
 				),
 			);
+
+			const userResponse = { ...user };
+			delete userResponse.password;
+
 			return {
 				accessToken: token,
 				refreshToken: null,
-				user: sub as unknown as IUser,
+				user: userResponse as unknown as IUser,
 			};
 		} catch (error) {
 			if (error.status) {

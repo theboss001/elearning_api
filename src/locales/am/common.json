@@ -123,7 +123,8 @@
 		"entityNotFound": "የተረጋገጠው አካል አልተገኘም",
 		"invalidToken": "ቶክኑ ልክ ያልሆነ ወይም ጊዜው አልፎበታል",
 		"adminLocked": "የአስተዳዳሪ መለያ ታሽሮ ነው",
-		"adminInactive": "የአስተዳዳሪ መለያ ንቁ አይደለም"
+		"adminInactive": "የአስተዳዳሪ መለያ ንቁ አይደለም",
+		"ambiguousAuth": "የማረጋገጫ ቶክን ወይም x-api-key መስክ በተመሳሳይ መረጃ ያልሆነ ነው"
 	},
 	"country": {
     "notFound": "ሀገር አልተገኘም"

@@ -1,7 +1,7 @@
 import { Entity, Column, ManyToMany, JoinTable } from 'typeorm';
 import { ApplicationEntity } from './application.entity';
-import { BadgeTypeEnum, BadgeLevelEnum } from '@enums/entities-enums';
-import { IBadge } from '@interfaces/index';
+import { BadgeTypeEnum, BadgeLevelEnum } from '../enums/entities-enums';
+import { IBadge } from '../interfaces/index';
 import { InstructorProfileEntity } from './instructor-profile.entity';
 
 @Entity({

@@ -4,6 +4,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { CountryEntity } from '@entities/index';
 import { CountriesRepository } from '@repositories/countries-repository';
 import { CountriesController } from '@controllers/countries';
+import { RepositoriesModule } from '@repositories/repositories.module';
+import { EnvironmentConfigModule } from '@config/environment-config/environment-config.module';
 
 // Queries
 import {
@@ -29,7 +31,12 @@ const QueryHandlers = [
 ];
 
 @Module({
-	imports: [CqrsModule, TypeOrmModule.forFeature([CountryEntity])],
+	imports: [
+		CqrsModule,
+		TypeOrmModule.forFeature([CountryEntity]),
+		RepositoriesModule,
+		EnvironmentConfigModule,
+	],
 	controllers: [CountriesController],
 	providers: [CountriesRepository, ...QueryHandlers],
 	exports: [CountriesRepository],

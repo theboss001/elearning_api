@@ -25,21 +25,33 @@ type EntityType = 'User' | 'Instructor' | 'Administrator';
 /**
  * Unified Authentication Guard
  *
- * Supports two authentication strategies in cascade:
+ * Supports two MUTUALLY EXCLUSIVE authentication strategies:
  * 1. JWT Bearer tokens (for users/instructors/admins)
  * 2. API Keys (for services - delegates to ApiKeyGuard)
  *
+ * Security Model (Option A - Strict Exclusivity):
+ * - Rejects requests with BOTH JWT and API key (ambiguous authentication)
+ * - Enforces single-actor principle (one identity per request)
+ * - Prevents credential stuffing and confused deputy attacks
+ *
  * Flow:
  * 1. Check if route is marked as @Public() - skip auth if true
- * 2. If Bearer token present → validate JWT and attach user
- * 3. If x-api-key header present → delegate to ApiKeyGuard
- * 4. If neither present → 401 Unauthorized
+ * 2. Extract both Bearer token and x-api-key header
+ * 3. If BOTH present → 400 Bad Request (security)
+ * 4. If Bearer token present → validate JWT and attach user
+ * 5. If x-api-key present → delegate to ApiKeyGuard
+ * 6. If neither present → 401 Unauthorized
  *
  * Usage:
  * - Applied globally via APP_GUARD
- * - Routes with @UseGuards(ApiKeyGuard) accept JWT OR API Key
+ * - Routes with @UseGuards(ApiKeyGuard) accept JWT OR API Key (not both)
  * - Routes without ApiKeyGuard accept only JWT
  * - Skip all auth: @Public()
+ *
+ * Standards compliance:
+ * - Single-actor principle (AWS IAM, GitHub Apps)
+ * - Fail-fast on ambiguous authentication
+ * - Clear audit trail (one action = one identity)
  */
 @Injectable()
 export class JwtAuthGuard implements CanActivate {
@@ -65,16 +77,26 @@ export class JwtAuthGuard implements CanActivate {
 
 		const request = context.switchToHttp().getRequest<Request>();
 
-		// Strategy 1: Try JWT authentication
+		// Extract both authentication methods
 		const bearerToken = this.extractTokenFromHeader(request);
+		const apiKey = this.extractApiKey(request);
+
+		// Security: Reject if both credentials are provided (ambiguous authentication)
+		if (bearerToken && apiKey) {
+			this.exceptionService.BadRequestException(
+				'common.auth.ambiguousAuth',
+				'Ambiguous authentication: provide either Bearer token or x-api-key header, not both',
+				this.extractLang(request),
+			);
+		}
+
+		// Strategy 1: JWT authentication
 		if (bearerToken) {
 			return this.validateJwtToken(request, bearerToken);
 		}
 
-		// Strategy 2: Delegate to ApiKeyGuard if x-api-key present
-		const apiKey = this.extractApiKey(request);
 		if (apiKey) {
-			return true; // Let ApiKeyGuard handle validation
+			return true;
 		}
 
 		// No authentication provided

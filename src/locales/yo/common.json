@@ -122,7 +122,8 @@
     "entityNotFound": "A kò rí ẹnìkan tí a fọwọ́sí",
     "invalidToken": "Aami ìmúlò kò bófin mu tàbí pé o ti parí àkókò",
     "adminLocked": "A ti dìi mọ́lé àkántì alákóso",
-    "adminInactive": "Akaunti alákóso kò ṣiṣẹ́"
+    "adminInactive": "Akaunti alákóso kò ṣiṣẹ́",
+	"ambiguousAuth": "Ayo omi omi ti a fọwọ́sí: fọwọ́sí token Bearer tabi header x-api-key, si wakati mmoja"
   },
   "country": {
     "notFound": "A ko ri orilẹ-ede"

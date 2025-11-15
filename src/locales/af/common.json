@@ -123,7 +123,8 @@
 		"entityNotFound": "Die geverifieerde entiteit kon nie gevind word nie",
 		"invalidToken": "Die verifikasie-token is ongeldig of het verval",
 		"adminLocked": "Administrateurrekening is gesluit",
-		"adminInactive": "Administrateurrekening is nie aktief nie"
+		"adminInactive": "Administrateurrekening is nie aktief nie",
+		"ambiguousAuth": "Verwarrende verifikasie: verskaf ofwel Bearer token of x-api-key koppel nie beide nie"
 	},
 	"country": {
 		"notFound": "Land nie gevind nie"

@@ -1,4 +1,4 @@
-import { ISupportedLanguage } from '@interfaces/IEntities';
+import { ISupportedLanguage } from '../interfaces/IEntities';
 import { ApplicationEntity } from './application.entity';
 import { Column, Entity, OneToMany, OneToOne } from 'typeorm';
 // import { CountryEntity } from './country.entity';

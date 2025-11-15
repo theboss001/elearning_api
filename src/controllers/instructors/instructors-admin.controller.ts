@@ -12,18 +12,18 @@ import {
 } from '@nestjs/common';
 import {
 	ApiBadRequestResponse,
-	ApiBearerAuth,
 	ApiConflictResponse,
 	ApiCreatedResponse,
 	ApiOkResponse,
 	ApiOperation,
 	ApiParam,
+	ApiSecurity,
 	ApiTags,
 } from '@nestjs/swagger';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { AdminGuard } from '@guards/admin.guard';
-import { RolesGuard, AppRole } from '@guards/roles.guard';
-import { Roles, CurrentLanguage } from 'src/decorators';
+import { AppRole } from '@guards/roles.guard';
+import { Roles, CurrentLanguage, RequireServiceType } from 'src/decorators';
 import {
 	CreateInstructorDto,
 	UpdateInstructorDto,
@@ -40,12 +40,16 @@ import {
 	GetInstructorPerformanceQuery,
 	GetAllInstructorsQuery,
 } from '@modules/instructors/queries';
+import { ServiceType } from '@entities/api-key.entity';
+import { ApiKeyGuard } from '@guards/api-key.guard';
+import { AdminRolesGuard } from '@guards/admin-roles.guard';
 
-@ApiTags('instructors')
-@ApiBearerAuth('access-token')
-@UseGuards(AdminGuard, RolesGuard)
+@ApiTags('instructors - administration')
+@ApiSecurity('apiKey')
+@UseGuards(ApiKeyGuard, AdminGuard, AdminRolesGuard)
+@RequireServiceType(ServiceType.INTERNAL_SERVICE)
 @Roles(AppRole.ADMIN)
-@Controller('admin/instructors')
+@Controller('instructors/admin')
 export class InstructorsAdminController {
 	constructor(
 		private readonly commandBus: CommandBus,

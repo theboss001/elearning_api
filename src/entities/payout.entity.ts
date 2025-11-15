@@ -4,8 +4,8 @@ import { AccountEntity } from './account.entity';
 import { TransactionEntity } from './transaction.entity';
 import { InvoiceEntity } from './invoice.entity';
 import { PaymentMethodEntity } from './payment-method.entity';
-import { PayoutStatusEnum } from '@enums/entities-enums';
-import { IPayout } from '@interfaces/index';
+import { PayoutStatusEnum } from '../enums/entities-enums';
+import { IPayout } from '../interfaces/index';
 
 @Entity({
 	name: 'payout',

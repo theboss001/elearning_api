@@ -140,7 +140,8 @@
 		"entityNotFound": "Eloko oyo eponami mpo na nzela ya nsenga ezwami te",
 		"invalidToken": "Token ya nzela ya nsenga ezali malamu te to esili nguba",
 		"adminLocked": "Compte ya mopanzi nsango ezipami",
-		"adminInactive": "Compte ya mopanzi nsango ezali te na mosala"
+		"adminInactive": "Compte ya mopanzi nsango ezali te na mosala",
+		"ambiguousAuth": "Nzela ya nsenga ambigua: tosengi tofata token Bearer ko x-api-key header, a kai a kai"
 	},
 	"country": {
 		"notFound": "Mboka emonani te"

@@ -102,7 +102,7 @@ export class TaxesRepository
 	async getTaxesByCountryCode(countryCode: string): Promise<TaxeEntity[]> {
 		return await this.taxesRepository
 			.createQueryBuilder('taxe')
-			.leftJoinAndSelect('tax.country', 'country')
+			.leftJoinAndSelect('taxe.country', 'country')
 			.where('country.code = :countryCode', { countryCode })
 			.orderBy('taxe.rate', 'ASC')
 			.getMany();

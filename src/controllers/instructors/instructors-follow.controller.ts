@@ -28,10 +28,10 @@ import { AuthContext } from '@interfaces/auth';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
 
-@ApiTags('instructors')
+@ApiTags('instructors - follow')
 @ApiBearerAuth('access-token')
 @UseGuards(UserGuard)
-@Controller('instructors')
+@Controller('instructors/follow')
 export class InstructorsFollowController {
 	constructor(
 		private readonly commandBus: CommandBus,
@@ -67,7 +67,6 @@ export class InstructorsFollowController {
 				lang,
 			);
 		}
-
 		const command = new FollowInstructorCommand(id, auth.actorId, lang);
 		return this.commandBus.execute(command);
 	}

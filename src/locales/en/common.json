@@ -43,7 +43,8 @@
 		"invalidUrl": "Invalid URL format",
 		"searchTermRequired": "Search term is required",
 		"invalidLanguageIds": "Invalid language IDs provided",
-		"failed": "Validation failed"
+		"failed": "Validation failed",
+		"ambiguousAuth": "Ambiguous authentication: provide either Bearer token or x-api-key header, not both"
 	},
 	"pagination": {
 		"page": "Page",
@@ -139,6 +140,7 @@
 		"invalidTokenPayload": "The authentication token payload is invalid",
 		"entityNotFound": "The authenticated entity could not be found",
 		"invalidToken": "The authentication token is invalid or has expired",
+		"ambiguousAuth": "Ambiguous authentication: provide either Bearer token or x-api-key header, not both",
 		"adminLocked": "Administrator account is locked",
 		"adminInactive": "Administrator account is not active"
 	},

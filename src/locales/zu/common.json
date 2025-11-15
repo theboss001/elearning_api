@@ -122,7 +122,8 @@
 		"entityNotFound": "Into eqinisekisiwe ayitholakalanga",
 		"invalidToken": "Ithokheni yokuqinisekisa ayisebenzi noma iphelelwe yisikhathi",
 		"adminLocked": "I-akhawunti yomlawuli ivalekile",
-		"adminInactive": "I-akhawunti yomlawuli ayisebenzi"
+		"adminInactive": "I-akhawunti yomlawuli ayisebenzi",
+		"ambiguousAuth": "Ukuqinisekisa ambigua: sicela uvule i-token Bearer noma i-header x-api-key, si wakati mmoja"
 	},
 	"country": {
 		"notFound": "Izwe alifumanekanga"

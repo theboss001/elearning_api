@@ -71,5 +71,6 @@ export interface IUser {
 	gdprConsent: boolean;
 	gdprConsentDate?: Date;
 	marketingConsent: boolean;
-	termsAcceptedAt: Date;
+	termsAccepted: boolean;
+	termsAcceptedAt?: Date;
 }

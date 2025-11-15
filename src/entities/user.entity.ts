@@ -16,7 +16,7 @@ import {
 	SchoolLevelEnum,
 	UserActivationStatusEnum,
 	SubscriptionStatusEnum,
-} from '@enums/entities-enums';
+} from '../enums/entities-enums';
 import { UserCertificateEntity } from './user-certificate.entity';
 import { CertificateEntity } from './certificate.entity';
 import { CountryEntity } from './country.entity';
@@ -262,6 +262,9 @@ export class UserEntity extends ApplicationEntity {
 		default: () => 'CURRENT_TIMESTAMP',
 	})
 	termsAcceptedAt: Date;
+
+	@Column({ name: 'terms_accepted', type: 'boolean', default: false })
+	termsAccepted: boolean;
 
 	@ManyToMany(() => RoleEntity, role => role.users, {
 		cascade: false,

@@ -122,7 +122,8 @@
 		"entityNotFound": "No se encontró la entidad autenticada",
 		"invalidToken": "El token de autenticación es inválido o ha expirado",
 		"adminLocked": "La cuenta de administrador está bloqueada",
-		"adminInactive": "La cuenta de administrador no está activa"
+		"adminInactive": "La cuenta de administrador no está activa",
+		"ambiguousAuth": "Autenticación ambigua: proporcione un token Bearer o un encabezado x-api-key, no ambos"
 	},
 	"country": {
 		"notFound": "País no encontrado"

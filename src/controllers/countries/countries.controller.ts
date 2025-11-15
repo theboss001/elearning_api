@@ -7,6 +7,7 @@ import {
 	DefaultValuePipe,
 	HttpException,
 	HttpStatus,
+	UseGuards,
 } from '@nestjs/common';
 import {
 	ApiTags,
@@ -16,7 +17,7 @@ import {
 	ApiBadRequestResponse,
 	ApiNotFoundResponse,
 	ApiOkResponse,
-	ApiBearerAuth,
+	ApiSecurity,
 } from '@nestjs/swagger';
 import { QueryBus } from '@nestjs/cqrs';
 import { I18nService, I18nLang } from 'nestjs-i18n';
@@ -37,9 +38,14 @@ import {
 	GetCountryByCodeQuery,
 	GetCountryStatisticsQuery,
 } from '@modules/countries';
+import { ServiceType } from '@entities/api-key.entity';
+import { ApiKeyGuard } from '@guards/api-key.guard';
+import { RequireServiceType } from 'src/decorators';
 
 @ApiTags('countries')
-@ApiBearerAuth('access-token')
+@ApiSecurity('apiKey')
+@UseGuards(ApiKeyGuard)
+@RequireServiceType(ServiceType.INTERNAL_SERVICE)
 @Controller('countries')
 export class CountriesController {
 	constructor(

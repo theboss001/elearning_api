@@ -7,7 +7,7 @@ import { UserCourseEntity } from './user-course.entity';
 import { CourseOrderEntity } from './course-order.entity';
 import { InstructorProfileEntity } from './instructor-profile.entity';
 import { QuizEntity } from './quiz.entity';
-import { CourseStatusEnum, CourseLevelEnum, CourseAccessTypeEnum } from '@enums/entities-enums';
+import { CourseStatusEnum, CourseLevelEnum, CourseAccessTypeEnum } from '../enums/entities-enums';
 
 @Entity({
 	name: 'course',
