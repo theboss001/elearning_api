@@ -84,16 +84,12 @@ export class InstructorsBrowseController {
 		description: 'Minimum average rating',
 		example: 4,
 	})
-	@ApiSecurity('apiKey')
-	@UseGuards(ApiKeyGuard)
-	@RequireServiceType(ServiceType.INTERNAL_SERVICE)
 	async getAllInstructors(@Query() query: InstructorQueryDto, @CurrentLanguage() lang: string) {
 		const { page, limit, orderBy, orderDirection, ...filters } = query;
 		const pagination = { page, limit, orderBy, orderDirection };
 		return this.queryBus.execute(new GetAllInstructorsQuery(filters, pagination, lang));
 	}
 
-	@Public()
 	@Get('search')
 	@ApiOperation({
 		summary: 'Search instructors',
@@ -120,9 +116,6 @@ export class InstructorsBrowseController {
 		return this.queryBus.execute(new SearchInstructorsQuery(searchTerm, limit, lang));
 	}
 
-	@ApiSecurity('apiKey')
-	@UseGuards(ApiKeyGuard)
-	@RequireServiceType(ServiceType.INTERNAL_SERVICE)
 	@Get('featured')
 	@ApiOperation({
 		summary: 'Get featured instructors',
@@ -145,9 +138,6 @@ export class InstructorsBrowseController {
 		return this.queryBus.execute(new GetFeaturedInstructorsQuery(undefined, { limit }, lang));
 	}
 
-	@ApiSecurity('apiKey')
-	@UseGuards(ApiKeyGuard)
-	@RequireServiceType(ServiceType.INTERNAL_SERVICE)
 	@Get('top-rated')
 	@ApiOperation({
 		summary: 'Get top-rated instructors',
@@ -170,9 +160,6 @@ export class InstructorsBrowseController {
 		return this.queryBus.execute(new GetTopRatedInstructorsQuery(undefined, { limit }, lang));
 	}
 
-	@ApiSecurity('apiKey')
-	@UseGuards(ApiKeyGuard)
-	@RequireServiceType(ServiceType.INTERNAL_SERVICE)
 	@Get('country/:countryId')
 	@ApiOperation({
 		summary: 'Get instructors by country',
@@ -238,9 +225,6 @@ export class InstructorsBrowseController {
 		);
 	}
 
-	@ApiSecurity('apiKey')
-	@UseGuards(ApiKeyGuard)
-	@RequireServiceType(ServiceType.INTERNAL_SERVICE)
 	@Get('badge/:badgeId')
 	@ApiOperation({
 		summary: 'Get instructors by badge',
@@ -259,9 +243,6 @@ export class InstructorsBrowseController {
 		return this.queryBus.execute(new GetInstructorsByBadgeQuery(badgeId, lang));
 	}
 
-	@ApiSecurity('apiKey')
-	@UseGuards(ApiKeyGuard)
-	@RequireServiceType(ServiceType.INTERNAL_SERVICE)
 	@Get('expertise/:area')
 	@ApiOperation({
 		summary: 'Get instructors by expertise',
@@ -273,9 +254,6 @@ export class InstructorsBrowseController {
 		return this.queryBus.execute(new GetInstructorsByExpertiseQuery(area, lang));
 	}
 
-	@ApiSecurity('apiKey')
-	@UseGuards(ApiKeyGuard)
-	@RequireServiceType(ServiceType.INTERNAL_SERVICE)
 	@Get(':code/full-profile')
 	@ApiOperation({
 		summary: 'Get instructor with full profile',
@@ -290,9 +268,6 @@ export class InstructorsBrowseController {
 		return this.queryBus.execute(new GetInstructorFullProfileQuery(code, lang));
 	}
 
-	@ApiSecurity('apiKey')
-	@UseGuards(ApiKeyGuard)
-	@RequireServiceType(ServiceType.INTERNAL_SERVICE)
 	@Get('code/:code')
 	@ApiOperation({
 		summary: 'Get instructor by code',
@@ -307,9 +282,6 @@ export class InstructorsBrowseController {
 		return this.queryBus.execute(new GetInstructorByCodeQuery(code, lang));
 	}
 
-	@ApiSecurity('apiKey')
-	@UseGuards(ApiKeyGuard)
-	@RequireServiceType(ServiceType.INTERNAL_SERVICE)
 	@Get(':id')
 	@ApiOperation({
 		summary: 'Get instructor by ID',
