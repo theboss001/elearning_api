@@ -13,7 +13,6 @@ import { ApiKeyRepository } from '@repositories/api-key-repository';
 import { ServiceType } from '@entities/api-key.entity';
 import { SERVICE_TYPE_KEY } from 'src/decorators/service-type.decorator';
 import { AppProvidersTokens } from '@utils/app-constants';
-import { IS_PUBLIC_KEY } from '../decorators/public.decorator';
 
 /**
  * API Key Guard

@@ -44,12 +44,12 @@ import { ServiceType } from '@entities/api-key.entity';
 import { ApiKeyGuard } from '@guards/api-key.guard';
 import { AdminRolesGuard } from '@guards/admin-roles.guard';
 
-@ApiTags('instructors - administration')
+@ApiTags('admin/instructors')
 @ApiSecurity('apiKey')
 @UseGuards(ApiKeyGuard, AdminGuard, AdminRolesGuard)
 @RequireServiceType(ServiceType.INTERNAL_SERVICE)
 @Roles(AppRole.ADMIN)
-@Controller('instructors/admin')
+@Controller('admin/instructors')
 export class InstructorsAdminController {
 	constructor(
 		private readonly commandBus: CommandBus,

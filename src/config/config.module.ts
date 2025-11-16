@@ -27,7 +27,7 @@ export const AppConfigModuleProviders: ProvidersType = [
 			new ValidationPipe({
 				transform: true,
 				whitelist: true,
-				forbidUnknownValues: false,
+				forbidUnknownValues: true,
 				exceptionFactory: (errors: ValidationError[]) => {
 					const formattedErrors = errors.map(error => ({
 						field: error.property,

@@ -28,10 +28,10 @@ import { AuthContext } from '@interfaces/auth';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
 
-@ApiTags('instructors - follow')
+@ApiTags('follow/instructors')
 @ApiBearerAuth('access-token')
 @UseGuards(UserGuard)
-@Controller('instructors/follow')
+@Controller('follow/instructors')
 export class InstructorsFollowController {
 	constructor(
 		private readonly commandBus: CommandBus,

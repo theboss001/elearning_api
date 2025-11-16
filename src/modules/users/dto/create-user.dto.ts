@@ -147,7 +147,7 @@ export class CreateUserDto {
 	@ApiProperty({
 		description: 'User consent for GDPR compliance',
 		example: true,
-		required: false,
+		required: true,
 	})
 	@IsNotEmpty()
 	gdprConsent: boolean;
@@ -155,7 +155,7 @@ export class CreateUserDto {
 	@ApiProperty({
 		description: 'Terms and conditions acceptance',
 		example: true,
-		required: false,
+		required: true,
 	})
 	@IsNotEmpty()
 	termsAccepted: boolean;

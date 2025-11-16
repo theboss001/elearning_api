@@ -40,8 +40,8 @@ import {
 import { ApiKeyGuard } from '@guards/api-key.guard';
 import { ServiceType } from '@entities/api-key.entity';
 
-@ApiTags('instructors - browse')
-@Controller('instructors/browse')
+@ApiTags('browse/instructors')
+@Controller('browse/instructors')
 export class InstructorsBrowseController {
 	constructor(private readonly queryBus: QueryBus) {}
 
