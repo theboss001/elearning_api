@@ -11,7 +11,6 @@ delete require.cache[require.resolve('dotenv/config')];
 config({ path: `.env.${env}`, override: true });
 config({ path: '.env' });
 
-
 const toBool = (value?: string | boolean | null) => {
 	if (typeof value === 'boolean') {
 		return value;
