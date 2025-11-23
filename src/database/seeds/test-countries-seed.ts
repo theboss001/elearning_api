@@ -136,11 +136,9 @@ export async function seedTestCountries(dataSource: DataSource): Promise<void> {
 		if (!existingCountry) {
 			const country = countryRepository.create(countryData);
 			await countryRepository.save(country);
-			console.log(`✅ Created test country: ${countryData.name} (${countryData.code})`);
+			console.log(`Created test country: ${countryData.name} (${countryData.code})`);
 		} else {
-			console.log(
-				`ℹ️  Test country already exists: ${countryData.name} (${countryData.code})`,
-			);
+			console.log(`Test country already exists: ${countryData.name} (${countryData.code})`);
 		}
 	}
 
@@ -210,7 +208,7 @@ export async function seedTestCountries(dataSource: DataSource): Promise<void> {
 				languageId: german.id,
 			});
 			await countryLanguageRepository.save(association);
-			console.log('✅ Created Germany-German association');
+			console.log('Created Germany-German association');
 		}
 	}
 
@@ -227,9 +225,9 @@ export async function seedTestCountries(dataSource: DataSource): Promise<void> {
 				languageId: english.id,
 			});
 			await countryLanguageRepository.save(association);
-			console.log('✅ Created USA-English association');
+			console.log('Created USA-English association');
 		}
 	}
 
-	console.log('✅ Test countries seeding completed!');
+	console.log('Test countries seeding completed!');
 }

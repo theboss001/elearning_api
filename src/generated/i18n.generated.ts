@@ -51,6 +51,8 @@ export type I18nTranslations = {
             "invalidUrl": string;
             "searchTermRequired": string;
             "invalidLanguageIds": string;
+            "failed": string;
+            "ambiguousAuth": string;
         };
         "pagination": {
             "page": string;
@@ -149,6 +151,7 @@ export type I18nTranslations = {
             "invalidToken": string;
             "adminLocked": string;
             "adminInactive": string;
+            "ambiguousAuth": string;
         };
         "country": {
             "notFound": string;

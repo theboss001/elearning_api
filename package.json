@@ -40,7 +40,6 @@
     "migration:revert": "NODE_ENV=development npx typeorm-ts-node-commonjs -d datasource.ts migration:revert",
     "seeder": "NODE_ENV=development ts-node -r tsconfig-paths/register src/database/seeder.ts",
     "seeder:test": "NODE_ENV=test ts-node -r tsconfig-paths/register src/database/seeder.ts",
-    "seeder:test:simple": "NODE_ENV=test ts-node -r tsconfig-paths/register src/database/test-seeder.ts",
     "seeder:staging": "NODE_ENV=staging ts-node -r tsconfig-paths/register src/database/seeder.ts",
     "seeder:prod": "NODE_ENV=production ts-node -r tsconfig-paths/register src/database/seeder.ts",
     "type-check": "tsc --noEmit",
