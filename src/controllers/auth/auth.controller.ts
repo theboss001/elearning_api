@@ -15,6 +15,8 @@ import {
 	UserLogInCommand,
 	InstructorSignupCommand,
 	InstructorSignupResult,
+	CreateRefreshTokenCommand,
+	CreateRefreshTokenResponse,
 } from '@modules/auth/commands/cmd';
 import {
 	IInstructor,
@@ -25,7 +27,8 @@ import {
 } from '@interfaces/index';
 import { UserAuthDto } from '@modules/auth/dtos/user-auth.dto';
 import { InstructorSignupDto } from '@modules/auth/dtos/instructor-signup.dto';
-import { CurrentLanguage, Public } from 'src/decorators';
+import { CreateRefreshTokenDto } from '@modules/auth/dtos/create-refresh-token.dto';
+import { CurrentLanguage } from 'src/decorators';
 import { Request } from 'express';
 import { ExternalLoggableUserTypeEnum } from '@enums/user-type';
 import {
@@ -37,8 +40,8 @@ import {
 	ApiOperation,
 	ApiResponse,
 	ApiParam,
-	ApiBearerAuth,
 	ApiCreatedResponse,
+	ApiSecurity,
 } from '@nestjs/swagger';
 import { UserEntity } from '@entities/user.entity';
 import {
@@ -50,7 +53,7 @@ import {
 } from '@modules/users';
 
 @ApiTags('Auth')
-@ApiBearerAuth('access-token')
+@ApiSecurity('apiKey')
 @Controller('auth')
 export class AuthController {
 	constructor(private readonly commandBus: CommandBus) {}
@@ -61,7 +64,6 @@ export class AuthController {
 	 * @param lang - The detected language in user environment
 	 * @returns  - The created user entity
 	 */
-	@Public()
 	@Post('/user/signup')
 	@HttpCode(HttpStatus.CREATED)
 	@ApiOperation({
@@ -91,7 +93,6 @@ export class AuthController {
 		return this.commandBus.execute(command);
 	}
 
-	@Public()
 	@Post('/instructor/signup')
 	@HttpCode(HttpStatus.CREATED)
 	@ApiOperation({
@@ -114,7 +115,6 @@ export class AuthController {
 	 * @param lang - The detected language in user environment
 	 * @returns - The login response containing user information and tokens
 	 */
-	@Public()
 	@Post('/signin')
 	@HttpCode(200)
 	@ApiOperation({
@@ -191,7 +191,6 @@ export class AuthController {
 	 * @param lang - The detected language in user environment
 	 * @returns - A response indicating the result of the email verification
 	 */
-	@Public()
 	@Post(':id/verify-email')
 	@HttpCode(HttpStatus.OK)
 	@ApiOperation({ summary: 'Verify user email' })
@@ -221,7 +220,6 @@ export class AuthController {
 	}
 
 	@Put(':id/password')
-	@ApiBearerAuth('access-token')
 	@HttpCode(HttpStatus.OK)
 	@ApiOperation({ summary: 'Update user password' })
 	@ApiParam({
@@ -247,5 +245,13 @@ export class AuthController {
 	): Promise<void> {
 		const command = new UpdateUserPasswordCommand(userId, updatePasswordDto.newPassword, lang);
 		return this.commandBus.execute(command);
+	}
+
+	@Post('refresh')
+	async createRefreshToken(
+		@Body() createRefreshTokenDto: CreateRefreshTokenDto,
+	): Promise<CreateRefreshTokenResponse> {
+		const { tokenToRefresh } = createRefreshTokenDto;
+		return this.commandBus.execute(new CreateRefreshTokenCommand(tokenToRefresh));
 	}
 }

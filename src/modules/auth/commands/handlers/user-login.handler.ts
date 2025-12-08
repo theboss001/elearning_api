@@ -36,7 +36,8 @@ export class UserLogInHandler implements ICommandHandler<UserLogInCommand, Login
 		this.logger.log(`Authenticating a user`);
 
 		try {
-			const user = await this.userRepository.findByEmail(email, true);
+			const user = await this.userRepository.findByEmail(email, true, ['roles', 'country']);
+
 			if (!user) {
 				this.logger.warn(`User does not exist!`);
 
@@ -61,23 +62,29 @@ export class UserLogInHandler implements ICommandHandler<UserLogInCommand, Login
 				};
 			}
 
-			// Load user with country relation for the event
-			const userWithCountry = await this.userRepository.findById(user.id, {
-				relations: ['country'],
-			});
-
-
 			const payload = {
 				sub: {
-					id: user.id,
+					userId: user.id,
 					email: user.email,
 					userName: user.userName,
+					roles: user.roles,
+					permissions: user.roles.map(role => role.permissions).flat(),
 				},
 				email: user.email,
 				entityType: user.getSubjectType(),
 			};
 
 			const token = await this.jwtService.generateAccessToken(payload);
+			const expiresIn = this.jwtService.accessTokenExpiresIn;
+
+			const refreshToken = await this.jwtService.generateRefreshToken(payload);
+			const refreshExpiresIn = this.jwtService.refreshTokenExpiresIn;
+
+			user.refreshToken = refreshToken;
+			user.lastRefreshTokenIssuedAt = new Date();
+
+			this.logger.log(`Updating user's refresh token in the database.`);
+			await this.userRepository.updateRefreshToken(user.id, user.refreshToken);
 
 			this.logger.log(`User authenticated successfully.`);
 
@@ -85,7 +92,7 @@ export class UserLogInHandler implements ICommandHandler<UserLogInCommand, Login
 
 			this.eventBus.publish(
 				new UserLogInEvent(
-					userWithCountry || user,
+					user,
 					lang,
 					metadata?.ipAddress,
 					metadata?.userAgent,
@@ -97,8 +104,14 @@ export class UserLogInHandler implements ICommandHandler<UserLogInCommand, Login
 			delete userResponse.password;
 
 			return {
-				accessToken: token,
-				refreshToken: null,
+				accessToken: {
+					token,
+					expiresIn,
+				},
+				refreshToken: {
+					token: refreshToken,
+					expiresIn: refreshExpiresIn,
+				},
 				user: userResponse as unknown as IUser,
 			};
 		} catch (error) {

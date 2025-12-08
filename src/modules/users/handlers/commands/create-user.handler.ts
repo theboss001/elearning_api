@@ -10,9 +10,16 @@ import { RoleName } from '@entities/role.entity';
 import { SubscriptionStatusEnum } from '@enums/entities-enums';
 import { UserRegistrationEvent } from '@modules/users/events';
 import { CountriesRepository } from '@repositories/countries-repository';
+import { AppJwtService } from '@config/app-jwt';
 
+export interface CreatedUserWithTokens extends UserEntity {
+	accessToken: string;
+	refreshToken: string;
+}
 @CommandHandler(CreateUserCommand)
-export class CreateUserHandler implements ICommandHandler<CreateUserCommand, UserEntity> {
+export class CreateUserHandler
+	implements ICommandHandler<CreateUserCommand, CreatedUserWithTokens>
+{
 	private readonly logger = new Logger(CreateUserHandler.name);
 
 	constructor(
@@ -22,9 +29,11 @@ export class CreateUserHandler implements ICommandHandler<CreateUserCommand, Use
 		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
 		private readonly exceptionService: ExceptionsService,
 		private readonly eventBus: EventBus,
+		@Inject(AppProvidersTokens.APP_JWT_CONFIG_SERVICE)
+		private readonly jwtService: AppJwtService,
 	) {}
 
-	async execute(command: CreateUserCommand): Promise<UserEntity> {
+	async execute(command: CreateUserCommand): Promise<CreatedUserWithTokens> {
 		const { userData, lang, options } = command;
 
 		this.logger.log(`Creating user with email: ${userData.user.email}`);
@@ -108,11 +117,22 @@ export class CreateUserHandler implements ICommandHandler<CreateUserCommand, Use
 					relations: ['country'],
 				});
 
+				//generate JWT token and refresh token
+				const payload = { sub: user.id, email: user.email, role: RoleName.STUDENT };
+				const accessToken = await this.jwtService.generateAccessToken(payload);
+				const refreshToken = await this.jwtService.generateRefreshToken(payload);
+
 				this.logger.log(`User created successfully with ID: ${user.id}`);
+
 				if (options?.sendRegistrationEvent !== false) {
 					this.eventBus.publish(new UserRegistrationEvent(userWithCountry || user, lang));
 				}
-				return user;
+
+				const resultUser = userWithCountry || user;
+
+				(resultUser as CreatedUserWithTokens).accessToken = accessToken;
+				(resultUser as CreatedUserWithTokens).refreshToken = refreshToken;
+				return resultUser as CreatedUserWithTokens;
 			});
 		} catch (error) {
 			this.logger.error(`Error creating user: ${error.message}`, error.stack);

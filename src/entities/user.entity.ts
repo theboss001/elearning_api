@@ -263,6 +263,15 @@ export class UserEntity extends ApplicationEntity {
 	})
 	termsAcceptedAt: Date;
 
+	@Column({ name: 'refresh_token', type: 'varchar', nullable: true })
+	refreshToken?: string;
+
+	@Column({ name: 'last_refresh_token_issued_at', type: 'timestamp', nullable: true })
+	lastRefreshTokenIssuedAt?: Date;
+
+	@Column({ name: 'is_revoked', type: 'boolean', default: false })
+	isRefreshTokenRevoked: boolean;
+
 	@Column({ name: 'terms_accepted', type: 'boolean', default: false })
 	termsAccepted: boolean;
 
@@ -351,5 +360,17 @@ export class UserEntity extends ApplicationEntity {
 
 	hasAdminRole(adminRoleName: string): boolean {
 		return !!this.adminRoles?.some(role => role.name === adminRoleName);
+	}
+
+	get isActive(): boolean {
+		return this.activationStatus === UserActivationStatusEnum.ACTIVE;
+	}
+
+	isValidRefreshToken(token: string): boolean {
+		return this.refreshToken === token && !this.isRefreshTokenRevoked;
+	}
+
+	isRevokedRefreshToken(): boolean {
+		return this.isRefreshTokenRevoked;
 	}
 }

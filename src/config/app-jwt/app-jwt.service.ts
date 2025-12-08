@@ -2,6 +2,9 @@ import { Inject, Injectable, UnauthorizedException } from '@nestjs/common';
 import { EnvironmentConfigService } from '@config/environment-config';
 import { AppProvidersTokens } from '@utils/app-constants';
 import { JwtService } from '@nestjs/jwt';
+import * as jwt from 'jsonwebtoken';
+import * as moment from 'moment';
+
 import { StringValue } from 'ms';
 
 @Injectable()
@@ -18,6 +21,12 @@ export class AppJwtService {
 		return await this.generateToken(payload, secret, expiresIn);
 	}
 
+	get accessTokenExpiresIn(): number {
+		const expiration = this.envConfigService.getJwtAccessTokenExpiresIn();
+		const { value, unit } = this.splitTokenDurationPerUnites(expiration);
+		return moment.duration(value, unit).asMilliseconds();
+	}
+
 	async validateAccessToken(token: string): Promise<Record<string, any>> {
 		const secret = this.envConfigService.getJwtAccessSecret();
 		return await this.verifyToken(token, secret);
@@ -27,6 +36,12 @@ export class AppJwtService {
 		const secret = this.envConfigService.getJwtRefreshSecret();
 		const expiresIn = this.envConfigService.getJwtRefreshTokenExpiresIn() as StringValue;
 		return await this.generateToken(payload, secret, expiresIn);
+	}
+
+	get refreshTokenExpiresIn(): number {
+		const expiration = this.envConfigService.getJwtRefreshTokenExpiresIn();
+		const { value, unit } = this.splitTokenDurationPerUnites(expiration);
+		return moment.duration(value, unit).asMilliseconds();
 	}
 
 	async validateRefreshToken(token: string): Promise<Record<string, any>> {
@@ -74,5 +89,25 @@ export class AppJwtService {
 				cause: error,
 			});
 		}
+	}
+
+	async decodeToken<T>(token: string, options?: jwt.DecodeOptions): Promise<T> {
+		return this.jwtService.decode(token, options);
+	}
+
+	splitTokenDurationPerUnites(duration: string): {
+		value: number;
+		unit: moment.unitOfTime.DurationConstructor;
+	} {
+		const match = duration.match(/^(\d+)\s*(\w+)$/);
+
+		if (!match) {
+			throw new Error(`Invalid duration format: ${duration}`);
+		}
+
+		const value = parseInt(match[1], 10);
+		const unit = match[2] as moment.unitOfTime.DurationConstructor;
+
+		return { value, unit };
 	}
 }

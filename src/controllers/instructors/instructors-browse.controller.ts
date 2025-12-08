@@ -17,7 +17,7 @@ import {
 	ApiSecurity,
 } from '@nestjs/swagger';
 import { QueryBus } from '@nestjs/cqrs';
-import { Public, CurrentLanguage, RequireServiceType } from 'src/decorators';
+import { CurrentLanguage, RequireServiceType } from 'src/decorators';
 import {
 	InstructorPaginatedResponseDto,
 	InstructorResponseDto,
