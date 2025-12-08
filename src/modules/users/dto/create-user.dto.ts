@@ -94,8 +94,8 @@ export class CreateUserDto {
 		example: SchoolLevelEnum.UNDERGRADUATE,
 	})
 	@IsEnum(SchoolLevelEnum)
-	@IsNotEmpty()
-	schoolLevel: SchoolLevelEnum;
+	@IsOptional()
+	schoolLevel?: SchoolLevelEnum;
 
 	@ApiProperty({
 		description: 'Profile picture URL',
@@ -143,4 +143,20 @@ export class CreateUserDto {
 	@IsOptional()
 	@IsString()
 	timezone?: string;
+
+	@ApiProperty({
+		description: 'User consent for GDPR compliance',
+		example: true,
+		required: true,
+	})
+	@IsNotEmpty()
+	gdprConsent: boolean;
+
+	@ApiProperty({
+		description: 'Terms and conditions acceptance',
+		example: true,
+		required: true,
+	})
+	@IsNotEmpty()
+	termsAccepted: boolean;
 }

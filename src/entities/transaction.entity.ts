@@ -7,8 +7,8 @@ import {
 	TransactionTypeEnum,
 	TransactionCategoryEnum,
 	TransactionStatusEnum,
-} from '@enums/entities-enums';
-import { ITransaction } from '@interfaces/index';
+} from '../enums/entities-enums';
+import { ITransaction } from '../interfaces/index';
 
 @Entity({
 	name: 'transaction',

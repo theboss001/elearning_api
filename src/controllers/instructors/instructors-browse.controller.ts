@@ -1,4 +1,12 @@
-import { Controller, Get, Param, Query, DefaultValuePipe, ParseIntPipe } from '@nestjs/common';
+import {
+	Controller,
+	Get,
+	Param,
+	Query,
+	DefaultValuePipe,
+	ParseIntPipe,
+	UseGuards,
+} from '@nestjs/common';
 import {
 	ApiBadRequestResponse,
 	ApiOkResponse,
@@ -6,9 +14,10 @@ import {
 	ApiParam,
 	ApiQuery,
 	ApiTags,
+	ApiSecurity,
 } from '@nestjs/swagger';
 import { QueryBus } from '@nestjs/cqrs';
-import { Public, CurrentLanguage } from 'src/decorators';
+import { CurrentLanguage, RequireServiceType } from 'src/decorators';
 import {
 	InstructorPaginatedResponseDto,
 	InstructorResponseDto,
@@ -28,13 +37,17 @@ import {
 	GetInstructorsByBadgeQuery,
 	GetInstructorsByExpertiseQuery,
 } from '@modules/instructors/queries';
+import { ApiKeyGuard } from '@guards/api-key.guard';
+import { ServiceType } from '@entities/api-key.entity';
 
-@ApiTags('instructors')
-@Controller('instructors')
+@ApiTags('browse/instructors')
+@Controller('browse/instructors')
 export class InstructorsBrowseController {
 	constructor(private readonly queryBus: QueryBus) {}
 
-	@Public()
+	@UseGuards(ApiKeyGuard)
+	@RequireServiceType(ServiceType.INTERNAL_SERVICE, ServiceType.AI_AGENT)
+	@ApiSecurity('apiKey')
 	@Get()
 	@ApiOperation({
 		summary: 'Get all instructors',
@@ -77,7 +90,6 @@ export class InstructorsBrowseController {
 		return this.queryBus.execute(new GetAllInstructorsQuery(filters, pagination, lang));
 	}
 
-	@Public()
 	@Get('search')
 	@ApiOperation({
 		summary: 'Search instructors',
@@ -104,7 +116,6 @@ export class InstructorsBrowseController {
 		return this.queryBus.execute(new SearchInstructorsQuery(searchTerm, limit, lang));
 	}
 
-	@Public()
 	@Get('featured')
 	@ApiOperation({
 		summary: 'Get featured instructors',
@@ -127,7 +138,6 @@ export class InstructorsBrowseController {
 		return this.queryBus.execute(new GetFeaturedInstructorsQuery(undefined, { limit }, lang));
 	}
 
-	@Public()
 	@Get('top-rated')
 	@ApiOperation({
 		summary: 'Get top-rated instructors',
@@ -150,7 +160,6 @@ export class InstructorsBrowseController {
 		return this.queryBus.execute(new GetTopRatedInstructorsQuery(undefined, { limit }, lang));
 	}
 
-	@Public()
 	@Get('country/:countryId')
 	@ApiOperation({
 		summary: 'Get instructors by country',
@@ -183,7 +192,9 @@ export class InstructorsBrowseController {
 		);
 	}
 
-	@Public()
+	@ApiSecurity('apiKey')
+	@UseGuards(ApiKeyGuard)
+	@RequireServiceType(ServiceType.INTERNAL_SERVICE)
 	@Get('language/:languageId')
 	@ApiOperation({
 		summary: 'Get instructors by language',
@@ -214,7 +225,6 @@ export class InstructorsBrowseController {
 		);
 	}
 
-	@Public()
 	@Get('badge/:badgeId')
 	@ApiOperation({
 		summary: 'Get instructors by badge',
@@ -233,7 +243,6 @@ export class InstructorsBrowseController {
 		return this.queryBus.execute(new GetInstructorsByBadgeQuery(badgeId, lang));
 	}
 
-	@Public()
 	@Get('expertise/:area')
 	@ApiOperation({
 		summary: 'Get instructors by expertise',
@@ -245,7 +254,6 @@ export class InstructorsBrowseController {
 		return this.queryBus.execute(new GetInstructorsByExpertiseQuery(area, lang));
 	}
 
-	@Public()
 	@Get(':code/full-profile')
 	@ApiOperation({
 		summary: 'Get instructor with full profile',
@@ -260,7 +268,6 @@ export class InstructorsBrowseController {
 		return this.queryBus.execute(new GetInstructorFullProfileQuery(code, lang));
 	}
 
-	@Public()
 	@Get('code/:code')
 	@ApiOperation({
 		summary: 'Get instructor by code',
@@ -275,7 +282,6 @@ export class InstructorsBrowseController {
 		return this.queryBus.execute(new GetInstructorByCodeQuery(code, lang));
 	}
 
-	@Public()
 	@Get(':id')
 	@ApiOperation({
 		summary: 'Get instructor by ID',

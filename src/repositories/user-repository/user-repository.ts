@@ -1,4 +1,12 @@
-import { Repository, FindManyOptions, Between, MoreThan, LessThan, EntityManager } from 'typeorm';
+import {
+	Repository,
+	FindManyOptions,
+	Between,
+	MoreThan,
+	LessThan,
+	EntityManager,
+	FindOneOptions,
+} from 'typeorm';
 import { UserEntity } from '@entities/user.entity';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -75,7 +83,11 @@ export class UserRepository extends TypeormRepository<UserEntity> implements IUs
 		});
 	}
 
-	async findByEmail(email: string, includePassword = false): Promise<UserEntity | null> {
+	async findByEmail(
+		email: string,
+		includePassword = false,
+		relations?: string[],
+	): Promise<UserEntity | null> {
 		const queryBuilder = this.userRepository
 			.createQueryBuilder('user')
 			.where('user.email = :email', { email });
@@ -84,13 +96,27 @@ export class UserRepository extends TypeormRepository<UserEntity> implements IUs
 			queryBuilder.addSelect('user.password');
 		}
 
+		if (relations && relations.length > 0) {
+			relations.forEach(relation => {
+				queryBuilder.leftJoinAndSelect(`user.${relation}`, relation);
+			});
+		}
+
 		return queryBuilder.getOne();
 	}
 
-	async findByUserName(userName: string): Promise<UserEntity | null> {
-		return this.userRepository.findOne({
-			where: { userName },
-		});
+	async findByUserName(userName: string, relations: string[] = []): Promise<UserEntity | null> {
+		const params: FindOneOptions<UserEntity> = {
+			where: {
+				userName: userName,
+			},
+		};
+
+		if (relations && relations.length > 0) {
+			params.relations = relations;
+		}
+
+		return this.userRepository.findOne(params);
 	}
 
 	async findByEmailOrUserName(identifier: string): Promise<UserEntity | null> {
@@ -894,5 +920,11 @@ export class UserRepository extends TypeormRepository<UserEntity> implements IUs
 			bySchoolLevel,
 			byAgeGroup,
 		};
+	}
+
+	async updateRefreshToken(userId: string, refreshToken: string): Promise<void> {
+		await this.userRepository.update(userId, {
+			refreshToken,
+		});
 	}
 }

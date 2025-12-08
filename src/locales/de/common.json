@@ -24,7 +24,8 @@
 		"invalidEmail": "Ungültiges E-Mail-Format",
 		"invalidUrl": "Ungültiges URL-Format",
 		"searchTermRequired": "Suchbegriff ist erforderlich",
-		"invalidLanguageIds": "Ungültige Sprach-IDs angegeben"
+		"invalidLanguageIds": "Ungültige Sprach-IDs angegeben",
+		"failed": "Validierung fehlgeschlagen"
 	},
 	"pagination": {
 		"page": "Seite",
@@ -121,7 +122,8 @@
 		"entityNotFound": "Die authentifizierte Entität wurde nicht gefunden",
 		"invalidToken": "Das Authentifizierungstoken ist ungültig oder abgelaufen",
 		"adminLocked": "Administratorkonto ist gesperrt",
-		"adminInactive": "Administratorkonto ist nicht aktiv"
+		"adminInactive": "Administratorkonto ist nicht aktiv",
+		"ambiguousAuth": "Verwirrende Authentifizierung: Bitte geben Sie entweder einen Bearer-Token oder eine x-api-key-Kopfzeile an, nicht beides"
 	},
 	"country": {
 		"notFound": "Land nicht gefunden"

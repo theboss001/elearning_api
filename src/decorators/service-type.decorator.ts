@@ -1,5 +1,5 @@
 import { SetMetadata } from '@nestjs/common';
-import { ServiceType } from '../guards/api-key.guard';
+import { ServiceType } from '@entities/api-key.entity';
 
 /**
  * Require Service Type Decorator

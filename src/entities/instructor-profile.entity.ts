@@ -16,7 +16,7 @@ import {
 	InstructorVerificationStatusEnum,
 	InstructorStatusEnum,
 	InstructorEducationLevelEnum,
-} from '@enums/entities-enums/instructor.enum';
+} from '../enums/entities-enums/instructor.enum';
 import { UserEntity } from './user.entity';
 import { CourseEntity } from './course.entity';
 import { CountryEntity } from './country.entity';

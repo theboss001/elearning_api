@@ -1,7 +1,7 @@
 import { Entity, Column, Index, ManyToOne, JoinColumn } from 'typeorm';
 import { ApplicationEntity } from './application.entity';
-import { IActivityLog } from '@interfaces/index';
-import { ActivityActionEnum, ActorTypeEnum } from '@enums/activity-log';
+import { IActivityLog } from '../interfaces/index';
+import { ActivityActionEnum, ActorTypeEnum } from '../enums/activity-log';
 import { CountryEntity } from './country.entity';
 
 @Entity({

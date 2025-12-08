@@ -1,19 +1,18 @@
-import { Injectable, ExecutionContext, UnauthorizedException, CanActivate } from '@nestjs/common';
+import {
+	Injectable,
+	ExecutionContext,
+	UnauthorizedException,
+	CanActivate,
+	ForbiddenException,
+	Inject,
+} from '@nestjs/common';
 import { Request } from 'express';
 import { Reflector } from '@nestjs/core';
-import { IS_PUBLIC_KEY } from 'src/decorators/public.decorator';
-import { EnvironmentConfigService } from 'src/config/environment-config/environment-config.service';
-
-/**
- * Service types that can use API keys
- */
-export enum ServiceType {
-	SCHEDULER = 'SCHEDULER',
-	AI_AGENT = 'AI_AGENT',
-	WEBHOOK = 'WEBHOOK',
-	INTEGRATION = 'INTEGRATION',
-	INTERNAL_SERVICE = 'INTERNAL_SERVICE',
-}
+import { EnvironmentConfigService } from '@config/environment-config';
+import { ApiKeyRepository } from '@repositories/api-key-repository';
+import { ServiceType } from '@entities/api-key.entity';
+import { SERVICE_TYPE_KEY } from 'src/decorators/service-type.decorator';
+import { AppProvidersTokens } from '@utils/app-constants';
 
 /**
  * API Key Guard
@@ -50,30 +49,22 @@ export enum ServiceType {
  */
 @Injectable()
 export class ApiKeyGuard implements CanActivate {
-	// TODO: Inject ApiKeyRepository once created
-	// constructor(
-	//   private readonly apiKeyRepository: ApiKeyRepository,
-	//   private readonly reflector: Reflector,
-	//   private readonly environmentConfigService: EnvironmentConfigService,
-	// ) {}
-
 	constructor(
+		private readonly apiKeyRepository: ApiKeyRepository,
 		private readonly reflector: Reflector,
+		@Inject(AppProvidersTokens.APP_ENVIRONMENT_CONFIG_SERVICE)
 		private readonly environmentConfigService: EnvironmentConfigService,
 	) {}
 
 	async canActivate(context: ExecutionContext): Promise<boolean> {
-		// Check if route is public
-		const isPublic = this.reflector.getAllAndOverride<boolean>(IS_PUBLIC_KEY, [
-			context.getHandler(),
-			context.getClass(),
-		]);
+		const request = context.switchToHttp().getRequest<Request>();
 
-		if (isPublic) {
+		// If already authenticated via JWT, allow
+		if (request['user']) {
 			return true;
 		}
 
-		const request = context.switchToHttp().getRequest<Request>();
+		// Otherwise, validate API key
 		const apiKey = this.extractApiKey(request);
 
 		if (!apiKey) {
@@ -81,63 +72,43 @@ export class ApiKeyGuard implements CanActivate {
 		}
 
 		try {
-			// TODO: Validate API key against database
-			// const apiKeyEntity = await this.apiKeyRepository.findByKey(apiKey);
-			//
-			// if (!apiKeyEntity) {
-			//   throw new UnauthorizedException('Invalid API key');
-			// }
-			//
-			// if (!apiKeyEntity.isActive) {
-			//   throw new UnauthorizedException('API key is inactive');
-			// }
-			//
-			// if (apiKeyEntity.expiresAt && apiKeyEntity.expiresAt < new Date()) {
-			//   throw new UnauthorizedException('API key has expired');
-			// }
-			//
-			// // Check if service has required permissions for this endpoint
-			// const requiredPermissions = this.reflector.get<string[]>(
-			//   'permissions',
-			//   context.getHandler(),
-			// );
-			//
-			// if (requiredPermissions && requiredPermissions.length > 0) {
-			//   const hasPermission = requiredPermissions.every(permission =>
-			//     apiKeyEntity.permissions.includes(permission),
-			//   );
-			//
-			//   if (!hasPermission) {
-			//     throw new UnauthorizedException('Insufficient permissions');
-			//   }
-			// }
-			//
-			// // Attach service info to request
-			// request['service'] = {
-			//   id: apiKeyEntity.id,
-			//   name: apiKeyEntity.name,
-			//   type: apiKeyEntity.serviceType,
-			//   permissions: apiKeyEntity.permissions,
-			// };
-
-			// TEMPORARY: For development, accept any API key matching env variable
 			const validApiKey = this.environmentConfigService.getInternalApiKey();
 
-			if (!validApiKey) {
-				throw new UnauthorizedException(
-					'API key authentication not configured. Set INTERNAL_API_KEY in environment.',
-				);
+			if (validApiKey && apiKey === validApiKey) {
+				this.attachServiceToRequest(request, {
+					type: ServiceType.INTERNAL_SERVICE,
+					name: 'Internal Service',
+				});
+				return true;
 			}
 
-			if (apiKey !== validApiKey) {
+			// Validate API key against database
+			const apiKeyEntity = await this.apiKeyRepository.validateKey(apiKey);
+
+			if (!apiKeyEntity) {
 				throw new UnauthorizedException('Invalid API key');
 			}
 
-			// Attach basic service info for development
-			request['service'] = {
-				type: ServiceType.INTERNAL_SERVICE,
-				name: 'Development Service',
-			};
+			const requiredServiceTypes = this.getRequiredServiceTypes(context);
+			if (
+				requiredServiceTypes &&
+				requiredServiceTypes.length > 0 &&
+				!requiredServiceTypes.includes(apiKeyEntity.serviceType)
+			) {
+				throw new ForbiddenException('Service type not allowed for this endpoint');
+			}
+
+			this.attachServiceToRequest(request, {
+				id: apiKeyEntity.id,
+				name: apiKeyEntity.name,
+				type: apiKeyEntity.serviceType,
+				permissions: apiKeyEntity.permissions,
+			});
+
+			await this.apiKeyRepository.updateLastUsed(
+				apiKeyEntity.id,
+				this.extractClientIp(request),
+			);
 
 			return true;
 		} catch (error) {
@@ -171,5 +142,30 @@ export class ApiKeyGuard implements CanActivate {
 		}
 
 		return undefined;
+	}
+
+	private getRequiredServiceTypes(context: ExecutionContext): ServiceType[] | undefined {
+		return this.reflector.getAllAndOverride<ServiceType[]>(SERVICE_TYPE_KEY, [
+			context.getHandler(),
+			context.getClass(),
+		]);
+	}
+
+	private attachServiceToRequest(
+		request: Request,
+		service: { id?: string; name: string; type: ServiceType; permissions?: string[] },
+	): void {
+		request['service'] = service;
+	}
+
+	private extractClientIp(request: Request): string | undefined {
+		const forwardedFor = request.headers['x-forwarded-for'];
+		if (typeof forwardedFor === 'string') {
+			return forwardedFor.split(',')[0]?.trim();
+		}
+		if (Array.isArray(forwardedFor)) {
+			return forwardedFor[0];
+		}
+		return request.ip;
 	}
 }

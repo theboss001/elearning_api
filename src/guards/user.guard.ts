@@ -46,8 +46,6 @@ export class UserGuard extends JwtAuthGuard {
 			throw new ForbiddenException('This endpoint is only accessible to users');
 		}
 
-		// Additional user-specific checks can be added here
-		// e.g., email verification, account status, etc.
 		if (!user.emailVerified) {
 			throw new ForbiddenException('Email verification required');
 		}

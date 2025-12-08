@@ -123,10 +123,17 @@ export class InstructorLogInHandler
 			};
 
 			const accessToken = await this.jwtService.generateAccessToken(tokenPayload);
+			const refreshToken = await this.jwtService.generateRefreshToken(tokenPayload);
 
 			return {
-				accessToken,
-				refreshToken: null,
+				accessToken: {
+					token: accessToken,
+					expiresIn: this.jwtService.accessTokenExpiresIn,
+				},
+				refreshToken: {
+					token: refreshToken,
+					expiresIn: this.jwtService.refreshTokenExpiresIn,
+				},
 				user: sanitizedInstructor,
 			};
 		} catch (error) {

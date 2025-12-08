@@ -24,7 +24,9 @@
 		"invalidEmail": "Tsarin imel ba daidai ba",
 		"invalidUrl": "Tsarin URL ba daidai ba",
 		"searchTermRequired": "Ana buƙatar kalmar bincike",
-		"invalidLanguageIds": "ID na harshe marasa inganci an bayar"
+		"invalidLanguageIds": "ID na harshe marasa inganci an bayar",
+		"failed": "Tabbatarwa ta gaza",
+		"ambiguousAuth": "Tabbatarwa ambigua: da fatan za a yi wata kuɗiwa tabbatarwa Bearer ko x-api-key, a kai a kai"
 	},
 	"pagination": {
 		"page": "Shafi",

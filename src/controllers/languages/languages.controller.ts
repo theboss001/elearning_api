@@ -1,4 +1,4 @@
-import { Controller, Get, Param, Query } from '@nestjs/common';
+import { Controller, Get, Param, Query, UseGuards } from '@nestjs/common';
 import {
 	ApiTags,
 	ApiOperation,
@@ -6,13 +6,18 @@ import {
 	ApiBadRequestResponse,
 	ApiNotFoundResponse,
 	ApiOkResponse,
-	ApiBearerAuth,
+	ApiSecurity,
 } from '@nestjs/swagger';
 import { I18n, I18nContext } from 'nestjs-i18n';
 import { LanguagesService } from '@modules/languages/languages.service';
+import { ServiceType } from '@entities/api-key.entity';
+import { ApiKeyGuard } from '@guards/api-key.guard';
+import { RequireServiceType } from 'src/decorators';
 
 @ApiTags('languages')
-@ApiBearerAuth('access-token')
+@ApiSecurity('apiKey')
+@UseGuards(ApiKeyGuard)
+@RequireServiceType(ServiceType.INTERNAL_SERVICE)
 @Controller('languages')
 export class LanguagesController {
 	constructor(private readonly languagesService: LanguagesService) {}

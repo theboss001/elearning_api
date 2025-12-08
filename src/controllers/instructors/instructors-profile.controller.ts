@@ -29,7 +29,7 @@ import { UpdateInstructorCommand } from '@modules/instructors/commands';
 import { UserEntity } from '@entities/user.entity';
 import { AuthContext } from '@interfaces/auth';
 
-@ApiTags('instructors')
+@ApiTags('instructors - profile')
 @ApiBearerAuth('access-token')
 @UseGuards(InstructorGuard)
 @Controller('instructors/me')

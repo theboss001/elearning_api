@@ -4,17 +4,13 @@ import { I18nService } from 'nestjs-i18n';
 import { I18nPath, I18nTranslations } from '../../generated/i18n.generated';
 import { ApplicationException, ApplicationExceptionMessage } from '../application.exception';
 
-@Catch()
+@Catch(ApplicationException)
 export class ApplicationExceptionFilter implements ExceptionFilter {
 	private readonly logger = new Logger(ApplicationExceptionFilter.name);
 
 	constructor(private readonly i18n: I18nService<I18nTranslations>) {}
 
-	async catch(exception: unknown, host: ArgumentsHost): Promise<void> {
-		if (!(exception instanceof ApplicationException)) {
-			throw exception;
-		}
-
+	async catch(exception: ApplicationException, host: ArgumentsHost): Promise<void> {
 		const ctx = host.switchToHttp();
 		const response = ctx.getResponse<Response>();
 		const request = ctx.getRequest<Request>();
@@ -56,6 +52,31 @@ export class ApplicationExceptionFilter implements ExceptionFilter {
 		lang: string,
 		args?: Record<string, unknown>,
 	): Promise<ApplicationExceptionMessage> {
+		if (message && typeof message === 'object') {
+			const payload = message as Record<string, unknown> & {
+				key?: string;
+				args?: Record<string, unknown>;
+				defaultValue?: string;
+			};
+
+			if (payload.key && typeof payload.key === 'string') {
+				const translationArgs = payload.args ?? args;
+				const translated = await this.safeTranslate(
+					payload.key,
+					lang,
+					translationArgs,
+					payload.defaultValue,
+				);
+
+				return {
+					...payload,
+					message: translated,
+				};
+			}
+
+			return message;
+		}
+
 		if (typeof message !== 'string') {
 			return message;
 		}
@@ -64,11 +85,20 @@ export class ApplicationExceptionFilter implements ExceptionFilter {
 			return message;
 		}
 
+		return this.safeTranslate(message, lang, args);
+	}
+
+	private async safeTranslate(
+		key: string,
+		lang: string,
+		args?: Record<string, unknown>,
+		defaultValue?: string,
+	): Promise<string> {
 		try {
-			return await this.i18n.translate(message as I18nPath, { lang, args });
+			return await this.i18n.translate(key as I18nPath, { lang, args });
 		} catch (error) {
-			this.logger.warn(`Failed to translate message key "${message}": ${error?.message}`);
-			return message;
+			this.logger.warn(`Failed to translate message key "${key}": ${error?.message}`);
+			return (defaultValue as string) || key;
 		}
 	}
 

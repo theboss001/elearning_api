@@ -4,7 +4,7 @@ import {
 	UpdateDateColumn,
 	DeleteDateColumn,
 } from 'typeorm';
-import { IApplicationEntity } from '@interfaces/IEntities';
+import { IApplicationEntity } from '../interfaces/IEntities';
 
 export abstract class ApplicationEntity implements IApplicationEntity {
 	@PrimaryGeneratedColumn('uuid')

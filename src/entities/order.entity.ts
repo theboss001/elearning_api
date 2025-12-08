@@ -2,7 +2,7 @@ import { Column, Entity, JoinColumn, ManyToOne, OneToMany, OneToOne, Index } fro
 import { ApplicationEntity } from './application.entity';
 import { CourseOrderEntity } from './course-order.entity';
 import { TransactionEntity } from './transaction.entity';
-import { OrderStatusEnum, FulfillmentStatusEnum } from '@enums/entities-enums';
+import { OrderStatusEnum, FulfillmentStatusEnum } from '../enums/entities-enums';
 import { InvoiceEntity } from './invoice.entity';
 import { PaymentEntity } from './payment.entity';
 import { UserEntity } from './user.entity';

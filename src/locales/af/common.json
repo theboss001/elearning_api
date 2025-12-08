@@ -25,7 +25,8 @@
 		"invalidEmail": "Ongeldige e-pos formaat",
 		"invalidUrl": "Ongeldige URL formaat",
 		"searchTermRequired": "Soekterm is vereis",
-		"invalidLanguageIds": "Ongeldige taal-ID's"
+		"invalidLanguageIds": "Ongeldige taal-ID's",
+		"failed": "Validasie het misluk"
 	},
 	"pagination": {
 		"page": "Bladsy",
@@ -122,7 +123,8 @@
 		"entityNotFound": "Die geverifieerde entiteit kon nie gevind word nie",
 		"invalidToken": "Die verifikasie-token is ongeldig of het verval",
 		"adminLocked": "Administrateurrekening is gesluit",
-		"adminInactive": "Administrateurrekening is nie aktief nie"
+		"adminInactive": "Administrateurrekening is nie aktief nie",
+		"ambiguousAuth": "Verwarrende verifikasie: verskaf ofwel Bearer token of x-api-key kopstuk nie beide nie"
 	},
 	"country": {
 		"notFound": "Land nie gevind nie"

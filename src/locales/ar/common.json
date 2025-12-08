@@ -42,7 +42,8 @@
 		"invalidEmail": "تنسيق البريد الإلكتروني غير صحيح",
 		"invalidUrl": "تنسيق الرابط غير صحيح",
 		"searchTermRequired": "مصطلح البحث مطلوب",
-		"invalidLanguageIds": "معرفات اللغة المقدمة غير صحيحة"
+		"invalidLanguageIds": "معرفات اللغة المقدمة غير صحيحة",
+		"failed": "فشل التحقق"
 	},
 	"pagination": {
 		"page": "الصفحة",
@@ -139,7 +140,8 @@
     "entityNotFound": "لم يتم العثور على الكيان المصادق عليه",
     "invalidToken": "رمز المصادقة غير صالح أو منتهي الصلاحية",
     "adminLocked": "تم قفل حساب المسؤول",
-    "adminInactive": "حساب المسؤول غير نشط"
+    "adminInactive": "حساب المسؤول غير نشط",
+	"ambiguousAuth": "المصادقة المختلطة: يرجى تقديم رمز المصادقة Bearer أو x-api-key غير كلاهما"
   },
   "country": {
     "notFound": "البلد غير موجود"

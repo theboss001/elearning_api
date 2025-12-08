@@ -17,6 +17,8 @@ import {
 	GetAllTaxesHandler,
 	GetTaxesByCountryHandler,
 } from './handlers';
+import { EnvironmentConfigModule } from '@config/environment-config';
+import { RepositoriesModule } from '@repositories/repositories.module';
 
 // Import the TaxeEntity
 
@@ -25,7 +27,12 @@ const CommandHandlers = [CreateTaxHandler, UpdateTaxHandler, DeleteTaxHandler];
 const QueryHandlers = [GetAllTaxesHandler, GetTaxesByCountryHandler];
 
 @Module({
-	imports: [CqrsModule, TypeOrmModule.forFeature([TaxeEntity, CountryEntity])],
+	imports: [
+		CqrsModule,
+		TypeOrmModule.forFeature([TaxeEntity, CountryEntity]),
+		RepositoriesModule,
+		EnvironmentConfigModule,
+	],
 	controllers: [TaxesController],
 	providers: [
 		TaxesRepository,

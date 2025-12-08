@@ -42,7 +42,8 @@
 		"invalidEmail": "Format d'email invalide",
 		"invalidUrl": "Format d'URL invalide",
 		"searchTermRequired": "Le terme de recherche est requis",
-		"invalidLanguageIds": "Identifiants de langue invalides fournis"
+		"invalidLanguageIds": "Identifiants de langue invalides fournis",
+		"failed": "Échec de la validation"
 	},
 	"pagination": {
 		"page": "Page",
@@ -140,7 +141,8 @@
 		"entityNotFound": "L'entité authentifiée est introuvable",
 		"invalidToken": "Le jeton d'authentification est invalide ou a expiré",
 		"adminLocked": "Le compte administrateur est verrouillé",
-		"adminInactive": "Le compte administrateur n'est pas actif"
+		"adminInactive": "Le compte administrateur n'est pas actif",
+		"ambiguousAuth": "Authentification ambiguë: veuillez fournir un jeton Bearer ou un en-tête x-api-key, pas les deux"
 	},
 	"country": {
 		"notFound": "Le pays n'a pas été trouvé"

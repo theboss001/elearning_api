@@ -49,10 +49,16 @@ export async function CountriesSeed(dataSource: DataSource) {
 		throw new Error('No countries found in geodata repository. Seed aborted.');
 	}
 
-	const totalCountries = countries.length;
-	const selectCountrySql = `SELECT id FROM country WHERE code = $1 LIMIT 1;`;
+	// Use transaction to ensure data consistency
+	const queryRunner = dataSource.createQueryRunner();
+	await queryRunner.connect();
+	await queryRunner.startTransaction();
 
-	const insertCountrySql = `
+	try {
+		const totalCountries = countries.length;
+		const selectCountrySql = `SELECT id FROM country WHERE code = $1 LIMIT 1;`;
+
+		const insertCountrySql = `
         INSERT INTO country (
           name, name_local, code, area_sq_km, continent, region,
           capital_name, capital_latitude, capital_longitude,
@@ -73,7 +79,7 @@ export async function CountriesSeed(dataSource: DataSource) {
         RETURNING id;
       `;
 
-	const updateCountrySql = `
+		const updateCountrySql = `
         UPDATE country SET
           name = $1,
           name_local = $2,
@@ -104,15 +110,15 @@ export async function CountriesSeed(dataSource: DataSource) {
         RETURNING id;
       `;
 
-	const selectLanguageSql = `SELECT id FROM supported_language WHERE iso_639_1 = $1 LIMIT 1;`;
+		const selectLanguageSql = `SELECT id FROM supported_language WHERE iso_639_1 = $1 LIMIT 1;`;
 
-	const insertLanguageSql = `
+		const insertLanguageSql = `
         INSERT INTO supported_language (name, name_local, iso_639_1, iso_639_2, iso_639_3)
         VALUES ($1,$2,$3,$4,$5)
         RETURNING id;
       `;
 
-	const updateLanguageSql = `
+		const updateLanguageSql = `
         UPDATE supported_language SET
           name = $1,
           name_local = $2,
@@ -123,106 +129,120 @@ export async function CountriesSeed(dataSource: DataSource) {
         RETURNING id;
       `;
 
-	const insertCountryLanguageSql = `
+		const insertCountryLanguageSql = `
             INSERT INTO country_supported_language (country_id, language_id)
             VALUES ($1,$2)
             ON CONFLICT (country_id, language_id) DO NOTHING;
           `;
 
-	for (const [index, country] of countries.entries()) {
-		const countryValues: SqlPrimitive[] = [
-			sanitize(country.name),
-			sanitize(country.name_local),
-			sanitize(country.code),
-			sanitizeNumber(country.area_sq_km),
-			sanitize(country.continent),
-			sanitize(country.region),
-			sanitize(country.capital_name),
-			sanitizeNumber(country.capital_latitude),
-			sanitizeNumber(country.capital_longitude),
-			sanitize(country.currency),
-			sanitize(country.currency_local),
-			sanitize(country.currency_code),
-			sanitize(country.currency_symbol),
-			sanitizeNumber(country.currency_numeric),
-			sanitizeNumber(country.currency_subunit_value),
-			sanitize(country.currency_subunit_name),
-			sanitize(country.flag),
-			sanitize(country.is_landlocked),
-			sanitize(country.postal_code_format),
-			sanitize(country.postal_code_regex),
-			sanitizeNumber(country.iso_3166_1_numeric),
-			sanitize(country.iso_3166_1_alpha2),
-			sanitize(country.iso_3166_1_alpha3),
-			sanitize(country.tld),
-			sanitize(country.vehicle_code),
-		];
-
-		const existingCountry = await dataSource.query(selectCountrySql, [countryValues[2]]);
-
-		let countryId: string;
-
-		if (existingCountry.length) {
-			const [updatedCountry] = await dataSource.query(updateCountrySql, [
-				...countryValues,
-				existingCountry[0].id,
-			]);
-
-			countryId = updatedCountry?.id ?? existingCountry[0].id;
-		} else {
-			const [insertedCountry] = await dataSource.query(insertCountrySql, countryValues);
-
-			countryId = insertedCountry?.id;
-		}
-
-		if (!countryId) {
-			throw new Error(`Unable to upsert country with code ${countryValues[2] as string}`);
-		}
-
-		for (const lang of country.languages ?? []) {
-			const isoCode = sanitize(lang.iso_639_1);
-
-			if (!isoCode) continue;
-
-			const languageValues: SqlPrimitive[] = [
-				sanitize(lang.name),
-				sanitize(lang.name_local),
-				isoCode,
-				sanitize(lang.iso_639_2),
-				sanitize(lang.iso_639_3),
+		for (const [index, country] of countries.entries()) {
+			const countryValues: SqlPrimitive[] = [
+				sanitize(country.name),
+				sanitize(country.name_local),
+				sanitize(country.code),
+				sanitizeNumber(country.area_sq_km),
+				sanitize(country.continent),
+				sanitize(country.region),
+				sanitize(country.capital_name),
+				sanitizeNumber(country.capital_latitude),
+				sanitizeNumber(country.capital_longitude),
+				sanitize(country.currency),
+				sanitize(country.currency_local),
+				sanitize(country.currency_code),
+				sanitize(country.currency_symbol),
+				sanitizeNumber(country.currency_numeric),
+				sanitizeNumber(country.currency_subunit_value),
+				sanitize(country.currency_subunit_name),
+				sanitize(country.flag),
+				sanitize(country.is_landlocked),
+				sanitize(country.postal_code_format),
+				sanitize(country.postal_code_regex),
+				sanitizeNumber(country.iso_3166_1_numeric),
+				sanitize(country.iso_3166_1_alpha2),
+				sanitize(country.iso_3166_1_alpha3),
+				sanitize(country.tld),
+				sanitize(country.vehicle_code),
 			];
 
-			const existingLanguage = await dataSource.query(selectLanguageSql, [isoCode]);
+			const existingCountry = await queryRunner.query(selectCountrySql, [countryValues[2]]);
 
-			let langId: number;
+			let countryId: string;
 
-			if (existingLanguage.length) {
-				const [updatedLanguage] = await dataSource.query(updateLanguageSql, [
-					...languageValues,
-					existingLanguage[0].id,
+			if (existingCountry.length) {
+				const [updatedCountry] = await queryRunner.query(updateCountrySql, [
+					...countryValues,
+					existingCountry[0].id,
 				]);
 
-				langId = updatedLanguage?.id ?? existingLanguage[0].id;
+				countryId = updatedCountry?.id ?? existingCountry[0].id;
 			} else {
-				const insertParams = languageValues;
-				const [insertedLanguage] = await dataSource.query(insertLanguageSql, insertParams);
+				const [insertedCountry] = await queryRunner.query(insertCountrySql, countryValues);
 
-				langId = insertedLanguage?.id;
+				countryId = insertedCountry?.id;
 			}
 
-			if (!langId) {
-				throw new Error(`Unable to upsert language with ISO code ${isoCode}`);
+			if (!countryId) {
+				throw new Error(`Unable to upsert country with code ${countryValues[2] as string}`);
 			}
 
-			await dataSource.query(insertCountryLanguageSql, [countryId, langId]);
+			for (const lang of country.languages ?? []) {
+				const isoCode = sanitize(lang.iso_639_1);
+
+				if (!isoCode) continue;
+
+				const languageValues: SqlPrimitive[] = [
+					sanitize(lang.name),
+					sanitize(lang.name_local),
+					isoCode,
+					sanitize(lang.iso_639_2),
+					sanitize(lang.iso_639_3),
+				];
+
+				const existingLanguage = await queryRunner.query(selectLanguageSql, [isoCode]);
+
+				let langId: string;
+
+				if (existingLanguage.length) {
+					const [updatedLanguage] = await queryRunner.query(updateLanguageSql, [
+						...languageValues,
+						existingLanguage[0].id,
+					]);
+
+					langId = updatedLanguage?.id ?? existingLanguage[0].id;
+				} else {
+					const [insertedLanguage] = await queryRunner.query(
+						insertLanguageSql,
+						languageValues,
+					);
+
+					langId = insertedLanguage?.id;
+				}
+
+				if (!langId) {
+					throw new Error(`Unable to upsert language with ISO code ${isoCode}`);
+				}
+
+				await queryRunner.query(insertCountryLanguageSql, [countryId, langId]);
+			}
+
+			if ((index + 1) % 50 === 0 || index + 1 === totalCountries) {
+				// eslint-disable-next-line no-console
+				console.debug(`Seeded ${index + 1}/${totalCountries} countries`);
+			}
 		}
 
-		if ((index + 1) % 50 === 0 || index + 1 === totalCountries) {
-			// eslint-disable-next-line no-console
-			console.debug(`Seeded ${index + 1}/${totalCountries} countries`);
-		}
+		// Commit the transaction
+		await queryRunner.commitTransaction();
+		// eslint-disable-next-line no-console
+		console.debug('Country seed completed successfully');
+	} catch (error) {
+		// Rollback the transaction in case of error
+		await queryRunner.rollbackTransaction();
+		// eslint-disable-next-line no-console
+		console.error('Country seed failed, rolling back:', error);
+		throw error;
+	} finally {
+		// Release the query runner
+		await queryRunner.release();
 	}
-
-	// eslint-disable-next-line no-console
-	console.debug('Country seed completed');
 }

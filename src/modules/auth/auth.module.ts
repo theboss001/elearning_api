@@ -12,7 +12,11 @@ import { UserLoginSaga } from './sagas/user-login.saga';
 import { UserRepository } from '@repositories/user-repository';
 import { CqrsModule } from '@nestjs/cqrs';
 import { AppTranslationModule } from '@services/i18n';
-import { UserLogInHandler, UpdateUserLastLoginHandler } from './commands/handlers';
+import {
+	UserLogInHandler,
+	UpdateUserLastLoginHandler,
+	CreateRefreshTokenHandler,
+} from './commands/handlers';
 import { InstructorLogInHandler } from './commands/handlers/instructor-login.handler';
 import { InstructorSignupHandler } from './commands/handlers/instructor-signup.handler';
 import { InstructorsRepository } from '@repositories/instructors-repository';
@@ -28,6 +32,7 @@ const handlers = [
 	UpdateUserLastLoginHandler,
 	InstructorLogInHandler,
 	InstructorSignupHandler,
+	CreateRefreshTokenHandler,
 ];
 
 const events = [UserLogInEventHandler];

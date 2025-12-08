@@ -11,6 +11,7 @@ import {
 	DefaultValuePipe,
 	HttpException,
 	HttpStatus,
+	UseGuards,
 } from '@nestjs/common';
 import {
 	ApiTags,
@@ -22,7 +23,7 @@ import {
 	ApiNotFoundResponse,
 	ApiOkResponse,
 	ApiCreatedResponse,
-	ApiBearerAuth,
+	ApiSecurity,
 } from '@nestjs/swagger';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { CreateTaxCommand } from '@modules/taxes/commands/create-tax.command';
@@ -31,9 +32,14 @@ import { DeleteTaxCommand } from '@modules/taxes/commands/delete-tax.command';
 import { GetAllTaxesQuery } from '@modules/taxes/queries/get-all-taxes.query';
 import { GetTaxesByCountryQuery } from '@modules/taxes/queries/get-taxes-by-country.query';
 import { CreateTaxDto, UpdateTaxDto, TaxResponseDto } from '@modules/taxes/dto';
+import { ServiceType } from '@entities/api-key.entity';
+import { ApiKeyGuard } from '@guards/api-key.guard';
+import { RequireServiceType } from 'src/decorators';
 
 @ApiTags('taxes')
-@ApiBearerAuth('access-token')
+@ApiSecurity('apiKey')
+@UseGuards(ApiKeyGuard)
+@RequireServiceType(ServiceType.INTERNAL_SERVICE)
 @Controller('taxes')
 export class TaxesController {
 	constructor(
