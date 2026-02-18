@@ -9,23 +9,27 @@ This document outlines the comprehensive configuration setup work completed for 
 ### 1. Environment Configuration Setup
 
 #### Problem Identified
+
 - Environment variables were returning `undefined` values
 - Configuration service was not loading `.env.development` file
 - Missing fallback values for required configuration
 
 #### Solution Implemented
+
 - **File Location Fix**: Moved `.env.development` from `src/` directory to project root
 - **Loading Order Fix**: Added `dotenv.config()` call in `src/main.ts` to ensure environment variables load before app initialization
 - **Fallback Values**: Added default values for all environment variables
 - **Configuration Structure**: Updated `ConfigModule` to use multiple environment file paths
 
 #### Files Modified
+
 - `src/main.ts` - Added dotenv configuration
 - `src/config/environment-config/environment.config.ts` - Added fallback values
 - `src/config/config.module.ts` - Updated environment file paths
 - `.env.development` - Moved to root and cleaned up quotes
 
 #### Environment Variables Configured
+
 ```bash
 NODE_ENV=development
 APP_ENV=development
@@ -42,23 +46,27 @@ APP_CONTACT=dev@example.com
 ### 2. Feature Toggle Configuration
 
 #### Problem Identified
+
 - TypeScript errors due to type mismatches between interface and implementation
 - Methods returning arrays but interface expecting objects
 - Parameter type inconsistencies
 
 #### Solution Implemented
+
 - **Interface Updates**: Modified `IFeaturesToogleConfigService` interface to match actual return types
 - **Service Updates**: Updated `FeaturesToogleConfigService` to use correct parameter types (`string` instead of complex objects)
 - **Type Consistency**: Aligned method signatures with actual usage patterns
 - **Validation Fixes**: Updated validation classes to not incorrectly implement interfaces
 
 #### Files Modified
+
 - `src/interfaces/features-toogle/features-toogle.interface.ts` - Updated return types
 - `src/config/features-toogle/features-toogle.service.ts` - Fixed parameter types and method implementations
 - `src/config/features-toogle/features-toogle.service.spec.ts` - Updated test parameters
 - `src/validators/config-validation/feature-validation/feature-toogle.validation.ts` - Removed incorrect interface implementation
 
 #### Key Changes
+
 - Filter methods now return `FeatureToogleConfig[]` instead of `Record<string, FeatureToogleConfig>`
 - `getFeatureByScope` now returns `FeatureToogleConfig | null` instead of `boolean`
 - Service methods accept `string` parameters for feature names instead of complex objects
@@ -66,32 +74,35 @@ APP_CONTACT=dev@example.com
 ### 3. Database Configuration
 
 #### Problem Identified
+
 - Validation error: `namingStrategy` property failed `@IsObject()` constraint
 - Environment variable `DATABASE_NAMING_STRATEGY=default` was being set as string instead of object
 
 #### Solution Implemented
+
 - **Type Conversion**: Modified database configuration to convert string values to objects
 - **Validation Compliance**: Ensured `namingStrategy` satisfies `@IsObject()` decorator requirements
 - **Fallback Handling**: Added proper undefined handling for optional configuration values
 
 #### Files Modified
+
 - `src/config/database-config/database.config.ts` - Fixed namingStrategy handling
 
 #### Key Changes
-```typescript
-// Before (causing validation error):
-this.namingStrategy = process.env.DATABASE_NAMING_STRATEGY; // 'default' (string)
 
-// After (passes validation):
+```typescript
+this.namingStrategy = process.env.DATABASE_NAMING_STRATEGY;
+
 this.namingStrategy = process.env.DATABASE_NAMING_STRATEGY
-  ? { strategy: process.env.DATABASE_NAMING_STRATEGY } // { strategy: 'default' } (object)
+  ? { strategy: process.env.DATABASE_NAMING_STRATEGY }
   : undefined;
 ```
 
 ### 4. Configuration Architecture
 
 #### Structure Overview
-```
+
+```ini
 src/config/
 ├── config.module.ts              # Main configuration module
 ├── environment-config/           # Environment variables
@@ -109,12 +120,14 @@ src/config/
 ```
 
 #### Configuration Loading Order
+
 1. **main.ts** - Loads environment variables via dotenv
 2. **ConfigModule.forRoot()** - Initializes NestJS configuration system
 3. **Custom Configurations** - Load environment, database, and feature configurations
 4. **Validation** - Validate all configurations using class-validator
 
 #### Environment File Strategy
+
 - **Primary**: `.env.development` (project root)
 - **Fallbacks**: `.env.local`, `.env`
 - **Loading**: Via dotenv in main.ts before app initialization
@@ -122,17 +135,20 @@ src/config/
 ## Technical Details
 
 ### Dependencies Used
+
 - `@nestjs/config` - NestJS configuration management
 - `dotenv` - Environment variable loading
 - `class-validator` - Configuration validation
 - `class-transformer` - Object transformation
 
 ### Validation Strategy
+
 - **Environment**: Required fields with fallback values
 - **Database**: Complex object validation with type checking
 - **Features**: Flexible configuration with scope and state management
 
 ### Type Safety
+
 - **Interfaces**: Strict typing for all configuration objects
 - **Services**: Type-safe configuration access methods
 - **Validation**: Runtime type checking with class-validator
@@ -140,12 +156,14 @@ src/config/
 ## Testing
 
 ### Configuration Validation
+
 - All configurations now load without TypeScript errors
 - Environment variables are properly loaded and accessible
 - Database configuration passes validation
 - Feature toggles work with correct types
 
 ### Error Resolution
+
 - Resolved `Type 'FeatureToogleConfig[]' is not assignable to type 'Record<string, FeatureToogleConfig>'`
 - Fixed `Property 'enabled' does not exist on type 'true'`
 - Resolved `namingStrategy has failed the following constraints: isObject`
@@ -153,6 +171,7 @@ src/config/
 ## Usage Examples
 
 ### Environment Configuration
+
 ```typescript
 // Access environment variables
 const port = this.configService.get<number>('ENVIRONMENT.APP_PORT');
@@ -160,6 +179,7 @@ const appName = this.configService.get<string>('ENVIRONMENT.APP_NAME');
 ```
 
 ### Database Configuration
+
 ```typescript
 // Access database configuration
 const dbHost = this.configService.get<string>('DATABASE.host');
@@ -167,6 +187,7 @@ const dbPort = this.configService.get<number>('DATABASE.port');
 ```
 
 ### Feature Toggles
+
 ```typescript
 // Get features by scope
 const globalFeatures = this.featureService.getFeaturesByScope('global');
@@ -193,11 +214,13 @@ const enabledFeatures = this.featureService.getFeaturesByEnabled(true);
 ## Troubleshooting
 
 ### Common Issues
+
 1. **Environment Variables Not Loading**: Ensure `.env.development` is in project root
 2. **Validation Errors**: Check that all required fields have proper types
 3. **Type Errors**: Verify interface implementations match service implementations
 
 ### Debug Steps
+
 1. Check console output for configuration loading logs
 2. Verify environment file location and content
 3. Ensure all required environment variables are set

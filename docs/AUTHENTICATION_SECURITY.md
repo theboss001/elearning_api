@@ -50,7 +50,7 @@ After careful security analysis, we chose **Option A: Strict Exclusivity** over 
 
 ### Request Flow
 
-```
+```ini
 ┌─────────────────────────────────────────┐
 │ HTTP Request                            │
 │   Authorization: Bearer <jwt>           │
@@ -63,7 +63,7 @@ After careful security analysis, we chose **Option A: Strict Exclusivity** over 
 │                                         │
 │ Extract JWT and API key                 │
 │                                         │
-│ BOTH present? ──YES──> ❌ 400 Bad Request│
+│ BOTH present? ──YES──>  400 Bad Request│
 │      │                                  │
 │     NO                                  │
 │      │                                  │
@@ -75,7 +75,7 @@ After careful security analysis, we chose **Option A: Strict Exclusivity** over 
 │      │                                  │
 │     NO                                  │
 │      │                                  │
-│ ❌ 401 Unauthorized                     │
+│  401 Unauthorized                     │
 └─────────────────────────────────────────┘
 ```
 
@@ -109,21 +109,21 @@ After careful security analysis, we chose **Option A: Strict Exclusivity** over 
 
 ## Usage Examples
 
-### ✅ Valid: JWT Only
+###  Valid: JWT Only
 
 ```bash
 curl -H "Authorization: Bearer eyJhbGc..." \
      https://api.example.com/instructors
 ```
 
-### ✅ Valid: API Key Only
+###  Valid: API Key Only
 
 ```bash
 curl -H "x-api-key: internal_service_key_123" \
      https://api.example.com/instructors
 ```
 
-### ❌ Invalid: Both Credentials
+###  Invalid: Both Credentials
 
 ```bash
 curl -H "Authorization: Bearer eyJhbGc..." \
@@ -133,7 +133,7 @@ curl -H "Authorization: Bearer eyJhbGc..." \
 # Response: 400 Bad Request
 ```
 
-### ❌ Invalid: No Credentials
+### Invalid: No Credentials
 
 ```bash
 curl https://api.example.com/instructors
@@ -148,16 +148,19 @@ curl https://api.example.com/instructors
 ### Alerts to Monitor
 
 1. **Dual Credential Attempts**
+
    - Alert when requests include both JWT and API key
    - May indicate credential stuffing attack
    - Log: IP, user-agent, timestamp
 
 2. **High Frequency 400 Errors**
+
    - Multiple ambiguous auth errors from same IP
    - Potential automated attack
    - Consider rate limiting or blocking
 
 3. **Credential Rotation**
+
    - Monitor for sudden increase in dual-auth attempts
    - May indicate compromised credentials being tested
 
@@ -187,25 +190,26 @@ If a legitimate use case emerges for dual-authentication (e.g., service acting o
 
 1. **Explicit Delegation Mechanism**
 
-   ```
-   x-api-key: service_key_123
-   x-on-behalf-of: user_id_456
-   x-delegation-token: <signed_proof>
-   ```
+```yaml
+x-api-key: service_key_123
+x-on-behalf-of: user_id_456
+x-delegation-token: <signed_proof>
+```
 
 2. **Delegation Table**
 
-   ```sql
-   CREATE TABLE service_user_delegations (
-     service_id UUID,
-     user_id UUID,
-     granted_by UUID,
-     expires_at TIMESTAMP,
-     scopes TEXT[]
-   );
-   ```
+```sql
+CREATE TABLE service_user_delegations (
+  service_id UUID,
+  user_id UUID,
+  granted_by UUID,
+  expires_at TIMESTAMP,
+  scopes TEXT[]
+);
+```
 
 3. **Enhanced Audit Trail**
+
    - Log both service and delegated user
    - Track all delegated actions
    - Alert on suspicious delegations
@@ -216,12 +220,12 @@ If a legitimate use case emerges for dual-authentication (e.g., service acting o
 
 See `test/auth/exclusive-auth.e2e-spec.ts` for comprehensive test coverage:
 
-- ✅ JWT-only authentication
-- ✅ API key-only authentication
-- ✅ Rejection of dual credentials
-- ✅ Rejection of missing credentials
-- ✅ Public route bypass
-- ✅ Security monitoring
+- JWT-only authentication
+- API key-only authentication
+- Rejection of dual credentials
+- Rejection of missing credentials
+- Public route bypass
+- Security monitoring
 
 ---
 
@@ -238,5 +242,5 @@ See `test/auth/exclusive-auth.e2e-spec.ts` for comprehensive test coverage:
 
 For security concerns or questions about this authentication model:
 
-- Security Team: <security@example.com>
+- Security Team: <mailto:security@example.com>
 - Documentation: /docs/API_KEY_AUTHENTICATION.md

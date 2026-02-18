@@ -340,25 +340,20 @@ All templates follow a consistent structure:
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Email Title</title>
-  {{> styles}}  <!-- Shared styles partial -->
+  {{> styles}}
 </head>
 <body>
   <div class="email-wrapper">
     <div class="container container--card">
-      <!-- Header -->
       <div class="header header--gradient">
         <div class="logo">✓</div>
         <h1>{{header}}</h1>
       </div>
 
-      <!-- Content -->
       <div class="content content--padded">
-        <!-- Template-specific content -->
       </div>
 
-      <!-- Footer -->
       <div class="footer">
-        <!-- Footer content -->
       </div>
     </div>
   </div>
@@ -427,20 +422,18 @@ The email module integrates with the platform's i18n system for multi-language s
 **Example:**
 
 ```typescript
-// Template body with translation keys
 const body = {
   greeting: 'common.email.welcome.greeting',
   message: 'common.email.welcome.message',
   buttonText: 'common.email.welcome.button',
 };
 
-// Automatically translated based on lang parameter
 await emailService.send({
   to: 'user@example.com',
   subject: 'Welcome',
   template: 'welcome',
   body,
-  lang: 'fr',  // French translation
+  lang: 'fr',
 });
 ```
 
@@ -516,7 +509,6 @@ await emailService.send({
   lang: 'en',
 }, {
   verificationLink: 'https://app.example.com/verify?token=abc123',
-  // This bypasses translation and is passed directly to template
 });
 ```
 
@@ -690,7 +682,6 @@ src/modules/email/templates/
 1. **Create Template File:**
 
 ```handlebars
-<!-- src/modules/email/templates/custom-email.hbs -->
 <!DOCTYPE html>
 <html>
 <head>
@@ -707,8 +698,7 @@ src/modules/email/templates/
 
 2. **Add Translation Keys:**
 
-```json
-// src/locales/en/common.json
+```jsonl
 {
   "email": {
     "custom": {
@@ -726,7 +716,7 @@ src/modules/email/templates/
 await emailService.send({
   to: 'user@example.com',
   subject: 'Custom Subject',
-  template: 'custom-email',  // Without .hbs extension
+  template: 'custom-email',
   body: {
     title: 'common.email.custom.title',
     message: 'common.email.custom.message',
@@ -754,6 +744,7 @@ Sends an email.
 **Parameters:**
 
 - `options`: Email options (required)
+
    - `to`: Recipient email(s) (string or string[])
    - `subject`: Email subject (string)
    - `template`: Template name without extension (string)
@@ -814,35 +805,35 @@ interface EmailRecipientOptions {
 
 **DO:**
 
--  Use translation keys for all text
--  Keep subject lines concise (50 characters or less)
--  Use clear call-to-action buttons
--  Include unsubscribe links (for marketing emails)
--  Test emails across different clients
+- Use translation keys for all text
+- Keep subject lines concise (50 characters or less)
+- Use clear call-to-action buttons
+- Include unsubscribe links (for marketing emails)
+- Test emails across different clients
 
 **DON'T:**
 
--  Hardcode text in templates
--  Use overly long subject lines
--  Include sensitive information
--  Use images without alt text
+- Hardcode text in templates
+- Use overly long subject lines
+- Include sensitive information
+- Use images without alt text
 
 ### 2. Template Design
 
 **DO:**
 
--  Use responsive design
--  Include fallback text for links
--  Use consistent branding
--  Test in multiple email clients
--  Use semantic HTML
+- Use responsive design
+- Include fallback text for links
+- Use consistent branding
+- Test in multiple email clients
+- Use semantic HTML
 
 **DON'T:**
 
--  Rely on JavaScript (not supported in emails)
--  Use complex CSS (limited support)
--  Embed large images
--  Use external stylesheets
+- Rely on JavaScript (not supported in emails)
+- Use complex CSS (limited support)
+- Embed large images
+- Use external stylesheets
 
 ### 3. Error Handling
 
@@ -855,39 +846,39 @@ interface EmailRecipientOptions {
 
 **DON'T:**
 
--  Throw errors that break user experience
--  Log sensitive information
--  Ignore email failures
+- Throw errors that break user experience
+- Log sensitive information
+- Ignore email failures
 
 ### 4. Performance
 
 **DO:**
 
--  Send emails asynchronously
--  Use event-driven architecture
--  Batch similar emails when possible
--  Monitor email delivery rates
+- Send emails asynchronously
+- Use event-driven architecture
+- Batch similar emails when possible
+- Monitor email delivery rates
 
 **DON'T:**
 
--  Send emails synchronously in request handlers
--  Send duplicate emails
--  Overload email provider with requests
+- Send emails synchronously in request handlers
+- Send duplicate emails
+- Overload email provider with requests
 
 ### 5. Security
 
 **DO:**
 
--  Validate email addresses
--  Sanitize template data
--  Use HTTPS for links
--  Verify email ownership before sending
+- Validate email addresses
+- Sanitize template data
+- Use HTTPS for links
+- Verify email ownership before sending
 
 **DON'T:**
 
--  Include sensitive tokens in email body
--  Send emails to unverified addresses
--  Expose API keys in logs
+- Include sensitive tokens in email body
+- Send emails to unverified addresses
+- Expose API keys in logs
 
 ---
 
@@ -964,24 +955,24 @@ interface EmailRecipientOptions {
 
 10. **Email Preview System**
 
-   - **Status**: No preview
-   - **Impact**: Preview emails before sending
-   - **Effort**: Medium (3-4 days)
-   - **Business Value**: Quality assurance
+- **Status**: No preview
+- **Impact**: Preview emails before sending
+- **Effort**: Medium (3-4 days)
+- **Business Value**: Quality assurance
 
 11. **Email Template Versioning**
 
-   - **Status**: No versioning
-   - **Impact**: Track template changes, rollback capability
-   - **Effort**: Medium (4-5 days)
-   - **Business Value**: Change management, audit trail
+- **Status**: No versioning
+- **Impact**: Track template changes, rollback capability
+- **Effort**: Medium (4-5 days)
+- **Business Value**: Change management, audit trail
 
 12. **Email Unsubscribe Management**
 
-   - **Status**: Not implemented
-   - **Impact**: Compliance with email regulations
-   - **Effort**: Medium (3-4 days)
-   - **Business Value**: Legal compliance, user trust
+- **Status**: Not implemented
+- **Impact**: Compliance with email regulations
+- **Effort**: Medium (3-4 days)
+- **Business Value**: Legal compliance, user trust
 
 ### Recommended Implementation Roadmap
 
@@ -1054,9 +1045,9 @@ interface EmailRecipientOptions {
 
 1. **Async Email Sending**
 
-   -  Already implemented (non-blocking)
-   -  Use event-driven architecture
-   -  Don't await email sending in request handlers
+   - Already implemented (non-blocking)
+   - Use event-driven architecture
+   - Don't await email sending in request handlers
 
 2. **Template Caching**
 
@@ -1086,9 +1077,9 @@ interface EmailRecipientOptions {
 
 **Horizontal Scaling:**
 
--  Stateless service design enables easy scaling
--  Event-driven architecture supports distributed processing
--  Queue system (when implemented) enables worker scaling
+- Stateless service design enables easy scaling
+- Event-driven architecture supports distributed processing
+- Queue system (when implemented) enables worker scaling
 
 **Rate Limiting:**
 
@@ -1149,19 +1140,19 @@ The Email Module provides a robust, production-ready email delivery system with 
 
 **Key Strengths:**
 
--  Provider-agnostic architecture (BaseEmail)
--  Template-based design (Handlebars)
--  Full internationalization support
--  Event-driven integration
--  Comprehensive error handling
--  Clean, extensible codebase
+- Provider-agnostic architecture (BaseEmail)
+- Template-based design (Handlebars)
+- Full internationalization support
+- Event-driven integration
+- Comprehensive error handling
+- Clean, extensible codebase
 
 **Areas for Improvement:**
 
--  Email queue system
--  Delivery tracking and analytics
--  Template caching
--  Multi-provider support
+- Email queue system
+- Delivery tracking and analytics
+- Template caching
+- Multi-provider support
 
 **Business Impact:**
 

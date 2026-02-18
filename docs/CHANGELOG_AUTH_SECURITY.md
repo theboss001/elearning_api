@@ -56,9 +56,9 @@ Fixed critical bug where filter was catching all exceptions:
 
 This fixed:
 
-- ✅ 409 Conflict now returns 409 (not 500)
-- ✅ 404 Not Found now returns 404 (not 500)
-- ✅ Translation keys now properly translated
+-  409 Conflict now returns 409 (not 500)
+-  404 Not Found now returns 404 (not 500)
+-  Translation keys now properly translated
 
 ### 4. **Documentation**
 
@@ -71,7 +71,7 @@ Created comprehensive security documentation:
 
 ## Breaking Changes
 
-### ⚠️ Clients Affected
+### Clients Affected
 
 Any client currently sending **both** JWT and API key will receive:
 
@@ -105,20 +105,22 @@ curl -H "Authorization: Bearer <jwt>" \
 **If you're a client sending both credentials:**
 
 1. **Identify your use case:**
+
    - Human user? → Use JWT only
    - Service/automation? → Use API key only
 
 2. **Update your requests:**
 
-   ```bash
-   # Option 1: JWT only (for user actions)
-   curl -H "Authorization: Bearer <jwt>" /instructors
+```bash
+# Option 1: JWT only (for user actions)
+curl -H "Authorization: Bearer <jwt>" /instructors
 
-   # Option 2: API key only (for service actions)
-   curl -H "x-api-key: <key>" /instructors
-   ```
+# Option 2: API key only (for service actions)
+curl -H "x-api-key: <key>" /instructors
+```
 
 3. **Remove redundant credentials:**
+
    - Don't send both headers
    - Choose one authentication method per request
 
@@ -128,27 +130,27 @@ curl -H "Authorization: Bearer <jwt>" \
 
 ### 1. **Attack Surface Reduction**
 
-- ❌ Prevents credential stuffing (testing JWT + API key combinations)
-- ❌ Eliminates confused deputy attacks
-- ❌ Blocks privilege escalation via credential mixing
+-  Prevents credential stuffing (testing JWT + API key combinations)
+-  Eliminates confused deputy attacks
+-  Blocks privilege escalation via credential mixing
 
 ### 2. **Clear Audit Trail**
 
-- ✅ One request = One actor
-- ✅ No ambiguity in "who did what"
-- ✅ Simplified compliance reporting
+-  One request = One actor
+-  No ambiguity in "who did what"
+-  Simplified compliance reporting
 
 ### 3. **Standards Compliance**
 
-- ✅ Follows AWS IAM single-credential principle
-- ✅ Aligns with GitHub API authentication
-- ✅ Matches Stripe API security model
+-  Follows AWS IAM single-credential principle
+-  Aligns with GitHub API authentication
+-  Matches Stripe API security model
 
 ### 4. **Monitoring & Detection**
 
-- 🚨 Dual-credential attempts now logged as security events
-- 🚨 Easy to detect suspicious behavior
-- 🚨 Clear signal for potential attacks
+-  Dual-credential attempts now logged as security events
+-  Easy to detect suspicious behavior
+-  Clear signal for potential attacks
 
 ---
 
@@ -216,14 +218,17 @@ If this change causes issues, rollback by reverting the security check:
 ### Metrics to Track
 
 1. **400 Errors on Authentication**
+
    - Spike indicates clients need migration
    - Monitor for 7 days post-deployment
 
 2. **Dual-Credential Attempts**
+
    - Log all rejected dual-auth requests
    - Alert if > 10 attempts from same IP in 1 hour
 
 3. **Authentication Success Rate**
+
    - Should remain stable after client migration
    - Drop indicates migration issues
 
@@ -253,11 +258,11 @@ If this change causes issues, rollback by reverting the security check:
 
 ## Next Steps
 
-1. ✅ Deploy to staging
-2. ⏳ Monitor for 48 hours
-3. ⏳ Notify API consumers of breaking change
-4. ⏳ Deploy to production
-5. ⏳ Monitor production for 7 days
+1.  Deploy to staging
+2.  Monitor for 48 hours
+3.  Notify API consumers of breaking change
+4.  Deploy to production
+5.  Monitor production for 7 days
 
 ---
 
@@ -265,6 +270,6 @@ If this change causes issues, rollback by reverting the security check:
 
 Contact:
 
-- Security: <security@example.com>
-- API Support: <api-support@example.com>
+- Security: <mailto:security@example.com>
+- API Support: <mailto:api-support@example.com>
 - Documentation: /docs/AUTHENTICATION_SECURITY.md

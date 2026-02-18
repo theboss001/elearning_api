@@ -37,7 +37,7 @@ The Authentication module is the cornerstone of user security and access control
 
 The Authentication module follows a CQRS (Command Query Responsibility Segregation) pattern with event-driven architecture:
 
-```
+```ini
 ┌─────────────────────────────────────────────────────────────┐
 │                    HTTP Request Layer                         │
 │  POST /auth/signin (email, password, role)                   │
@@ -242,26 +242,29 @@ Centralized JWT token management service.
 1. **Access Token**
 
    - **Purpose**: Short-lived authentication token
-   - **Secret**: `JWT_SECRET` from environment
-   - **Expiration**: `JWT_EXPIRES_IN` (default: 24h)
+   - __Secret__: `JWT_SECRET` from environment
+   - __Expiration__: `JWT_EXPIRES_IN` (default: 24h)
    - **Usage**: Included in `Authorization: Bearer <token>` header
+
 2. **Refresh Token**
 
    - **Purpose**: Long-lived token for obtaining new access tokens
-   - **Secret**: `JWT_REFRESH_SECRET` from environment
-   - **Expiration**: `JWT_REFRESH_EXPIRES_IN` (default: 7d)
-   - **Status**: ⚠️ Generation implemented, validation not yet integrated
+   - __Secret__: `JWT_REFRESH_SECRET` from environment
+   - __Expiration__: `JWT_REFRESH_EXPIRES_IN` (default: 7d)
+   - **Status**:  Generation implemented, validation not yet integrated
+
 3. **Email Verification Token**
 
    - **Purpose**: Verify user email addresses
-   - **Secret**: `JWT_EMAIL_VERIFICATION_SECRET`
-   - **Expiration**: `JWT_EMAIL_VERIFICATION_EXPIRES_IN`
+   - __Secret__: `JWT_EMAIL_VERIFICATION_SECRET`
+   - __Expiration__: `JWT_EMAIL_VERIFICATION_EXPIRES_IN`
    - **Usage**: Sent in verification emails
+
 4. **Password Reset Token**
 
    - **Purpose**: Secure password reset links
-   - **Secret**: `JWT_PASSWORD_RESET_SECRET`
-   - **Expiration**: `JWT_PASSWORD_RESET_EXPIRES_IN`
+   - __Secret__: `JWT_PASSWORD_RESET_SECRET`
+   - __Expiration__: `JWT_PASSWORD_RESET_EXPIRES_IN`
    - **Usage**: Sent in password reset emails
 
 **Methods:**
@@ -327,7 +330,7 @@ Saga pattern implementation for coordinating multiple actions after login.
 
 ### Login Flow
 
-```
+```ini
 1. Client Request
    POST /auth/signin
    {
@@ -367,7 +370,7 @@ Saga pattern implementation for coordinating multiple actions after login.
 
 ### Token Validation Flow
 
-```
+```ini
 1. Protected Request
    GET /api/users/profile
    Authorization: Bearer <token>
@@ -412,7 +415,7 @@ The authentication module supports three distinct user types:
 - **Entity**: `AdministratorEntity`
 - **Repository**: `AdministratorRepository`
 - **Use Case**: System administrators
-- **Status Validation**: ✅ Checks `isLocked` and `isActive`
+- **Status Validation**:  Checks `isLocked` and `isActive`
 - **Token Entity Type**: `"Administrator"`
 
 **Multi-Entity Design:**
@@ -448,8 +451,8 @@ The JWT token includes an `entityType` field that allows the guard to load the c
 
 1. **Generation**: Created on successful login
 2. **Validation**: Verified on each protected request
-3. **Expiration**: Tokens expire based on `JWT_EXPIRES_IN` setting
-4. **Refresh**: ⚠️ Refresh token flow not yet implemented
+3. __Expiration__: Tokens expire based on `JWT_EXPIRES_IN` setting
+4. **Refresh**:  Refresh token flow not yet implemented
 
 ### Security Considerations
 
@@ -458,20 +461,23 @@ The JWT token includes an `entityType` field that allows the guard to load the c
    - Never stored in localStorage (recommendation)
    - Stored in httpOnly cookies (recommendation for web)
    - Stored in secure storage (mobile apps)
+
 2. **Token Transmission**:
 
    - Always over HTTPS
    - In Authorization header (not URL parameters)
+
 3. **Token Validation**:
 
    - Signature verification
    - Expiration checking
    - Entity existence validation
    - Entity status validation
+
 4. **Token Rotation**:
 
    - Refresh token mechanism not yet implemented
-   -  Planned for future release
+   - Planned for future release
 
 ---
 
@@ -899,18 +905,21 @@ UserEntity {
    - **Impact**: Improved security and user experience
    - **Effort**: Medium (3-4 days)
    - **Business Value**: Reduced token exposure, better UX
+
 2. **Multi-Factor Authentication (MFA)**
 
    - **Status**: Not implemented
    - **Impact**: Enhanced security for sensitive accounts
    - **Effort**: High (7-10 days)
    - **Business Value**: Compliance, security hardening
+
 3. **Account Lockout**
 
    - **Status**: Not implemented
    - **Impact**: Brute force protection
    - **Effort**: Medium (2-3 days)
    - **Business Value**: Security protection
+
 4. **Password Strength Validation**
 
    - **Status**: Basic validation
@@ -926,18 +935,21 @@ UserEntity {
    - **Impact**: Improved user experience, faster onboarding
    - **Effort**: High (7-10 days)
    - **Business Value**: User acquisition, convenience
+
 6. **Session Management**
 
    - **Status**: Stateless (JWT only)
    - **Impact**: Active session tracking, device management
    - **Effort**: Medium (4-5 days)
    - **Business Value**: Security monitoring, user control
+
 7. **Password Reset Flow**
 
    - **Status**: Token generation exists, flow incomplete
    - **Impact**: Self-service password recovery
    - **Effort**: Medium (2-3 days)
    - **Business Value**: Reduced support burden
+
 8. **Remember Me Functionality**
 
    - **Status**: Not implemented
@@ -953,24 +965,27 @@ UserEntity {
    - **Impact**: Modern authentication method
    - **Effort**: High (10-14 days)
    - **Business Value**: Cutting-edge UX
+
 10. **Magic Link Authentication**
 
-    - **Status**: Not implemented
-    - **Impact**: Passwordless login option
-    - **Effort**: Medium (3-4 days)
-    - **Business Value**: User convenience, security
+   - **Status**: Not implemented
+   - **Impact**: Passwordless login option
+   - **Effort**: Medium (3-4 days)
+   - **Business Value**: User convenience, security
+
 11. **Device Fingerprinting**
 
-    - **Status**: Basic device ID support
-    - **Impact**: Enhanced fraud detection
-    - **Effort**: Medium (3-4 days)
-    - **Business Value**: Security monitoring
+   - **Status**: Basic device ID support
+   - **Impact**: Enhanced fraud detection
+   - **Effort**: Medium (3-4 days)
+   - **Business Value**: Security monitoring
+
 12. **Login History Dashboard**
 
-    - **Status**: Data captured, no UI
-    - **Impact**: User visibility into account activity
-    - **Effort**: Medium (4-5 days)
-    - **Business Value**: User trust, security awareness
+   - **Status**: Data captured, no UI
+   - **Impact**: User visibility into account activity
+   - **Effort**: Medium (4-5 days)
+   - **Business Value**: User trust, security awareness
 
 ### Recommended Implementation Roadmap
 
@@ -1044,22 +1059,26 @@ UserEntity {
    - Index on `email` column (for user lookup)
    - Index on `id` column (for entity lookup)
    - Consider composite index on `(email, is_active)` for login queries
+
 2. **Caching Strategy**
 
    - **Recommendation**: Cache user entities after login
    - **TTL**: 5-15 minutes
    - **Cache Key**: `user:${userId}`
    - **Expected Improvement**: 30-50% reduction in database queries
+
 3. **Password Hashing**
 
    - **Current**: bcrypt with configurable rounds
    - **Recommendation**: Use 10-12 rounds (balance security/performance)
    - **Future**: Consider Argon2 for better performance
+
 4. **Token Caching**
 
    - **Recommendation**: Cache validated token payloads
    - **TTL**: Token expiration time
    - **Expected Improvement**: 50-70% reduction in database queries
+
 5. **Connection Pooling**
 
    - **Current**: TypeORM default pooling
@@ -1094,11 +1113,13 @@ UserEntity {
    - Test with 100 concurrent logins
    - Measure latency and error rates
    - Identify bottlenecks
+
 2. **Stress Testing**
 
    - Gradually increase to 1,000+ concurrent logins
    - Monitor database connection pool
    - Test password hashing performance
+
 3. **Endurance Testing**
 
    - Run sustained load for 1+ hours

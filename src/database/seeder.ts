@@ -1,19 +1,17 @@
 import { config } from 'dotenv';
 
-// Import other modules
 import { CountriesSeed } from './seeds/countries-seed';
 import { RolesSeed } from './seeds/roles-seed';
 import { DataSource } from 'typeorm';
 import { join } from 'path';
-// Load environment-specific config FIRST
+
 const env = process.env.NODE_ENV || 'development';
 
-// Clear existing env vars and reload from the correct files
 delete require.cache[require.resolve('dotenv/config')];
 config({ path: `.env.${env}`, override: true });
 config({ path: '.env' });
 
-// Create datasource with properly loaded environment variables
+
 const toBool = (value?: string | boolean | null) => {
 	if (typeof value === 'boolean') {
 		return value;

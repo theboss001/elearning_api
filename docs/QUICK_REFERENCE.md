@@ -1,8 +1,9 @@
 # Configuration Quick Reference
 
-## 🚀 Quick Start
+## Quick Start
 
 ### 1. Environment Setup
+
 ```bash
 # Ensure .env.development is in project root
 cp src/.env.development .env.development
@@ -12,6 +13,7 @@ npm run start:dev
 ```
 
 ### 2. Access Configuration
+
 ```typescript
 // Environment
 const port = this.configService.get<number>('ENVIRONMENT.APP_PORT');
@@ -25,8 +27,9 @@ const dbPort = this.configService.get<number>('DATABASE.port');
 const features = this.featureService.getFeatures();
 ```
 
-## 📁 File Structure
-```
+## File Structure
+
+```ini
 .env.development          # Environment variables (ROOT)
 src/
 ├── main.ts              # Dotenv configuration
@@ -37,7 +40,7 @@ src/
 │   └── features-toogle/
 ```
 
-## 🔧 Key Configuration Files
+## Key Configuration Files
 
 | File | Purpose | Key Changes |
 |------|---------|-------------|
@@ -46,18 +49,21 @@ src/
 | `src/config/config.module.ts` | Config module setup | Multiple env file paths |
 | `src/config/environment-config/environment.config.ts` | Environment config | Added fallback values |
 
-## 🚨 Common Issues & Fixes
+## Common Issues & Fixes
 
 ### Issue: Environment variables undefined
+
 **Fix**: Ensure `.env.development` is in project root, not in `src/`
 
 ### Issue: namingStrategy validation error
+
 **Fix**: Already resolved - converts string to object automatically
 
 ### Issue: Feature toggle type errors
+
 **Fix**: Already resolved - updated interfaces and service methods
 
-## 📋 Environment Variables
+## Environment Variables
 
 | Variable | Default | Description |
 |----------|---------|-------------|
@@ -72,7 +78,7 @@ src/
 | `APP_COPYRIGHT` | `2024` | Copyright year |
 | `APP_CONTACT` | `dev@example.com` | Contact email |
 
-## 🗄️ Database Configuration
+## Database Configuration
 
 | Variable | Default | Description |
 |----------|---------|-------------|
@@ -84,7 +90,7 @@ src/
 | `DATABASE_SYNCHRONIZE` | `true` | Auto-sync schema |
 | `DATABASE_LOGGING` | `false` | Enable SQL logging |
 
-## ⚙️ Feature Toggles
+## Feature Toggles
 
 | Method | Returns | Description |
 |--------|---------|-------------|
@@ -93,14 +99,15 @@ src/
 | `getFeaturesByEnabled(enabled)` | `FeatureToogleConfig[]` | Features by enabled state |
 | `getFeature(featureName)` | `FeatureToogleConfig` | Single feature |
 
-## 🔍 Validation
+## Validation
 
 All configurations are validated using `class-validator`:
+
 - **Environment**: Required fields with fallbacks
 - **Database**: Complex object validation
 - **Features**: Flexible configuration validation
 
-## 🚀 Development Commands
+## Development Commands
 
 ```bash
 # Start development server
@@ -116,13 +123,13 @@ npm run lint
 npm run test
 ```
 
-## 📚 Related Documentation
+## Related Documentation
 
 - [Configuration Setup Documentation](./CONFIGURATION_SETUP.md) - Detailed setup guide
 - [NestJS Configuration](https://docs.nestjs.com/techniques/configuration) - Official docs
 - [Class Validator](https://github.com/typestack/class-validator) - Validation library
 
-## 🆘 Need Help?
+## Need Help?
 
 1. Check console output for configuration loading logs
 2. Verify `.env.development` file location and content
