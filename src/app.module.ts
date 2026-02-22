@@ -1,30 +1,30 @@
-import { Module } from '@nestjs/common';
-import { CqrsModule } from '@nestjs/cqrs';
-import { AppService } from './app.service';
-import { AppConfigModule } from './config/config.module';
-import { TypeOrmModule } from '@nestjs/typeorm';
-import { DatabaseConfigService } from '@config/database-config/database-config.service';
-import { AppProvidersTokens } from '@utils/app-constants';
+import { ActivityLogModule } from '@app/activity-log';
+import { CountriesModule } from '@app/countries';
+import { FeaturesModule } from '@app/features';
+import { InstructorsModule } from '@app/instructors';
+import { LanguagesModule } from '@app/languages';
+import { PaymentMethodsModule } from '@app/payment-methods';
+import { TaxesModule } from '@app/taxes';
+import { UsersModule } from '@app/users';
+import { AuthModule } from '@common/auth/auth.module';
+import { EmailModule } from '@common/email';
+import { AppConfigModule } from '@config/config.module';
 import { DatabaseConfigModule } from '@config/database-config/database-config.module';
-import { CountriesModule } from '@modules/countries';
-import { LanguagesModule } from '@modules/languages';
-import { PaymentMethodsModule } from '@modules/payment-methods';
-import { TaxesModule } from '@modules/taxes';
-import { FeaturesModule } from '@modules/features/features.module';
-import { InstructorsModule } from '@modules/instructors';
-import { AppController } from '@controllers/app';
+import { DatabaseConfigService } from '@config/database-config/database-config.service';
+import { EnvironmentConfigModule } from '@config/environment-config';
 import { I18nConfigModule } from '@config/i18n';
-import { AppTranslationModule } from '@services/i18n';
 import { ExceptionsModule } from '@exceptions/Exceptions.module';
 import { AppFiltersModule } from '@filters/filters.module';
-import { SentryModule } from '@sentry/nestjs/setup';
-import { UsersModule } from '@modules/users';
-import { AuthModule } from '@modules/auth/auth.module';
-import { EmailModule } from '@modules/email';
-import { ActivityLogModule } from '@modules/activity-log/activity-log.module';
-import { RepositoriesModule } from '@repositories/repositories.module';
-import { EnvironmentConfigModule } from '@config/environment-config';
 import { GuardsModule } from '@guards/guards.module';
+import { Module } from '@nestjs/common';
+import { CqrsModule } from '@nestjs/cqrs';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { RepositoriesModule } from '@repositories/repositories.module';
+import { SentryModule } from '@sentry/nestjs/setup';
+import { AppTranslationModule } from '@services/i18n';
+import { AppProvidersTokens } from '@utils/app-constants';
+import { AppService } from './app.service';
+
 @Module({
 	imports: [
 		SentryModule.forRoot(),
@@ -55,7 +55,7 @@ import { GuardsModule } from '@guards/guards.module';
 		EmailModule,
 		ActivityLogModule,
 	],
-	controllers: [AppController],
+	controllers: [],
 	providers: [AppService],
 })
 export class AppModule {}

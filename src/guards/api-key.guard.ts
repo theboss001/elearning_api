@@ -1,52 +1,12 @@
-import {
-	Injectable,
-	ExecutionContext,
-	UnauthorizedException,
-	CanActivate,
-	ForbiddenException,
-	Inject,
-} from '@nestjs/common';
+import { SERVICE_TYPE_KEY } from "@common/decorators";
+import { EnvironmentConfigService } from "@config/environment-config";
+import { ServiceType } from "@entities/api-key.entity";
+import { Injectable, CanActivate, Inject, ExecutionContext, UnauthorizedException, ForbiddenException } from "@nestjs/common";
+import { Reflector } from "@nestjs/core";
+import { ApiKeyRepository } from "@repositories/api-key-repository";
+import { AppProvidersTokens } from "@utils/app-constants";
 import { Request } from 'express';
-import { Reflector } from '@nestjs/core';
-import { EnvironmentConfigService } from '@config/environment-config';
-import { ApiKeyRepository } from '@repositories/api-key-repository';
-import { ServiceType } from '@entities/api-key.entity';
-import { SERVICE_TYPE_KEY } from 'src/decorators/service-type.decorator';
-import { AppProvidersTokens } from '@utils/app-constants';
 
-/**
- * API Key Guard
- *
- * Authenticates external services, schedulers, and agents using API keys.
- * API keys are passed via the `x-api-key` header.
- *
- * Flow:
- * 1. Extract API key from `x-api-key` header
- * 2. Validate key against ApiKeyRepository
- * 3. Check if key is active and not expired
- * 4. Verify service has required permissions
- * 5. Attach service info to request.service
- *
- * @example
- * ```typescript
- * @UseGuards(ApiKeyGuard)
- * @Post('webhooks/process')
- * async processWebhook(@Body() payload: any, @Req() req: Request) {
- *   const service = req['service'];
- *   // Process webhook from external service
- * }
- * ```
- *
- * @example With specific service type check
- * ```typescript
- * @UseGuards(ApiKeyGuard)
- * @RequireServiceType(ServiceType.SCHEDULER)
- * @Post('scheduled-tasks/run')
- * async runScheduledTask() {
- *   // Only scheduler service can trigger this
- * }
- * ```
- */
 @Injectable()
 export class ApiKeyGuard implements CanActivate {
 	constructor(

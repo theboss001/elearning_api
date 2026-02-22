@@ -1,58 +1,20 @@
-import {
-	Injectable,
-	ExecutionContext,
-	UnauthorizedException,
-	CanActivate,
-	Inject,
-} from '@nestjs/common';
-import { Reflector } from '@nestjs/core';
+import { IS_PUBLIC_KEY } from "@common/decorators";
+import { AppJwtService } from "@config/app-jwt";
+import { RoleName } from "@entities/role.entity";
+import { UserEntity } from "@entities/user.entity";
+import { ExceptionsService } from "@exceptions/exceptions.service";
+import { AuthContext } from "@interfaces/auth";
+import { Injectable, CanActivate, Inject, ExecutionContext, UnauthorizedException } from "@nestjs/common";
+import { Reflector } from "@nestjs/core";
+import { UserRepository } from "@repositories/user-repository";
+import { AppProvidersTokens } from "@utils/app-constants";
+import { AppRole } from "./roles.guard";
 import { Request } from 'express';
-import { AppJwtService } from '@config/app-jwt';
-import { UserRepository } from '@repositories/user-repository';
-import { AppProvidersTokens } from '@utils/app-constants';
-import { IS_PUBLIC_KEY } from 'src/decorators/public.decorator';
-import { UserEntity } from '@entities/user.entity';
-import { RoleName } from '@entities/role.entity';
-import { AppRole } from './roles.guard';
-import { AuthContext } from '@interfaces/auth';
-import { ExceptionsService } from '@exceptions/exceptions.service';
 
-/**
- * Entity type discriminator for JWT tokens (kept for backward compatibility)
- */
+
 type EntityType = 'User' | 'Instructor' | 'Administrator';
 
-/**
- * Unified Authentication Guard
- *
- * Supports two MUTUALLY EXCLUSIVE authentication strategies:
- * 1. JWT Bearer tokens (for users/instructors/admins)
- * 2. API Keys (for services - delegates to ApiKeyGuard)
- *
- * Security Model (Option A - Strict Exclusivity):
- * - Rejects requests with BOTH JWT and API key (ambiguous authentication)
- * - Enforces single-actor principle (one identity per request)
- * - Prevents credential stuffing and confused deputy attacks
- *
- * Flow:
- * 1. Check if route is marked as @Public() - skip auth if true
- * 2. Extract both Bearer token and x-api-key header
- * 3. If BOTH present → 400 Bad Request (security)
- * 4. If Bearer token present → validate JWT and attach user
- * 5. If x-api-key present → delegate to ApiKeyGuard
- * 6. If neither present → 401 Unauthorized
- *
- * Usage:
- * - Applied globally via APP_GUARD
- * - Routes with @UseGuards(ApiKeyGuard) accept JWT OR API Key (not both)
- * - Routes without ApiKeyGuard accept only JWT
- * - Skip all auth: @Public()
- *
- * Standards compliance:
- * - Single-actor principle (AWS IAM, GitHub Apps)
- * - Fail-fast on ambiguous authentication
- * - Clear audit trail (one action = one identity)
- */
+
 @Injectable()
 export class JwtAuthGuard implements CanActivate {
 	constructor(
