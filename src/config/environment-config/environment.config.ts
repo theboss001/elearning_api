@@ -6,13 +6,7 @@ export const environmentConfig = registerAs('environment', () => {
 		nodeEnv: process.env.NODE_ENV,
 		appEnv: process.env.APP_ENV,
 		appPort: parseInt(process.env.APP_PORT),
-		appName: process.env.APP_NAME,
-		appDescription: process.env.APP_DESCRIPTION,
-		appVersion: process.env.APP_VERSION,
-		appAuthor: process.env.APP_AUTHOR,
-		appLicence: process.env.APP_LICENSE,
-		appCopyright: process.env.APP_COPYRIGHT,
-		appContact: process.env.APP_CONTACT,
+		appHost: process.env.APP_HOST,
 	};
 	return validateEnvironment(config);
 });

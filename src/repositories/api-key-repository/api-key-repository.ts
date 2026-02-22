@@ -14,8 +14,6 @@ export class ApiKeyRepository extends TypeormRepository<ApiKeyEntity> implements
 		super(apiKeyRepository);
 	}
 
-	// ==================== API Key Specific Methods ====================
-
 	async findByKey(key: string): Promise<ApiKeyEntity | null> {
 		return this.apiKeyRepository.findOne({
 			where: { key },
@@ -40,7 +38,6 @@ export class ApiKeyRepository extends TypeormRepository<ApiKeyEntity> implements
 			return null;
 		}
 
-		// Check if key is valid
 		if (!apiKey.isValid()) {
 			return null;
 		}
@@ -55,8 +52,6 @@ export class ApiKeyRepository extends TypeormRepository<ApiKeyEntity> implements
 		apiKey.updateLastUsed(ip);
 		await this.apiKeyRepository.save(apiKey);
 	}
-
-	// ==================== Status Management Methods ====================
 
 	async activateKey(keyId: string): Promise<void> {
 		await this.apiKeyRepository.update(keyId, { isActive: true });
@@ -75,8 +70,6 @@ export class ApiKeyRepository extends TypeormRepository<ApiKeyEntity> implements
 	async extendExpiry(keyId: string, newExpiryDate: Date): Promise<void> {
 		await this.apiKeyRepository.update(keyId, { expiresAt: newExpiryDate });
 	}
-
-	// ==================== Permission Methods ====================
 
 	async addPermission(keyId: string, permission: string): Promise<void> {
 		const apiKey = await this.findById(keyId);
@@ -107,8 +100,6 @@ export class ApiKeyRepository extends TypeormRepository<ApiKeyEntity> implements
 
 		return (apiKey.permissions || []).includes(permission);
 	}
-
-	// ==================== Query Methods ====================
 
 	async findActiveKeys(): Promise<ApiKeyEntity[]> {
 		return this.apiKeyRepository.find({
@@ -145,7 +136,6 @@ export class ApiKeyRepository extends TypeormRepository<ApiKeyEntity> implements
 			.getMany();
 	}
 
-	// ==================== Analytics Methods ====================
 
 	async getApiKeyStats(): Promise<ApiKeyStats> {
 		const totalKeys = await this.count();
@@ -215,8 +205,6 @@ export class ApiKeyRepository extends TypeormRepository<ApiKeyEntity> implements
 			.orWhere('apiKey.last_used_at IS NULL')
 			.getMany();
 	}
-
-	// ==================== Bulk Operations Methods ====================
 
 	async bulkActivateKeys(keyIds: string[]): Promise<void> {
 		await this.apiKeyRepository.update({ id: In(keyIds) }, { isActive: true });

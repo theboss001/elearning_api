@@ -25,31 +25,7 @@ class AppEnvironmentVariable implements IAppValidationSchema {
 
 	@IsString()
 	@IsNotEmpty()
-	appName: string;
-
-	@IsString()
-	@IsOptional()
-	appDescription?: string;
-
-	@IsString()
-	@IsOptional()
-	appVersion: string;
-
-	@IsString()
-	@IsOptional()
-	appAuthor: string;
-
-	@IsString()
-	@IsOptional()
-	appLicense: string;
-
-	@IsString()
-	@IsOptional()
-	appCopyright: string;
-
-	@IsString()
-	@IsOptional()
-	appContact: string;
+	appHost: string;
 
 	@IsString()
 	@IsOptional()

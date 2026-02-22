@@ -5,12 +5,10 @@ import { RolesSeed } from './seeds/roles-seed';
 import { DataSource } from 'typeorm';
 import { join } from 'path';
 
-const env = process.env.NODE_ENV || 'development';
+const env = process.env.NODE_ENV ?? 'development';
 
-delete require.cache[require.resolve('dotenv/config')];
 config({ path: `.env.${env}`, override: true });
-config({ path: '.env' });
-
+ 
 const toBool = (value?: string | boolean | null) => {
 	if (typeof value === 'boolean') {
 		return value;

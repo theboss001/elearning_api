@@ -15,6 +15,7 @@ async function bootstrap() {
 	const app = await NestFactory.create(AppModule);
 
 	const port = parseInt(process.env.APP_PORT, 10) || 3000;
+	const appHost = process.env.APP_HOST || '0.0.0.0';
 	app.use(cookieParser());
 
 	// Global validation pipe
@@ -61,7 +62,7 @@ async function bootstrap() {
 			name: 'x-api-key',
 			description: 'Provide your API key in the x-api-key header',
 		})
-		.addServer(`http://localhost:${port}`, 'Development server')
+		.addServer(`http://localhost:3002`, 'Development server')
 		.addServer('https://elearning-api-3ixa.onrender.com', 'Production server')
 		.build();
 
@@ -85,10 +86,9 @@ async function bootstrap() {
 		credentials: true,
 	});
 
-	await app.listen(port);
-	// eslint-disable-next-line no-console
-	console.log(`🚀 Application started on http://localhost:${port}`);
-	// eslint-disable-next-line no-console
-	console.log(`📚 Swagger documentation available at http://localhost:${port}/api/docs`);
+	await app.listen(port,appHost, () => {
+		console.log(`🚀 Application started on ${appHost}:${port}`);
+		console.log(`📚 Swagger docs available at ${appHost}:${port}/api/docs`);
+	});
 }
 bootstrap();

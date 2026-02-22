@@ -40,15 +40,14 @@ export class CreateUserHandler
 
 		try {
 			return await this.unitOfWork.executeInTransaction(async manager => {
-				const transactionalUserRepository = this.userRepository.withManager(manager);
-				const transactionalCountriesRepository =
+				const userRepository = this.userRepository.withManager(manager);
+				const countryRepository =
 					this.countriesRepository.withManager(manager);
 
 				const countryId = userData.user.countryId;
 
 				if (countryId) {
-					const country = await transactionalCountriesRepository.findById(countryId);
-
+					const country = await countryRepository.findById(countryId);
 					if (!country) {
 						this.logger.warn(`Country ${countryId} not found while creating user`);
 						this.exceptionService.NotFoundException(
@@ -66,7 +65,7 @@ export class CreateUserHandler
 					);
 				}
 
-				const existingUser = await transactionalUserRepository.findByEmail(
+				const existingUser = await userRepository.findByEmail(
 					userData.user.email,
 				);
 				if (existingUser) {
@@ -79,7 +78,7 @@ export class CreateUserHandler
 				}
 
 				if (userData.user.userName) {
-					const existingByUsername = await transactionalUserRepository.findByUserName(
+					const existingByUsername = await userRepository.findByUserName(
 						userData.user.userName,
 					);
 					if (existingByUsername) {
@@ -94,16 +93,16 @@ export class CreateUserHandler
 					}
 				}
 
-				const user = await transactionalUserRepository.create(userData.user);
+				const user = await userRepository.create(userData.user);
 
-				await transactionalUserRepository.assignRoles(user.id, [RoleName.STUDENT]);
+				await userRepository.assignRoles(user.id, [RoleName.STUDENT]);
 
 				if (userData.profile) {
-					await transactionalUserRepository.updateProfile(user.id, userData.profile);
+					await userRepository.updateProfile(user.id, userData.profile);
 				}
 
 				if (userData.subscription) {
-					await transactionalUserRepository.updateSubscription(
+					await userRepository.updateSubscription(
 						user.id,
 						userData.subscription.subscriptionPlanId || '',
 						userData.subscription.subscriptionStatus || SubscriptionStatusEnum.TRIAL,
@@ -112,12 +111,10 @@ export class CreateUserHandler
 					);
 				}
 
-				// Get the user with country relation for the event
-				const userWithCountry = await transactionalUserRepository.findById(user.id, {
+				const userWithCountry = await userRepository.findById(user.id, {
 					relations: ['country'],
 				});
 
-				//generate JWT token and refresh token
 				const payload = { sub: user.id, email: user.email, role: RoleName.STUDENT };
 				const accessToken = await this.jwtService.generateAccessToken(payload);
 				const refreshToken = await this.jwtService.generateRefreshToken(payload);

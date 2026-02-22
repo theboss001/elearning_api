@@ -157,44 +157,8 @@ export class EnvironmentConfigService
 		}) as APP_ENVIRONMENT;
 	}
 
-	getAppName(): string {
-		return this.configService.get<string>(`environment.appName`, {
-			infer: true,
-		});
-	}
-
-	getAppDescription(): string {
-		return this.configService.get<string>(`environment.appDescription`, {
-			infer: true,
-		});
-	}
-
-	getAppVersion(): string {
-		return this.configService.get<string>(`environment.appVersion`, {
-			infer: true,
-		});
-	}
-
-	getAppAuthor(): string {
-		return this.configService.get<string>(`environment.appAuthor`, {
-			infer: true,
-		});
-	}
-
-	getAppLicense(): string {
-		return this.configService.get<string>(`environment.appLicense`, {
-			infer: true,
-		});
-	}
-
-	getAppCopyright(): string {
-		return this.configService.get<string>(`environment.appCopyright`, {
-			infer: true,
-		});
-	}
-
-	getAppContact(): string {
-		return this.configService.get<string>(`environment.appContact`, {
+	getAppHost(): string {
+		return this.configService.get<string>(`environment.appHost`, {
 			infer: true,
 		});
 	}

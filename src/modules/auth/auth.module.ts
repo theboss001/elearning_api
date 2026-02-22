@@ -26,7 +26,6 @@ import { AppJwtModule } from '@config/app-jwt';
 import { EnvironmentConfigModule } from '@config/environment-config';
 import { RepositoriesModule } from '@repositories/repositories.module';
 
-//handlers imports
 const handlers = [
 	UserLogInHandler,
 	UpdateUserLastLoginHandler,
