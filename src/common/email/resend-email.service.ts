@@ -1,6 +1,5 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { BaseEmail } from './base-email';
-import { EnvironmentConfigService } from '@config/environment-config';
 import { Resend } from 'resend';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppTranslationService } from '@services/i18n';
@@ -9,6 +8,7 @@ import Handlebars from 'handlebars';
 import { AppProvidersTokens } from '@utils/app-constants';
 import * as path from 'path';
 import * as fs from 'node:fs';
+import { EnvironmentConfigService } from '@common/config';
 
 @Injectable()
 export class ResendEmailService extends BaseEmail {

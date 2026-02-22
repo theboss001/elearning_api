@@ -1,18 +1,15 @@
-import { ICommandHandler, CommandHandler, EventBus } from '@nestjs/cqrs';
-import { UserLogInCommand } from '../cmd/user-login.command';
-import {
-	LoginResponse,
-	LoginErrorResponse,
-	PasswordValidationErrorResponse,
-} from '@interfaces/auth';
-import { IUser } from '@interfaces/index';
-import { UserRepository } from '@repositories/user-repository';
-import { ExceptionsService } from '@exceptions/exceptions.service';
-import { AppProvidersTokens } from '@utils/app-constants';
-import { Inject, Logger } from '@nestjs/common';
-import { AppTranslationService } from '@services/i18n/app-translation.service';
-import { AppJwtService } from '@config/app-jwt';
-import { UserLogInEvent } from '../../events';
+import { UserLogInEvent } from "@common/auth/events";
+import { AppJwtService } from "@common/config";
+import { ExceptionsService } from "@exceptions/exceptions.service";
+import { LoginResponse, LoginErrorResponse, PasswordValidationErrorResponse } from "@interfaces/auth";
+import { IUser } from "@interfaces/index";
+import { Logger, Inject } from "@nestjs/common";
+import { CommandHandler, ICommandHandler, EventBus } from "@nestjs/cqrs";
+import { UserRepository } from "@repositories/user-repository";
+import { AppTranslationService } from "@services/i18n";
+import { AppProvidersTokens } from "@utils/app-constants";
+import { UserLogInCommand } from "../cmd";
+
 
 @CommandHandler(UserLogInCommand)
 export class UserLogInHandler implements ICommandHandler<UserLogInCommand, LoginResponse<IUser>> {

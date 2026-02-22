@@ -1,4 +1,3 @@
-import { EnvironmentConfigModule } from '@config/environment-config';
 import { SupportedLanguageEntity } from '@entities/supported-language.entity';
 import { ExceptionsModule } from '@exceptions/Exceptions.module';
 import { Module } from '@nestjs/common';
@@ -7,6 +6,7 @@ import { RepositoriesModule } from '@repositories/repositories.module';
 import { AppTranslationModule } from '@services/i18n';
 import { LanguagesController } from './languages.controller';
 import { LanguagesService } from './languages.service';
+import { EnvironmentConfigModule } from '@common/config';
 
 @Module({
 	imports: [

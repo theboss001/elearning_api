@@ -1,5 +1,4 @@
 import { Module } from "@nestjs/common";
-import { EnvironmentConfigModule } from "@config/environment-config";
 import { CountryEntity } from "@entities/country.entity";
 import { TaxeEntity } from "@entities/taxe.entity";
 import { ExceptionsService } from "@exceptions/exceptions.service";
@@ -11,6 +10,7 @@ import { TaxesRepository } from "@repositories/taxes-repository";
 import { UnitOfWorkService } from "@repositories/unit-of-work";
 import { CreateTaxHandler, UpdateTaxHandler, DeleteTaxHandler, GetAllTaxesHandler, GetTaxesByCountryHandler } from "./handlers";
 import { TaxesController } from "./taxes.controller";
+import { EnvironmentConfigModule } from "@common/config";
 
 
 const CommandHandlers = [CreateTaxHandler, UpdateTaxHandler, DeleteTaxHandler];

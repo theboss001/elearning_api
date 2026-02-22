@@ -1,6 +1,6 @@
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AuthContext } from '@interfaces/auth';
-import { AppRole } from '@guards/roles.guard';
+import { AppRole } from '@common/guards/roles.guard';
 
 export const assertAdminAccess = (
 	authContext: AuthContext | undefined,

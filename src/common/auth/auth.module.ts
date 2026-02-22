@@ -1,7 +1,6 @@
-import { Module } from "@nestjs/common";
+import { Module } from '@nestjs/common';
+import { AppJwtModule, EnvironmentConfigModule } from "@common/config";
 import { EmailModule } from "@common/email";
-import { AppJwtModule } from "@config/app-jwt";
-import { EnvironmentConfigModule } from "@config/environment-config";
 import { AdminProfileEntity } from "@entities/admin-profile.entity";
 import { AdminRoleEntity } from "@entities/admin-role.entity";
 import { InstructorProfileEntity } from "@entities/instructor-profile.entity";
@@ -19,6 +18,7 @@ import { AuthController } from "./auth.controller";
 import { UserLogInHandler, UpdateUserLastLoginHandler, InstructorLogInHandler, InstructorSignupHandler, CreateRefreshTokenHandler } from "./commands/handlers";
 import { UserLogInEventHandler } from "./events";
 import { UserLoginSaga } from "./sagas";
+
 
 
 const handlers = [

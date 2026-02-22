@@ -9,13 +9,13 @@ import {
 	GetCountriesWithPaymentMethodsHandler,
 	GetCountryWithAllRelationsHandler,
 } from './handlers';
-import { EnvironmentConfigModule } from '@config/environment-config';
 import { CountryEntity } from '@entities/index';
 import { CqrsModule } from '@nestjs/cqrs';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { CountriesRepository } from '@repositories/countries-repository';
 import { RepositoriesModule } from '@repositories/repositories.module';
 import { CountriesController } from './countries.controller';
+import { EnvironmentConfigModule } from '@common/config';
 
 const QueryHandlers = [
 	GetAllCountriesHandler,

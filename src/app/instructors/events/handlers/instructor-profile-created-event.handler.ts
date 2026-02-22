@@ -2,8 +2,8 @@ import { CommandBus, EventsHandler, IEventHandler } from '@nestjs/cqrs';
 import { InstructorProfileCreatedEvent } from '../cmd/instructor-profile-created.event';
 import { Inject, Logger } from '@nestjs/common';
 import { SendInstructorWelcomeEmailCommand } from '@common/email';
-import { EnvironmentConfigService } from '@config/environment-config';
 import { AppProvidersTokens } from '@utils/app-constants';
+import { EnvironmentConfigService } from '@common/config';
 
 @EventsHandler(InstructorProfileCreatedEvent)
 export class InstructorProfileCreatedEventHandler

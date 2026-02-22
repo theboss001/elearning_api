@@ -36,11 +36,10 @@ import {
 } from './handlers';
 import { ExceptionsModule } from '@exceptions/Exceptions.module';
 import { RepositoriesModule } from '@repositories/repositories.module';
-import { AppJwtModule } from '@config/app-jwt';
-import { EnvironmentConfigModule } from '@config/environment-config';
 import { InstructorProfileCreatedEventHandler } from './events/handlers/instructor-profile-created-event.handler';
 import { InstructorProfileCreationFailedEventHandler } from './events/handlers/instructor-profile-creation-failed-event.handler';
 import { InstructorsSaga } from './instructors.saga';
+import { AppJwtModule, EnvironmentConfigModule } from '@common/config';
 
 
 const QueryHandlers = [

@@ -18,8 +18,8 @@ import {
 	GrowthStats,
 	ReferralStats,
 } from '@repositories/user-repository/user-repository.interface';
-import { AdminGuard } from '@guards/admin.guard';
-import { RolesGuard, AppRole } from '@guards/roles.guard';
+import { AdminGuard } from '@common/guards/admin.guard';
+import { RolesGuard, AppRole } from '@common/guards/roles.guard';
 import { Roles } from 'src/common/decorators/roles.decorator';
 import { AuthContext } from '@interfaces/auth';
 

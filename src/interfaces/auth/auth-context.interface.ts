@@ -1,4 +1,4 @@
-import { AppRole } from '@guards/roles.guard';
+import { AppRole } from '@common/guards/roles.guard';
 
 export interface AuthContext {
 	actorId: string;

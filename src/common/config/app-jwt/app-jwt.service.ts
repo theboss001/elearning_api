@@ -1,11 +1,11 @@
 import { Inject, Injectable, UnauthorizedException } from '@nestjs/common';
-import { EnvironmentConfigService } from '@config/environment-config';
 import { AppProvidersTokens } from '@utils/app-constants';
 import { JwtService } from '@nestjs/jwt';
 import * as jwt from 'jsonwebtoken';
 import * as moment from 'moment';
 
 import { StringValue } from 'ms';
+import { EnvironmentConfigService } from '../environment-config';
 
 @Injectable()
 export class AppJwtService {

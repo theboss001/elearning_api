@@ -1,6 +1,6 @@
 import { CreateUserCommand } from "@app/users/commands";
 import { UserRegistrationEvent } from "@app/users/events";
-import { AppJwtService } from "@config/app-jwt";
+import { AppJwtService } from "@common/config";
 import { RoleName } from "@entities/role.entity";
 import { UserEntity } from "@entities/user.entity";
 import { SubscriptionStatusEnum } from "@enums/entities-enums";

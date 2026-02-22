@@ -1,10 +1,10 @@
 import { UserLogInEvent } from '..';
 import { EventsHandler, IEventHandler } from '@nestjs/cqrs';
 import { ResendEmailService } from '@common/email';
-import { EnvironmentConfigService } from '@config/environment-config';
 import { AppTranslationService } from '@services/i18n';
 import { Inject, Logger } from '@nestjs/common';
 import { AppProvidersTokens } from '@utils/app-constants';
+import { EnvironmentConfigService } from '@common/config';
 
 @EventsHandler(UserLogInEvent)
 export class UserLogInEventHandler implements IEventHandler<UserLogInEvent> {

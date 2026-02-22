@@ -28,7 +28,7 @@ import {
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { RequireServiceType } from '@common/decorators';
 import { ServiceType } from '@entities/api-key.entity';
-import { ApiKeyGuard } from '@guards/api-key.guard';
+import { ApiKeyGuard } from '@common/guards/api-key.guard';
 import { CreateTaxCommand, UpdateTaxCommand, DeleteTaxCommand } from './commands';
 import { CreateTaxDto, TaxResponseDto, UpdateTaxDto } from './dto';
 import { GetAllTaxesQuery, GetTaxesByCountryQuery } from './queries';

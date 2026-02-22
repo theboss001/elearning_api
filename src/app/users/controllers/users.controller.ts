@@ -23,9 +23,9 @@ import {
 	GetUserByEmailOrUserNameQuery,
 	GetAllUsersQuery,
 } from '../queries';
-import { AdminGuard } from '@guards/admin.guard';
+import { AdminGuard } from '@common/guards/admin.guard';
 import { Roles } from 'src/common/decorators/roles.decorator';
-import { RolesGuard, AppRole } from '@guards/roles.guard';
+import { RolesGuard, AppRole } from '@common/guards/roles.guard';
 import { AuthContext } from '@interfaces/auth';
 
 @ApiTags('Users - Core')

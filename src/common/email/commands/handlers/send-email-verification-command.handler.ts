@@ -1,12 +1,11 @@
-import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
-import { HttpException, Inject, Logger } from '@nestjs/common';
-import { SendEmailVerificationCommand } from '../cmd/send-email-verification.command';
+import { AppJwtService, EnvironmentConfigService } from '@common/config';
 import { ResendEmailService } from '@common/email/resend-email.service';
 import { EmailRecipientOptions } from '@interfaces/email';
-import { AppJwtService } from '@config/app-jwt';
-import { EnvironmentConfigService } from '@config/environment-config';
-import { AppProvidersTokens } from '@utils/app-constants';
+import { Logger, Inject, HttpException } from '@nestjs/common';
+import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import { AppTranslationService } from '@services/i18n';
+import { AppProvidersTokens } from '@utils/app-constants';
+import { SendEmailVerificationCommand } from '../cmd';
 
 @CommandHandler(SendEmailVerificationCommand)
 export class SendEmailVerificationCommandHandler

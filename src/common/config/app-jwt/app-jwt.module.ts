@@ -1,8 +1,8 @@
 import { Module } from '@nestjs/common';
-import { AppJwtService } from './app-jwt.service';
 import { JwtModule } from '@nestjs/jwt';
-import { EnvironmentConfigModule } from '@config/environment-config';
 import { AppProvidersTokens } from '@utils/app-constants';
+import { EnvironmentConfigModule } from '../environment-config';
+import { AppJwtService } from './app-jwt.service';
 
 @Module({
 	imports: [

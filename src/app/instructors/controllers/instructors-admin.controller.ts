@@ -1,16 +1,48 @@
-import { RequireServiceType, Roles, CurrentLanguage } from "@common/decorators";
-import { ServiceType } from "@entities/api-key.entity";
-import { AdminRolesGuard } from "@guards/admin-roles.guard";
-import { AdminGuard } from "@guards/admin.guard";
-import { ApiKeyGuard } from "@guards/api-key.guard";
-import { AppRole } from "@guards/roles.guard";
-import { UseGuards, Controller, Get, Query, Param, Post, HttpCode, HttpStatus, Body, Put } from "@nestjs/common";
-import { CommandBus, QueryBus } from "@nestjs/cqrs";
-import { ApiTags, ApiSecurity, ApiOperation, ApiOkResponse, ApiBadRequestResponse, ApiParam, ApiCreatedResponse, ApiConflictResponse } from "@nestjs/swagger";
-import { CreateInstructorCommand, UpdateInstructorCommand } from "../commands";
-import { InstructorPaginatedResponseDto, InstructorQueryDto, InstructorStatisticsDto, InstructorPerformanceDto, InstructorResponseDto, CreateInstructorDto, UpdateInstructorDto } from "../dto";
-import { GetAllInstructorsQuery, GetInstructorStatisticsQuery, GetPendingVerificationInstructorsQuery, GetInstructorPerformanceQuery } from "../queries";
-
+import { RequireServiceType, Roles, CurrentLanguage } from '@common/decorators';
+import { ServiceType } from '@entities/api-key.entity';
+import { AdminRolesGuard } from '@common/guards/admin-roles.guard';
+import { AdminGuard } from '@common/guards/admin.guard';
+import { ApiKeyGuard } from '@common/guards/api-key.guard';
+import { AppRole } from '@common/guards/roles.guard';
+import {
+	UseGuards,
+	Controller,
+	Get,
+	Query,
+	Param,
+	Post,
+	HttpCode,
+	HttpStatus,
+	Body,
+	Put,
+} from '@nestjs/common';
+import { CommandBus, QueryBus } from '@nestjs/cqrs';
+import {
+	ApiTags,
+	ApiSecurity,
+	ApiOperation,
+	ApiOkResponse,
+	ApiBadRequestResponse,
+	ApiParam,
+	ApiCreatedResponse,
+	ApiConflictResponse,
+} from '@nestjs/swagger';
+import { CreateInstructorCommand, UpdateInstructorCommand } from '../commands';
+import {
+	InstructorPaginatedResponseDto,
+	InstructorQueryDto,
+	InstructorStatisticsDto,
+	InstructorPerformanceDto,
+	InstructorResponseDto,
+	CreateInstructorDto,
+	UpdateInstructorDto,
+} from '../dto';
+import {
+	GetAllInstructorsQuery,
+	GetInstructorStatisticsQuery,
+	GetPendingVerificationInstructorsQuery,
+	GetInstructorPerformanceQuery,
+} from '../queries';
 
 @ApiTags('admin/instructors')
 @ApiSecurity('apiKey')

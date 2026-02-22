@@ -4,7 +4,7 @@ import { ConfigModule } from '@nestjs/config';
 import { databaseConfig } from './database.config';
 import { ImportsType, ProvidersType, ControllersType } from '@app-types/app-modules';
 import { AppProvidersTokens } from '@utils/app-constants';
-import { EnvironmentConfigModule } from '@config/environment-config/environment-config.module';
+import { EnvironmentConfigModule } from '../environment-config';
 
 const DatabaseConfigProviders: ProvidersType = [
 	{

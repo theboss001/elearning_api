@@ -3,9 +3,9 @@ import { CreateRefreshTokenCommand, CreateRefreshTokenResponse } from '../cmd';
 import { Logger, Inject } from '@nestjs/common';
 import { UserRepository } from '@repositories/user-repository';
 import { UnitOfWorkService } from '@repositories/unit-of-work';
-import { AppJwtService } from '@config/app-jwt';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
+import { AppJwtService } from '@common/config';
 
 @CommandHandler(CreateRefreshTokenCommand)
 export class CreateRefreshTokenHandler

@@ -1,6 +1,5 @@
-import { AppRole } from "@guards/roles.guard";
-import { SetMetadata } from "@nestjs/common";
-
+import { AppRole } from '@common/guards/roles.guard';
+import { SetMetadata } from '@nestjs/common';
 
 /**
  * Roles Decorator

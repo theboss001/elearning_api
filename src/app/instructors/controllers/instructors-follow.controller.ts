@@ -1,14 +1,32 @@
-import { CurrentAuth, CurrentLanguage } from "@common/decorators";
-import { ExceptionsService } from "@exceptions/exceptions.service";
-import { UserGuard } from "@guards/user.guard";
-import { AuthContext } from "@interfaces/auth";
-import { UseGuards, Controller, Inject, Post, HttpCode, HttpStatus, Param, Body, Delete } from "@nestjs/common";
-import { CommandBus } from "@nestjs/cqrs";
-import { ApiTags, ApiBearerAuth, ApiOperation, ApiParam, ApiOkResponse, ApiBadRequestResponse, ApiNotFoundResponse, ApiConflictResponse } from "@nestjs/swagger";
-import { AppProvidersTokens } from "@utils/app-constants";
-import { FollowInstructorCommand, UnfollowInstructorCommand } from "../commands";
-import { FollowInstructorDto } from "../dto";
-
+import { CurrentAuth, CurrentLanguage } from '@common/decorators';
+import { ExceptionsService } from '@exceptions/exceptions.service';
+import { UserGuard } from '@common/guards/user.guard';
+import { AuthContext } from '@interfaces/auth';
+import {
+	UseGuards,
+	Controller,
+	Inject,
+	Post,
+	HttpCode,
+	HttpStatus,
+	Param,
+	Body,
+	Delete,
+} from '@nestjs/common';
+import { CommandBus } from '@nestjs/cqrs';
+import {
+	ApiTags,
+	ApiBearerAuth,
+	ApiOperation,
+	ApiParam,
+	ApiOkResponse,
+	ApiBadRequestResponse,
+	ApiNotFoundResponse,
+	ApiConflictResponse,
+} from '@nestjs/swagger';
+import { AppProvidersTokens } from '@utils/app-constants';
+import { FollowInstructorCommand, UnfollowInstructorCommand } from '../commands';
+import { FollowInstructorDto } from '../dto';
 
 @ApiTags('follow/instructors')
 @ApiBearerAuth('access-token')

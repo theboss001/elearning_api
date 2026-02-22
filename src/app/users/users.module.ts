@@ -8,7 +8,6 @@ import { ExceptionsModule } from '@exceptions/Exceptions.module';
 import { RepositoriesModule } from '@repositories/repositories.module';
 import { AppTranslationModule } from '@services/i18n';
 import { EmailModule } from '@common/email';
-import { AppJwtModule } from '@config/app-jwt';
 import {
 	UsersController,
 	UsersProfileController,
@@ -56,6 +55,7 @@ import {
 	GetUserDemographicsHandler,
 } from './handlers/queries';
 import { UsersSaga } from './users.saga';
+import { AppJwtModule } from '@common/config';
 
 const CommandHandlers = [
 	CreateUserHandler,

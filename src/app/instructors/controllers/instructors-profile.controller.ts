@@ -1,14 +1,29 @@
-import { CurrentUser, CurrentLanguage, CurrentAuth } from "@common/decorators";
-import { UserEntity } from "@entities/user.entity";
-import { InstructorGuard } from "@guards/instructor.guard";
-import { AuthContext } from "@interfaces/auth";
-import { UseGuards, Controller, Get, NotFoundException, Put, HttpCode, HttpStatus, Body } from "@nestjs/common";
-import { QueryBus, CommandBus } from "@nestjs/cqrs";
-import { ApiTags, ApiBearerAuth, ApiOperation, ApiOkResponse } from "@nestjs/swagger";
-import { UpdateInstructorCommand } from "../commands";
-import { InstructorFullProfileDto, InstructorPerformanceDto, UpdateInstructorDto } from "../dto";
-import { GetInstructorFullProfileQuery, GetInstructorByIdQuery, GetInstructorPerformanceQuery, GetInstructorCoursesQuery, GetInstructorStudentsQuery, GetInstructorFollowersQuery } from "../queries";
-
+import { CurrentUser, CurrentLanguage, CurrentAuth } from '@common/decorators';
+import { UserEntity } from '@entities/user.entity';
+import { InstructorGuard } from '@common/guards/instructor.guard';
+import { AuthContext } from '@interfaces/auth';
+import {
+	UseGuards,
+	Controller,
+	Get,
+	NotFoundException,
+	Put,
+	HttpCode,
+	HttpStatus,
+	Body,
+} from '@nestjs/common';
+import { QueryBus, CommandBus } from '@nestjs/cqrs';
+import { ApiTags, ApiBearerAuth, ApiOperation, ApiOkResponse } from '@nestjs/swagger';
+import { UpdateInstructorCommand } from '../commands';
+import { InstructorFullProfileDto, InstructorPerformanceDto, UpdateInstructorDto } from '../dto';
+import {
+	GetInstructorFullProfileQuery,
+	GetInstructorByIdQuery,
+	GetInstructorPerformanceQuery,
+	GetInstructorCoursesQuery,
+	GetInstructorStudentsQuery,
+	GetInstructorFollowersQuery,
+} from '../queries';
 
 @ApiTags('instructors - profile')
 @ApiBearerAuth('access-token')

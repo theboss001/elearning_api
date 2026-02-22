@@ -1,11 +1,18 @@
-import { RequireServiceType } from "@common/decorators";
-import { ServiceType } from "@entities/api-key.entity";
-import { ApiKeyGuard } from "@guards/api-key.guard";
-import { UseGuards, Controller, Get, Query, Param } from "@nestjs/common";
-import { ApiTags, ApiSecurity, ApiOperation, ApiOkResponse, ApiParam, ApiNotFoundResponse, ApiBadRequestResponse } from "@nestjs/swagger";
-import { I18n, I18nContext } from "nestjs-i18n";
-import { LanguagesService } from "./languages.service";
-
+import { RequireServiceType } from '@common/decorators';
+import { ServiceType } from '@entities/api-key.entity';
+import { ApiKeyGuard } from '@common/guards/api-key.guard';
+import { UseGuards, Controller, Get, Query, Param } from '@nestjs/common';
+import {
+	ApiTags,
+	ApiSecurity,
+	ApiOperation,
+	ApiOkResponse,
+	ApiParam,
+	ApiNotFoundResponse,
+	ApiBadRequestResponse,
+} from '@nestjs/swagger';
+import { I18n, I18nContext } from 'nestjs-i18n';
+import { LanguagesService } from './languages.service';
 
 @ApiTags('languages')
 @ApiSecurity('apiKey')

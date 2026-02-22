@@ -1,21 +1,18 @@
-import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
-import { InstructorLogInCommand } from '../cmd/instructor-login.command';
-import {
-	LoginErrorResponse,
-	LoginResponse,
-	PasswordValidationErrorResponse,
-} from '@interfaces/auth';
-import { IInstructor, IUser } from '@interfaces/IEntities';
-import { InstructorsRepository } from '@repositories/instructors-repository';
-import { Inject, Logger } from '@nestjs/common';
-import { AppProvidersTokens } from '@utils/app-constants';
-import { ExceptionsService } from '@exceptions/exceptions.service';
-import { AppJwtService } from '@config/app-jwt';
-import { AppTranslationService } from '@services/i18n/app-translation.service';
-import { InstructorStatusEnum, InstructorVerificationStatusEnum } from '@enums/entities-enums';
-import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
-import { UserEntity } from '@entities/user.entity';
-import { RoleName } from '@entities/role.entity';
+import { AppJwtService } from "@common/config";
+import { InstructorProfileEntity } from "@entities/instructor-profile.entity";
+import { RoleName } from "@entities/role.entity";
+import { UserEntity } from "@entities/user.entity";
+import { InstructorStatusEnum, InstructorVerificationStatusEnum } from "@enums/entities-enums";
+import { ExceptionsService } from "@exceptions/exceptions.service";
+import { LoginResponse, LoginErrorResponse, PasswordValidationErrorResponse } from "@interfaces/auth";
+import { IInstructor, IUser } from "@interfaces/index";
+import { Logger, Inject } from "@nestjs/common";
+import { CommandHandler, ICommandHandler } from "@nestjs/cqrs";
+import { InstructorsRepository } from "@repositories/instructors-repository";
+import { AppTranslationService } from "@services/i18n";
+import { AppProvidersTokens } from "@utils/app-constants";
+import { InstructorLogInCommand } from "../cmd";
+
 
 @CommandHandler(InstructorLogInCommand)
 export class InstructorLogInHandler

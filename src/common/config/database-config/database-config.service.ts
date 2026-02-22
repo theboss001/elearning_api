@@ -7,8 +7,8 @@ import {
 	LogLevel,
 } from '@interfaces/database-config';
 import { ConfigService } from '@nestjs/config';
-import { EnvironmentConfigService } from '@config/environment-config/environment-config.service';
 import { AppProvidersTokens } from '@utils/app-constants';
+import { EnvironmentConfigService } from '../environment-config';
 
 export interface CompositeConfigServiceSchema extends IDatabaseValidationSchema {}
 
@@ -275,18 +275,17 @@ export class DatabaseConfigService implements IDatabaseConfigService<IDatabaseCo
 			password: this.getPassword(),
 			synchronize: this.getSynchronize(),
 			autoLoadEntities: true,
-			migrations: [__dirname + '/../../database/migrations/**'],
+			migrations: [__dirname + '../../../../database/migrations/**'],
 			migrationsRun: true,
 			migrationsTableName: 'migrations',
 			migrationsTransactionMode: 'all',
-			entities: [__dirname + '/../../entities/*.entity.{ts,js}'],
-			subscribers: [__dirname + '/../../subscribers/*.subscriber.{ts,js}'],
+			entities: [__dirname + '../../../../entities/*.entity.{ts,js}'],
+			subscribers: [__dirname + '../../../../subscribers/*.subscriber.{ts,js}'],
 			logging: this.getLogging(),
 			cache: false,
 			schema: 'public',
 		};
 
-		// Add SSL configuration if enabled (for PostgreSQL, SSL goes in extra.ssl)
 		if (sslConfig) {
 			return {
 				...baseConfig,

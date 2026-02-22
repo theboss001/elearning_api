@@ -1,12 +1,44 @@
-import { RequireServiceType, CurrentLanguage } from "@common/decorators";
-import { ServiceType } from "@entities/api-key.entity";
-import { ApiKeyGuard } from "@guards/api-key.guard";
-import { Controller, UseGuards, Get, Query, DefaultValuePipe, ParseIntPipe, Param } from "@nestjs/common";
-import { QueryBus } from "@nestjs/cqrs";
-import { ApiTags, ApiSecurity, ApiOperation, ApiOkResponse, ApiBadRequestResponse, ApiQuery, ApiParam } from "@nestjs/swagger";
-import { InstructorPaginatedResponseDto, InstructorQueryDto, InstructorResponseDto, InstructorFullProfileDto } from "../dto";
-import { GetAllInstructorsQuery, SearchInstructorsQuery, GetFeaturedInstructorsQuery, GetTopRatedInstructorsQuery, GetInstructorsByCountryQuery, GetInstructorsByLanguageQuery, GetInstructorsByBadgeQuery, GetInstructorsByExpertiseQuery, GetInstructorFullProfileQuery, GetInstructorByCodeQuery, GetInstructorByIdQuery } from "../queries";
-
+import { RequireServiceType, CurrentLanguage } from '@common/decorators';
+import { ServiceType } from '@entities/api-key.entity';
+import { ApiKeyGuard } from '@common/guards/api-key.guard';
+import {
+	Controller,
+	UseGuards,
+	Get,
+	Query,
+	DefaultValuePipe,
+	ParseIntPipe,
+	Param,
+} from '@nestjs/common';
+import { QueryBus } from '@nestjs/cqrs';
+import {
+	ApiTags,
+	ApiSecurity,
+	ApiOperation,
+	ApiOkResponse,
+	ApiBadRequestResponse,
+	ApiQuery,
+	ApiParam,
+} from '@nestjs/swagger';
+import {
+	InstructorPaginatedResponseDto,
+	InstructorQueryDto,
+	InstructorResponseDto,
+	InstructorFullProfileDto,
+} from '../dto';
+import {
+	GetAllInstructorsQuery,
+	SearchInstructorsQuery,
+	GetFeaturedInstructorsQuery,
+	GetTopRatedInstructorsQuery,
+	GetInstructorsByCountryQuery,
+	GetInstructorsByLanguageQuery,
+	GetInstructorsByBadgeQuery,
+	GetInstructorsByExpertiseQuery,
+	GetInstructorFullProfileQuery,
+	GetInstructorByCodeQuery,
+	GetInstructorByIdQuery,
+} from '../queries';
 
 @ApiTags('browse/instructors')
 @Controller('browse/instructors')

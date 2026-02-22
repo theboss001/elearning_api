@@ -1,5 +1,4 @@
 import { IS_PUBLIC_KEY } from "@common/decorators";
-import { AppJwtService } from "@config/app-jwt";
 import { RoleName } from "@entities/role.entity";
 import { UserEntity } from "@entities/user.entity";
 import { ExceptionsService } from "@exceptions/exceptions.service";
@@ -10,6 +9,7 @@ import { UserRepository } from "@repositories/user-repository";
 import { AppProvidersTokens } from "@utils/app-constants";
 import { AppRole } from "./roles.guard";
 import { Request } from 'express';
+import { AppJwtService } from "@common/config";
 
 
 type EntityType = 'User' | 'Instructor' | 'Administrator';
