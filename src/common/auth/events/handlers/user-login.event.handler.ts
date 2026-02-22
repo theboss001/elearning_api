@@ -74,7 +74,7 @@ export class UserLogInEventHandler implements IEventHandler<UserLogInEvent> {
 				},
 			);
 			this.logger.log(`Login notification email sent to ${user.email}`);
-		} catch (error) {
+		} catch (error: any) {
 			this.logger.warn(
 				`Failed to send login notification email to ${user?.email}: ${error?.message}`,
 			);

@@ -131,7 +131,7 @@ export class CreateUserHandler
 				(resultUser as CreatedUserWithTokens).refreshToken = refreshToken;
 				return resultUser as CreatedUserWithTokens;
 			});
-		} catch (error) {
+		} catch (error: any) {
 			this.logger.error(`Error creating user: ${error.message}`, error.stack);
 			this.exceptionService.InternalServerErrorException(
 				'common.error.internalServerError',

@@ -1,16 +1,15 @@
-import { InstructorSignupDto } from "@common/auth/dtos/instructor-signup.dto";
-import { InstructorProfileEntity } from "@entities/instructor-profile.entity";
-import { UserEntity } from "@entities/user.entity";
+import { InstructorSignupDto } from '@common/auth/dtos/instructor-signup.dto';
+import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
+import { UserEntity } from '@entities/user.entity';
 
-
-export type SanitizedUser = Omit<UserEntity, 'password'>;
-export type SanitizedInstructor = Omit<InstructorProfileEntity, 'user'> & {
-	user?: SanitizedUser;
+export type UserWithoutPassword = Omit<UserEntity, 'password'>;
+export type InstructorWithoutUser = Omit<InstructorProfileEntity, 'user'> & {
+	user?: UserWithoutPassword;
 };
 
 export interface InstructorSignupResult {
-	user: SanitizedUser;
-	instructor: SanitizedInstructor;
+	user: UserWithoutPassword;
+	instructor: InstructorWithoutUser;
 }
 
 export class InstructorSignupCommand {

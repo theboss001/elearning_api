@@ -59,7 +59,7 @@ export class SendEmailVerificationCommandHandler
 		try {
 			this.logger.log(`Executing SendEmail Email verification command handler`);
 			await this.emailService.send(emailOptions, { verificationLink });
-		} catch (error) {
+		} catch (error: any) {
 			this.logger.error(
 				`Failed to execute SendEmail Email verification command handler for email`,
 				error.stack,

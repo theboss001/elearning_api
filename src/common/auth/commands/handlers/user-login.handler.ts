@@ -111,7 +111,7 @@ export class UserLogInHandler implements ICommandHandler<UserLogInCommand, Login
 				},
 				user: userResponse as unknown as IUser,
 			};
-		} catch (error) {
+		} catch (error: any) {
 			if (error.status) {
 				throw error;
 			}

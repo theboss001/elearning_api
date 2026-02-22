@@ -111,7 +111,7 @@ export class InstructorLogInHandler
 				};
 			}
 
-			const sanitizedInstructor = this.sanitizeInstructor(instructorProfile, user);
+			const sanitizedInstructor = this.sanitize(instructorProfile, user);
 
 			const tokenPayload = {
 				sub: { id: user.id },
@@ -133,7 +133,7 @@ export class InstructorLogInHandler
 				},
 				user: sanitizedInstructor,
 			};
-		} catch (error) {
+		} catch (error: any) {
 			if (error?.status) {
 				throw error;
 			}
@@ -147,7 +147,7 @@ export class InstructorLogInHandler
 		}
 	}
 
-	private sanitizeInstructor(instructor: InstructorProfileEntity, user: UserEntity): IInstructor {
+	private sanitize(instructor: InstructorProfileEntity, user: UserEntity): IInstructor {
 		const sanitizedUser = { ...(user as Partial<UserEntity>) };
 		delete sanitizedUser.password;
 		const instructorCopy = { ...(instructor as Partial<InstructorProfileEntity>) };

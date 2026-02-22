@@ -40,7 +40,7 @@ export class CreateRefreshTokenHandler
 
 			this.logger.log(`Generating new refresh token and access token.`);
 			return this.generateRefreshToken(tokenToRefresh);
-		} catch (error) {
+		} catch (error: any) {
 			if (error.name === 'TokenExpiredError') {
 				this.logger.error('Refresh token has expired');
 
@@ -60,8 +60,6 @@ export class CreateRefreshTokenHandler
 
 	public async generateRefreshToken(token: string): Promise<CreateRefreshTokenResponse> {
 		const { payload } = await this.decodeToken<Record<string, any>>(token);
-
-		console.log('Decoded Token Payload:', payload); // --- IGNORE ---
 
 		if (!payload || Object.keys(payload).length === 0) {
 			this.logger.error('Invalid payload for refresh token generation');

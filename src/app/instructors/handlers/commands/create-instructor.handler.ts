@@ -246,10 +246,8 @@ export class CreateInstructorHandler implements ICommandHandler<CreateInstructor
 
 				return createdInstructor;
 			});
-		} catch (error) {
+		} catch (error: any) {
 			this.logger.error(`Error creating instructor: ${error.message}`, error.stack);
-
-			// Handle unique constraint violations
 			if (error.code === '23505' || error.message?.includes('unique constraint')) {
 				if (error.message?.includes('instructorCode')) {
 					this.exceptionService.ConflictException(

@@ -102,7 +102,7 @@ export class ResendEmailService extends BaseEmail {
 			});
 
 			this.logger.log(`Email sent successfully`);
-		} catch (error) {
+		} catch (error: any) {
 			this.logger.error(`Failed to send email: ${error.message}`, error.stack);
 			throw this.exceptionsService.InternalServerErrorException(
 				'common.email.sending_failed',
@@ -148,7 +148,7 @@ export class ResendEmailService extends BaseEmail {
 			const compiledTemplate = Handlebars.compile(templateSource);
 
 			return compiledTemplate(translatedBody);
-		} catch (error) {
+		} catch (error: any) {
 			this.logger.error(`Failed to render template: ${error.message}`, error.stack);
 			throw this.exceptionsService.InternalServerErrorException(
 				'common.email.template_render_failed',
@@ -167,7 +167,7 @@ export class ResendEmailService extends BaseEmail {
 	): Promise<string> {
 		try {
 			return await this.translationService.translate(key, { lang, args });
-		} catch (error) {
+		} catch (error: any) {
 			this.logger.warn(
 				`Translation failed for key "${key}" in language "${lang}": ${error.message}`,
 			);

@@ -21,7 +21,6 @@ import { RepositoriesModule } from '@repositories/repositories.module';
 import { SentryModule } from '@sentry/nestjs/setup';
 import { AppTranslationModule } from '@services/i18n';
 import { AppProvidersTokens } from '@utils/app-constants';
-import { AppService } from './app.service';
 
 @Module({
 	imports: [
@@ -52,8 +51,6 @@ import { AppService } from './app.service';
 		AuthModule,
 		EmailModule,
 		ActivityLogModule,
-	],
-	controllers: [],
-	providers: [AppService],
+	]
 })
 export class AppModule {}

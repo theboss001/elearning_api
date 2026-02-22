@@ -1,13 +1,17 @@
-import { UserBecameInstructorEvent } from "@app/instructors/events/cmd/user-became-instructor.event";
-import { InstructorOnboardingGateway } from "@app/instructors/services/instructor-onboarding.gateway";
-import { CreateUserCommand } from "@app/users";
-import { InstructorSignupProfileDto } from "@common/auth/dtos/instructor-signup.dto";
-import { InstructorProfileEntity } from "@entities/instructor-profile.entity";
-import { UserEntity } from "@entities/user.entity";
-import { BadRequestException } from "@nestjs/common";
-import { CommandHandler, ICommandHandler, CommandBus, EventBus } from "@nestjs/cqrs";
-import { InstructorSignupCommand, InstructorSignupResult, SanitizedUser, SanitizedInstructor } from "../cmd";
-
+import { UserBecameInstructorEvent } from '@app/instructors/events/cmd/user-became-instructor.event';
+import { InstructorOnboardingGateway } from '@app/instructors/services/instructor-onboarding.gateway';
+import { CreateUserCommand } from '@app/users';
+import { InstructorSignupProfileDto } from '@common/auth/dtos/instructor-signup.dto';
+import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
+import { UserEntity } from '@entities/user.entity';
+import { BadRequestException } from '@nestjs/common';
+import { CommandHandler, ICommandHandler, CommandBus, EventBus } from '@nestjs/cqrs';
+import {
+	InstructorSignupCommand,
+	InstructorSignupResult,
+	UserWithoutPassword,
+	InstructorWithoutUser,
+} from '../cmd';
 
 @CommandHandler(InstructorSignupCommand)
 export class InstructorSignupHandler
@@ -72,18 +76,18 @@ export class InstructorSignupHandler
 		return pending;
 	}
 
-	private sanitizeUser(user: UserEntity): SanitizedUser {
-		const sanitized = { ...user } as SanitizedUser & { password?: string };
+	private sanitizeUser(user: UserEntity): UserWithoutPassword {
+		const sanitized = { ...user } as UserWithoutPassword & { password?: string };
 		delete sanitized.password;
-		return sanitized as SanitizedUser;
+		return sanitized as UserWithoutPassword;
 	}
 
-	private sanitizeInstructor(instructor: InstructorProfileEntity): SanitizedInstructor {
+	private sanitizeInstructor(instructor: InstructorProfileEntity): InstructorWithoutUser {
 		const { user: instructorUser, ...rest } = instructor as InstructorProfileEntity & {
 			user?: UserEntity;
 		};
 		return {
-			...(rest as SanitizedInstructor),
+			...(rest as InstructorWithoutUser),
 			user: instructorUser ? this.sanitizeUser(instructorUser) : undefined,
 		};
 	}
