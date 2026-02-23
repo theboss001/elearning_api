@@ -7,9 +7,15 @@ export interface IErrorsResponseFormat {
 	 * Fallback description
 	 */
 	description?: any;
+
 	status?: number;
 	/**
 	 * Exception cause
 	 */
 	cause?: any;
+
+	/**
+	 * stack trace
+	 */
+	stack: any;
 }

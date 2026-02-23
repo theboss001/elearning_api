@@ -40,7 +40,7 @@ export class LogUserActivityHandler implements ICommandHandler<LogUserActivityCo
 			this.logger.log(
 				`Activity logged: ${action} on ${subject}:${subjectId} by ${actorType}${actorId ? `:${actorId}` : ''}`,
 			);
-		} catch (error) {
+		} catch (error: any) {
 			this.logger.error(
 				`Failed to log activity: ${action} on ${subject}:${subjectId}`,
 				error.stack,

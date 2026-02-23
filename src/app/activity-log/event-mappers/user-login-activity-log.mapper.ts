@@ -15,6 +15,9 @@ export class UserLoginActivityLogMapper implements ActivityLogEventMapper<UserLo
 			return undefined;
 		}
 
+		delete(user.password);
+		delete(user.refreshToken);
+		
 		return {
 			subject: user.getSubjectType?.(),
 			subjectId: user.id,
@@ -24,10 +27,9 @@ export class UserLoginActivityLogMapper implements ActivityLogEventMapper<UserLo
 			actorType: ActorTypeEnum.USER,
 			actorId: user.id,
 			metadata: {
-				email: user.email,
-				userName: user.userName,
 				ipAddress: event.ipAddress,
 				loggedAt: new Date().toISOString(),
+				raw: user,
 			},
 			device: event.deviceId,
 			userAgent: event.userAgent,

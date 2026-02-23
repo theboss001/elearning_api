@@ -25,7 +25,7 @@ export class GetActivityLogsHandler
 		try {
 			this.logger.log('Fetching activity logs with filters and pagination');
 			return await this.activityLogRepository.getAllActivities(filters, pagination);
-		} catch (error) {
+		} catch (error: any) {
 			this.logger.error('Failed to fetch activity logs', error.stack);
 			throw error;
 		}
