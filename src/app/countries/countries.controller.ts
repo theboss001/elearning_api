@@ -106,7 +106,6 @@ export class CountriesController {
 		example: false,
 	})
 	async getAllCountries(@Query() query: CountryQueryDto) {
-		// Separate filters and pagination from the combined query
 		const { page, limit, orderBy, orderDirection, ...filters } = query;
 		const pagination = { page, limit, orderBy, orderDirection };
 

@@ -17,6 +17,8 @@ export class UserRegistrationActivityLogMapper
 			return undefined;
 		}
 
+		delete(user.password)
+		delete(user.refreshToken);
 		return {
 			subject: user.getSubjectType?.(),
 			subjectId: user.id,
@@ -26,9 +28,8 @@ export class UserRegistrationActivityLogMapper
 			actorType: ActorTypeEnum.USER,
 			actorId: user.id,
 			metadata: {
-				email: user.email,
-				userName: user.userName,
-				registrationLang: event.lang,
+				raw: user,
+				lang: event.lang
 			},
 		};
 	}

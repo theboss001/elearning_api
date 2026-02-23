@@ -38,7 +38,6 @@ export class GetFeaturesHandler
 			);
 		}
 
-		// Build dynamic filter
 		if (scope && enabled !== undefined && state && type) {
 			const result = await this.featuresRepository.getAllFeatures({
 				scope: scope as ScopeEnum,
