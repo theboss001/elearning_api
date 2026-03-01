@@ -45,8 +45,7 @@ export class LanguageRepository
 		const languages = await this.getAllLanguages();
 		return languages
 			.map(lang => lang.iso6391?.trim())
-			.filter((code): code is string => !!code && code.length > 0)
-			.filter((code, index, array) => array.indexOf(code) === index);
+			.filter((code): code is string => !!code && code.length > 0);
 	}
 
 	/**
