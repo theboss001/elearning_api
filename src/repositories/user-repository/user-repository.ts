@@ -6,6 +6,7 @@ import {
 	LessThan,
 	EntityManager,
 	FindOneOptions,
+	In,
 } from 'typeorm';
 import { UserEntity } from '@entities/user.entity';
 import { Injectable } from '@nestjs/common';
@@ -712,6 +713,14 @@ export class UserRepository extends TypeormRepository<UserEntity> implements IUs
 				'quizResponses',
 				'quizResponses.quiz',
 			],
+		});
+	}
+
+	async findByIds(userIds: string[]): Promise<Pick<UserEntity, 'id'>[]> {
+		if (userIds.length === 0) return [];
+		return this.userRepository.find({
+			where: { id: In(userIds) },
+			select: ['id'],
 		});
 	}
 

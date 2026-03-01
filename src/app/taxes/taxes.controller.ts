@@ -26,7 +26,7 @@ import {
 	ApiSecurity,
 } from '@nestjs/swagger';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
-import { RequireServiceType } from '@common/decorators';
+import { RequireServiceType, CurrentLanguage } from '@common/decorators';
 import { ServiceType } from '@entities/api-key.entity';
 import { ApiKeyGuard } from '@common/guards/api-key.guard';
 import { CreateTaxCommand, UpdateTaxCommand, DeleteTaxCommand } from './commands';
@@ -64,10 +64,10 @@ export class TaxesController {
 	@ApiBadRequestResponse({
 		description: 'Invalid tax data',
 	})
-	async createTax(@Body() createTaxDto: CreateTaxDto) {
+	async createTax(@Body() createTaxDto: CreateTaxDto, @CurrentLanguage() lang?: string) {
 		const { countryId, rate, validFrom, validTo } = createTaxDto;
 		return await this.commandBus.execute(
-			new CreateTaxCommand({ countryId, rate, validFrom, validTo }),
+			new CreateTaxCommand({ countryId, rate, validFrom, validTo, lang }),
 		);
 	}
 

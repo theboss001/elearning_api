@@ -4,6 +4,7 @@ import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
 interface PendingOnboarding {
 	resolve: (value: InstructorProfileEntity) => void;
 	reject: (reason?: unknown) => void;
+	promise: Promise<InstructorProfileEntity>;
 	timeout?: NodeJS.Timeout;
 	metadata?: Record<string, unknown>;
 }
@@ -21,37 +22,45 @@ export class InstructorOnboardingGateway {
 		const existing = this.pending.get(userId);
 		if (existing) {
 			this.logger.warn(`Pending instructor onboarding already exists for user ${userId}`);
-			return new Promise((resolve, reject) => {
-				existing.resolve = resolve;
-				existing.reject = reject;
-				existing.metadata = metadata ?? existing.metadata;
-			});
+			if (metadata !== undefined) {
+				existing.metadata = metadata;
+			}
+			return existing.promise;
 		}
 
-		return new Promise<InstructorProfileEntity>((resolve, reject) => {
-			const timeout = setTimeout(() => {
-				this.logger.error(
-					`Instructor onboarding timed out for user ${userId} after ${this.defaultTimeoutMs}ms`,
-				);
-				this.pending.delete(userId);
-				reject(new Error('common.instructors.onboardingTimeout'));
-			}, this.defaultTimeoutMs);
+		let resolveFn!: (value: InstructorProfileEntity) => void;
+		let rejectFn!: (reason?: unknown) => void;
 
-			this.pending.set(userId, {
-				resolve: instructor => {
-					clearTimeout(timeout);
-					this.pending.delete(userId);
-					resolve(instructor);
-				},
-				reject: error => {
-					clearTimeout(timeout);
-					this.pending.delete(userId);
-					reject(error);
-				},
-				timeout,
-				metadata,
-			});
+		const promise = new Promise<InstructorProfileEntity>((resolve, reject) => {
+			resolveFn = resolve;
+			rejectFn = reject;
 		});
+
+		const timeout = setTimeout(() => {
+			this.logger.error(
+				`Instructor onboarding timed out for user ${userId} after ${this.defaultTimeoutMs}ms`,
+			);
+			this.pending.delete(userId);
+			rejectFn(new Error('common.instructors.onboardingTimeout'));
+		}, this.defaultTimeoutMs);
+
+		this.pending.set(userId, {
+			resolve: instructor => {
+				clearTimeout(timeout);
+				this.pending.delete(userId);
+				resolveFn(instructor);
+			},
+			reject: error => {
+				clearTimeout(timeout);
+				this.pending.delete(userId);
+				rejectFn(error);
+			},
+			promise,
+			timeout,
+			metadata,
+		});
+
+		return promise;
 	}
 
 	resolve(userId: string, instructor: InstructorProfileEntity): void {

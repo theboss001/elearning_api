@@ -879,10 +879,6 @@ The API Key Authentication module provides a comprehensive, production-ready sol
 
 ---
 
-```typescript
-
-```
-
 **Document Version**: 1.0
 **Last Updated**: 2025-01-27
 **Maintained By**: Development Team
