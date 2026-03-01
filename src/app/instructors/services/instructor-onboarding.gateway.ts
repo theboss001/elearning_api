@@ -28,8 +28,8 @@ export class InstructorOnboardingGateway {
 			return existing.promise;
 		}
 
-		let resolveFn: (value: InstructorProfileEntity) => void;
-		let rejectFn: (reason?: unknown) => void;
+		let resolveFn!: (value: InstructorProfileEntity) => void;
+		let rejectFn!: (reason?: unknown) => void;
 
 		const promise = new Promise<InstructorProfileEntity>((resolve, reject) => {
 			resolveFn = resolve;

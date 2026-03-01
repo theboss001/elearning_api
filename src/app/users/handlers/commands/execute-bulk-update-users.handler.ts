@@ -1,6 +1,5 @@
 import { CommandHandler } from '@nestjs/cqrs';
 import { Inject, Logger } from '@nestjs/common';
-import { In } from 'typeorm';
 import { BulkUpdateUsersCommand } from '../../commands/bulk-update-users.command';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
@@ -31,7 +30,7 @@ export class BulkUpdateUsersHandler extends ApplicationCommandHandler<
 
 		const userRepo = this.unitOfWork.getUsersRepository(queryRunnerId);
 
-		const existingUsers = await userRepo.findBy({ id: In(userIds) });
+		const existingUsers = await userRepo.findByIds(userIds);
 		const foundUserIds = new Set(existingUsers.map((user) => user.id));
 		const missingIds = userIds.filter((userId) => !foundUserIds.has(userId));
 
