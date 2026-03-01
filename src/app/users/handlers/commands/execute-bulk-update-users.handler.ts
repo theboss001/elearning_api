@@ -1,5 +1,6 @@
 import { CommandHandler } from '@nestjs/cqrs';
 import { Inject, Logger } from '@nestjs/common';
+import { In } from 'typeorm';
 import { BulkUpdateUsersCommand } from '../../commands/bulk-update-users.command';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
