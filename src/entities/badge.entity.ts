@@ -1,8 +1,8 @@
 import { Entity, Column, ManyToMany, JoinTable } from 'typeorm';
 import { ApplicationEntity } from './application.entity';
-import { BadgeTypeEnum, BadgeLevelEnum } from '@enums/entities-enums';
-import { IBadge } from '@interfaces/index';
-import { InstructorEntity } from './instructor.entity';
+import { BadgeTypeEnum, BadgeLevelEnum } from '../enums/entities-enums';
+import { IBadge } from '../interfaces/index';
+import { InstructorProfileEntity } from './instructor-profile.entity';
 
 @Entity({
 	name: 'badge',
@@ -56,7 +56,7 @@ export class BadgeEntity extends ApplicationEntity implements IBadge {
 	})
 	displayOrder: number;
 
-	@ManyToMany(() => InstructorEntity, instructor => instructor.badges, {
+	@ManyToMany(() => InstructorProfileEntity, instructorProfile => instructorProfile.badges, {
 		nullable: true,
 	})
 	@JoinTable({
@@ -66,9 +66,9 @@ export class BadgeEntity extends ApplicationEntity implements IBadge {
 			referencedColumnName: 'id',
 		},
 		inverseJoinColumn: {
-			name: 'instructor_id',
+			name: 'instructor_profile_id',
 			referencedColumnName: 'id',
 		},
 	})
-	instructors: InstructorEntity[];
+	instructorProfiles: InstructorProfileEntity[];
 }

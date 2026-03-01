@@ -24,7 +24,8 @@
 		"invalidEmail": "Formato de email inválido",
 		"invalidUrl": "Formato de URL inválido",
 		"searchTermRequired": "El término de búsqueda es obligatorio",
-		"invalidLanguageIds": "IDs de idioma inválidos proporcionados"
+		"invalidLanguageIds": "IDs de idioma inválidos proporcionados",
+		"failed": "Validación fallida"
 	},
 	"pagination": {
 		"page": "Página",
@@ -107,13 +108,22 @@
 	},
 	"user": {
 		"notFound": "Usuario no encontrado",
-		"emailAlreadyVerified": "Email ya verificado",
-		"emailAlreadyExists": "Email ya utilizado",
-		"usernameAlreadyExists": "Nombre de usuario ya utilizado",
-		"idRequired": "ID de usuario requerida faltante",
-		"growthStatsDateRequired": "Fecha de inicio o fin requerida faltante",
-		"alreadyExists": "Usuario ya registrado",
-		"badCredentials": "Email o contraseña inválidos"
+		"emailAlreadyVerified": "El correo electrónico ya está verificado",
+		"emailAlreadyExists": "El correo electrónico ya existe",
+		"usernameAlreadyExists": "El nombre de usuario ya existe",
+		"idRequired": "Se requiere el ID de usuario",
+		"growthStatsDateRequired": "Falta la fecha de inicio o fin",
+		"alreadyExists": "El usuario ya existe",
+		"badCredentials": "Correo electrónico o contraseña inválidos"
+	},
+	"auth": {
+		"missingToken": "Falta el token de autenticación",
+		"invalidTokenPayload": "La carga útil del token de autenticación es inválida",
+		"entityNotFound": "No se encontró la entidad autenticada",
+		"invalidToken": "El token de autenticación es inválido o ha expirado",
+		"adminLocked": "La cuenta de administrador está bloqueada",
+		"adminInactive": "La cuenta de administrador no está activa",
+		"ambiguousAuth": "Autenticación ambigua: proporcione un token Bearer o un encabezado x-api-key, no ambos"
 	},
 	"country": {
 		"notFound": "País no encontrado"

@@ -42,7 +42,8 @@
 		"invalidEmail": "Eza malamu te",
 		"invalidUrl": "Eza malamu te",
 		"searchTermRequired": "Liloba ya boluki esengeli",
-		"invalidLanguageIds": "ID ya malaka ezali malamu te"
+		"invalidLanguageIds": "ID ya malaka ezali malamu te",
+		"failed": "Kosenga mabe ya kotya"
 	},
 	"pagination": {
 		"page": "Mokanda",
@@ -124,14 +125,23 @@
 		"unfollowSuccess": "Otikaki kolanda molakisi malamu"
 	},
 	"user": {
-		"notFound": "Moyi na-aghịrị",
-		"emailAlreadyVerified": "Email esili kotongama",
-		"emailAlreadyExists": "Email ezali lisusu",
-		"usernameAlreadyExists": "Libina ya moyi ezali lisusu",
-		"idRequired": "ID ya moyi oyo esengeli na-aghịrọ na-efu",
-		"growthStatsDateRequired": "Mokolo ya liboso to ya nsuka oyo esengeli na-aghịrọ na-efu",
-		"alreadyExists": "Moyi na-aghịrị",
-		"badCredentials": "Email na ƙasa na masu wanda"
+		"notFound": "Mosaleli azwami te",
+		"emailAlreadyVerified": "Email esilaki kolakisama",
+		"emailAlreadyExists": "Email ezali deja",
+		"usernameAlreadyExists": "Kombo ya mosaleli ezali deja",
+		"idRequired": "ID ya mosaleli esengeli",
+		"growthStatsDateRequired": "Daté ya ebandeli to suka ezali te",
+		"alreadyExists": "Mosaleli azali deja",
+		"badCredentials": "Email to mot de passe ezali mabe"
+	},
+	"auth": {
+		"missingToken": "Token ya nzela ya nsenga ezali te",
+		"invalidTokenPayload": "Biloko ya kati ya token ezali malamu te",
+		"entityNotFound": "Eloko oyo eponami mpo na nzela ya nsenga ezwami te",
+		"invalidToken": "Token ya nzela ya nsenga ezali malamu te to esili nguba",
+		"adminLocked": "Compte ya mopanzi nsango ezipami",
+		"adminInactive": "Compte ya mopanzi nsango ezali te na mosala",
+		"ambiguousAuth": "Nzela ya nsenga ambigua: tosengi tofata token Bearer ko x-api-key header, a kai a kai"
 	},
 	"country": {
 		"notFound": "Mboka emonani te"

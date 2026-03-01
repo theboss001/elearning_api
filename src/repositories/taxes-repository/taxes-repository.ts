@@ -70,7 +70,9 @@ export class TaxesRepository
 					);
 				} else {
 					// eslint-disable-next-line prettier/prettier
-					queryBuilder.andWhere('(taxe.validFrom > :now OR taxe.validTo < :now)', { now });
+					queryBuilder.andWhere('(taxe.validFrom > :now OR taxe.validTo < :now)', {
+						now,
+					});
 				}
 			}
 		}
@@ -102,7 +104,7 @@ export class TaxesRepository
 	async getTaxesByCountryCode(countryCode: string): Promise<TaxeEntity[]> {
 		return await this.taxesRepository
 			.createQueryBuilder('taxe')
-			.leftJoinAndSelect('tax.country', 'country')
+			.leftJoinAndSelect('taxe.country', 'country')
 			.where('country.code = :countryCode', { countryCode })
 			.orderBy('taxe.rate', 'ASC')
 			.getMany();

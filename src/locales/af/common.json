@@ -25,7 +25,8 @@
 		"invalidEmail": "Ongeldige e-pos formaat",
 		"invalidUrl": "Ongeldige URL formaat",
 		"searchTermRequired": "Soekterm is vereis",
-		"invalidLanguageIds": "Ongeldige taal-ID's"
+		"invalidLanguageIds": "Ongeldige taal-ID's",
+		"failed": "Validasie het misluk"
 	},
 	"pagination": {
 		"page": "Bladsy",
@@ -109,13 +110,21 @@
 	"user": {
 		"notFound": "Gebruiker nie gevind nie",
 		"emailAlreadyVerified": "E-pos reeds geverifieer",
-		"emailAlreadyExists": "E-pos reeds gebruik",
-		"usernameAlreadyExists": "Gebruikersnaam reeds gebruik",
-		"idRequired": "Vereiste gebruiker ID mank",
-		"growthStatsDateRequired": "Vereiste begin of eind datum mank",
-		"alreadyExists": "Gebruiker reeds geregistreer",
-		"notFoundUsers": "Geen gebruikers gevind nie",
-		"searchTermTooShort": "Soekterm moet ten minste 2 karakters lang wees"
+		"emailAlreadyExists": "E-pos bestaan reeds",
+		"usernameAlreadyExists": "Gebruikersnaam bestaan reeds",
+		"idRequired": "Gebruikers-ID is vereis",
+		"growthStatsDateRequired": "Begin- of einddatum ontbreek",
+		"alreadyExists": "Gebruiker bestaan reeds",
+		"badCredentials": "Ongeldige e-pos of wagwoord"
+	},
+	"auth": {
+		"missingToken": "Verifikasie-token ontbreek",
+		"invalidTokenPayload": "Die verifikasie-token lading is ongeldig",
+		"entityNotFound": "Die geverifieerde entiteit kon nie gevind word nie",
+		"invalidToken": "Die verifikasie-token is ongeldig of het verval",
+		"adminLocked": "Administrateurrekening is gesluit",
+		"adminInactive": "Administrateurrekening is nie aktief nie",
+		"ambiguousAuth": "Verwarrende verifikasie: verskaf ofwel Bearer token of x-api-key kopstuk nie beide nie"
 	},
 	"country": {
 		"notFound": "Land nie gevind nie"

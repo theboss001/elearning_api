@@ -14,7 +14,7 @@ export interface IFeatureExceptions {
 		message?: string,
 		options?: HttpExceptionOptions | string,
 		lang?: string,
-	): Promise<void>;
+	): never;
 
 	/**
 	 * Throw when a specific feature is not found
@@ -25,10 +25,10 @@ export interface IFeatureExceptions {
 	 */
 	featureNotFoundException(
 		featureKey: string,
-		message: string,
+		message?: string,
 		options?: HttpExceptionOptions | string,
 		lang?: string,
-	): Promise<void>;
+	): never;
 
 	/**
 	 * Throw when a feature is disabled or not available
@@ -39,10 +39,10 @@ export interface IFeatureExceptions {
 	 */
 	featureDisabledException(
 		featureKey: string,
-		message: string,
+		message?: string,
 		options?: HttpExceptionOptions | string,
 		lang?: string,
-	): Promise<void>;
+	): never;
 
 	/**
 	 * Throw when a feature is not available in the user's scope (country, region, etc.)
@@ -55,10 +55,10 @@ export interface IFeatureExceptions {
 	featureScopeException(
 		featureKey: string,
 		scope: string,
-		message: string,
+		message?: string,
 		options?: HttpExceptionOptions | string,
 		lang?: string,
-	): Promise<void>;
+	): never;
 
 	/**
 	 * Throw when a feature is in an invalid state (deprecated, removed, etc.)
@@ -71,10 +71,10 @@ export interface IFeatureExceptions {
 	featureStateException(
 		featureKey: string,
 		currentState: string,
-		message: string,
+		message?: string,
 		options?: HttpExceptionOptions | string,
 		lang?: string,
-	): Promise<void>;
+	): never;
 
 	/**
 	 * Throw when user doesn't have permission to access a feature
@@ -87,10 +87,10 @@ export interface IFeatureExceptions {
 	featurePermissionException(
 		featureKey: string,
 		requiredPermission: string,
-		message: string,
+		message?: string,
 		options?: HttpExceptionOptions | string,
 		lang?: string,
-	): Promise<void>;
+	): never;
 
 	/**
 	 * Throw when feature validation fails due to system error
@@ -101,10 +101,10 @@ export interface IFeatureExceptions {
 	 */
 	featureValidationException(
 		featureKey: string,
-		message: string,
+		message?: string,
 		options?: HttpExceptionOptions | string,
 		lang?: string,
-	): Promise<void>;
+	): never;
 
 	/**
 	 * Throw when feature configuration is invalid or missing
@@ -115,10 +115,10 @@ export interface IFeatureExceptions {
 	 */
 	featureConfigurationException(
 		featureKey: string,
-		message: string,
+		message?: string,
 		options?: HttpExceptionOptions | string,
 		lang?: string,
-	): Promise<void>;
+	): never;
 
 	/**
 	 * Throw when trying to create a feature that already exists
@@ -132,12 +132,12 @@ export interface IFeatureExceptions {
 		message?: string,
 		options?: HttpExceptionOptions | string,
 		lang?: string,
-	): Promise<void>;
+	): never;
 
 	invalidKeyFormat(
 		featureKey: string,
 		message?: string,
 		options?: HttpExceptionOptions | string,
 		lang?: string,
-	): Promise<void>;
+	): never;
 }

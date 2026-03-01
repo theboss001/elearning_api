@@ -1,8 +1,16 @@
 import { IUser, IInstructor } from '@interfaces/IEntities';
 
 export interface LoginResponse<T = IUser | IInstructor> {
-	accessToken: string;
-	refreshToken: string | null;
+	accessToken: {
+		token: string;
+		expiresIn: number;
+	};
+
+	refreshToken: {
+		token: string;
+		expiresIn: number;
+	};
+
 	user: T;
 }
 

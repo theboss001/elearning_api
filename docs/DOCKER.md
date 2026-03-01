@@ -1,4 +1,4 @@
-# 🐳 Docker Setup Guide
+# Docker Setup Guide
 
 ## Overview
 
@@ -101,27 +101,32 @@ docker-compose up --build -d
 ## Services
 
 ### Application (app)
+
 - **Port**: 3000
 - **Environment**: Development/Production
 - **Health Check**: `/health` endpoint
 
 ### PostgreSQL (postgres)
+
 - **Port**: 5432
-- **Database**: elearning_db
-- **User**: elearning_user
-- **Password**: elearning_password
+- __Database__: elearning_db
+- __User__: elearning_user
+- __Password__: elearning_password
 
 ### Redis (redis)
+
 - **Port**: 6379
 - **Purpose**: Caching and session storage
 
 ### Nginx (nginx) - Production only
+
 - **Port**: 80, 443
 - **Purpose**: Reverse proxy and load balancing
 
 ## Environment Variables
 
 ### Development
+
 ```bash
 NODE_ENV=development
 APP_ENV=development
@@ -135,6 +140,7 @@ REDIS_PORT=6379
 ```
 
 ### Production
+
 ```bash
 NODE_ENV=production
 APP_ENV=production
@@ -150,6 +156,7 @@ REDIS_PORT=6379
 ## Useful Commands
 
 ### Container Management
+
 ```bash
 # List running containers
 docker ps
@@ -168,6 +175,7 @@ docker rmi <image_id>
 ```
 
 ### Volume Management
+
 ```bash
 # List volumes
 docker volume ls
@@ -180,6 +188,7 @@ docker volume prune
 ```
 
 ### Network Management
+
 ```bash
 # List networks
 docker network ls
@@ -192,6 +201,7 @@ docker network rm <network_name>
 ```
 
 ### Logs and Debugging
+
 ```bash
 # View container logs
 docker logs <container_id>
@@ -211,40 +221,44 @@ docker exec -it <postgres_container_id> psql -U elearning_user -d elearning_db
 ### Common Issues
 
 1. **Port conflicts**
-   ```bash
-   # Check if port is in use
-   lsof -i :3000
-   
-   # Kill process using port
-   kill -9 <PID>
-   ```
+
+```bash
+# Check if port is in use
+lsof -i :3000
+
+# Kill process using port
+kill -9 <PID>
+```
 
 2. **Database connection issues**
-   ```bash
-   # Check database logs
-   docker-compose logs postgres
-   
-   # Restart database
-   docker-compose restart postgres
-   ```
+
+```bash
+# Check database logs
+docker-compose logs postgres
+
+# Restart database
+docker-compose restart postgres
+```
 
 3. **Permission issues**
-   ```bash
-   # Fix file permissions
-   sudo chown -R $USER:$USER .
-   ```
+
+```bash
+# Fix file permissions
+sudo chown -R $USER:$USER .
+```
 
 4. **Clean up Docker**
-   ```bash
-   # Remove all containers
-   docker rm $(docker ps -aq)
-   
-   # Remove all images
-   docker rmi $(docker images -q)
-   
-   # Clean up system
-   docker system prune -a
-   ```
+
+```bash
+# Remove all containers
+docker rm $(docker ps -aq)
+
+# Remove all images
+docker rmi $(docker images -q)
+
+# Clean up system
+docker system prune -a
+```
 
 ### Health Checks
 
@@ -264,38 +278,44 @@ docker-compose exec redis redis-cli ping
 ### Using Docker Compose
 
 1. **Set environment variables**
-   ```bash
-   export DATABASE_USERNAME=your_db_user
-   export DATABASE_PASSWORD=your_db_password
-   export DATABASE_NAME=your_db_name
-   ```
+
+```bash
+export DATABASE_USERNAME=your_db_user
+export DATABASE_PASSWORD=your_db_password
+export DATABASE_NAME=your_db_name
+```
 
 2. **Start production services**
-   ```bash
-   docker-compose -f docker-compose.prod.yml up -d
-   ```
+
+```bash
+docker-compose -f docker-compose.prod.yml up -d
+```
 
 3. **Verify deployment**
-   ```bash
-   curl http://localhost/health
-   ```
+
+```bash
+curl http://localhost/health
+```
 
 ### Using Docker Swarm
 
 1. **Initialize swarm**
-   ```bash
-   docker swarm init
-   ```
+
+```bash
+docker swarm init
+```
 
 2. **Deploy stack**
-   ```bash
-   docker stack deploy -c docker-compose.prod.yml elearning
-   ```
+
+```bash
+docker stack deploy -c docker-compose.prod.yml elearning
+```
 
 3. **Check services**
-   ```bash
-   docker service ls
-   ```
+
+```bash
+docker service ls
+```
 
 ## Security Considerations
 

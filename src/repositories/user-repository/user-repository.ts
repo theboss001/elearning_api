@@ -1,4 +1,13 @@
-import { Repository, FindManyOptions, Between, MoreThan, LessThan } from 'typeorm';
+import {
+	Repository,
+	FindManyOptions,
+	Between,
+	MoreThan,
+	LessThan,
+	EntityManager,
+	FindOneOptions,
+	In,
+} from 'typeorm';
 import { UserEntity } from '@entities/user.entity';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -8,6 +17,7 @@ import {
 	SubscriptionStatusEnum,
 	SchoolLevelEnum,
 } from '@enums/entities-enums';
+import { RoleEntity, RoleName } from '@entities/role.entity';
 import {
 	IUserRepository,
 	SearchOptions,
@@ -33,7 +43,48 @@ export class UserRepository extends TypeormRepository<UserEntity> implements IUs
 		super(userRepository);
 	}
 
-	async findByEmail(email: string, includePassword = false): Promise<UserEntity | null> {
+	async assignRoles(userId: string, roles: RoleName[]): Promise<void> {
+		if (!roles || roles.length === 0) {
+			return;
+		}
+
+		const roleEntities = await this.userRepository.manager
+			.createQueryBuilder(RoleEntity, 'role')
+			.where('role.name IN (:...roles)', { roles })
+			.getMany();
+
+		if (roleEntities.length === 0) {
+			return;
+		}
+
+		await this.userRepository
+			.createQueryBuilder()
+			.relation(UserEntity, 'roles')
+			.of(userId)
+			.add(roleEntities.map(role => role.id));
+	}
+
+	async findByIdWithAuthRelations(id: string): Promise<UserEntity | null> {
+		return this.userRepository.findOne({
+			where: { id },
+			relations: [
+				'role',
+				'role.permissions',
+				'adminRole',
+				'adminRole.permissions',
+				'instructorProfile',
+				'instructorProfile.languages',
+				'instructorProfile.badges',
+				'adminProfile',
+			],
+		});
+	}
+
+	async findByEmail(
+		email: string,
+		includePassword = false,
+		relations?: string[],
+	): Promise<UserEntity | null> {
 		const queryBuilder = this.userRepository
 			.createQueryBuilder('user')
 			.where('user.email = :email', { email });
@@ -42,13 +93,27 @@ export class UserRepository extends TypeormRepository<UserEntity> implements IUs
 			queryBuilder.addSelect('user.password');
 		}
 
+		if (relations && relations.length > 0) {
+			relations.forEach(relation => {
+				queryBuilder.leftJoinAndSelect(`user.${relation}`, relation);
+			});
+		}
+
 		return queryBuilder.getOne();
 	}
 
-	async findByUserName(userName: string): Promise<UserEntity | null> {
-		return this.userRepository.findOne({
-			where: { userName },
-		});
+	async findByUserName(userName: string, relations: string[] = []): Promise<UserEntity | null> {
+		const params: FindOneOptions<UserEntity> = {
+			where: {
+				userName: userName,
+			},
+		};
+
+		if (relations && relations.length > 0) {
+			params.relations = relations;
+		}
+
+		return this.userRepository.findOne(params);
 	}
 
 	async findByEmailOrUserName(identifier: string): Promise<UserEntity | null> {
@@ -651,6 +716,14 @@ export class UserRepository extends TypeormRepository<UserEntity> implements IUs
 		});
 	}
 
+	async findByIds(userIds: string[]): Promise<Pick<UserEntity, 'id'>[]> {
+		if (userIds.length === 0) return [];
+		return this.userRepository.find({
+			where: { id: In(userIds) },
+			select: ['id'],
+		});
+	}
+
 	async bulkUpdateStatus(userIds: string[], status: UserActivationStatusEnum): Promise<void> {
 		await this.userRepository
 			.createQueryBuilder()
@@ -852,5 +925,11 @@ export class UserRepository extends TypeormRepository<UserEntity> implements IUs
 			bySchoolLevel,
 			byAgeGroup,
 		};
+	}
+
+	async updateRefreshToken(userId: string, refreshToken: string): Promise<void> {
+		await this.userRepository.update(userId, {
+			refreshToken,
+		});
 	}
 }

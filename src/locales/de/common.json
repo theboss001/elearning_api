@@ -24,7 +24,8 @@
 		"invalidEmail": "Ungültiges E-Mail-Format",
 		"invalidUrl": "Ungültiges URL-Format",
 		"searchTermRequired": "Suchbegriff ist erforderlich",
-		"invalidLanguageIds": "Ungültige Sprach-IDs angegeben"
+		"invalidLanguageIds": "Ungültige Sprach-IDs angegeben",
+		"failed": "Validierung fehlgeschlagen"
 	},
 	"pagination": {
 		"page": "Seite",
@@ -108,12 +109,21 @@
 	"user": {
 		"notFound": "Benutzer nicht gefunden",
 		"emailAlreadyVerified": "E-Mail bereits verifiziert",
-		"emailAlreadyExists": "E-Mail bereits verwendet",
-		"usernameAlreadyExists": "Benutzername bereits verwendet",
-		"idRequired": "Erforderliche Benutzer-ID fehlt",
-		"growthStatsDateRequired": "Erforderliches Start- oder Enddatum fehlt",
-		"alreadyExists": "Benutzer bereits existiert",
-		"badCredentials": "Ungültige E-Mail oder Passwort"
+		"emailAlreadyExists": "E-Mail existiert bereits",
+		"usernameAlreadyExists": "Benutzername existiert bereits",
+		"idRequired": "Benutzer-ID ist erforderlich",
+		"growthStatsDateRequired": "Anfangs- oder Enddatum fehlt",
+		"alreadyExists": "Benutzer existiert bereits",
+		"badCredentials": "Ungültige E-Mail oder ungültiges Passwort"
+	},
+	"auth": {
+		"missingToken": "Authentifizierungstoken fehlt",
+		"invalidTokenPayload": "Die Payload des Authentifizierungstokens ist ungültig",
+		"entityNotFound": "Die authentifizierte Entität wurde nicht gefunden",
+		"invalidToken": "Das Authentifizierungstoken ist ungültig oder abgelaufen",
+		"adminLocked": "Administratorkonto ist gesperrt",
+		"adminInactive": "Administratorkonto ist nicht aktiv",
+		"ambiguousAuth": "Verwirrende Authentifizierung: Bitte geben Sie entweder einen Bearer-Token oder eine x-api-key-Kopfzeile an, nicht beides"
 	},
 	"country": {
 		"notFound": "Land nicht gefunden"

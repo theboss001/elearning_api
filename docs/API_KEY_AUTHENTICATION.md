@@ -34,7 +34,7 @@ The API Key Authentication module provides a robust, enterprise-grade authentica
 
 The API Key Authentication module follows a layered architecture pattern:
 
-```
+```ini
 ┌─────────────────────────────────────────────────────────────┐
 │                    API Request Layer                         │
 │  (x-api-key header or Authorization: ApiKey <key>)          │
@@ -99,7 +99,7 @@ The `ApiKeyGuard` is a NestJS guard that intercepts HTTP requests and validates 
 - Header extraction (supports multiple formats)
 - Public route detection
 - Basic validation
--  **Temporary**: Currently uses environment variable `INTERNAL_API_KEY` for validation
+- __Temporary__: Currently uses environment variable `INTERNAL_API_KEY` for validation
 - **In Progress**: Full database integration (commented out in code)
 
 **Example Usage:**
@@ -138,11 +138,11 @@ The database entity that stores API key information with comprehensive metadata.
 - Automatically generated on insert using `crypto.randomBytes(32)`
 - Format: `<prefix>_<64-char-hex-string>`
 - Prefixes by service type:
-  - `sched_` for SCHEDULER
-  - `agent_` for AI_AGENT
-  - `hook_` for WEBHOOK
-  - `intg_` for INTEGRATION
-  - `svc_` for INTERNAL_SERVICE
+   - `sched_` for SCHEDULER
+   - `agent_` for AI_AGENT
+   - `hook_` for WEBHOOK
+   - `intg_` for INTEGRATION
+   - `svc_` for INTERNAL_SERVICE
 
 **Validation Methods:**
 
@@ -231,7 +231,7 @@ The module supports five distinct service types, each with specific use cases:
 - Cache warming
 - Database maintenance
 
-**Example Key Format**: `sched_a1b2c3d4e5f6...`
+__Example Key Format__: `sched_a1b2c3d4e5f6...`
 
 ### 2. AI_AGENT
 
@@ -243,7 +243,7 @@ The module supports five distinct service types, each with specific use cases:
 - Chatbot services
 - Learning path optimization
 
-**Example Key Format**: `agent_a1b2c3d4e5f6...`
+__Example Key Format__: `agent_a1b2c3d4e5f6...`
 
 ### 3. WEBHOOK
 
@@ -255,7 +255,7 @@ The module supports five distinct service types, each with specific use cases:
 - Integration webhooks
 - Event processing
 
-**Example Key Format**: `hook_a1b2c3d4e5f6...`
+__Example Key Format__: `hook_a1b2c3d4e5f6...`
 
 ### 4. INTEGRATION
 
@@ -267,7 +267,7 @@ The module supports five distinct service types, each with specific use cases:
 - Analytics services
 - Marketing automation
 
-**Example Key Format**: `intg_a1b2c3d4e5f6...`
+__Example Key Format__: `intg_a1b2c3d4e5f6...`
 
 ### 5. INTERNAL_SERVICE
 
@@ -279,7 +279,7 @@ The module supports five distinct service types, each with specific use cases:
 - Microservices orchestration
 - Internal tooling
 
-**Example Key Format**: `svc_a1b2c3d4e5f6...`
+__Example Key Format__: `svc_a1b2c3d4e5f6...`
 
 ---
 
@@ -287,7 +287,7 @@ The module supports five distinct service types, each with specific use cases:
 
 ### Standard Flow
 
-```
+```ini
 1. Client Request
    └─> Includes x-api-key header or Authorization: ApiKey <key>
 
@@ -324,7 +324,7 @@ The module supports five distinct service types, each with specific use cases:
 
 Currently, the guard uses a simplified validation against `INTERNAL_API_KEY` environment variable:
 
-```
+```sh
 1. Extract API key from headers
 2. Compare with process.env.INTERNAL_API_KEY
 3. Attach basic service info if match
@@ -579,7 +579,7 @@ enum ServiceType {
 - Set expiration dates for temporary integrations
 - Document key purpose in description field
 - Rotate keys regularly
--  Use different keys for different environments
+- Use different keys for different environments
 
 **DON'T:**
 
@@ -602,7 +602,7 @@ enum ServiceType {
 
 - Use overly broad permissions
 - Grant permissions "just in case"
--  Use inconsistent naming
+- Use inconsistent naming
 
 ### 3. Service Type Selection
 
@@ -616,7 +616,7 @@ enum ServiceType {
 **DON'T:**
 
 - Mix service types inappropriately
--  Use INTERNAL_SERVICE for external integrations
+- Use INTERNAL_SERVICE for external integrations
 
 ### 4. Monitoring and Alerting
 
@@ -639,18 +639,21 @@ enum ServiceType {
    - **Impact**: Enable full production deployment
    - **Effort**: Medium (2-3 days)
    - **Business Value**: Production-ready authentication
+
 2. **Key Hashing**
 
    - **Status**: Keys stored in plaintext
    - **Impact**: Enhanced security if database is compromised
    - **Effort**: Medium (2-3 days)
    - **Business Value**: Defense in depth
+
 3. **Rate Limiting per Key**
 
    - **Status**: Not implemented
    - **Impact**: Prevent abuse and DDoS
    - **Effort**: Medium (3-4 days)
    - **Business Value**: Service protection
+
 4. **Key Rotation API**
 
    - **Status**: Manual rotation only
@@ -666,18 +669,21 @@ enum ServiceType {
    - **Impact**: Additional security layer
    - **Effort**: Low-Medium (1-2 days)
    - **Business Value**: Enhanced security for sensitive operations
+
 6. **Key Scopes**
 
    - **Status**: Basic permissions only
    - **Impact**: More granular access control
    - **Effort**: Medium (3-4 days)
    - **Business Value**: Fine-grained authorization
+
 7. **Usage Analytics Dashboard**
 
    - **Status**: Repository methods exist, no UI
    - **Impact**: Better visibility and monitoring
    - **Effort**: High (5-7 days)
    - **Business Value**: Operational insights
+
 8. **Automatic Expiration Notifications**
 
    - **Status**: Manual monitoring required
@@ -693,24 +699,27 @@ enum ServiceType {
    - **Impact**: Support key rotation without downtime
    - **Effort**: Medium (3-4 days)
    - **Business Value**: Zero-downtime deployments
+
 10. **Multi-Environment Key Management**
 
-    - **Status**: Manual per-environment
-    - **Impact**: Centralized key management
-    - **Effort**: High (5-7 days)
-    - **Business Value**: Simplified operations
+   - **Status**: Manual per-environment
+   - **Impact**: Centralized key management
+   - **Effort**: High (5-7 days)
+   - **Business Value**: Simplified operations
+
 11. **Key Templates**
 
-    - **Status**: Manual key creation
-    - **Impact**: Standardized key creation
-    - **Effort**: Low (1-2 days)
-    - **Business Value**: Consistency and speed
+   - **Status**: Manual key creation
+   - **Impact**: Standardized key creation
+   - **Effort**: Low (1-2 days)
+   - **Business Value**: Consistency and speed
+
 12. **Webhook Signature Verification**
 
-    - **Status**: Not implemented
-    - **Impact**: Verify webhook authenticity
-    - **Effort**: Medium (2-3 days)
-    - **Business Value**: Enhanced webhook security
+   - **Status**: Not implemented
+   - **Impact**: Verify webhook authenticity
+   - **Effort**: Medium (2-3 days)
+   - **Business Value**: Enhanced webhook security
 
 ### Recommended Implementation Roadmap
 
@@ -764,17 +773,20 @@ enum ServiceType {
    - Unique index on `key` column (already implemented)
    - Index on `service_type` (already implemented)
    - Consider composite index on `(is_active, expires_at)` for active key queries
+
 2. **Caching Strategy**
 
    - **Recommendation**: Implement Redis caching for validated keys
    - **TTL**: 5-15 minutes
    - **Expected Improvement**: 80-90% reduction in database queries
    - **Cache Invalidation**: On key status changes (active/deactive/revoke)
+
 3. **Connection Pooling**
 
    - **Current**: TypeORM default pooling
    - **Recommendation**: Configure pool size based on expected load
    - **Optimal**: 10-20 connections for most use cases
+
 4. **Rate Limiting**
 
    - **Recommendation**: Implement per-key rate limiting
@@ -809,11 +821,13 @@ enum ServiceType {
    - Test with 100 concurrent requests
    - Measure latency and error rates
    - Identify bottlenecks
+
 2. **Stress Testing**
 
    - Gradually increase load to 1,000+ concurrent requests
    - Monitor database connection pool
    - Test cache effectiveness
+
 3. **Endurance Testing**
 
    - Run sustained load for 1+ hours

@@ -1,4 +1,4 @@
-import { ISupportedLanguage } from '@interfaces/IEntities';
+import { ISupportedLanguage } from '../interfaces/IEntities';
 import { ApplicationEntity } from './application.entity';
 import { Column, Entity, OneToMany, OneToOne } from 'typeorm';
 // import { CountryEntity } from './country.entity';
@@ -17,7 +17,7 @@ export class SupportedLanguageEntity extends ApplicationEntity implements ISuppo
 	@Column({ name: 'name_local', type: 'varchar', length: 100 })
 	nameLocal: string;
 
-	@Column({ name: 'iso_639_1', type: 'char', length: 3, nullable: false })
+	@Column({ name: 'iso_639_1', type: 'char', length: 3, nullable: false, unique: true })
 	iso6391: string;
 
 	@Column({ name: 'iso_639_2', type: 'char', length: 3, nullable: false })

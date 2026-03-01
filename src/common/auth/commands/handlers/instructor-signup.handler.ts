@@ -1,0 +1,99 @@
+import { UserBecameInstructorEvent } from '@app/instructors/events/cmd/user-became-instructor.event';
+import { InstructorOnboardingGateway } from '@app/instructors/services/instructor-onboarding.gateway';
+import { CreateUserCommand } from '@app/users';
+import { InstructorSignupProfileDto } from '@common/auth/dtos/instructor-signup.dto';
+import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
+import { UserEntity } from '@entities/user.entity';
+import { BadRequestException } from '@nestjs/common';
+import { CommandHandler, ICommandHandler, CommandBus, EventBus } from '@nestjs/cqrs';
+import {
+	InstructorSignupCommand,
+	InstructorSignupResult,
+	UserWithoutPassword,
+	InstructorWithoutUser,
+} from '../cmd';
+
+@CommandHandler(InstructorSignupCommand)
+export class InstructorSignupHandler implements ICommandHandler<
+	InstructorSignupCommand,
+	InstructorSignupResult
+> {
+	constructor(
+		private readonly commandBus: CommandBus,
+		private readonly eventBus: EventBus,
+		private readonly onboardingGateway: InstructorOnboardingGateway,
+	) {}
+
+	async execute(command: InstructorSignupCommand): Promise<InstructorSignupResult> {
+		const { payload, lang } = command;
+
+		if (!payload?.user) {
+			throw new BadRequestException({
+				message: 'common.validation.missingUserData',
+				error: 'InvalidInstructorSignupPayload',
+			});
+		}
+
+		if (!payload?.profile) {
+			throw new BadRequestException({
+				message: 'common.validation.missingProfileData',
+				error: 'InvalidInstructorSignupPayload',
+			});
+		}
+
+		const user = await this.createUser(payload, lang);
+		const instructor = await this.createInstructorProfile(user, payload.profile, lang);
+
+		return {
+			user: this.sanitizeUser(user),
+			instructor: this.sanitizeInstructor(instructor),
+		};
+	}
+
+	private async createUser(
+		signup: InstructorSignupCommand['payload'],
+		lang?: string,
+	): Promise<UserEntity> {
+		if (!signup.user) {
+			throw new BadRequestException({
+				message: 'common.validation.missingUserData',
+				error: 'InvalidInstructorSignupPayload',
+			});
+		}
+
+		const createUserOptions = { sendRegistrationEvent: false };
+		const userCommand = new CreateUserCommand({
+			userData: { user: signup.user },
+			lang,
+			options: createUserOptions,
+		});
+
+		return this.commandBus.execute(userCommand);
+	}
+
+	private async createInstructorProfile(
+		user: UserEntity,
+		profile: InstructorSignupProfileDto,
+		lang?: string,
+	): Promise<InstructorProfileEntity> {
+		const pending = this.onboardingGateway.createPending(user.id, { isNewUser: true });
+		this.eventBus.publish(new UserBecameInstructorEvent(user, profile, lang));
+		return pending;
+	}
+
+	private sanitizeUser(user: UserEntity): UserWithoutPassword {
+		const sanitized = { ...user } as UserWithoutPassword & { password?: string };
+		delete sanitized.password;
+		return sanitized as UserWithoutPassword;
+	}
+
+	private sanitizeInstructor(instructor: InstructorProfileEntity): InstructorWithoutUser {
+		const { user: instructorUser, ...rest } = instructor as InstructorProfileEntity & {
+			user?: UserEntity;
+		};
+		return {
+			...(rest as InstructorWithoutUser),
+			user: instructorUser ? this.sanitizeUser(instructorUser) : undefined,
+		};
+	}
+}

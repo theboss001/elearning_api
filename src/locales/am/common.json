@@ -24,7 +24,8 @@
 		"invalidEmail": "የኢሜይል ቅርጸት የተሳሳተ",
 		"invalidUrl": "የURL ቅርጸት የተሳሳተ",
 		"searchTermRequired": "የፍለጋ ቃል ያስፈልጋል",
-		"invalidLanguageIds": "የተሳሳቱ የቋንቋ መለያዎች ቀርበዋል"
+		"invalidLanguageIds": "የተሳሳቱ የቋንቋ መለያዎች ቀርበዋል",
+		"failed": "ማረጋገጫ አልተሳካም"
 	},
 	"pagination": {
 		"page": "ገጽ",
@@ -107,16 +108,25 @@
     "unfollowSuccess": "አስተማሪውን መከተል ማቆም በተሳካ ሁኔታ ተጠናቀቀ"
   },
   "user": {
-    "notFound": "ተጠቃሚ አልተገኘም",
+    "notFound": "ተጠቃሚው አልተገኘም",
     "emailAlreadyVerified": "ኢሜይል አስቀድሞ ተረጋግጧል",
     "emailAlreadyExists": "ኢሜይል አስቀድሞ አለ",
     "usernameAlreadyExists": "የተጠቃሚ ስም አስቀድሞ አለ",
-    "idRequired": "የሚፈለገው የተጠቃሚ መለያ የጎደለ",
-    "growthStatsDateRequired": "የሚፈለገው የመጀመሪያ ወይም የመጨረሻ ቀን የጎደለ",
-    "alreadyExists": "ተጠቃሚ አስቀድሞ አለ",
-	"badCredentials": "ኢሜይል ወይም ሶስትዎ ቅርጸት የተሳሳተ ነው"
+    "idRequired": "የተጠቃሚ መለያ አስፈላጊ ነው",
+    "growthStatsDateRequired": "የመጀመሪያ ወይም የመጨረሻ ቀን ይጎድላል",
+    "alreadyExists": "ተጠቃሚው አስቀድሞ አለ",
+	"badCredentials": "ልክ ያልሆነ ኢሜይል ወይም የሚስጥር ቃል"
   },
-  "country": {
+  "auth": {
+		"missingToken": "የማረጋገጫ ቶክን ይጎድላል",
+		"invalidTokenPayload": "የቶክኑ ጭነት ልክ ያልሆነ ነው",
+		"entityNotFound": "የተረጋገጠው አካል አልተገኘም",
+		"invalidToken": "ቶክኑ ልክ ያልሆነ ወይም ጊዜው አልፎበታል",
+		"adminLocked": "የአስተዳዳሪ መለያ ታሽሮ ነው",
+		"adminInactive": "የአስተዳዳሪ መለያ ንቁ አይደለም",
+		"ambiguousAuth": "የማረጋገጫ ቶክን ወይም x-api-key መስክ በተመሳሳይ መረጃ ያልሆነ ነው"
+	},
+	"country": {
     "notFound": "ሀገር አልተገኘም"
   },
   "email": {

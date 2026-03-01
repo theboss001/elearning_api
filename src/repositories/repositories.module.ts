@@ -1,49 +1,68 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { UnitOfWorkService } from './unit-of-work';
-import { CountryEntity, FeatureEntity, InstructorEntity, UserEntity } from '@entities/index';
+import {
+	CountryEntity,
+	FeatureEntity,
+	InstructorProfileEntity,
+	UserEntity,
+	RoleEntity,
+	AdminRoleEntity,
+	PermissionEntity,
+	AdminProfileEntity,
+} from '@entities/index';
 import { ActivityLogEntity } from '@entities/activity-log.entity';
-import { AdministratorEntity } from '@entities/administrator.entity';
 import { ApiKeyEntity } from '@entities/api-key.entity';
+import { SupportedLanguageEntity } from '@entities/supported-language.entity';
 import { CountriesRepository } from './countries-repository';
 import { FeaturesRepository } from './features-repository';
 import { InstructorsRepository } from './instructors-repository';
 import { UserRepository } from './user-repository';
 import { ActivityLogRepository } from './activity-log-repository';
-import { AdministratorRepository } from './administrator-repository';
 import { ApiKeyRepository } from './api-key-repository';
+import { LanguageRepository } from './language-repository';
+import { InstructorOnboardingGateway } from '@app/instructors/services/instructor-onboarding.gateway';
+import { TypeOrmUnitOfWork } from './unit-of-work/typeorm-unit-of-work';
+import { UnitOfWork } from './unit-of-work/unit-of-work';
 
 @Module({
 	imports: [
 		TypeOrmModule.forFeature([
 			CountryEntity,
 			FeatureEntity,
-			InstructorEntity,
+			InstructorProfileEntity,
 			UserEntity,
+			RoleEntity,
+			AdminRoleEntity,
+			PermissionEntity,
+			AdminProfileEntity,
 			ActivityLogEntity,
-			AdministratorEntity,
 			ApiKeyEntity,
+			SupportedLanguageEntity,
 		]),
 	],
 	providers: [
-		UnitOfWorkService,
 		CountriesRepository,
 		FeaturesRepository,
 		InstructorsRepository,
 		UserRepository,
 		ActivityLogRepository,
-		AdministratorRepository,
 		ApiKeyRepository,
+		LanguageRepository,
+		InstructorOnboardingGateway,
+		TypeOrmUnitOfWork,
+		UnitOfWork,
 	],
 	exports: [
-		UnitOfWorkService,
 		CountriesRepository,
 		FeaturesRepository,
 		InstructorsRepository,
 		UserRepository,
 		ActivityLogRepository,
-		AdministratorRepository,
 		ApiKeyRepository,
+		LanguageRepository,
+		InstructorOnboardingGateway,
+		TypeOrmUnitOfWork,
+		UnitOfWork,
 	],
 })
 export class RepositoriesModule {}

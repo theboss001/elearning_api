@@ -1,4 +1,4 @@
-import { ICountrySupportedLanguage } from '@interfaces/IEntities';
+import { ICountrySupportedLanguage } from '../interfaces/IEntities';
 import { ApplicationEntity } from './application.entity';
 import { CountryEntity } from './country.entity';
 import { SupportedLanguageEntity } from './supported-language.entity';

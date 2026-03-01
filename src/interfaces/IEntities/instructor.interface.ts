@@ -13,11 +13,11 @@ export interface IInstructor {
 	lastName: string;
 	fullName?: string;
 	bio?: string;
-	profilePictureUrl: string;
-	expertiseArea: string;
-	specializations: string[];
-	certifications: string[];
-	experienceYear: number;
+	profilePictureUrl?: string;
+	expertiseArea?: string;
+	specializations?: string[];
+	certifications?: string[];
+	experienceYear?: number;
 	totalCourses: number;
 	publishedCourses: number;
 	draftCourses: number;
@@ -50,7 +50,7 @@ export interface IInstructor {
 	featured: boolean;
 	aiQualityScore?: number;
 	onboardingCompleted: boolean;
-	password: string;
+	user?: IUser;
 	languages: ISupportedLanguage[];
 	students: IUser[];
 	followers?: IUser[];

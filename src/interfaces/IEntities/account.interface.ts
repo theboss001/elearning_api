@@ -2,7 +2,7 @@ import { AccountStatusEnum } from '@enums/entities-enums';
 
 export interface IAccount {
 	id: string;
-	instructorId: string;
+	instructorProfileId: string;
 	balance: number;
 	pendingBalance: number;
 	currency: string;

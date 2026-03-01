@@ -38,7 +38,7 @@ The Activity Log Module provides a comprehensive, enterprise-grade audit trail a
 
 The Activity Log Module follows a CQRS (Command Query Responsibility Segregation) pattern with event-driven architecture:
 
-```
+```ini
 ┌─────────────────────────────────────────────────────────────┐
 │                    Event Sources                               │
 │  (UserRegistrationEvent, UserLogInEvent, etc.)                │
@@ -164,7 +164,7 @@ The database entity that stores activity log records.
 
 **Example Record:**
 
-```typescript
+```jsonl
 {
   id: "uuid",
   subject: "User",
@@ -202,11 +202,13 @@ Comprehensive repository providing data access and analytics for activity logs.
 Logs a single activity.
 
 **Parameters:**
+
 - `activityData`: Activity data object
 
 **Returns**: Created activity log entity
 
 **Example:**
+
 ```typescript
 await activityLogRepository.logActivity({
   subject: "User",
@@ -227,6 +229,7 @@ await activityLogRepository.logActivity({
 Logs multiple activities in a single transaction.
 
 **Parameters:**
+
 - `activitiesData`: Array of activity data objects
 
 **Returns**: Array of created activity log entities
@@ -240,12 +243,14 @@ Logs multiple activities in a single transaction.
 Gets all activities with optional filters and pagination.
 
 **Parameters:**
+
 - `filters`: Optional filter criteria
 - `pagination`: Optional pagination options
 
 **Returns**: Array of activities or paginated result
 
 **Filter Options:**
+
 - `countryId`: Filter by country
 - `countryName`: Filter by country name (case-insensitive)
 - `subject`: Filter by subject type
@@ -422,82 +427,70 @@ Query handler that processes activity log queries.
 
 **Location**: `src/modules/activity-log/sagas/activity-log.saga.ts`
 
-Event listeners that automatically log activities from domain events.
+Event listener that automatically logs activities from domain events using a centralized registry of event-to-activity mappers.
 
-**Sagas:**
+- **Generic pipeline**: A single saga consumes all domain events, delegating conversion to registered mappers.
+- **Registry-backed**: `ActivityLogEventRegistry` maintains a catalogue of `ActivityLogEventMapper` providers that translate domain events into `LogUserActivityCommand` instances.
+- **Extensible**: New events are supported by implementing and registering additional mappers without modifying the saga.
 
-#### `userRegistrationSaga`
+**Default Mappers:**
 
-**Listens To**: `UserRegistrationEvent`
+1. `UserRegistrationActivityLogMapper`
 
-**Logs**: User registration activity
+   - Listens to `UserRegistrationEvent`
+   - Logs `CREATED` activity for the registered user
+   - Captures metadata: email, username, registration language
 
-**Activity Data:**
-- Subject: User entity type
-- SubjectId: User ID
-- Action: `CREATED`
-- ActorType: `USER`
-- ActorId: User ID
-- Metadata: Email, username, registration language
+2. `UserLoginActivityLogMapper`
 
-**Example:**
+   - Listens to `UserLogInEvent`
+   - Logs `LOGGED_IN` activity for the authenticated user
+   - Captures metadata: email, username, IP address, login timestamp, device, user-agent
+
+**Registering New Events:**
+
 ```typescript
-// Automatically triggered on user registration
+@Injectable()
+export class CoursePublishedActivityLogMapper
+  implements ActivityLogEventMapper<CoursePublishedEvent>
 {
-  subject: "User",
-  subjectId: "user-uuid",
-  action: "CREATED",
-  actorType: "USER",
-  actorId: "user-uuid",
-  metadata: {
-    email: "user@example.com",
-    userName: "johndoe",
-    registrationLang: "en"
+  readonly eventType = CoursePublishedEvent;
+
+  toPayload(event: CoursePublishedEvent): ActivityLogEventPayload {
+    return {
+      subject: 'Course',
+      subjectId: event.course.id,
+      action: ActivityActionEnum.UPDATED,
+      countryId: event.course.countryId,
+      countryName: event.course.country?.name ?? 'Unknown',
+      actorType: ActorTypeEnum.INSTRUCTOR,
+      actorId: event.instructorId,
+      metadata: { courseName: event.course.name },
+    };
+  }
+}
+
+@Module({
+  providers: [
+    CoursePublishedActivityLogMapper,
+    {
+      provide: ACTIVITY_LOG_EVENT_MAPPERS,
+      useFactory: (mapper: CoursePublishedActivityLogMapper) => [mapper],
+      inject: [CoursePublishedActivityLogMapper],
+    },
+  ],
+})
+export class CoursesModule {
+  constructor(
+    registry: ActivityLogEventRegistry,
+    mapper: CoursePublishedActivityLogMapper,
+  ) {
+    registry.register(mapper);
   }
 }
 ```
 
-#### `userLoginSaga`
-
-**Listens To**: `UserLogInEvent`
-
-**Logs**: User login activity
-
-**Activity Data:**
-- Subject: User entity type
-- SubjectId: User ID
-- Action: `LOGGED_IN`
-- ActorType: `USER`
-- ActorId: User ID
-- Metadata: Email, username, IP address, login timestamp
-- Device: Device ID (if provided)
-- UserAgent: User agent string (if provided)
-
-**Example:**
-```typescript
-// Automatically triggered on user login
-{
-  subject: "User",
-  subjectId: "user-uuid",
-  action: "LOGGED_IN",
-  actorType: "USER",
-  actorId: "user-uuid",
-  metadata: {
-    email: "user@example.com",
-    userName: "johndoe",
-    ipAddress: "192.168.1.1",
-    loggedAt: "2025-01-27T10:30:00Z"
-  },
-  device: "device-uuid",
-  userAgent: "Mozilla/5.0..."
-}
-```
-
-**Key Features:**
-
-- **Automatic**: No manual logging required for registered events
-- **Event-Driven**: Loose coupling through events
-- **Extensible**: Easy to add new event listeners
+Once registered, the generic saga automatically converts `CoursePublishedEvent` instances into persisted activity logs.
 
 ---
 
@@ -506,58 +499,72 @@ Event listeners that automatically log activities from domain events.
 The module supports the following activity actions:
 
 ### 1. CREATED
+
 **Purpose**: Entity creation
 **Use Cases**: User registration, course creation, content creation
 
 ### 2. UPDATED
+
 **Purpose**: Entity modification
 **Use Cases**: Profile updates, course edits, content updates
 
 ### 3. DELETED
+
 **Purpose**: Entity deletion
 **Use Cases**: Account deletion, content removal, data cleanup
 
 ### 4. VIEWED
+
 **Purpose**: Entity viewing
 **Use Cases**: Page views, content views, report views
 
 ### 5. LOGGED_IN
+
 **Purpose**: User authentication
 **Use Cases**: Successful login, session creation
 
 ### 6. LOGGED_OUT
+
 **Purpose**: User logout
 **Use Cases**: Session termination, logout events
 
 ### 7. PASSWORD_CHANGED
+
 **Purpose**: Password modification
 **Use Cases**: Password reset, password update
 
 ### 8. EMAIL_VERIFIED
+
 **Purpose**: Email verification
 **Use Cases**: Email confirmation, account verification
 
 ### 9. FAILED_LOGIN
+
 **Purpose**: Failed authentication attempt
 **Use Cases**: Security monitoring, fraud detection
 
 ### 10. ACCOUNT_LOCKED
+
 **Purpose**: Account lockout
 **Use Cases**: Security incidents, policy enforcement
 
 ### 11. ACCOUNT_UNLOCKED
+
 **Purpose**: Account unlock
 **Use Cases**: Admin actions, policy changes
 
 ### 12. PERMISSION_CHANGED
+
 **Purpose**: Permission modification
 **Use Cases**: Role changes, access control updates
 
 ### 13. DATA_EXPORTED
+
 **Purpose**: Data export
 **Use Cases**: GDPR requests, data exports
 
 **Enum Definition:**
+
 ```typescript
 export enum ActivityActionEnum {
   CREATED = 'CREATED',
@@ -583,26 +590,32 @@ export enum ActivityActionEnum {
 The module supports the following actor types:
 
 ### 1. USER
+
 **Purpose**: Standard user accounts
 **Use Cases**: End users, learners, customers
 
 ### 2. SYSTEM
+
 **Purpose**: Automated system processes
 **Use Cases**: Scheduled tasks, background jobs, automated operations
 
 ### 3. ADMIN
+
 **Purpose**: Administrator accounts
 **Use Cases**: System administrators, support staff
 
 ### 4. INSTRUCTOR
+
 **Purpose**: Instructor accounts
 **Use Cases**: Course creators, teachers, content creators
 
 ### 5. AI_AGENT
+
 **Purpose**: AI-powered agents
 **Use Cases**: Automated recommendations, AI-driven actions
 
 **Enum Definition:**
+
 ```typescript
 export enum ActorTypeEnum {
   USER = 'USER',
@@ -619,7 +632,7 @@ export enum ActorTypeEnum {
 
 ### Automatic Logging (Event-Driven)
 
-```
+```ini
 1. Domain Event Occurs
    └─> UserRegistrationEvent or UserLogInEvent
 
@@ -644,7 +657,7 @@ export enum ActorTypeEnum {
 
 ### Manual Logging
 
-```
+```ini
 1. Application Code
    └─> Creates LogUserActivityCommand
 
@@ -674,12 +687,14 @@ export enum ActorTypeEnum {
 The module automatically logs activities for registered events. No manual code required.
 
 **Registered Events:**
+
 - `UserRegistrationEvent` → Logs `CREATED` action
 - `UserLogInEvent` → Logs `LOGGED_IN` action
 
 **To Add New Automatic Logging:**
 
 1. Create a new saga method in `ActivityLogSaga`:
+
 ```typescript
 @Saga()
 courseCreatedSaga = (
@@ -843,7 +858,7 @@ export class AnalyticsService {
     const mostActiveUsers = await this.activityLogRepository.getActivityStatsByActor(
       startDate,
       endDate,
-      10, // Top 10
+      10,
     );
 
     return {
@@ -879,25 +894,21 @@ The module supports comprehensive filtering through `IActivityLogFilter`:
 **Example Filters:**
 
 ```typescript
-// Filter by user and action
 const filters = {
   actorId: userId,
   actorType: ActorTypeEnum.USER,
   action: ActivityActionEnum.LOGGED_IN,
 };
 
-// Filter by date range
 const filters = {
   startDate: new Date('2025-01-01'),
   endDate: new Date('2025-01-31'),
 };
 
-// Full-text search
 const filters = {
   search: 'login',
 };
 
-// Combined filters
 const filters = {
   countryId: countryId,
   actorType: ActorTypeEnum.USER,
@@ -928,7 +939,7 @@ const pagination = {
 
 **Paginated Response:**
 
-```typescript
+```jsonl
 {
   data: ActivityLogEntity[],
   total: number,
@@ -955,16 +966,12 @@ The module provides comprehensive statistics methods:
 **Use Case**: Analyze which actions are most common
 
 **Example:**
+
 ```typescript
 const stats = await repository.getActivityStatsByAction(
   new Date('2025-01-01'),
   new Date('2025-01-31'),
 );
-// [
-//   { action: 'LOGGED_IN', count: 1500 },
-//   { action: 'CREATED', count: 800 },
-//   { action: 'UPDATED', count: 1200 },
-// ]
 ```
 
 #### 2. Activity Statistics by Subject
@@ -976,16 +983,12 @@ const stats = await repository.getActivityStatsByAction(
 **Use Case**: Analyze which entity types have most activity
 
 **Example:**
+
 ```typescript
 const stats = await repository.getActivityStatsBySubject(
   new Date('2025-01-01'),
   new Date('2025-01-31'),
 );
-// [
-//   { subject: 'User', count: 2000 },
-//   { subject: 'Course', count: 500 },
-//   { subject: 'Payment', count: 300 },
-// ]
 ```
 
 #### 3. Activity Statistics by Country
@@ -997,15 +1000,12 @@ const stats = await repository.getActivityStatsBySubject(
 **Use Case**: Geographic activity distribution
 
 **Example:**
+
 ```typescript
 const stats = await repository.getActivityStatsByCountry(
   new Date('2025-01-01'),
   new Date('2025-01-31'),
 );
-// [
-//   { countryId: 'us-uuid', countryName: 'United States', count: 1000 },
-//   { countryId: 'uk-uuid', countryName: 'United Kingdom', count: 500 },
-// ]
 ```
 
 #### 4. Activity Statistics by Actor Type
@@ -1017,16 +1017,12 @@ const stats = await repository.getActivityStatsByCountry(
 **Use Case**: Analyze user vs system activity
 
 **Example:**
+
 ```typescript
 const stats = await repository.getActivityStatsByActorType(
   new Date('2025-01-01'),
   new Date('2025-01-31'),
 );
-// [
-//   { actorType: 'USER', count: 2000 },
-//   { actorType: 'SYSTEM', count: 500 },
-//   { actorType: 'ADMIN', count: 100 },
-// ]
 ```
 
 #### 5. Most Active Actors
@@ -1038,16 +1034,13 @@ const stats = await repository.getActivityStatsByActorType(
 **Use Case**: Identify power users, most active users
 
 **Example:**
+
 ```typescript
 const topUsers = await repository.getActivityStatsByActor(
   new Date('2025-01-01'),
   new Date('2025-01-31'),
-  10, // Top 10
+  10,
 );
-// [
-//   { actorId: 'user-1', actorType: 'USER', count: 500 },
-//   { actorId: 'user-2', actorType: 'USER', count: 400 },
-// ]
 ```
 
 ---
@@ -1061,8 +1054,7 @@ The module is registered globally in `app.module.ts`:
 ```typescript
 @Module({
   imports: [
-    ActivityLogModule,  // Global module
-    // ... other modules
+    ActivityLogModule,
   ],
 })
 export class AppModule {}
@@ -1072,9 +1064,10 @@ export class AppModule {}
 
 The module requires the `activity_log` table with the following structure:
 
-**Table**: `activity_log`
+__Table__: `activity_log`
 
 **Columns:**
+
 - `id`: UUID (primary key)
 - `subject`: VARCHAR(100) (indexed with subjectId)
 - `subject_id`: UUID (indexed with subject)
@@ -1091,11 +1084,13 @@ The module requires the `activity_log` table with the following structure:
 - `updated_at`: TIMESTAMP
 
 **Indexes:**
+
 - Composite index on `(subject, subject_id)`
 - Index on `country_id`
 - Primary key on `id`
 
 **Foreign Keys:**
+
 - `country_id` → `countries.id`
 
 ### Environment Variables
@@ -1113,6 +1108,7 @@ No specific environment variables required. The module uses standard database co
 **Location**: `src/modules/activity-log/commands/impl/log-user-activity.command.ts`
 
 **Constructor:**
+
 ```typescript
 constructor(
   subject: string,
@@ -1135,6 +1131,7 @@ constructor(
 **Location**: `src/modules/activity-log/queries/impl/get-activity-logs.query.ts`
 
 **Constructor:**
+
 ```typescript
 constructor(
   filters?: IActivityLogFilter,
@@ -1190,80 +1187,80 @@ interface IActivityLogCreateData {
 
 **DO:**
 
-- ✅ Log all critical user actions (login, logout, data changes)
-- ✅ Log all security-related events (failed logins, account locks)
-- ✅ Include relevant metadata (IP address, device, user-agent)
-- ✅ Use appropriate action types
-- ✅ Use appropriate actor types
-- ✅ Include country information for geographic analysis
+-  Log all critical user actions (login, logout, data changes)
+-  Log all security-related events (failed logins, account locks)
+-  Include relevant metadata (IP address, device, user-agent)
+-  Use appropriate action types
+-  Use appropriate actor types
+-  Include country information for geographic analysis
 
 **DON'T:**
 
-- ❌ Log sensitive data (passwords, credit card numbers)
-- ❌ Log excessive detail (full request bodies, large payloads)
-- ❌ Log activities synchronously in critical paths
-- ❌ Log activities that don't provide business value
+-  Log sensitive data (passwords, credit card numbers)
+-  Log excessive detail (full request bodies, large payloads)
+-  Log activities synchronously in critical paths
+-  Log activities that don't provide business value
 
 ### 2. Query Performance
 
 **DO:**
 
-- ✅ Use pagination for large result sets
-- ✅ Use specific filters instead of broad queries
-- ✅ Use date ranges for time-based queries
-- ✅ Use indexes (subject, subjectId, countryId)
-- ✅ Cache frequently accessed statistics
+-  Use pagination for large result sets
+-  Use specific filters instead of broad queries
+-  Use date ranges for time-based queries
+-  Use indexes (subject, subjectId, countryId)
+-  Cache frequently accessed statistics
 
 **DON'T:**
 
-- ❌ Query without pagination for large datasets
-- ❌ Use full-text search without date limits
-- ❌ Query entire table without filters
+-  Query without pagination for large datasets
+-  Use full-text search without date limits
+-  Query entire table without filters
 
 ### 3. Data Retention
 
 **DO:**
 
-- ✅ Implement data retention policies
-- ✅ Archive old data before deletion
-- ✅ Regularly clean up old activities
-- ✅ Monitor table size and growth
+-  Implement data retention policies
+-  Archive old data before deletion
+-  Regularly clean up old activities
+-  Monitor table size and growth
 
 **DON'T:**
 
-- ❌ Keep all data indefinitely
-- ❌ Delete data without backup
-- ❌ Ignore table growth
+-  Keep all data indefinitely
+-  Delete data without backup
+-  Ignore table growth
 
 ### 4. Metadata Usage
 
 **DO:**
 
-- ✅ Use metadata for additional context
-- ✅ Keep metadata structure consistent
-- ✅ Use metadata for filtering and search
-- ✅ Document metadata structure
+-  Use metadata for additional context
+-  Keep metadata structure consistent
+-  Use metadata for filtering and search
+-  Document metadata structure
 
 **DON'T:**
 
-- ❌ Store sensitive data in metadata
-- ❌ Use inconsistent metadata structure
-- ❌ Store large objects in metadata
+-  Store sensitive data in metadata
+-  Use inconsistent metadata structure
+-  Store large objects in metadata
 
 ### 5. Error Handling
 
 **DO:**
 
-- ✅ Handle logging errors gracefully
-- ✅ Don't let logging failures break application flow
-- ✅ Log errors for debugging
-- ✅ Monitor logging failures
+-  Handle logging errors gracefully
+-  Don't let logging failures break application flow
+-  Log errors for debugging
+-  Monitor logging failures
 
 **DON'T:**
 
-- ❌ Throw errors from logging operations
-- ❌ Block user operations on logging failures
-- ❌ Ignore logging errors
+-  Throw errors from logging operations
+-  Block user operations on logging failures
+-  Ignore logging errors
 
 ---
 
@@ -1272,24 +1269,28 @@ interface IActivityLogCreateData {
 ### High Priority
 
 1. **Real-Time Activity Streaming**
+
    - **Status**: Not implemented
    - **Impact**: Real-time activity monitoring, live dashboards
    - **Effort**: High (7-10 days)
    - **Business Value**: Real-time security monitoring, live analytics
 
 2. **Activity Log Retention Policies**
+
    - **Status**: Manual deletion only
    - **Impact**: Automated data lifecycle management
    - **Effort**: Medium (3-4 days)
    - **Business Value**: Compliance, cost optimization
 
 3. **Activity Log Archiving**
+
    - **Status**: Not implemented
    - **Impact**: Long-term storage without performance impact
    - **Effort**: High (7-10 days)
    - **Business Value**: Compliance, historical analysis
 
 4. **Activity Log Compression**
+
    - **Status**: Not implemented
    - **Impact**: Reduced storage costs
    - **Effort**: Medium (3-4 days)
@@ -1298,24 +1299,28 @@ interface IActivityLogCreateData {
 ### Medium Priority
 
 5. **Activity Log Dashboard**
+
    - **Status**: Repository methods exist, no UI
    - **Impact**: Visual activity monitoring and analytics
    - **Effort**: High (10-14 days)
    - **Business Value**: Operational insights, user experience
 
 6. **Activity Log Alerts**
+
    - **Status**: Not implemented
    - **Impact**: Proactive security monitoring
    - **Effort**: Medium (4-5 days)
    - **Business Value**: Security, fraud detection
 
 7. **Activity Log Export**
+
    - **Status**: Not implemented
    - **Impact**: Compliance reporting, data portability
    - **Effort**: Medium (3-4 days)
    - **Business Value**: Compliance, data analysis
 
 8. **Activity Log Search Enhancement**
+
    - **Status**: Basic full-text search
    - **Impact**: Better search capabilities
    - **Effort**: Medium (3-4 days)
@@ -1324,47 +1329,55 @@ interface IActivityLogCreateData {
 ### Low Priority
 
 9. **Activity Log Aggregation**
+
    - **Status**: Not implemented
    - **Impact**: Pre-computed statistics for performance
    - **Effort**: High (7-10 days)
    - **Business Value**: Performance, analytics speed
 
 10. **Activity Log Sampling**
-    - **Status**: Not implemented
-    - **Impact**: Reduced storage for high-volume activities
-    - **Effort**: Medium (3-4 days)
-    - **Business Value**: Cost optimization
+
+   - **Status**: Not implemented
+   - **Impact**: Reduced storage for high-volume activities
+   - **Effort**: Medium (3-4 days)
+   - **Business Value**: Cost optimization
 
 11. **Activity Log Anonymization**
-    - **Status**: Not implemented
-    - **Impact**: Privacy compliance, data protection
-    - **Effort**: Medium (4-5 days)
-    - **Business Value**: Compliance, privacy
+
+   - **Status**: Not implemented
+   - **Impact**: Privacy compliance, data protection
+   - **Effort**: Medium (4-5 days)
+   - **Business Value**: Compliance, privacy
 
 12. **Activity Log Replication**
-    - **Status**: Not implemented
-    - **Impact**: High availability, disaster recovery
-    - **Effort**: High (7-10 days)
-    - **Business Value**: Reliability, compliance
+
+   - **Status**: Not implemented
+   - **Impact**: High availability, disaster recovery
+   - **Effort**: High (7-10 days)
+   - **Business Value**: Reliability, compliance
 
 ### Recommended Implementation Roadmap
 
 **Phase 1 (Q1): Data Management**
+
 - Activity log retention policies
 - Activity log archiving
 - Activity log compression
 
 **Phase 2 (Q2): Analytics & Monitoring**
+
 - Real-time activity streaming
 - Activity log dashboard
 - Activity log alerts
 
 **Phase 3 (Q3): Compliance & Reporting**
+
 - Activity log export
 - Activity log anonymization
 - Enhanced search
 
 **Phase 4 (Q4): Performance & Scale**
+
 - Activity log aggregation
 - Activity log sampling
 - Activity log replication
@@ -1376,6 +1389,7 @@ interface IActivityLogCreateData {
 ### Current Performance Metrics
 
 **Activity Logging:**
+
 - **Latency (P50)**: 10-30ms
 - **Latency (P95)**: 50-100ms
 - **Latency (P99)**: 100-200ms
@@ -1383,6 +1397,7 @@ interface IActivityLogCreateData {
 - **Database Queries**: 1 INSERT per log
 
 **Activity Querying:**
+
 - **Latency (P50)**: 50-150ms (with pagination)
 - **Latency (P95)**: 200-500ms (with pagination)
 - **Latency (P99)**: 500-1000ms (with pagination)
@@ -1390,6 +1405,7 @@ interface IActivityLogCreateData {
 - **Database Queries**: 1 SELECT per query (with joins if needed)
 
 **Statistics Queries:**
+
 - **Latency (P50)**: 200-500ms
 - **Latency (P95)**: 500-1000ms
 - **Latency (P99)**: 1000-2000ms
@@ -1398,18 +1414,21 @@ interface IActivityLogCreateData {
 ### Performance Breakdown
 
 **Logging Flow:**
+
 1. Command creation: < 1ms
 2. Handler processing: < 1ms
 3. Repository save: 10-30ms (database INSERT)
 4. Total: 10-30ms
 
 **Query Flow:**
+
 1. Query creation: < 1ms
 2. Handler processing: < 1ms
 3. Repository query: 50-150ms (database SELECT with filters)
 4. Total: 50-150ms
 
 **Statistics Flow:**
+
 1. Query creation: < 1ms
 2. Repository aggregation: 200-500ms (database SELECT with GROUP BY)
 3. Total: 200-500ms
@@ -1417,29 +1436,34 @@ interface IActivityLogCreateData {
 ### Optimization Recommendations
 
 1. **Database Indexing**
-   - ✅ Composite index on `(subject, subject_id)` (already implemented)
-   - ✅ Index on `country_id` (already implemented)
-   - 🔄 Consider index on `(actor_type, actor_id)` for actor queries
-   - 🔄 Consider index on `(action, timestamp)` for action-based queries
-   - 🔄 Consider index on `timestamp` for date range queries
+
+   -  Composite index on `(subject, subject_id)` (already implemented)
+   -  Index on `country_id` (already implemented)
+   -  Consider index on `(actor_type, actor_id)` for actor queries
+   -  Consider index on `(action, timestamp)` for action-based queries
+   -  Consider index on `timestamp` for date range queries
 
 2. **Caching Strategy**
+
    - **Recommendation**: Cache frequently accessed statistics
    - **TTL**: 5-15 minutes
-   - **Cache Key**: `activity_stats:${type}:${startDate}:${endDate}`
+   - __Cache Key__: `activity_stats:${type}:${startDate}:${endDate}`
    - **Expected Improvement**: 80-90% reduction in database queries
 
 3. **Batch Logging**
+
    - **Recommendation**: Use `logBulkActivities()` for high-volume scenarios
    - **Expected Improvement**: 50-70% reduction in database round trips
    - **Use Case**: Batch imports, bulk operations
 
 4. **Connection Pooling**
+
    - **Current**: TypeORM default pooling
    - **Recommendation**: Configure pool size (10-20 connections)
    - **Optimal**: Based on expected concurrent logging and queries
 
 5. **Partitioning**
+
    - **Recommendation**: Partition by timestamp for very large tables
    - **Expected Improvement**: Faster queries on recent data
    - **Use Case**: Tables with 10M+ records
@@ -1447,17 +1471,20 @@ interface IActivityLogCreateData {
 ### Scalability Considerations
 
 **Horizontal Scaling:**
-- ✅ Stateless design enables easy horizontal scaling
-- ✅ Database-backed storage supports multiple instances
-- ✅ Event-driven architecture allows distributed processing
+
+-  Stateless design enables easy horizontal scaling
+-  Database-backed storage supports multiple instances
+-  Event-driven architecture allows distributed processing
 
 **Database Scaling:**
+
 - Read replicas for query operations
 - Write optimization for logging operations
 - Partitioning by timestamp for very large deployments
 - Consider separate read/write databases for extreme scale
 
 **Performance Targets:**
+
 - **P50 Latency**: < 30ms (logging), < 150ms (querying)
 - **P95 Latency**: < 100ms (logging), < 500ms (querying)
 - **P99 Latency**: < 200ms (logging), < 1000ms (querying)
@@ -1467,18 +1494,21 @@ interface IActivityLogCreateData {
 ### Load Testing Recommendations
 
 1. **Baseline Testing**
+
    - Test with 100 concurrent log operations
    - Test with 50 concurrent queries
    - Measure latency and error rates
    - Identify bottlenecks
 
 2. **Stress Testing**
+
    - Gradually increase to 1,000+ concurrent log operations
    - Gradually increase to 200+ concurrent queries
    - Monitor database connection pool
    - Test batch logging performance
 
 3. **Endurance Testing**
+
    - Run sustained load for 1+ hours
    - Monitor memory usage
    - Check database connection stability
@@ -1488,18 +1518,18 @@ interface IActivityLogCreateData {
 
 | Feature              | This Implementation | Industry Standard | Status                 |
 | -------------------- | ------------------- | ----------------- | ---------------------- |
-| Event-Driven         | ✅ Implemented     | Recommended       | ✅ Meets               |
-| Rich Metadata        | ✅ JSONB            | Recommended       | ✅ Meets               |
-| Geographic Tracking  | ✅ Country-based    | Optional          | ✅ Exceeds             |
-| Actor Tracking       | ✅ Multiple types   | Recommended       | ✅ Meets               |
-| Statistics           | ✅ Comprehensive    | Recommended       | ✅ Meets               |
-| Retention Policies   | ⚠️ Manual only      | Recommended       | ⚠️ Needs automation    |
-| Archiving            | ❌ Not implemented  | Recommended       | ❌ Missing             |
-| Real-Time Streaming  | ❌ Not implemented  | Optional          | ❌ Missing             |
-| Dashboard            | ❌ Not implemented  | Recommended       | ❌ Missing             |
-| Alerts               | ❌ Not implemented  | Recommended       | ❌ Missing             |
-| Export               | ❌ Not implemented  | Recommended       | ❌ Missing             |
-| Compression          | ❌ Not implemented  | Optional          | ❌ Missing             |
+| Event-Driven         |  Implemented     | Recommended       |  Meets               |
+| Rich Metadata        |  JSONB            | Recommended       |  Meets               |
+| Geographic Tracking  |  Country-based    | Optional          |  Exceeds             |
+| Actor Tracking       |  Multiple types   | Recommended       |  Meets               |
+| Statistics           |  Comprehensive    | Recommended       |  Meets               |
+| Retention Policies   |  Manual only      | Recommended       |  Needs automation    |
+| Archiving            |  Not implemented  | Recommended       |  Missing             |
+| Real-Time Streaming  |  Not implemented  | Optional          |  Missing             |
+| Dashboard            |  Not implemented  | Recommended       |  Missing             |
+| Alerts               |  Not implemented  | Recommended       |  Missing             |
+| Export               |  Not implemented  | Recommended       |  Missing             |
+| Compression          |  Not implemented  | Optional          |  Missing             |
 
 **Overall Assessment**: The module provides a solid foundation with comprehensive logging and querying capabilities. Key areas for enhancement include retention policies, archiving, and analytics dashboard.
 
@@ -1511,23 +1541,23 @@ The Activity Log Module provides a comprehensive, production-ready audit trail a
 
 **Key Strengths:**
 
-- ✅ Event-driven automatic logging
-- ✅ Comprehensive activity tracking
-- ✅ Rich metadata support (JSONB)
-- ✅ Geographic tracking (country-based)
-- ✅ Multiple actor types
-- ✅ Extensive query methods
-- ✅ Comprehensive statistics
-- ✅ Non-blocking async logging
-- ✅ Global module availability
+-  Event-driven automatic logging
+-  Comprehensive activity tracking
+-  Rich metadata support (JSONB)
+-  Geographic tracking (country-based)
+-  Multiple actor types
+-  Extensive query methods
+-  Comprehensive statistics
+-  Non-blocking async logging
+-  Global module availability
 
 **Areas for Improvement:**
 
-- 🔄 Activity log retention policies
-- 🔄 Activity log archiving
-- 🔄 Real-time activity streaming
-- 🔄 Activity log dashboard
-- 🔄 Activity log alerts
+-  Activity log retention policies
+-  Activity log archiving
+-  Real-time activity streaming
+-  Activity log dashboard
+-  Activity log alerts
 
 **Business Impact:**
 

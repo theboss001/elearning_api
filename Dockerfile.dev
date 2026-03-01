@@ -9,22 +9,17 @@ RUN apk add --no-cache \
     postgresql-client \
     dumb-init
 
-# Copy package files
-COPY package*.json ./
+# Copy package files with correct ownership to avoid extra chown layer
+COPY --chown=node:node package*.json ./
 
 # Install all dependencies (including dev dependencies)
 RUN npm install
 
-# Copy source code
-COPY . .
+# Copy source code with correct ownership
+COPY --chown=node:node . .
 
-# Create app user
-RUN addgroup -g 1001 -S nodejs && \
-    adduser -S nestjs -u 1001
-
-# Change ownership
-RUN chown -R nestjs:nodejs /app
-USER nestjs
+# Run as non-root user for security
+USER node
 
 # Expose port
 EXPOSE 3000

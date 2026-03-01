@@ -24,7 +24,8 @@
 		"invalidEmail": "Iru imeeli ti ko tọ",
 		"invalidUrl": "Iru URL ti ko tọ",
 		"searchTermRequired": "Ọrọ wiwa nilo",
-		"invalidLanguageIds": "Awọn ID ede ti ko tọ ti a pese"
+		"invalidLanguageIds": "Awọn ID ede ti ko tọ ti a pese",
+		"failed": "Idaniloju kuna"
 	},
 	"pagination": {
 		"page": "Oju-iwe",
@@ -106,14 +107,23 @@
     "unfollowSuccess": "O ti dẹkun itẹle olukọ yii ni aṣeyọri"
   },
   "user": {
-    "notFound": "Olumulo na-aghịrị",
+    "notFound": "A ko ri olumulo",
     "emailAlreadyVerified": "Imeeli ti jẹrisi tẹlẹ",
     "emailAlreadyExists": "Imeeli ti wa tẹlẹ",
     "usernameAlreadyExists": "Orukọ olumulo ti wa tẹlẹ",
-    "idRequired": "ID olumulo ti a nilo ko wa na-aghịrọ na-efu",
-    "growthStatsDateRequired": "Ọjọ ibẹrẹ tabi ipari ti a nilo ko wa na-aghịrọ na-efu",
-    "alreadyExists": "Olumulo na-aghịrị",
-	"badCredentials": "Imeeli na ƙasa na masu wanda"
+    "idRequired": "A nilo ID olumulo",
+    "growthStatsDateRequired": "Ọjọ ibẹrẹ tabi ipari ti nsọnu",
+    "alreadyExists": "Olumulo ti wa tẹlẹ",
+    "badCredentials": "Imeeli tabi ọrọ aṣínà ko tọ"
+  },
+  "auth": {
+    "missingToken": "Aami ìmúlò kò sí",
+    "invalidTokenPayload": "Àkópọ̀ aami ìmúlò kò bófin mu",
+    "entityNotFound": "A kò rí ẹnìkan tí a fọwọ́sí",
+    "invalidToken": "Aami ìmúlò kò bófin mu tàbí pé o ti parí àkókò",
+    "adminLocked": "A ti dìi mọ́lé àkántì alákóso",
+    "adminInactive": "Akaunti alákóso kò ṣiṣẹ́",
+	"ambiguousAuth": "Ayo omi omi ti a fọwọ́sí: fọwọ́sí token Bearer tabi header x-api-key, si wakati mmoja"
   },
   "country": {
     "notFound": "A ko ri orilẹ-ede"

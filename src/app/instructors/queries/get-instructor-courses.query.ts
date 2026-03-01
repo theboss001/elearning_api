@@ -1,0 +1,10 @@
+import { ApplicationQuery } from '@common/commands';
+
+export class GetInstructorCoursesQuery extends ApplicationQuery {
+	constructor(
+		public readonly instructorId: string,
+		public readonly lang?: string,
+	) {
+		super();
+		}
+}

@@ -1,0 +1,30 @@
+<html>
+	<head>
+		{{> styles}}
+	</head>
+	<body>
+		<div class="container">
+			<div class="header header--primary">{{header}}</div>
+			<div class="content">
+				<p>{{greeting}} {{instructorName}},</p>
+				<p>{{intro}}</p>
+				{{#if dashboardUrl}}
+					<a href="{{dashboardUrl}}" class="button button--primary">{{ctaLabel}}</a>
+				{{/if}}
+				{{#if nextStepsItems}}
+					<h3>{{nextStepsTitle}}</h3>
+					<ul>
+						{{#each nextStepsItems}}
+							<li>{{this}}</li>
+						{{/each}}
+					</ul>
+				{{/if}}
+				<p>{{supportText}}</p>
+			</div>
+			<div class="footer">
+				{{footerText}}
+			</div>
+		</div>
+	</body>
+</html>
+

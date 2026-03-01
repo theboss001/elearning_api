@@ -24,7 +24,8 @@
 		"invalidEmail": "Ifomethi ye-imeyili ingalungile",
 		"invalidUrl": "Ifomethi ye-URL ingalungile",
 		"searchTermRequired": "Igama lokusesha liyadingeka",
-		"invalidLanguageIds": "Ama-ID olimi angavumelekile anikeziwe"
+		"invalidLanguageIds": "Ama-ID olimi angavumelekile anikeziwe",
+		"failed": "Ukuqinisekisa kuhlulekile"
 	},
 	"pagination": {
 		"page": "Ikhasi",
@@ -106,14 +107,23 @@
 		"unfollowSuccess": "Awusalandeli lo mfundisi ngempumelelo"
 	},
 	"user": {
-		"notFound": "Umsebenzisi na-aghịrị",
+		"notFound": "Umsebenzisi akatholakali",
 		"emailAlreadyVerified": "I-imeyili isiqinisekisiwe kakade",
-		"emailAlreadyExists": "I-imeyili ikhona kakade",
-		"usernameAlreadyExists": "Igama lomsebenzisi likhona kakade",
-		"idRequired": "I-ID yomsebenzisi edingekayo na-aghịrọ na-efu",
-		"growthStatsDateRequired": "Usuku lokuqala noma lokugcina oludingekayo na-aghịrọ na-efu",
-		"alreadyExists": "Umsebenzisi na-aghịrị",
-		"badCredentials": "I-imeyili na ƙasa na masu wanda"
+		"emailAlreadyExists": "I-imeyili seyikhona",
+		"usernameAlreadyExists": "Igama lomsebenzisi selikhona",
+		"idRequired": "I-ID yomsebenzisi iyadingeka",
+		"growthStatsDateRequired": "Usuku lokuqala noma lokuphela alukho",
+		"alreadyExists": "Umsebenzisi usukhona",
+		"badCredentials": "I-imeyili noma iphasiwedi akulungile"
+	},
+	"auth": {
+		"missingToken": "Ithokheni yokuqinisekisa ayikho",
+		"invalidTokenPayload": "Umthwalo wethokheni yokuqinisekisa awulungile",
+		"entityNotFound": "Into eqinisekisiwe ayitholakalanga",
+		"invalidToken": "Ithokheni yokuqinisekisa ayisebenzi noma iphelelwe yisikhathi",
+		"adminLocked": "I-akhawunti yomlawuli ivalekile",
+		"adminInactive": "I-akhawunti yomlawuli ayisebenzi",
+		"ambiguousAuth": "Ukuqinisekisa ambigua: sicela uvule i-token Bearer noma i-header x-api-key, si wakati mmoja"
 	},
 	"country": {
 		"notFound": "Izwe alifumanekanga"

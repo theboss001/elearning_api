@@ -11,7 +11,7 @@ export interface IUser {
 	lastName: string;
 	userName: string;
 	email: string;
-	password: string;
+	password?: string;
 	dateOfBirth: string;
 	profilePictureUrl?: string;
 	bio?: string;
@@ -71,5 +71,6 @@ export interface IUser {
 	gdprConsent: boolean;
 	gdprConsentDate?: Date;
 	marketingConsent: boolean;
-	termsAcceptedAt: Date;
+	termsAccepted: boolean;
+	termsAcceptedAt?: Date;
 }

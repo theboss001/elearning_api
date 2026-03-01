@@ -1,4 +1,4 @@
-import { ScopeEnum, StateEnum, FeatureTypeEnum } from '@enums/entities-enums';
+import { ScopeEnum, StateEnum, FeatureTypeEnum } from '../enums/entities-enums';
 import { ApplicationEntity } from './application.entity';
 import { Column, Entity, Index } from 'typeorm';
 
