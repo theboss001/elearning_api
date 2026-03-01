@@ -73,18 +73,23 @@ export class TypeOrmUnitOfWork implements IUnitOfWork {
 				this.rollback(queryRunnerId, (result as unknown as Result.Err<T, Error>).error);
 			}
 			this.loggerService.debug(`Committing transaction for queryRunnerId: ${queryRunnerId}.`);
-            queryRunner.commitTransaction();
-
+           await  queryRunner.commitTransaction();
 			return result;
 		} catch (error) {
 			this.loggerService.fatal(`
-                Failed to perform tansaction for queryRunnerId: ${queryRunnerId}. Rolling back transaction due to error: ${error.toString()}
+                Failed to perform transaction for queryRunnerId: ${queryRunnerId}. Rolling back transaction due to error: ${error.toString()}
                 `);
 
-			this.rollback(queryRunnerId, error as Error);
+			await this.rollback(queryRunnerId, error as Error);
 
 			if (afterRollback) {
 				await afterRollback();
+			}
+		} finally {
+			if (!queryRunner.isReleased) {
+				this.loggerService.debug(`Releasing connection for queryRunnerId ${queryRunnerId} in finally block.`);
+
+				await this.finish(queryRunnerId);
 			}
 		}
 	}
@@ -99,7 +104,7 @@ export class TypeOrmUnitOfWork implements IUnitOfWork {
 
 		} finally {
 			if(!queryRunner.isReleased) {
-				this.finish(queryRunnerId);
+				await this.finish(queryRunnerId);
 			}
 		}
 	}
