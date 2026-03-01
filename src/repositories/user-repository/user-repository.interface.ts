@@ -267,6 +267,7 @@ export interface IUserRepository {
 	getUserWithAllRelations(userId: string): Promise<UserEntity | null>;
 
 	// Bulk Operations Methods
+	findByIds(userIds: string[]): Promise<Pick<UserEntity, 'id'>[]>;
 	bulkUpdateStatus(userIds: string[], status: UserActivationStatusEnum): Promise<void>;
 	bulkUpdateSubscription(
 		userIds: string[],
