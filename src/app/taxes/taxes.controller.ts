@@ -67,7 +67,7 @@ export class TaxesController {
 	async createTax(@Body() createTaxDto: CreateTaxDto) {
 		const { countryId, rate, validFrom, validTo } = createTaxDto;
 		return await this.commandBus.execute(
-			new CreateTaxCommand(countryId, rate, validFrom, validTo),
+			new CreateTaxCommand({ countryId, rate, validFrom, validTo }),
 		);
 	}
 
@@ -189,7 +189,7 @@ export class TaxesController {
 	async updateTax(@Param('id') id: string, @Body() updateTaxDto: UpdateTaxDto) {
 		const { rate, validFrom, validTo } = updateTaxDto;
 		const result = await this.commandBus.execute(
-			new UpdateTaxCommand(id, rate, validFrom, validTo),
+			new UpdateTaxCommand({ id, rate, validFrom, validTo }),
 		);
 
 		if (!result) {
@@ -220,7 +220,7 @@ export class TaxesController {
 		description: 'Tax not found',
 	})
 	async deleteTax(@Param('id') id: string) {
-		await this.commandBus.execute(new DeleteTaxCommand(id));
+		await this.commandBus.execute(new DeleteTaxCommand({ id }));
 		return { message: 'Tax deleted successfully' };
 	}
 }

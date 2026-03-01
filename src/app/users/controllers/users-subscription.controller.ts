@@ -43,15 +43,15 @@ export class UsersSubscriptionController {
 		@CurrentLanguage() lang?: string,
 		@CurrentAuth() auth?: AuthContext,
 	): Promise<UserEntity> {
-		const command = new UpdateUserSubscriptionCommand(
+		const command = new UpdateUserSubscriptionCommand({
 			userId,
-			updateSubscriptionDto.planId,
-			updateSubscriptionDto.status,
-			updateSubscriptionDto.startDate,
-			updateSubscriptionDto.endDate,
+			planId: updateSubscriptionDto.planId,
+			status: updateSubscriptionDto.status,
+			startDate: updateSubscriptionDto.startDate,
+			endDate: updateSubscriptionDto.endDate,
 			lang,
-			auth,
-		);
+			authContext: auth,
+		});
 		return this.commandBus.execute(command);
 	}
 
@@ -75,12 +75,12 @@ export class UsersSubscriptionController {
 		@CurrentLanguage() lang?: string,
 		@CurrentAuth() auth?: AuthContext,
 	): Promise<UserEntity> {
-		const command = new UpdateUserLearningStatsCommand(
+		const command = new UpdateUserLearningStatsCommand({
 			userId,
-			updateStatsDto.stats,
+			stats: updateStatsDto.stats,
 			lang,
-			auth,
-		);
+			authContext: auth,
+		});
 		return this.commandBus.execute(command);
 	}
 

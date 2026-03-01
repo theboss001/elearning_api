@@ -67,7 +67,11 @@ export class InstructorsFollowController {
 				lang,
 			);
 		}
-		const command = new FollowInstructorCommand(id, auth.actorId, lang);
+		const command = new FollowInstructorCommand({
+			instructorId: id,
+			userId: auth.actorId,
+			lang,
+		});
 		return this.commandBus.execute(command);
 	}
 
@@ -99,7 +103,11 @@ export class InstructorsFollowController {
 			);
 		}
 
-		const command = new UnfollowInstructorCommand(id, auth.actorId, lang);
+		const command = new UnfollowInstructorCommand({
+			instructorId: id,
+			userId: auth.actorId,
+			lang,
+		});
 		return this.commandBus.execute(command);
 	}
 }

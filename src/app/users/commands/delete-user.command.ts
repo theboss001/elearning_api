@@ -1,9 +1,18 @@
+import { ApplicationCommand } from '@common/commands';
 import { AuthContext } from '@interfaces/auth';
 
-export class DeleteUserCommand {
+
+export class DeleteUserCommand extends ApplicationCommand {
+	readonly userId: string;
+	readonly lang?: string;
+	readonly authContext?: AuthContext;
+
 	constructor(
-		public readonly userId: string,
-		public readonly lang?: string,
-		public readonly authContext?: AuthContext,
-	) {}
+		props: DeleteUserCommand,
+	) {
+		super(props);
+		this.userId = props.userId;
+		this.lang = props.lang;
+		this.authContext = props.authContext;
+	}
 }

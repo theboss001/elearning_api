@@ -3,7 +3,6 @@ import { CqrsModule } from '@nestjs/cqrs';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { UserEntity } from '@entities/user.entity';
 import { UserRepository } from '@repositories/user-repository';
-import { UnitOfWorkService } from '@repositories/unit-of-work';
 import { ExceptionsModule } from '@exceptions/Exceptions.module';
 import { RepositoriesModule } from '@repositories/repositories.module';
 import { AppTranslationModule } from '@services/i18n';
@@ -111,7 +110,7 @@ const sagas = [UsersSaga];
 		EmailModule,
 		AppJwtModule,
 	],
-	providers: [UserRepository, UnitOfWorkService, ...CommandHandlers, ...QueryHandlers, ...sagas],
+	providers: [UserRepository, ...CommandHandlers, ...QueryHandlers, ...sagas],
 	controllers: [
 		UsersController,
 		UsersProfileController,

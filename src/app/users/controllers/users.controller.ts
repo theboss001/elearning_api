@@ -67,7 +67,12 @@ export class UsersController {
 		@CurrentLanguage() lang?: string,
 		@CurrentAuth() auth?: AuthContext,
 	): Promise<UserEntity> {
-		const command = new UpdateUserCommand(userId, body, lang, auth);
+		const command = new UpdateUserCommand({
+			userId,
+			updateData: body,
+			lang,
+			authContext: auth,
+		});
 		return this.commandBus.execute(command);
 	}
 
@@ -88,7 +93,7 @@ export class UsersController {
 		@CurrentLanguage() lang?: string,
 		@CurrentAuth() auth?: AuthContext,
 	): Promise<void> {
-		const command = new DeleteUserCommand(userId, lang, auth);
+		const command = new DeleteUserCommand({ userId, lang, authContext: auth });
 		return this.commandBus.execute(command);
 	}
 

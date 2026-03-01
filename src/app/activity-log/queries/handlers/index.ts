@@ -1,1 +1,1 @@
-export * from './get-activity-logs.handler';
+export * from './execute-get-activity-logs.handler';

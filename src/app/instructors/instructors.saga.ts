@@ -3,12 +3,11 @@ import { ICommand, Saga } from '@nestjs/cqrs';
 import { Observable, EMPTY, of, from } from 'rxjs';
 import { filter, mergeMap, tap, catchError } from 'rxjs/operators';
 import { UserBecameInstructorEvent } from './events/cmd/user-became-instructor.event';
-import { CreateInstructorCommand } from './commands/create-instructor.command';
+import { CreateInstructorCommand } from './commands/execute-create-instructor.command';
 import { InstructorProfileCreatedEvent } from './events/cmd/instructor-profile-created.event';
 import { InstructorProfileCreationFailedEvent } from './events/cmd/instructor-profile-creation-failed.event';
 import { InstructorOnboardingGateway } from './services/instructor-onboarding.gateway';
 import { UserRepository } from '@repositories/user-repository';
-import { UnitOfWorkService } from '@repositories/unit-of-work';
 
 @Injectable()
 export class InstructorsSaga {
@@ -17,7 +16,6 @@ export class InstructorsSaga {
 	constructor(
 		private readonly onboardingGateway: InstructorOnboardingGateway,
 		private readonly userRepository: UserRepository,
-		private readonly unitOfWork: UnitOfWorkService,
 	) {}
 
 	@Saga()
@@ -35,29 +33,27 @@ export class InstructorsSaga {
 				);
 
 				return of(
-					new CreateInstructorCommand(
-						user.id,
-						profile.firstName,
-						profile.lastName,
-						profile.profilePictureUrl,
-						profile.expertiseArea,
-						profile.specializations,
-						profile.countryId,
-						profile.educationLevel,
-						profile.certifications,
-						profile.experienceYear,
-						profile.bio,
-						profile.timezone,
-						profile.teachingStyle,
-						profile.contentFormatPreferences,
-						profile.contactEmail,
-						profile.website,
-						profile.socialLinks,
-						profile.languageIds,
-						undefined,
-						undefined,
+					new CreateInstructorCommand({
+						userId: user.id,
+						firstName: profile.firstName,
+						lastName: profile.lastName,
+						profilePictureUrl: profile.profilePictureUrl,
+						expertiseArea: profile.expertiseArea,
+						specializations: profile.specializations,
+						countryId: profile.countryId,
+						educationLevel: profile.educationLevel,
+						certifications: profile.certifications,
+						experienceYear: profile.experienceYear,
+						bio: profile.bio,
+						timezone: profile.timezone,
+						teachingStyle: profile.teachingStyle,
+						contentFormatPreferences: profile.contentFormatPreferences,
+						contactEmail: profile.contactEmail,
+						website: profile.website,
+						socialLinks: profile.socialLinks,
+						languageIds: profile.languageIds,
 						lang,
-					),
+					}),
 				).pipe(
 					tap(() =>
 						this.logger.debug(`CreateInstructorCommand enqueued for user ${user.id}`),
@@ -129,19 +125,14 @@ export class InstructorsSaga {
 		);
 
 	private async rollbackNewUser(userId: string): Promise<void> {
-		await this.unitOfWork.executeInTransaction(async manager => {
-			const transactionalUserRepository = this.userRepository.withManager(manager);
-			const user = await transactionalUserRepository.findById(userId);
+		const user = await this.userRepository.findById(userId);
 
-			if (!user) {
-				this.logger.warn(
-					`Cannot rollback user ${userId}; user not found during compensation`,
-				);
-				return;
-			}
+		if (!user) {
+			this.logger.warn(`Cannot rollback user ${userId}; user not found during compensation`);
+			return;
+		}
 
-			await transactionalUserRepository.softDeleteById(userId);
-			this.logger.log(`Rolled back user ${userId} after instructor creation failure`);
-		});
+		await this.userRepository.softDeleteById(userId);
+		this.logger.log(`Rolled back user ${userId} after instructor creation failure`);
 	}
 }

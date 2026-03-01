@@ -89,7 +89,11 @@ export class InstructorsProfileController {
 			throw new NotFoundException('Instructor profile not found for current user');
 		}
 
-		const command = new UpdateInstructorCommand(user.instructorProfile.id, updateDto, lang);
+		const command = new UpdateInstructorCommand({
+			id: user.instructorProfile.id,
+			updates: updateDto,
+			lang,
+		});
 		return this.commandBus.execute(command);
 	}
 

@@ -23,6 +23,7 @@
     "seed": "NODE_ENV=development ts-node -r tsconfig-paths/register src/database/seeder.ts"
   },
   "dependencies": {
+    "@badrap/result": "^0.2.13",
     "@nestjs/common": "^11.1.13",
     "@nestjs/config": "^4.0.3",
     "@nestjs/core": "^11.1.13",

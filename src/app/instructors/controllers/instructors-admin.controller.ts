@@ -129,29 +129,10 @@ export class InstructorsAdminController {
 		@Body() createDto: CreateInstructorDto,
 		@CurrentLanguage() lang?: string,
 	) {
-		const command = new CreateInstructorCommand(
-			createDto.userId,
-			createDto.firstName,
-			createDto.lastName,
-			createDto.profilePictureUrl,
-			createDto.expertiseArea,
-			createDto.specializations,
-			createDto.countryId,
-			createDto.educationLevel,
-			createDto.certifications,
-			createDto.experienceYear,
-			createDto.bio,
-			createDto.timezone,
-			createDto.teachingStyle,
-			createDto.contentFormatPreferences,
-			createDto.contactEmail,
-			createDto.website,
-			createDto.socialLinks,
-			createDto.languageIds,
-			createDto.availabilityStatus,
-			createDto.notes,
+		const command = new CreateInstructorCommand({
+			...createDto,
 			lang,
-		);
+		});
 
 		return this.commandBus.execute(command);
 	}
@@ -173,7 +154,7 @@ export class InstructorsAdminController {
 		@Body() updateDto: UpdateInstructorDto,
 		@CurrentLanguage() lang?: string,
 	) {
-		const command = new UpdateInstructorCommand(id, updateDto, lang);
+		const command = new UpdateInstructorCommand({ id, updates: updateDto, lang });
 		return this.commandBus.execute(command);
 	}
 }

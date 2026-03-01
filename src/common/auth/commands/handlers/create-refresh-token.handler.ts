@@ -2,20 +2,19 @@ import { ICommandHandler, CommandHandler } from '@nestjs/cqrs';
 import { CreateRefreshTokenCommand, CreateRefreshTokenResponse } from '../cmd';
 import { Logger, Inject } from '@nestjs/common';
 import { UserRepository } from '@repositories/user-repository';
-import { UnitOfWorkService } from '@repositories/unit-of-work';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
 import { AppJwtService } from '@common/config';
 
 @CommandHandler(CreateRefreshTokenCommand)
-export class CreateRefreshTokenHandler
-	implements ICommandHandler<CreateRefreshTokenCommand, CreateRefreshTokenResponse>
-{
+export class CreateRefreshTokenHandler implements ICommandHandler<
+	CreateRefreshTokenCommand,
+	CreateRefreshTokenResponse
+> {
 	private readonly logger: Logger = new Logger(CreateRefreshTokenCommand.name);
 
 	constructor(
 		private readonly userRepository: UserRepository,
-		private readonly unitOfWork: UnitOfWorkService,
 		@Inject(AppProvidersTokens.APP_JWT_CONFIG_SERVICE)
 		private readonly jwtService: AppJwtService,
 		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
@@ -131,10 +130,8 @@ export class CreateRefreshTokenHandler
 
 		user.refreshToken = newRefreshToken;
 
-		await this.unitOfWork.executeInTransaction(async () => {
-			this.logger.log(`Updating refresh token for user ID: ${userId}`);
-			await this.userRepository.updateRefreshToken(user.id, user.refreshToken);
-		});
+		this.logger.log(`Updating refresh token for user ID: ${userId}`);
+		await this.userRepository.updateRefreshToken(user.id, user.refreshToken);
 
 		this.logger.log(`Refresh token generated successfully for user ID: ${userId}`);
 

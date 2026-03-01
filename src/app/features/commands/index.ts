@@ -1,3 +1,3 @@
-export * from './delete-feature.command';
-export * from './set-feature.command';
-export * from './update-feature.command';
+export * from './execute-delete-feature.command';
+export * from './execute-set-feature.command';
+export * from './execute-update-feature.command';

@@ -1,9 +1,11 @@
-import { IQuery } from '@nestjs/cqrs';
+import { ApplicationQuery } from '@common/commands';
 import { TaxFilters, PaginationOptions } from '@interfaces/queries';
 
-export class GetAllTaxesQuery implements IQuery {
+export class GetAllTaxesQuery extends ApplicationQuery {
 	constructor(
 		public readonly filters?: TaxFilters,
 		public readonly pagination?: PaginationOptions,
-	) {}
+	) {
+		super();
+		}
 }

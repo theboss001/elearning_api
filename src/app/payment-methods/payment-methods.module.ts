@@ -5,10 +5,10 @@ import { ExceptionsModule } from "@exceptions/Exceptions.module";
 import { CqrsModule } from "@nestjs/cqrs";
 import { TypeOrmModule } from "@nestjs/typeorm";
 import { PaymentMethodsRepository } from "@repositories/payment-methods-repository";
-import { UnitOfWorkService } from "@repositories/unit-of-work";
 import { AppTranslationModule } from "@services/i18n";
 import { CreatePaymentMethodHandler, CreatePaymentMethodWithCountryHandler, AssociatePaymentMethodWithCountryHandler, RemovePaymentMethodFromCountryHandler, GetAllPaymentMethodsHandler, GetPaymentMethodsByCountryHandler, GetPaymentMethodWithCountriesHandler, GetAllPaymentMethodsWithCountriesHandler } from "./handlers";
 import { PaymentMethodsController } from "./payment-methods.controller";
+import { UnitOfWork } from "@repositories/unit-of-work";
 
 const CommandHandlers = [
 	CreatePaymentMethodHandler,
@@ -32,7 +32,7 @@ const QueryHandlers = [
 		AppTranslationModule,
 	],
 	controllers: [PaymentMethodsController],
-	providers: [PaymentMethodsRepository, UnitOfWorkService, ...CommandHandlers, ...QueryHandlers],
+	providers: [PaymentMethodsRepository, UnitOfWork, ...CommandHandlers, ...QueryHandlers],
 	exports: [PaymentMethodsRepository],
 })
 export class PaymentMethodsModule {}

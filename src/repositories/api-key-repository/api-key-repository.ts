@@ -136,7 +136,6 @@ export class ApiKeyRepository extends TypeormRepository<ApiKeyEntity> implements
 			.getMany();
 	}
 
-
 	async getApiKeyStats(): Promise<ApiKeyStats> {
 		const totalKeys = await this.count();
 		const activeKeys = await this.count({

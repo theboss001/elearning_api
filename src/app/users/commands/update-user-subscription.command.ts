@@ -1,14 +1,34 @@
 import { SubscriptionStatusEnum } from '@enums/entities-enums';
 import { AuthContext } from '@interfaces/auth';
+import { ApplicationCommand, CommandProps } from '@common/commands/application-command';
 
-export class UpdateUserSubscriptionCommand {
+export class UpdateUserSubscriptionCommand extends ApplicationCommand {
+	readonly userId: string;
+	readonly planId: string;
+	readonly status: SubscriptionStatusEnum;
+	readonly startDate?: Date;
+	readonly endDate?: Date;
+	readonly lang?: string;
+	readonly authContext?: AuthContext;
+
 	constructor(
-		public readonly userId: string,
-		public readonly planId: string,
-		public readonly status: SubscriptionStatusEnum,
-		public readonly startDate?: Date,
-		public readonly endDate?: Date,
-		public readonly lang?: string,
-		public readonly authContext?: AuthContext,
-	) {}
+		props: CommandProps<UpdateUserSubscriptionCommand> & {
+			userId: string;
+			planId: string;
+			status: SubscriptionStatusEnum;
+			startDate?: Date;
+			endDate?: Date;
+			lang?: string;
+			authContext?: AuthContext;
+		},
+	) {
+		super(props);
+		this.userId = props.userId;
+		this.planId = props.planId;
+		this.status = props.status;
+		this.startDate = props.startDate;
+		this.endDate = props.endDate;
+		this.lang = props.lang;
+		this.authContext = props.authContext;
+	}
 }

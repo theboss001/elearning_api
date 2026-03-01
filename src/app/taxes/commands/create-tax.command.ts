@@ -1,8 +1,18 @@
-export class CreateTaxCommand {
+import { ApplicationCommand } from "@common/commands/application-command";
+
+export class CreateTaxCommand extends ApplicationCommand{
+	 countryId: string;
+	 rate: number;
+	 validFrom?: Date;
+	 validTo?: Date;
 	constructor(
-		public readonly countryId: string,
-		public readonly rate: number,
-		public readonly validFrom?: Date,
-		public readonly validTo?: Date,
-	) {}
+		props: CreateTaxCommand,
+	) {
+		super(props);
+
+		this.countryId = props.countryId;
+		this.rate = props.rate;
+		this.validFrom = props.validFrom;
+		this.validTo = props.validTo;
+	}
 }
