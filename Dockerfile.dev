@@ -21,8 +21,7 @@ COPY --chown=node:node . .
 # Run as non-root user for security
 USER node
 
-# Set non-root user for security
-RUN chown -R node:node /app
+# Run as non-root user for security
 USER node
 
 # Expose port
