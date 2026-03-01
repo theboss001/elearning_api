@@ -1,5 +1,6 @@
 import { CommandHandler } from '@nestjs/cqrs';
 import { Inject, Logger } from '@nestjs/common';
+import { In } from 'typeorm';
 import { BulkUpdateUsersCommand } from '../../commands/bulk-update-users.command';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
@@ -30,16 +31,18 @@ export class BulkUpdateUsersHandler extends ApplicationCommandHandler<
 
 		const userRepo = this.unitOfWork.getUsersRepository(queryRunnerId);
 
-		for (const userId of userIds) {
-			const existingUser = await userRepo.findById(userId);
-			if (!existingUser) {
-				this.logger.warn(`User with ID ${userId} not found`);
-				this.exceptionService.NotFoundException(
-					'user.notFound',
-					`User with ID ${userId} does not exist`,
-					lang,
-				);
-			}
+		const existingUsers = await userRepo.findBy({ id: In(userIds) });
+		const foundUserIds = new Set(existingUsers.map((user) => user.id));
+		const missingIds = userIds.filter((userId) => !foundUserIds.has(userId));
+
+		if (missingIds.length > 0) {
+			const missingId = missingIds[0];
+			this.logger.warn(`User with ID ${missingId} not found`);
+			this.exceptionService.NotFoundException(
+				'user.notFound',
+				`User with ID ${missingId} does not exist`,
+				lang,
+			);
 		}
 
 		if (updateData.status) {

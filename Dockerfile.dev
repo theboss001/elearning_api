@@ -18,6 +18,10 @@ RUN npm install
 # Copy source code
 COPY . .
 
+# Set non-root user for security
+RUN chown -R node:node /app
+USER node
+
 # Expose port
 EXPOSE 3000
 
