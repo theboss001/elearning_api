@@ -1,22 +1,30 @@
 import { CreatePaymentMethodWithCountryCommand } from '@app/payment-methods/commands';
+import { CountryPaymentMethodEntity } from '@entities/country-payment-method.entity';
 import { PaymentMethodEntity } from '@entities/payment-method.entity';
+import { ExceptionsService } from '@exceptions/exceptions.service';
+import { Inject } from '@nestjs/common';
 import { CommandHandler } from '@nestjs/cqrs';
 import { ApplicationCommandHandler } from '@common/commands/application-command';
+import { AppProvidersTokens } from '@utils/app-constants';
 import { UnitOfWork } from '@repositories/unit-of-work';
 
 @CommandHandler(CreatePaymentMethodWithCountryCommand)
 export class CreatePaymentMethodWithCountryHandler extends ApplicationCommandHandler<
 	CreatePaymentMethodWithCountryCommand,
-	{ paymentMethod: PaymentMethodEntity; association: any }
+	{ paymentMethod: PaymentMethodEntity; association: CountryPaymentMethodEntity }
 > {
-	constructor(unitOfWork: UnitOfWork) {
+	constructor(
+		unitOfWork: UnitOfWork,
+		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
+		private readonly exceptionsService: ExceptionsService,
+	) {
 		super(unitOfWork);
 	}
 
 	async action(
 		command: CreatePaymentMethodWithCountryCommand,
-	): Promise<{ paymentMethod: PaymentMethodEntity; association: any }> {
-		const { queryRunnerId, provider, type, isActivated, countryId } = command;
+	): Promise<{ paymentMethod: PaymentMethodEntity; association: CountryPaymentMethodEntity }> {
+		const { queryRunnerId, provider, type, isActivated, countryId, lang } = command;
 
 		const paymentMethodsRepo = this.unitOfWork.getPaymentMethodsRepository(queryRunnerId);
 
@@ -31,8 +39,10 @@ export class CreatePaymentMethodWithCountryHandler extends ApplicationCommandHan
 				countryId,
 			} as any);
 			if (existingAssociation) {
-				throw new Error(
+				this.exceptionsService.ConflictException(
+					'common.paymentMethods.alreadyAssociated',
 					`Payment method with provider ${provider} and type ${type} is already associated with country ${countryId}`,
+					lang,
 				);
 			}
 		} else {

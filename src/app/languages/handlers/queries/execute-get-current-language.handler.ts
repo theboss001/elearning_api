@@ -12,7 +12,7 @@ export class GetCurrentLanguageHandler implements IQueryHandler<GetCurrentLangua
 	async execute(query: GetCurrentLanguageQuery) {
 		const { lang } = query;
 
-		const currentLang = 'en';
+		const currentLang = lang;
 
 		const message = await this.appTranslationService.translate('common.success.retrieved', {
 			lang,
