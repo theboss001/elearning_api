@@ -1,2 +1,2 @@
-export * from './unit-of-work.interface';
-export * from './unit-of-work.service';
+export * from './typeorm-unit-of-work';
+export * from './unit-of-work';

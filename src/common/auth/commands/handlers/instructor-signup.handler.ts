@@ -14,9 +14,10 @@ import {
 } from '../cmd';
 
 @CommandHandler(InstructorSignupCommand)
-export class InstructorSignupHandler
-	implements ICommandHandler<InstructorSignupCommand, InstructorSignupResult>
-{
+export class InstructorSignupHandler implements ICommandHandler<
+	InstructorSignupCommand,
+	InstructorSignupResult
+> {
 	constructor(
 		private readonly commandBus: CommandBus,
 		private readonly eventBus: EventBus,
@@ -61,7 +62,11 @@ export class InstructorSignupHandler
 		}
 
 		const createUserOptions = { sendRegistrationEvent: false };
-		const userCommand = new CreateUserCommand({ user: signup.user }, lang, createUserOptions);
+		const userCommand = new CreateUserCommand({
+			userData: { user: signup.user },
+			lang,
+			options: createUserOptions,
+		});
 
 		return this.commandBus.execute(userCommand);
 	}

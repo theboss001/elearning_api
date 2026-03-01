@@ -1,7 +1,16 @@
-export class UpdateUserPasswordCommand {
+import { ApplicationCommand } from '@common/commands';
+
+export class UpdateUserPasswordCommand extends ApplicationCommand {
+	readonly userId: string;
+	readonly newPassword: string;
+	readonly lang?: string;
+
 	constructor(
-		public readonly userId: string,
-		public readonly newPassword: string,
-		public readonly lang?: string,
-	) {}
+		props: UpdateUserPasswordCommand,
+	) {
+		super(props);
+		this.userId = props.userId;
+		this.newPassword = props.newPassword;
+		this.lang = props.lang;
+	}
 }

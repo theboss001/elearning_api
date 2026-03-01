@@ -12,7 +12,14 @@ import {
 	ApiBadRequestResponse,
 } from '@nestjs/swagger';
 import { I18n, I18nContext } from 'nestjs-i18n';
-import { LanguagesService } from './languages.service';
+import { QueryBus } from '@nestjs/cqrs';
+import {
+	GetAllLanguagesQuery,
+	GetAvailableLanguagesQuery,
+	GetCurrentLanguageQuery,
+	GetLanguageByCodeQuery,
+	IsLanguageSupportedQuery,
+} from './queries';
 
 @ApiTags('languages')
 @ApiSecurity('apiKey')
@@ -20,7 +27,7 @@ import { LanguagesService } from './languages.service';
 @RequireServiceType(ServiceType.INTERNAL_SERVICE)
 @Controller('languages')
 export class LanguagesController {
-	constructor(private readonly languagesService: LanguagesService) {}
+	constructor(private readonly queryBus: QueryBus) {}
 
 	/**
 	 * Get all supported languages
@@ -36,7 +43,7 @@ export class LanguagesController {
 	})
 	async getAllLanguages(@I18n() i18n: I18nContext, @Query('lang') lang?: string) {
 		const targetLang = lang || i18n.lang;
-		return await this.languagesService.getAllLanguages(targetLang);
+		return this.queryBus.execute(new GetAllLanguagesQuery(targetLang));
 	}
 
 	/**
@@ -53,7 +60,7 @@ export class LanguagesController {
 	})
 	async getAvailableLanguages(@I18n() i18n: I18nContext, @Query('lang') lang?: string) {
 		const targetLang = lang || i18n.lang;
-		return await this.languagesService.getAvailableLanguages(targetLang);
+		return this.queryBus.execute(new GetAvailableLanguagesQuery(targetLang));
 	}
 
 	/**
@@ -70,7 +77,7 @@ export class LanguagesController {
 	})
 	async getCurrentLanguage(@I18n() i18n: I18nContext, @Query('lang') lang?: string) {
 		const targetLang = lang || i18n.lang;
-		return await this.languagesService.getCurrentLanguage(targetLang);
+		return this.queryBus.execute(new GetCurrentLanguageQuery(targetLang));
 	}
 
 	/**
@@ -102,7 +109,7 @@ export class LanguagesController {
 		@Query('lang') lang?: string,
 	) {
 		const targetLang = lang || i18n.lang;
-		return await this.languagesService.getLanguageByCode(code, targetLang);
+		return this.queryBus.execute(new GetLanguageByCodeQuery(code, targetLang));
 	}
 
 	/**
@@ -128,6 +135,6 @@ export class LanguagesController {
 		@Query('lang') lang?: string,
 	) {
 		const targetLang = lang || i18n.lang;
-		return await this.languagesService.isLanguageSupported(code, targetLang);
+		return this.queryBus.execute(new IsLanguageSupportedQuery(code, targetLang));
 	}
 }

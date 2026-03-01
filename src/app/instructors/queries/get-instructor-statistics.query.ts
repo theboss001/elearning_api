@@ -1,5 +1,7 @@
-import { IQuery } from '@nestjs/cqrs';
+import { ApplicationQuery } from '@common/commands';
 
-export class GetInstructorStatisticsQuery implements IQuery {
-	constructor(public readonly lang?: string) {}
+export class GetInstructorStatisticsQuery extends ApplicationQuery {
+	constructor(public readonly lang?: string) {
+		super();
+		}
 }

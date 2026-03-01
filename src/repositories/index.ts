@@ -9,3 +9,4 @@ export * from './features-repository';
 export * from './instructors-repository';
 export * from './user-repository';
 export * from './activity-log-repository';
+export * from './language-repository';

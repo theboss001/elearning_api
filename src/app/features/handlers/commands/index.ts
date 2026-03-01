@@ -1,3 +1,3 @@
-export * from './delete-feature.handler';
-export * from './set-feature.handler';
-export * from './update-feature.handler';
+export * from './execute-delete-feature.handler';
+export * from './execute-set-feature.handler';
+export * from './execute-update-feature.handler';

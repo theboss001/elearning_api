@@ -1,12 +1,46 @@
-import { PaymentMethodProvidersEnum, PaymentMethodTypeEnum } from "@enums/entities-enums";
-import { Controller, Post, Body, Get, Query, DefaultValuePipe, ParseIntPipe, ParseEnumPipe, Param, Delete } from "@nestjs/common";
-import { CommandBus, QueryBus } from "@nestjs/cqrs";
-import { ApiTags, ApiBearerAuth, ApiOperation, ApiBody, ApiCreatedResponse, ApiBadRequestResponse, ApiOkResponse, ApiQuery, ApiParam, ApiNotFoundResponse } from "@nestjs/swagger";
-import { CurrentLanguage } from "@services/i18n";
-import { CreatePaymentMethodCommand, AssociatePaymentMethodWithCountryCommand, RemovePaymentMethodFromCountryCommand } from "./commands";
-import { CreatePaymentMethodDto, PaymentMethodResponseDto, AssociatePaymentMethodWithCountryDto } from "./dto";
-import { GetAllPaymentMethodsQuery, GetPaymentMethodsByCountryQuery, GetPaymentMethodWithCountriesQuery, GetAllPaymentMethodsWithCountriesQuery } from "./queries";
-
+import { PaymentMethodProvidersEnum, PaymentMethodTypeEnum } from '@enums/entities-enums';
+import {
+	Controller,
+	Post,
+	Body,
+	Get,
+	Query,
+	DefaultValuePipe,
+	ParseIntPipe,
+	ParseEnumPipe,
+	Param,
+	Delete,
+} from '@nestjs/common';
+import { CommandBus, QueryBus } from '@nestjs/cqrs';
+import {
+	ApiTags,
+	ApiBearerAuth,
+	ApiOperation,
+	ApiBody,
+	ApiCreatedResponse,
+	ApiBadRequestResponse,
+	ApiOkResponse,
+	ApiQuery,
+	ApiParam,
+	ApiNotFoundResponse,
+} from '@nestjs/swagger';
+import { CurrentLanguage } from '@services/i18n';
+import {
+	CreatePaymentMethodCommand,
+	AssociatePaymentMethodWithCountryCommand,
+	RemovePaymentMethodFromCountryCommand,
+} from './commands';
+import {
+	CreatePaymentMethodDto,
+	PaymentMethodResponseDto,
+	AssociatePaymentMethodWithCountryDto,
+} from './dto';
+import {
+	GetAllPaymentMethodsQuery,
+	GetPaymentMethodsByCountryQuery,
+	GetPaymentMethodWithCountriesQuery,
+	GetAllPaymentMethodsWithCountriesQuery,
+} from './queries';
 
 @ApiTags('payment-methods')
 @ApiBearerAuth('access-token')
@@ -44,7 +78,7 @@ export class PaymentMethodsController {
 		const { provider, type, isActivated } = body;
 
 		return await this.commandBus.execute(
-			new CreatePaymentMethodCommand(provider, type, isActivated, lang),
+			new CreatePaymentMethodCommand({ provider, type, isActivated, lang }),
 		);
 	}
 
@@ -188,7 +222,7 @@ export class PaymentMethodsController {
 	) {
 		const { paymentMethodId, countryId } = associateDto;
 		return await this.commandBus.execute(
-			new AssociatePaymentMethodWithCountryCommand(paymentMethodId, countryId, lang),
+			new AssociatePaymentMethodWithCountryCommand({ paymentMethodId, countryId, lang }),
 		);
 	}
 
@@ -223,7 +257,7 @@ export class PaymentMethodsController {
 		@CurrentLanguage() lang?: string,
 	) {
 		return await this.commandBus.execute(
-			new RemovePaymentMethodFromCountryCommand(paymentMethodId, countryId, lang),
+			new RemovePaymentMethodFromCountryCommand({ paymentMethodId, countryId, lang }),
 		);
 	}
 

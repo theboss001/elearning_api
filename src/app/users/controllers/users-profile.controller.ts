@@ -49,12 +49,12 @@ export class UsersProfileController {
 		@CurrentLanguage() lang?: string,
 		@CurrentAuth() auth?: AuthContext,
 	): Promise<UserEntity> {
-		const command = new UpdateUserProfileCommand(
+		const command = new UpdateUserProfileCommand({
 			userId,
-			updateProfileDto.profileData,
+			profileData: updateProfileDto.profileData,
 			lang,
-			auth,
-		);
+			authContext: auth,
+		});
 		return this.commandBus.execute(command);
 	}
 
@@ -78,7 +78,12 @@ export class UsersProfileController {
 		@CurrentLanguage() lang?: string,
 		@CurrentAuth() auth?: AuthContext,
 	): Promise<UserEntity> {
-		const command = new UpdateUserStatusCommand(userId, updateStatusDto.status, lang, auth);
+		const command = new UpdateUserStatusCommand({
+			userId,
+			status: updateStatusDto.status,
+			lang,
+			authContext: auth,
+		});
 		return this.commandBus.execute(command);
 	}
 
@@ -100,12 +105,12 @@ export class UsersProfileController {
 		@CurrentLanguage() lang?: string,
 		@CurrentAuth() auth?: AuthContext,
 	): Promise<UserEntity[]> {
-		const command = new BulkUpdateUsersCommand(
-			bulkUpdateDto.userIds,
-			bulkUpdateDto.updateData,
+		const command = new BulkUpdateUsersCommand({
+			userIds: bulkUpdateDto.userIds,
+			updateData: bulkUpdateDto.updateData,
 			lang,
-			auth,
-		);
+			authContext: auth,
+		});
 		return this.commandBus.execute(command);
 	}
 

@@ -1,18 +1,55 @@
-import { CreateUserDto, CreateUserCommand, VerifyUserEmailCommand, UpdateUserPasswordDto, UpdateUserPasswordCommand } from "@app/users";
-import { CurrentLanguage } from "@common/decorators";
-import { UserEntity } from "@entities/user.entity";
-import { ExternalLoggableUserTypeEnum } from "@enums/user-type";
-import { LoginResponse, LoginErrorResponse, PasswordValidationErrorResponse } from "@interfaces/auth";
-import { IUser, IInstructor } from "@interfaces/index";
-import { Controller, Post, HttpCode, HttpStatus, Body, Req , BadRequestException, Param, Put } from "@nestjs/common";
-import { Request } from "express";
-import { CommandBus } from "@nestjs/cqrs";
-import { ApiTags, ApiSecurity, ApiOperation, ApiResponse, ApiCreatedResponse, ApiBadRequestResponse, ApiOkResponse, ApiBody, ApiQuery, ApiParam } from "@nestjs/swagger";
-import { InstructorSignupResult, InstructorSignupCommand, UserLogInCommand, InstructorLogInCommand, CreateRefreshTokenResponse, CreateRefreshTokenCommand } from "./commands/cmd";
-import { CreateRefreshTokenDto } from "./dtos/create-refresh-token.dto";
-import { InstructorSignupDto } from "./dtos/instructor-signup.dto";
-import { UserAuthDto } from "./dtos/user-auth.dto";
-
+import {
+	CreateUserDto,
+	CreateUserCommand,
+	VerifyUserEmailCommand,
+	UpdateUserPasswordDto,
+	UpdateUserPasswordCommand,
+} from '@app/users';
+import { CurrentLanguage } from '@common/decorators';
+import { UserEntity } from '@entities/user.entity';
+import { ExternalLoggableUserTypeEnum } from '@enums/user-type';
+import {
+	LoginResponse,
+	LoginErrorResponse,
+	PasswordValidationErrorResponse,
+} from '@interfaces/auth';
+import { IUser, IInstructor } from '@interfaces/index';
+import {
+	Controller,
+	Post,
+	HttpCode,
+	HttpStatus,
+	Body,
+	Req,
+	BadRequestException,
+	Param,
+	Put,
+} from '@nestjs/common';
+import { Request } from 'express';
+import { CommandBus } from '@nestjs/cqrs';
+import {
+	ApiTags,
+	ApiSecurity,
+	ApiOperation,
+	ApiResponse,
+	ApiCreatedResponse,
+	ApiBadRequestResponse,
+	ApiOkResponse,
+	ApiBody,
+	ApiQuery,
+	ApiParam,
+} from '@nestjs/swagger';
+import {
+	InstructorSignupResult,
+	InstructorSignupCommand,
+	UserLogInCommand,
+	InstructorLogInCommand,
+	CreateRefreshTokenResponse,
+	CreateRefreshTokenCommand,
+} from './commands/cmd';
+import { CreateRefreshTokenDto } from './dtos/create-refresh-token.dto';
+import { InstructorSignupDto } from './dtos/instructor-signup.dto';
+import { UserAuthDto } from './dtos/user-auth.dto';
 
 @ApiTags('Auth')
 @ApiSecurity('apiKey')
@@ -51,7 +88,7 @@ export class AuthController {
 				...createUserDto,
 			},
 		};
-		const command = new CreateUserCommand(userData, lang);
+		const command = new CreateUserCommand({ userData, lang });
 		return this.commandBus.execute(command);
 	}
 
@@ -177,7 +214,7 @@ export class AuthController {
 		statusCode: number;
 		userId: string;
 	}> {
-		const command = new VerifyUserEmailCommand(userId, lang);
+		const command = new VerifyUserEmailCommand({ userId, lang });
 		return this.commandBus.execute(command);
 	}
 
@@ -205,7 +242,11 @@ export class AuthController {
 		@Body() updatePasswordDto: UpdateUserPasswordDto,
 		@CurrentLanguage() lang?: string,
 	): Promise<void> {
-		const command = new UpdateUserPasswordCommand(userId, updatePasswordDto.newPassword, lang);
+		const command = new UpdateUserPasswordCommand({
+			userId,
+			newPassword: updatePasswordDto.newPassword,
+			lang,
+		});
 		return this.commandBus.execute(command);
 	}
 

@@ -1,2 +1,3 @@
 export * from './languages.module';
-export * from './languages.service';
+export * from './queries';
+export * from './handlers';

@@ -1,13 +1,19 @@
 import { CreateUserData } from '@repositories/user-repository/user-repository.interface';
+import { ApplicationCommand } from '@common/commands/application-command';
 
 export interface CreateUserCommandOptions {
 	sendRegistrationEvent?: boolean;
 }
 
-export class CreateUserCommand {
-	constructor(
-		public readonly userData: CreateUserData,
-		public readonly lang?: string,
-		public readonly options?: CreateUserCommandOptions,
-	) {}
+export class CreateUserCommand extends ApplicationCommand {
+	readonly userData: CreateUserData;
+	readonly lang?: string;
+	readonly options?: CreateUserCommandOptions;
+
+	constructor(props: CreateUserCommand) {
+		super(props);
+		this.userData = props.userData;
+		this.lang = props.lang;
+		this.options = props.options;
+	}
 }
