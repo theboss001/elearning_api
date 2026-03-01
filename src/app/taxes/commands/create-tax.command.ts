@@ -5,6 +5,7 @@ export class CreateTaxCommand extends ApplicationCommand{
 	 rate: number;
 	 validFrom?: Date;
 	 validTo?: Date;
+	 lang?: string;
 	constructor(
 		props: CreateTaxCommand,
 	) {
@@ -14,5 +15,6 @@ export class CreateTaxCommand extends ApplicationCommand{
 		this.rate = props.rate;
 		this.validFrom = props.validFrom;
 		this.validTo = props.validTo;
+		this.lang = props.lang;
 	}
 }
