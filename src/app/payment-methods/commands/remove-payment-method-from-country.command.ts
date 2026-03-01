@@ -1,7 +1,16 @@
-export class RemovePaymentMethodFromCountryCommand {
+import { ApplicationCommand } from '@common/commands/application-command';
+
+export class RemovePaymentMethodFromCountryCommand extends ApplicationCommand {
+	readonly paymentMethodId: string;
+	readonly countryId: string;
+	readonly lang?: string;
+
 	constructor(
-		public readonly paymentMethodId: string,
-		public readonly countryId: string,
-		public readonly lang?: string,
-	) {}
+		props: RemovePaymentMethodFromCountryCommand,
+	) {
+		super(props);
+		this.paymentMethodId = props.paymentMethodId;
+		this.countryId = props.countryId;
+		this.lang = props.lang;
+	}
 }

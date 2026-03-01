@@ -6,6 +6,7 @@ import { ActivityLogRepository } from '@repositories/activity-log-repository';
 import { LogUserActivityHandler } from './commands/handlers';
 import { GetActivityLogsHandler } from './queries/handlers';
 import { ActivityLogSaga } from './sagas/activity-log.saga';
+import { UnitOfWork } from '@repositories/unit-of-work';
 import {
 	ACTIVITY_LOG_EVENT_MAPPERS,
 	ActivityLogEventMapper,
@@ -34,6 +35,7 @@ const ActivityLogEventMappers = [UserRegistrationActivityLogMapper, UserLoginAct
 			useFactory: (...mappers: ActivityLogEventMapper<unknown>[]) => mappers,
 			inject: ActivityLogEventMappers,
 		},
+		UnitOfWork,
 	],
 	exports: [ActivityLogRepository],
 })

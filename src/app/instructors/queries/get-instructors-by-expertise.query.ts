@@ -1,8 +1,10 @@
-import { IQuery } from '@nestjs/cqrs';
+import { ApplicationQuery } from '@common/commands';
 
-export class GetInstructorsByExpertiseQuery implements IQuery {
+export class GetInstructorsByExpertiseQuery extends ApplicationQuery {
 	constructor(
 		public readonly expertiseArea: string,
 		public readonly lang?: string,
-	) {}
+	) {
+		super();
+		}
 }

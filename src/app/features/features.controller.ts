@@ -1,13 +1,23 @@
-import { State, FeatureType, FeatureMap } from "@app-types/feature-toggle";
-import { CurrentLanguage } from "@common/decorators";
-import { IFeatureToggleConfig } from "@interfaces/features";
-import { Controller, Get, HttpCode, Query, Param, Post, Body, Patch, Delete } from "@nestjs/common";
-import { QueryBus, CommandBus } from "@nestjs/cqrs";
-import { ApiTags, ApiBearerAuth, ApiOperation, ApiOkResponse, ApiQuery, ApiNotFoundResponse, ApiParam, ApiBody, ApiBadRequestResponse } from "@nestjs/swagger";
-import { SetFeatureCommand, UpdateFeatureCommand, DeleteFeatureCommand } from "./commands";
-import { SetFeatureDto, UpdateFeatureDto } from "./dto";
-import { GetFeaturesQuery, GetFeatureQuery } from "./queries";
-import { Scope } from "@app-types/feature-toggle";
+import { State, FeatureType, FeatureMap } from '@app-types/feature-toggle';
+import { CurrentLanguage } from '@common/decorators';
+import { IFeatureToggleConfig } from '@interfaces/features';
+import { Controller, Get, HttpCode, Query, Param, Post, Body, Patch, Delete } from '@nestjs/common';
+import { QueryBus, CommandBus } from '@nestjs/cqrs';
+import {
+	ApiTags,
+	ApiBearerAuth,
+	ApiOperation,
+	ApiOkResponse,
+	ApiQuery,
+	ApiNotFoundResponse,
+	ApiParam,
+	ApiBody,
+	ApiBadRequestResponse,
+} from '@nestjs/swagger';
+import { SetFeatureCommand, UpdateFeatureCommand, DeleteFeatureCommand } from './commands';
+import { SetFeatureDto, UpdateFeatureDto } from './dto';
+import { GetFeaturesQuery, GetFeatureQuery } from './queries';
+import { Scope } from '@app-types/feature-toggle';
 
 @ApiTags('features')
 @ApiBearerAuth('access-token')
@@ -106,14 +116,14 @@ export class FeaturesController {
 	@ApiBadRequestResponse({ description: 'Invalid input data' })
 	async setFeature(@Body() body: SetFeatureDto, @CurrentLanguage() lang?: string): Promise<void> {
 		await this.commandBus.execute(
-			new SetFeatureCommand(
-				body.key,
-				body.scope,
-				body.state,
-				body.enabled,
-				body.description,
+			new SetFeatureCommand({
+				key: body.key,
+				scope: body.scope,
+				state: body.state,
+				enabled: body.enabled,
+				description: body.description,
 				lang,
-			),
+			}),
 		);
 	}
 
@@ -140,7 +150,7 @@ export class FeaturesController {
 		@Body() body: Partial<UpdateFeatureDto>,
 		@CurrentLanguage() lang?: string,
 	): Promise<void> {
-		await this.commandBus.execute(new UpdateFeatureCommand(key, body, lang));
+		await this.commandBus.execute(new UpdateFeatureCommand({ key, payload: body, lang }));
 	}
 
 	@Patch(':key/enable')
@@ -174,7 +184,7 @@ export class FeaturesController {
 		@CurrentLanguage() lang?: string,
 	): Promise<void> {
 		await this.commandBus.execute(
-			new UpdateFeatureCommand(key, { enabled: body.enabled }, lang),
+			new UpdateFeatureCommand({ key, payload: { enabled: body.enabled }, lang }),
 		);
 	}
 
@@ -196,6 +206,6 @@ export class FeaturesController {
 		@Param('key') key: string,
 		@CurrentLanguage() lang?: string,
 	): Promise<void> {
-		await this.commandBus.execute(new DeleteFeatureCommand(key, lang));
+		await this.commandBus.execute(new DeleteFeatureCommand({ key, lang }));
 	}
 }

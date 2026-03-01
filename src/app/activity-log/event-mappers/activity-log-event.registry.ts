@@ -26,18 +26,18 @@ export class ActivityLogEventRegistry {
 			return undefined;
 		}
 
-		return new LogUserActivityCommand(
-			payload.subject,
-			payload.subjectId,
-			payload.action,
-			payload.countryId,
-			payload.countryName,
-			payload.actorType,
-			payload.actorId,
-			payload.metadata,
-			payload.device,
-			payload.userAgent,
-		);
+		return new LogUserActivityCommand({
+			subject: payload.subject,
+			subjectId: payload.subjectId,
+			action: payload.action,
+			countryId: payload.countryId,
+			countryName: payload.countryName,
+			actorType: payload.actorType,
+			actorId: payload.actorId,
+			metadata: payload.metadata,
+			device: payload.device,
+			userAgent: payload.userAgent,
+		});
 	}
 
 	toPayload(event: unknown): ActivityLogEventPayload | undefined {

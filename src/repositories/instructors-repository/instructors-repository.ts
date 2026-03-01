@@ -23,10 +23,6 @@ export class InstructorsRepository
 		super(instructorsRepository);
 	}
 
-	withManager(manager: EntityManager): InstructorsRepository {
-		return new InstructorsRepository(manager.getRepository(InstructorProfileEntity));
-	}
-
 	async findByUserId(
 		userId: string,
 		options?: {

@@ -1,8 +1,10 @@
-import { IQuery } from '@nestjs/cqrs';
+import { ApplicationQuery } from '@common/commands';
 
-export class GetInstructorFullProfileQuery implements IQuery {
+export class GetInstructorFullProfileQuery extends ApplicationQuery {
 	constructor(
 		public readonly instructorCode: string,
 		public readonly lang?: string,
-	) {}
+	) {
+		super();
+		}
 }

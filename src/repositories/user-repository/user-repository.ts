@@ -42,10 +42,6 @@ export class UserRepository extends TypeormRepository<UserEntity> implements IUs
 		super(userRepository);
 	}
 
-	withManager(manager: EntityManager): UserRepository {
-		return new UserRepository(manager.getRepository(UserEntity));
-	}
-
 	async assignRoles(userId: string, roles: RoleName[]): Promise<void> {
 		if (!roles || roles.length === 0) {
 			return;

@@ -36,8 +36,8 @@ import {
 } from './handlers';
 import { ExceptionsModule } from '@exceptions/Exceptions.module';
 import { RepositoriesModule } from '@repositories/repositories.module';
-import { InstructorProfileCreatedEventHandler } from './events/handlers/instructor-profile-created-event.handler';
-import { InstructorProfileCreationFailedEventHandler } from './events/handlers/instructor-profile-creation-failed-event.handler';
+import { InstructorProfileCreatedEventHandler } from './events/handlers/execute-instructor-profile-created-event.handler';
+import { InstructorProfileCreationFailedEventHandler } from './events/handlers/execute-instructor-profile-creation-failed-event.handler';
 import { InstructorsSaga } from './instructors.saga';
 import { AppJwtModule, EnvironmentConfigModule } from '@common/config';
 

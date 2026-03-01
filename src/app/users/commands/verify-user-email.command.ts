@@ -1,14 +1,12 @@
-import { Command } from '@nestjs/cqrs';
+import { ApplicationCommand, CommandProps } from '@common/commands/application-command';
 
-export class VerifyUserEmailCommand extends Command<{
-	responseMessage: string;
-	statusCode: number;
-	userId: string;
-}> {
-	constructor(
-		public readonly userId: string,
-		public readonly lang?: string,
-	) {
-		super();
+export class VerifyUserEmailCommand extends ApplicationCommand {
+	readonly userId: string;
+	readonly lang?: string;
+
+	constructor(props: CommandProps<VerifyUserEmailCommand> & { userId: string; lang?: string }) {
+		super(props);
+		this.userId = props.userId;
+		this.lang = props.lang;
 	}
 }

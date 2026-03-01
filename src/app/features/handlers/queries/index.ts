@@ -1,2 +1,2 @@
-export * from './get-feature.handler';
-export * from './get-features.handler';
+export * from './execute-get-feature.handler';
+export * from './execute-get-features.handler';

@@ -1,2 +1,2 @@
-export * from './send-email-verification-command.handler';
-export * from './send-instructor-welcome-email-command.handler';
+export * from './execute-send-email-verification-command.handler';
+export * from './execute-send-instructor-welcome-email-command.handler';
