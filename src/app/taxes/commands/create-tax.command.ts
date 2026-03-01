@@ -1,11 +1,11 @@
 import { ApplicationCommand } from "@common/commands/application-command";
 
 export class CreateTaxCommand extends ApplicationCommand{
-	 countryId: string;
-	 rate: number;
-	 validFrom?: Date;
-	 validTo?: Date;
-	 lang?: string;
+	readonly countryId: string;
+	 readonly rate: number;
+	 readonly validFrom?: Date;
+	 readonly validTo?: Date;
+	 readonly lang?: string;
 	constructor(
 		props: CreateTaxCommand,
 	) {
