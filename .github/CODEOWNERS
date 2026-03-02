@@ -1,0 +1,24 @@
+# Code Owners
+# https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Default owners for everything in the repo
+# These owners will be requested for review when someone opens a pull request
+* @digitdor/admins
+
+# Workflow files require admin approval
+/.github/ @digitdor/admins
+
+# Docker and deployment configurations
+/docker-compose*.yml @digitdor/admins
+/Dockerfile* @digitdor/admins
+
+# Database migrations require careful review
+/src/database/migrations/ @digitdor/lead-developers @digitdor/admins
+
+# Security-sensitive files
+/.env* @digitdor/admins
+/src/auth/ @digitdor/lead-developers @digitdor/admins
+
+# Package dependencies
+/package.json @digitdor/lead-developers
+/package-lock.json @digitdor/lead-developers
