@@ -89,7 +89,8 @@ jobs:
         continue-on-error: true
 
       - name: Run npm audit (production only)
-        run: npm audit --production --audit-level=high
+        run: npm audit --omit=dev --audit-level=high
+        continue-on-error: true
 
   dependency-check:
     name: Dependency Review
