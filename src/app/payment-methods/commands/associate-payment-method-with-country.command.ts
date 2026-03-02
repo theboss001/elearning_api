@@ -5,9 +5,7 @@ export class AssociatePaymentMethodWithCountryCommand extends ApplicationCommand
 	readonly countryId: string;
 	readonly lang?: string;
 
-	constructor(
-		props: AssociatePaymentMethodWithCountryCommand,
-	) {
+	constructor(props: AssociatePaymentMethodWithCountryCommand) {
 		super(props);
 		this.paymentMethodId = props.paymentMethodId;
 		this.countryId = props.countryId;

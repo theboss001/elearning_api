@@ -7,5 +7,5 @@ export class GetCountriesWithPaymentMethodsQuery extends ApplicationQuery {
 		public readonly pagination?: PaginationOptions,
 	) {
 		super();
-		}
+	}
 }

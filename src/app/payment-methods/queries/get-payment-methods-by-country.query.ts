@@ -6,5 +6,5 @@ export class GetPaymentMethodsByCountryQuery extends ApplicationQuery {
 		public readonly lang?: string,
 	) {
 		super();
-		}
+	}
 }

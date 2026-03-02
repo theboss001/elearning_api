@@ -7,9 +7,7 @@ import { AppProvidersTokens } from '@utils/app-constants';
 import { ExceptionsService } from '@exceptions/exceptions.service';
 
 @QueryHandler(GetPaymentMethodsByCountryQuery)
-export class GetPaymentMethodsByCountryHandler
-	implements IQueryHandler<GetPaymentMethodsByCountryQuery>
-{
+export class GetPaymentMethodsByCountryHandler implements IQueryHandler<GetPaymentMethodsByCountryQuery> {
 	private readonly logger: Logger = new Logger(GetPaymentMethodsByCountryHandler.name);
 	constructor(
 		private readonly paymentMethodsRepository: PaymentMethodsRepository,

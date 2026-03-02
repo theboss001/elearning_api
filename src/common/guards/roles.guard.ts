@@ -1,9 +1,8 @@
-import { ROLES_KEY } from "@common/decorators";
-import { RoleName } from "@entities/role.entity";
-import { UserEntity } from "@entities/user.entity";
-import { Injectable, CanActivate, ExecutionContext, ForbiddenException } from "@nestjs/common";
-import { Reflector } from "@nestjs/core";
-
+import { ROLES_KEY } from '@common/decorators';
+import { RoleName } from '@entities/role.entity';
+import { UserEntity } from '@entities/user.entity';
+import { Injectable, CanActivate, ExecutionContext, ForbiddenException } from '@nestjs/common';
+import { Reflector } from '@nestjs/core';
 
 export enum AppRole {
 	STUDENT = RoleName.STUDENT,

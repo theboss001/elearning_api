@@ -26,10 +26,14 @@ export class CreateTaxHandler extends ApplicationCommandHandler<CreateTaxCommand
 		const taxesRepo = this.unitOfWork.getTaxesRepository(queryRunnerId);
 
 		const countryExists = await countriesRepo.exists({ id: countryId });
-		
+
 		if (!countryExists) {
 			this.logger.warn(`Country with ID ${countryId} not found`);
-			this.exceptionsService.NotFoundException('common.countries.notFound', undefined, lang ?? 'en');
+			this.exceptionsService.NotFoundException(
+				'common.countries.notFound',
+				undefined,
+				lang ?? 'en',
+			);
 		}
 
 		return taxesRepo.createTaxForCountry(countryId, rate, validFrom, validTo);

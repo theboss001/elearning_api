@@ -8,5 +8,5 @@ export class GetActivityLogsQuery extends ApplicationQuery {
 		public readonly pagination?: PaginationOptions,
 	) {
 		super();
-		}
+	}
 }

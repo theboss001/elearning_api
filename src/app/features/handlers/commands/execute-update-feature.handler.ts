@@ -1,12 +1,11 @@
-import { UpdateFeatureCommand } from "@app/features/commands";
-import { FeatureUpdatedEvent } from "@app/features/events";
-import { ApplicationCommandHandler } from "@common/commands";
-import { ScopeEnum, StateEnum, FeatureTypeEnum } from "@enums/entities-enums";
-import { FeatureExceptionsService } from "@exceptions/feature-exceptions.service";
-import { CommandHandler, EventBus } from "@nestjs/cqrs";
-import { UnitOfWork } from "@repositories/unit-of-work";
-import { validateFeatureKey } from "@utils/feature-constants";
-
+import { UpdateFeatureCommand } from '@app/features/commands';
+import { FeatureUpdatedEvent } from '@app/features/events';
+import { ApplicationCommandHandler } from '@common/commands';
+import { ScopeEnum, StateEnum, FeatureTypeEnum } from '@enums/entities-enums';
+import { FeatureExceptionsService } from '@exceptions/feature-exceptions.service';
+import { CommandHandler, EventBus } from '@nestjs/cqrs';
+import { UnitOfWork } from '@repositories/unit-of-work';
+import { validateFeatureKey } from '@utils/feature-constants';
 
 @CommandHandler(UpdateFeatureCommand)
 export class UpdateFeatureHandler extends ApplicationCommandHandler<UpdateFeatureCommand, void> {

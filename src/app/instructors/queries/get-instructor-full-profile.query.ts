@@ -6,5 +6,5 @@ export class GetInstructorFullProfileQuery extends ApplicationQuery {
 		public readonly lang?: string,
 	) {
 		super();
-		}
+	}
 }

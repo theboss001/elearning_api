@@ -6,13 +6,10 @@ import { ActivityLogEntity } from '@entities/activity-log.entity';
 import { PaginatedResult } from '@repositories/typeorm-repository';
 
 @QueryHandler(GetActivityLogsQuery)
-export class GetActivityLogsHandler
-	implements
-		IQueryHandler<
-			GetActivityLogsQuery,
-			ActivityLogEntity[] | PaginatedResult<ActivityLogEntity>
-		>
-{
+export class GetActivityLogsHandler implements IQueryHandler<
+	GetActivityLogsQuery,
+	ActivityLogEntity[] | PaginatedResult<ActivityLogEntity>
+> {
 	private readonly logger = new Logger(GetActivityLogsHandler.name);
 
 	constructor(private readonly activityLogRepository: ActivityLogRepository) {}

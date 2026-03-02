@@ -1,9 +1,8 @@
-import { ADMIN_ROLES_KEY } from "@common/decorators";
-import { AdminRoleName } from "@entities/admin-role.entity";
-import { UserEntity } from "@entities/user.entity";
-import { Injectable, CanActivate, ExecutionContext, ForbiddenException } from "@nestjs/common";
-import { Reflector } from "@nestjs/core";
-
+import { ADMIN_ROLES_KEY } from '@common/decorators';
+import { AdminRoleName } from '@entities/admin-role.entity';
+import { UserEntity } from '@entities/user.entity';
+import { Injectable, CanActivate, ExecutionContext, ForbiddenException } from '@nestjs/common';
+import { Reflector } from '@nestjs/core';
 
 @Injectable()
 export class AdminRolesGuard implements CanActivate {

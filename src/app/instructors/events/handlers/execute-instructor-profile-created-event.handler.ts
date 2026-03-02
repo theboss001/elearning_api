@@ -6,9 +6,7 @@ import { AppProvidersTokens } from '@utils/app-constants';
 import { EnvironmentConfigService } from '@common/config';
 
 @EventsHandler(InstructorProfileCreatedEvent)
-export class InstructorProfileCreatedEventHandler
-	implements IEventHandler<InstructorProfileCreatedEvent>
-{
+export class InstructorProfileCreatedEventHandler implements IEventHandler<InstructorProfileCreatedEvent> {
 	private readonly logger = new Logger(InstructorProfileCreatedEventHandler.name);
 
 	constructor(

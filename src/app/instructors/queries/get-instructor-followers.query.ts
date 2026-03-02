@@ -6,5 +6,5 @@ export class GetInstructorFollowersQuery extends ApplicationQuery {
 		public readonly lang?: string,
 	) {
 		super();
-		}
+	}
 }

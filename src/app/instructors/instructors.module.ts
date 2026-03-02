@@ -41,7 +41,6 @@ import { InstructorProfileCreationFailedEventHandler } from './events/handlers/e
 import { InstructorsSaga } from './instructors.saga';
 import { AppJwtModule, EnvironmentConfigModule } from '@common/config';
 
-
 const QueryHandlers = [
 	GetAllInstructorsHandler,
 	GetInstructorByCodeHandler,
@@ -73,7 +72,6 @@ const EventHandlers = [
 	InstructorProfileCreatedEventHandler,
 	InstructorProfileCreationFailedEventHandler,
 ];
-
 
 @Module({
 	imports: [

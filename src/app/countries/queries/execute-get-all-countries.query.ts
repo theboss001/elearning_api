@@ -7,5 +7,5 @@ export class GetAllCountriesQuery extends ApplicationQuery {
 		public readonly pagination?: PaginationOptions,
 	) {
 		super();
-		}
+	}
 }

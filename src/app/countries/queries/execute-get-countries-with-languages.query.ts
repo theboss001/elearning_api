@@ -7,5 +7,5 @@ export class GetCountriesWithLanguagesQuery extends ApplicationQuery {
 		public readonly pagination?: PaginationOptions,
 	) {
 		super();
-		}
+	}
 }

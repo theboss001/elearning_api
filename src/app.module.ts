@@ -51,6 +51,6 @@ import { AppProvidersTokens } from '@utils/app-constants';
 		AuthModule,
 		EmailModule,
 		ActivityLogModule,
-	]
+	],
 })
 export class AppModule {}

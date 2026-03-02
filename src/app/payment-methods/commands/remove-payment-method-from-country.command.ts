@@ -5,9 +5,7 @@ export class RemovePaymentMethodFromCountryCommand extends ApplicationCommand {
 	readonly countryId: string;
 	readonly lang?: string;
 
-	constructor(
-		props: RemovePaymentMethodFromCountryCommand,
-	) {
+	constructor(props: RemovePaymentMethodFromCountryCommand) {
 		super(props);
 		this.paymentMethodId = props.paymentMethodId;
 		this.countryId = props.countryId;

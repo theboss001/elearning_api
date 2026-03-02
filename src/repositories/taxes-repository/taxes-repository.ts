@@ -69,7 +69,6 @@ export class TaxesRepository
 						{ now },
 					);
 				} else {
-					// eslint-disable-next-line prettier/prettier
 					queryBuilder.andWhere('(taxe.validFrom > :now OR taxe.validTo < :now)', {
 						now,
 					});

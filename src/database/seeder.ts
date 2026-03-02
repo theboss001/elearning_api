@@ -8,7 +8,7 @@ import { join } from 'path';
 const env = process.env.NODE_ENV ?? 'development';
 
 config({ path: `.env.${env}`, override: true });
- 
+
 const toBool = (value?: string | boolean | null) => {
 	if (typeof value === 'boolean') {
 		return value;

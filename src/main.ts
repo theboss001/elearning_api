@@ -86,7 +86,7 @@ async function bootstrap() {
 		credentials: true,
 	});
 
-	await app.listen(port,appHost, () => {
+	await app.listen(port, appHost, () => {
 		console.log(`🚀 Application started on ${appHost}:${port}`);
 		console.log(`📚 Swagger docs available at ${appHost}:${port}/api/docs`);
 	});

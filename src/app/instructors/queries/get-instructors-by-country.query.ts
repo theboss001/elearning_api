@@ -8,5 +8,5 @@ export class GetInstructorsByCountryQuery extends ApplicationQuery {
 		public readonly pagination?: PaginationOptions,
 	) {
 		super();
-		}
+	}
 }

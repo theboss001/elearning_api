@@ -6,5 +6,5 @@ export class GetInstructorsByExpertiseQuery extends ApplicationQuery {
 		public readonly lang?: string,
 	) {
 		super();
-		}
+	}
 }

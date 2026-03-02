@@ -6,5 +6,5 @@ export class IsLanguageSupportedQuery extends ApplicationQuery {
 		public readonly lang?: string,
 	) {
 		super();
-		}
+	}
 }

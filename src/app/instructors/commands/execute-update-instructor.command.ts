@@ -29,11 +29,10 @@ export class UpdateInstructorCommand extends ApplicationCommand {
 		notes?: string;
 		onboardingCompleted?: boolean;
 	};
+
 	readonly lang?: string;
 
-	constructor(
-		props: UpdateInstructorCommand,
-	) {
+	constructor(props: UpdateInstructorCommand) {
 		super(props);
 		this.id = props.id;
 		this.updates = props.updates;

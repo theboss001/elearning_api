@@ -8,5 +8,5 @@ export class GetAllInstructorsQuery extends ApplicationQuery {
 		public readonly lang?: string,
 	) {
 		super();
-		}
+	}
 }

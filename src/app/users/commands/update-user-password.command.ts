@@ -5,9 +5,7 @@ export class UpdateUserPasswordCommand extends ApplicationCommand {
 	readonly newPassword: string;
 	readonly lang?: string;
 
-	constructor(
-		props: UpdateUserPasswordCommand,
-	) {
+	constructor(props: UpdateUserPasswordCommand) {
 		super(props);
 		this.userId = props.userId;
 		this.newPassword = props.newPassword;

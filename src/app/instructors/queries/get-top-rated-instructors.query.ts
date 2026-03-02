@@ -8,5 +8,5 @@ export class GetTopRatedInstructorsQuery extends ApplicationQuery {
 		public readonly lang?: string,
 	) {
 		super();
-		}
+	}
 }

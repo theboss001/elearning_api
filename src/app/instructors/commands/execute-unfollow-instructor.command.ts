@@ -5,9 +5,7 @@ export class UnfollowInstructorCommand extends ApplicationCommand {
 	readonly userId: string;
 	readonly lang?: string;
 
-	constructor(
-		props: UnfollowInstructorCommand,
-	) {
+	constructor(props: UnfollowInstructorCommand) {
 		super(props);
 		this.instructorId = props.instructorId;
 		this.userId = props.userId;

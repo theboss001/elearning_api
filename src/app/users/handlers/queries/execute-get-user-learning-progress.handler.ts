@@ -8,9 +8,10 @@ import { assertAdminAccess } from '@utils/auth/authorization.util';
 import { LearningProgress } from '@repositories/user-repository/user-repository.interface';
 
 @QueryHandler(GetUserLearningProgressQuery)
-export class GetUserLearningProgressHandler
-	implements IQueryHandler<GetUserLearningProgressQuery, LearningProgress>
-{
+export class GetUserLearningProgressHandler implements IQueryHandler<
+	GetUserLearningProgressQuery,
+	LearningProgress
+> {
 	private readonly logger = new Logger(GetUserLearningProgressHandler.name);
 
 	constructor(
