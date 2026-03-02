@@ -6,11 +6,8 @@
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
-<<<<<<< HEAD
     "build": "nest build",
-=======
     "build": "npx nest build && if [ -d src/templates ]; then cp -r src/templates dist/; fi",
->>>>>>> ba1f418 (fix: apply all PR review comment changes across handlers, gateway, docs, and Dockerfile)
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "lint": "eslint \"{src,apps,libs,test}/**/*.ts\" --fix",
     "start": "nest start",
