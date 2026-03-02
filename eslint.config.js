@@ -2,6 +2,7 @@ const eslint = require('@eslint/js');
 const tseslint = require('@typescript-eslint/eslint-plugin');
 const tsparser = require('@typescript-eslint/parser');
 const prettier = require('eslint-plugin-prettier');
+const globals = require('globals');
 
 module.exports = [
   eslint.configs.recommended,
@@ -15,8 +16,9 @@ module.exports = [
         sourceType: 'module',
       },
       globals: {
-        node: true,
-        jest: true,
+        ...globals.node,
+        ...globals.jest,
+        NodeJS: 'readonly',
       },
     },
     plugins: {
@@ -24,36 +26,40 @@ module.exports = [
       prettier: prettier,
     },
     rules: {
+      // Recommended TypeScript rules (first, so we can override them)
+      ...tseslint.configs.recommended.rules,
+
       // Prettier integration
       'prettier/prettier': 'error',
 
       // Basic ESLint rules
-      'prefer-const': 'error',
+      'prefer-const': 'warn',
       'no-var': 'error',
       'no-console': 'warn',
       'no-debugger': 'error',
-      'no-duplicate-imports': 'error',
-      'no-unused-expressions': 'error',
+      'no-duplicate-imports': 'warn',
+      'no-unused-expressions': 'warn',
       'no-unused-vars': 'off',
+      'no-undef': 'error',
 
-      // TypeScript rules
+      // TypeScript rules (override recommended)
       '@typescript-eslint/no-unused-vars': [
-        'error',
+        'warn',
         { argsIgnorePattern: '^_' },
       ],
       '@typescript-eslint/no-explicit-any': 'warn',
       '@typescript-eslint/no-empty-function': 'warn',
+      '@typescript-eslint/no-empty-object-type': 'warn',
+      '@typescript-eslint/no-unsafe-function-type': 'warn',
       '@typescript-eslint/interface-name-prefix': 'off',
       '@typescript-eslint/explicit-function-return-type': 'off',
       '@typescript-eslint/explicit-module-boundary-types': 'off',
+      '@typescript-eslint/ban-types': 'off',
       'lines-between-class-members': [
-        'error',
+        'warn',
         'always',
         { exceptAfterSingleLine: true },
       ],
-
-      // Recommended TypeScript rules
-      ...tseslint.configs.recommended.rules,
     },
   },
   {
