@@ -1,63 +1,30 @@
 services:
-  # PostgreSQL Database
   postgres:
-    image: postgres:17-alpine
-    container_name: elearning_postgres_prod
-    environment:
-      POSTGRES_DB: ${DATABASE_NAME}
-      POSTGRES_USER: ${DATABASE_USERNAME}
-      POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
-    volumes:
-      - postgres_prod_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${DATABASE_USERNAME} -d ${DATABASE_NAME}"]
       interval: 30s
       timeout: 10s
       retries: 3
-    networks:
-      - elearning_network
-    restart: unless-stopped
 
-  # Redis Cache
   redis:
-    image: redis:7-alpine
-    container_name: elearning_redis_prod
-    volumes:
-      - redis_prod_data:/data
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
       interval: 30s
       timeout: 10s
       retries: 3
-    networks:
-      - elearning_network
-    restart: unless-stopped
 
-  # Application
   app:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: elearning_api_prod
-    ports:
-      - "${APP_PORT:-3000}:3000"
     env_file:
       - .env.production
     environment:
-      # Overrides Docker-spécifiques (le reste vient de .env.production via env_file)
       NODE_ENV: production
-      APP_ENV: production
-      APP_PORT: 3000
-      DATABASE_HOST: postgres
-      REDIS_HOST: redis
+    volumes: []
     depends_on:
       postgres:
         condition: service_healthy
       redis:
         condition: service_healthy
-    networks:
-      - elearning_network
-    restart: unless-stopped
     deploy:
       resources:
         limits:
@@ -67,10 +34,8 @@ services:
           memory: 256M
           cpus: '0.25'
 
-  # Nginx Reverse Proxy
   nginx:
     image: nginx:alpine
-    container_name: elearning_nginx
     ports:
       - "${NGINX_HTTP_PORT:-80}:80"
       - "${NGINX_HTTPS_PORT:-443}:443"
@@ -80,13 +45,5 @@ services:
     depends_on:
       - app
     networks:
-      - elearning_network
+      - app_network
     restart: unless-stopped
-
-volumes:
-  postgres_prod_data:
-  redis_prod_data:
-
-networks:
-  elearning_network:
-    driver: bridge

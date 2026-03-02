@@ -21,9 +21,6 @@ COPY --chown=node:node . .
 # Run as non-root user for security
 USER node
 
-# Run as non-root user for security
-USER node
-
 # Expose port
 EXPOSE 3000
 

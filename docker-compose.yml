@@ -1,8 +1,6 @@
 services:
-  # PostgreSQL Database
   postgres:
     image: postgres:17-alpine
-    container_name: elearning_postgres
     environment:
       POSTGRES_DB: ${DATABASE_NAME}
       POSTGRES_USER: ${DATABASE_USERNAME}
@@ -12,18 +10,15 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test:
-        ["CMD-SHELL", "pg_isready -U ${DATABASE_USERNAME} -d ${DATABASE_NAME}"]
+      test: ["CMD-SHELL", "pg_isready -U ${DATABASE_USERNAME} -d ${DATABASE_NAME}"]
       interval: 10s
       timeout: 5s
       retries: 5
     networks:
-      - elearning_network
+      - app_network
 
-  # Redis Cache
   redis:
     image: redis:7-alpine
-    container_name: elearning_redis
     ports:
       - "${REDIS_PORT:-6379}:6379"
     volumes:
@@ -34,25 +29,16 @@ services:
       timeout: 5s
       retries: 5
     networks:
-      - elearning_network
+      - app_network
 
-  # Application
   app:
     build:
       context: .
-      dockerfile: Dockerfile.dev
-    image: elearning_api:dev
-    container_name: elearning_api
+      dockerfile: ${DOCKERFILE:-Dockerfile.dev}
     ports:
-      - "3002:3000"
-    env_file:
-      - .env.development
+      - "${APP_PORT:-3000}:3000"
     environment:
-      # Overrides Docker-spécifiques (le reste vient de .env.development via env_file)
-      NODE_ENV: development
-      APP_ENV: development
-      APP_PORT: 3000
-      APP_HOST: 0.0.0.0
+      NODE_ENV: ${NODE_ENV:-development}
       DATABASE_HOST: postgres
       REDIS_HOST: redis
     volumes:
@@ -64,37 +50,13 @@ services:
       redis:
         condition: service_healthy
     networks:
-      - elearning_network
+      - app_network
     restart: unless-stopped
-
-  # Database Seeder
-  seeder:
-    build:
-      context: .
-      dockerfile: Dockerfile.dev
-    container_name: elearning_seeder
-    env_file:
-      - .env.development
-    environment:
-      # Overrides Docker-spécifiques
-      NODE_ENV: development
-      APP_ENV: development
-      DATABASE_HOST: postgres
-      REDIS_HOST: redis
-    depends_on:
-      postgres:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-    networks:
-      - elearning_network
-    command: ["npm", "run", "seeder"]
-    restart: "no"
 
 volumes:
   postgres_data:
   redis_data:
 
 networks:
-  elearning_network:
+  app_network:
     driver: bridge
