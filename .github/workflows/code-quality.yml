@@ -114,6 +114,7 @@ jobs:
   codeql:
     name: CodeQL Security Analysis
     runs-on: ubuntu-latest
+    if: false  # Disabled - requires GitHub Advanced Security for private repos
     permissions:
       security-events: write
       contents: read

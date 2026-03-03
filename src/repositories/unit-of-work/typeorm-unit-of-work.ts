@@ -85,10 +85,6 @@ export class TypeOrmUnitOfWork implements IUnitOfWork {
 			}
 		} finally {
 			if (!queryRunner.isReleased) {
-				this.loggerService.debug(
-					`Releasing connection for queryRunnerId ${queryRunnerId} in finally block.`,
-				);
-
 				await this.finish(queryRunnerId);
 			}
 		}
