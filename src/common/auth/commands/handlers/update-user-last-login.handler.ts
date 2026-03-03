@@ -6,9 +6,10 @@ import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
 
 @CommandHandler(UpdateUserLastLoginCommand)
-export class UpdateUserLastLoginHandler
-	implements ICommandHandler<UpdateUserLastLoginCommand, void>
-{
+export class UpdateUserLastLoginHandler implements ICommandHandler<
+	UpdateUserLastLoginCommand,
+	void
+> {
 	private readonly logger = new Logger(UpdateUserLastLoginHandler.name);
 	constructor(
 		private readonly userRepository: UserRepository,

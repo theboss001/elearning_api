@@ -1,19 +1,23 @@
-import { IS_PUBLIC_KEY } from "@common/decorators";
-import { RoleName } from "@entities/role.entity";
-import { UserEntity } from "@entities/user.entity";
-import { ExceptionsService } from "@exceptions/exceptions.service";
-import { AuthContext } from "@interfaces/auth";
-import { Injectable, CanActivate, Inject, ExecutionContext, UnauthorizedException } from "@nestjs/common";
-import { Reflector } from "@nestjs/core";
-import { UserRepository } from "@repositories/user-repository";
-import { AppProvidersTokens } from "@utils/app-constants";
-import { AppRole } from "./roles.guard";
+import { IS_PUBLIC_KEY } from '@common/decorators';
+import { RoleName } from '@entities/role.entity';
+import { UserEntity } from '@entities/user.entity';
+import { ExceptionsService } from '@exceptions/exceptions.service';
+import { AuthContext } from '@interfaces/auth';
+import {
+	Injectable,
+	CanActivate,
+	Inject,
+	ExecutionContext,
+	UnauthorizedException,
+} from '@nestjs/common';
+import { Reflector } from '@nestjs/core';
+import { UserRepository } from '@repositories/user-repository';
+import { AppProvidersTokens } from '@utils/app-constants';
+import { AppRole } from './roles.guard';
 import { Request } from 'express';
-import { AppJwtService } from "@common/config";
-
+import { AppJwtService } from '@common/config';
 
 type EntityType = 'User' | 'Instructor' | 'Administrator';
-
 
 @Injectable()
 export class JwtAuthGuard implements CanActivate {

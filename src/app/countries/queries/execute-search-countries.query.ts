@@ -6,5 +6,5 @@ export class SearchCountriesQuery extends ApplicationQuery {
 		public readonly limit: number = 10,
 	) {
 		super();
-		}
+	}
 }

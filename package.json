@@ -6,10 +6,9 @@
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
-    "build": "nest build",
-    "build": "npx nest build && if [ -d src/templates ]; then cp -r src/templates dist/; fi",
-    "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
-    "lint": "eslint \"{src,apps,libs,test}/**/*.ts\" --fix",
+    "build": "npx nest build && if [ -d src/common/email/templates ]; then mkdir -p dist/common/email && cp -r src/common/email/templates dist/common/email/; fi",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "lint": "eslint \"src/**/*.ts\" --fix",
     "start": "nest start",
     "start:dev": "NODE_ENV=development nest start --watch",
     "start:prod": "NODE_ENV=production node dist/main",
@@ -21,7 +20,8 @@
     "migration:generate": "NODE_ENV=development npx typeorm-ts-node-commonjs -d datasource.ts migration:generate",
     "migration:run": "NODE_ENV=development npx typeorm-ts-node-commonjs -d datasource.ts migration:run",
     "migration:revert": "NODE_ENV=development npx typeorm-ts-node-commonjs -d datasource.ts migration:revert",
-    "seed": "NODE_ENV=development ts-node -r tsconfig-paths/register src/database/seeder.ts"
+    "seed": "NODE_ENV=development ts-node -r tsconfig-paths/register src/database/seeder.ts",
+    "seed:docker": "docker-compose exec app npm run seed"
   },
   "dependencies": {
     "@badrap/result": "^0.2.13",

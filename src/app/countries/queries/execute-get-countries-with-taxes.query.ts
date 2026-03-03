@@ -7,5 +7,5 @@ export class GetCountriesWithTaxesQuery extends ApplicationQuery {
 		public readonly pagination?: PaginationOptions,
 	) {
 		super();
-		}
+	}
 }

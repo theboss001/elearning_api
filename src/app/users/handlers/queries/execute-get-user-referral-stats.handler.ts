@@ -8,9 +8,10 @@ import { assertAdminAccess } from '@utils/auth/authorization.util';
 import { ReferralStats } from '@repositories/user-repository/user-repository.interface';
 
 @QueryHandler(GetUserReferralStatsQuery)
-export class GetUserReferralStatsHandler
-	implements IQueryHandler<GetUserReferralStatsQuery, ReferralStats>
-{
+export class GetUserReferralStatsHandler implements IQueryHandler<
+	GetUserReferralStatsQuery,
+	ReferralStats
+> {
 	private readonly logger = new Logger(GetUserReferralStatsHandler.name);
 
 	constructor(

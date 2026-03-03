@@ -20,7 +20,7 @@
 		"paths": {
 			"@app-types/*": ["./src/types/*"],
 			"@common/*": ["./src/common/*"],
-			"@config/*": ["./src/config/*"],
+			"@config/*": ["./src/common/config/*"],
 			"@guards/*": ["src/common/guards/*"],
 			"@middlewares/*": ["./src/middlewares/*"],
 			"@utils/*": ["./src/utils/*"],

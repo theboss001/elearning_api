@@ -6,5 +6,5 @@ export class GetInstructorStudentsQuery extends ApplicationQuery {
 		public readonly lang?: string,
 	) {
 		super();
-		}
+	}
 }

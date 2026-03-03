@@ -6,9 +6,7 @@ export class UpdateTaxCommand extends ApplicationCommand {
 	readonly validFrom?: Date;
 	readonly validTo?: Date;
 
-	constructor(
-		props: UpdateTaxCommand,
-	) {
+	constructor(props: UpdateTaxCommand) {
 		super(props);
 		this.id = props.id;
 		this.rate = props.rate;

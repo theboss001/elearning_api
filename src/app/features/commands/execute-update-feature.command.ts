@@ -10,11 +10,10 @@ export class UpdateFeatureCommand extends ApplicationCommand {
 		enabled: boolean;
 		description: string;
 	}>;
+
 	readonly lang?: string;
 
-	constructor(
-		props: UpdateFeatureCommand,
-	) {
+	constructor(props: UpdateFeatureCommand) {
 		super(props);
 		this.key = props.key;
 		this.payload = props.payload;

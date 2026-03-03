@@ -8,9 +8,10 @@ import { assertAdminAccess } from '@utils/auth/authorization.util';
 import { UserEntity } from '@entities/user.entity';
 
 @QueryHandler(GetUserByUserNameQuery)
-export class GetUserByUserNameHandler
-	implements IQueryHandler<GetUserByUserNameQuery, UserEntity | null>
-{
+export class GetUserByUserNameHandler implements IQueryHandler<
+	GetUserByUserNameQuery,
+	UserEntity | null
+> {
 	private readonly logger = new Logger(GetUserByUserNameHandler.name);
 
 	constructor(

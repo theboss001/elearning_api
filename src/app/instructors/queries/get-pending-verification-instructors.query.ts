@@ -7,5 +7,5 @@ export class GetPendingVerificationInstructorsQuery extends ApplicationQuery {
 		public readonly pagination?: PaginationOptions,
 	) {
 		super();
-		}
+	}
 }

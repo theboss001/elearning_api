@@ -1,9 +1,7 @@
-import { Result } from "@badrap/result";
-import { Injectable, Logger } from "@nestjs/common";
-import { EventBus } from "@nestjs/cqrs";
-import { QueryRunner, DataSource, EntityTarget, Repository } from "typeorm";
-
-
+import { Result } from '@badrap/result';
+import { Injectable, Logger } from '@nestjs/common';
+import { EventBus } from '@nestjs/cqrs';
+import { QueryRunner, DataSource, EntityTarget, Repository } from 'typeorm';
 
 export type ReplicationMode = 'master' | 'slave';
 export type IsolationLevel =
@@ -73,7 +71,7 @@ export class TypeOrmUnitOfWork implements IUnitOfWork {
 				this.rollback(queryRunnerId, (result as unknown as Result.Err<T, Error>).error);
 			}
 			this.loggerService.debug(`Committing transaction for queryRunnerId: ${queryRunnerId}.`);
-           await  queryRunner.commitTransaction();
+			await queryRunner.commitTransaction();
 			return result;
 		} catch (error) {
 			this.loggerService.fatal(`
@@ -87,8 +85,6 @@ export class TypeOrmUnitOfWork implements IUnitOfWork {
 			}
 		} finally {
 			if (!queryRunner.isReleased) {
-				this.loggerService.debug(`Releasing connection for queryRunnerId ${queryRunnerId} in finally block.`);
-
 				await this.finish(queryRunnerId);
 			}
 		}
@@ -97,13 +93,11 @@ export class TypeOrmUnitOfWork implements IUnitOfWork {
 	private async rollback(queryRunnerId: string, error?: Error): Promise<void> {
 		const queryRunner = this.getQueryRunner(queryRunnerId);
 		try {
-
-			if(queryRunner.isTransactionActive) {
+			if (queryRunner.isTransactionActive) {
 				await queryRunner.rollbackTransaction();
 			}
-
 		} finally {
-			if(!queryRunner.isReleased) {
+			if (!queryRunner.isReleased) {
 				await this.finish(queryRunnerId);
 			}
 		}

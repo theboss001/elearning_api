@@ -7,5 +7,5 @@ export class GetAllTaxesQuery extends ApplicationQuery {
 		public readonly pagination?: PaginationOptions,
 	) {
 		super();
-		}
+	}
 }

@@ -6,9 +6,10 @@ import { AppTranslationService } from '@services/i18n';
 import { EmailRecipientOptions } from '@interfaces/email';
 
 @CommandHandler(SendInstructorWelcomeEmailCommand)
-export class SendInstructorWelcomeEmailCommandHandler
-	implements ICommandHandler<SendInstructorWelcomeEmailCommand, void>
-{
+export class SendInstructorWelcomeEmailCommandHandler implements ICommandHandler<
+	SendInstructorWelcomeEmailCommand,
+	void
+> {
 	private readonly logger = new Logger(SendInstructorWelcomeEmailCommandHandler.name);
 
 	constructor(

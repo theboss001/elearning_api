@@ -6,5 +6,5 @@ export class GetInstructorsByBadgeQuery extends ApplicationQuery {
 		public readonly lang?: string,
 	) {
 		super();
-		}
+	}
 }

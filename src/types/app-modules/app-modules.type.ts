@@ -16,6 +16,5 @@ export type ExportsType = Array<
 	| Provider
 	| ForwardReference
 	| Abstract<any>
-	// eslint-disable-next-line @typescript-eslint/ban-types
 	| Function
 >;

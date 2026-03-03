@@ -5,7 +5,6 @@ export interface IAppEnvironment {
 	appPort: number;
 	appEnv: APP_ENVIRONMENT;
 	appHost: string;
-
 }
 
 export interface IAppValidationSchema extends IAppEnvironment {}

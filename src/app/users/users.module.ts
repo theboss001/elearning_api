@@ -69,7 +69,6 @@ const CommandHandlers = [
 	BulkUpdateUsersHandler,
 ];
 
-
 const QueryHandlers = [
 	GetAllUsersHandler,
 	GetUserByIdHandler,
@@ -98,7 +97,6 @@ const QueryHandlers = [
 ];
 
 const sagas = [UsersSaga];
-
 
 @Module({
 	imports: [

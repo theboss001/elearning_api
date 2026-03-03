@@ -9,12 +9,11 @@ export class BulkUpdateUsersCommand extends ApplicationCommand {
 		status?: UserActivationStatusEnum;
 		subscription?: Partial<SubscriptionData>;
 	};
+
 	readonly lang?: string;
 	readonly authContext?: AuthContext;
 
-	constructor(
-		props: BulkUpdateUsersCommand
-	) {
+	constructor(props: BulkUpdateUsersCommand) {
 		super(props);
 		this.userIds = props.userIds;
 		this.updateData = props.updateData;

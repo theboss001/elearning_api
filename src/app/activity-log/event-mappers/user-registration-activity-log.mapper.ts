@@ -1,13 +1,10 @@
-import { UserRegistrationEvent } from "@app/users";
-import { ActivityActionEnum, ActorTypeEnum } from "@enums/activity-log";
-import { Injectable } from "@nestjs/common";
-import { ActivityLogEventMapper, ActivityLogEventPayload } from "./activity-log-event.types";
-
+import { UserRegistrationEvent } from '@app/users';
+import { ActivityActionEnum, ActorTypeEnum } from '@enums/activity-log';
+import { Injectable } from '@nestjs/common';
+import { ActivityLogEventMapper, ActivityLogEventPayload } from './activity-log-event.types';
 
 @Injectable()
-export class UserRegistrationActivityLogMapper
-	implements ActivityLogEventMapper<UserRegistrationEvent>
-{
+export class UserRegistrationActivityLogMapper implements ActivityLogEventMapper<UserRegistrationEvent> {
 	readonly eventType = UserRegistrationEvent;
 
 	toPayload(event: UserRegistrationEvent): ActivityLogEventPayload | undefined {
@@ -17,8 +14,8 @@ export class UserRegistrationActivityLogMapper
 			return undefined;
 		}
 
-		delete(user.password)
-		delete(user.refreshToken);
+		delete user.password;
+		delete user.refreshToken;
 		return {
 			subject: user.getSubjectType?.(),
 			subjectId: user.id,
@@ -29,7 +26,7 @@ export class UserRegistrationActivityLogMapper
 			actorId: user.id,
 			metadata: {
 				raw: user,
-				lang: event.lang
+				lang: event.lang,
 			},
 		};
 	}

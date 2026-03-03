@@ -20,7 +20,8 @@ import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 
 export interface CompositeConfigServiceSchema
-	extends IAppValidationSchema,
+	extends
+		IAppValidationSchema,
 		IJwtValidationSchema,
 		IApiConsumersValidationSchema,
 		IEmailProviderValidationSchema,

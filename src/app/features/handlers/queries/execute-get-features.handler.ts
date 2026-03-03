@@ -8,9 +8,10 @@ import { ScopeEnum, StateEnum, FeatureTypeEnum } from '@enums/entities-enums';
 import { FeatureExceptionsService } from '@exceptions/feature-exceptions.service';
 
 @QueryHandler(GetFeaturesQuery)
-export class GetFeaturesHandler
-	implements IQueryHandler<GetFeaturesQuery, FeatureMap | IFeatureToggleConfig[]>
-{
+export class GetFeaturesHandler implements IQueryHandler<
+	GetFeaturesQuery,
+	FeatureMap | IFeatureToggleConfig[]
+> {
 	constructor(
 		private readonly featuresRepository: FeaturesRepository,
 		private featureExeption: FeatureExceptionsService,

@@ -6,5 +6,5 @@ export class GetLanguageByCodeQuery extends ApplicationQuery {
 		public readonly lang?: string,
 	) {
 		super();
-		}
+	}
 }

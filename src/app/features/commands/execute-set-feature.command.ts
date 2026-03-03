@@ -9,9 +9,7 @@ export class SetFeatureCommand extends ApplicationCommand {
 	readonly description?: string;
 	readonly lang?: string;
 
-	constructor(
-		props: SetFeatureCommand,
-	) {
+	constructor(props: SetFeatureCommand) {
 		super(props);
 		this.key = props.key;
 		this.scope = props.scope;

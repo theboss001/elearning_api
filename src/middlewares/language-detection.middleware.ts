@@ -22,13 +22,9 @@ export class LanguageDetectionMiddleware implements NestMiddleware {
 
 		if (req.query.lang && typeof req.query.lang === 'string') {
 			language = req.query.lang;
-		}
-
-		else if (req.cookies && req.cookies.language) {
+		} else if (req.cookies && req.cookies.language) {
 			language = req.cookies.language;
-		}
-
-		else if (req.headers['accept-language']) {
+		} else if (req.headers['accept-language']) {
 			const acceptLanguage = req.headers['accept-language'];
 
 			const languages = this.parseAcceptLanguage(acceptLanguage);
@@ -86,7 +82,6 @@ export class LanguageDetectionMiddleware implements NestMiddleware {
 
 		return 'en'; // Default fallback
 	}
-
 
 	private normalizeLanguageCode(language: string): string {
 		return language.split('-')[0].toLowerCase();

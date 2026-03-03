@@ -1,23 +1,27 @@
-import { AppJwtService } from "@common/config";
-import { InstructorProfileEntity } from "@entities/instructor-profile.entity";
-import { RoleName } from "@entities/role.entity";
-import { UserEntity } from "@entities/user.entity";
-import { InstructorStatusEnum, InstructorVerificationStatusEnum } from "@enums/entities-enums";
-import { ExceptionsService } from "@exceptions/exceptions.service";
-import { LoginResponse, LoginErrorResponse, PasswordValidationErrorResponse } from "@interfaces/auth";
-import { IInstructor, IUser } from "@interfaces/index";
-import { Logger, Inject } from "@nestjs/common";
-import { CommandHandler, ICommandHandler } from "@nestjs/cqrs";
-import { InstructorsRepository } from "@repositories/instructors-repository";
-import { AppTranslationService } from "@services/i18n";
-import { AppProvidersTokens } from "@utils/app-constants";
-import { InstructorLogInCommand } from "../cmd";
-
+import { AppJwtService } from '@common/config';
+import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
+import { RoleName } from '@entities/role.entity';
+import { UserEntity } from '@entities/user.entity';
+import { InstructorStatusEnum, InstructorVerificationStatusEnum } from '@enums/entities-enums';
+import { ExceptionsService } from '@exceptions/exceptions.service';
+import {
+	LoginResponse,
+	LoginErrorResponse,
+	PasswordValidationErrorResponse,
+} from '@interfaces/auth';
+import { IInstructor, IUser } from '@interfaces/index';
+import { Logger, Inject } from '@nestjs/common';
+import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
+import { InstructorsRepository } from '@repositories/instructors-repository';
+import { AppTranslationService } from '@services/i18n';
+import { AppProvidersTokens } from '@utils/app-constants';
+import { InstructorLogInCommand } from '../cmd';
 
 @CommandHandler(InstructorLogInCommand)
-export class InstructorLogInHandler
-	implements ICommandHandler<InstructorLogInCommand, LoginResponse<IInstructor>>
-{
+export class InstructorLogInHandler implements ICommandHandler<
+	InstructorLogInCommand,
+	LoginResponse<IInstructor>
+> {
 	private readonly logger = new Logger(InstructorLogInHandler.name);
 
 	constructor(

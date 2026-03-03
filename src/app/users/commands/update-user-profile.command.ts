@@ -8,9 +8,7 @@ export class UpdateUserProfileCommand extends ApplicationCommand {
 	readonly lang?: string;
 	readonly authContext?: AuthContext;
 
-	constructor(
-		props: UpdateUserProfileCommand,
-	) {
+	constructor(props: UpdateUserProfileCommand) {
 		super(props);
 		this.userId = props.userId;
 		this.profileData = props.profileData;

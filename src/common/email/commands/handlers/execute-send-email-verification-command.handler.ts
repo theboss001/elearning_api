@@ -8,9 +8,10 @@ import { AppProvidersTokens } from '@utils/app-constants';
 import { SendEmailVerificationCommand } from '../cmd';
 
 @CommandHandler(SendEmailVerificationCommand)
-export class SendEmailVerificationCommandHandler
-	implements ICommandHandler<SendEmailVerificationCommand, void>
-{
+export class SendEmailVerificationCommandHandler implements ICommandHandler<
+	SendEmailVerificationCommand,
+	void
+> {
 	private readonly logger: Logger = new Logger(SendEmailVerificationCommandHandler.name);
 
 	constructor(

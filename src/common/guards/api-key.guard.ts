@@ -1,10 +1,17 @@
-import { EnvironmentConfigService } from "@common/config";
-import { SERVICE_TYPE_KEY } from "@common/decorators";
-import { ServiceType } from "@entities/api-key.entity";
-import { Injectable, CanActivate, Inject, ExecutionContext, UnauthorizedException, ForbiddenException } from "@nestjs/common";
-import { Reflector } from "@nestjs/core";
-import { ApiKeyRepository } from "@repositories/api-key-repository";
-import { AppProvidersTokens } from "@utils/app-constants";
+import { EnvironmentConfigService } from '@common/config';
+import { SERVICE_TYPE_KEY } from '@common/decorators';
+import { ServiceType } from '@entities/api-key.entity';
+import {
+	Injectable,
+	CanActivate,
+	Inject,
+	ExecutionContext,
+	UnauthorizedException,
+	ForbiddenException,
+} from '@nestjs/common';
+import { Reflector } from '@nestjs/core';
+import { ApiKeyRepository } from '@repositories/api-key-repository';
+import { AppProvidersTokens } from '@utils/app-constants';
 import { Request } from 'express';
 
 @Injectable()

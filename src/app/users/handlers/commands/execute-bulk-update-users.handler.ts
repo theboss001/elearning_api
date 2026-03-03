@@ -31,8 +31,8 @@ export class BulkUpdateUsersHandler extends ApplicationCommandHandler<
 		const userRepo = this.unitOfWork.getUsersRepository(queryRunnerId);
 
 		const existingUsers = await userRepo.findByIds(userIds);
-		const foundUserIds = new Set(existingUsers.map((user) => user.id));
-		const missingIds = userIds.filter((userId) => !foundUserIds.has(userId));
+		const foundUserIds = new Set(existingUsers.map(user => user.id));
+		const missingIds = userIds.filter(userId => !foundUserIds.has(userId));
 
 		if (missingIds.length > 0) {
 			const missingId = missingIds[0];

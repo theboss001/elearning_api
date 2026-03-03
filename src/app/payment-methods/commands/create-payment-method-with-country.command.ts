@@ -11,9 +11,7 @@ export class CreatePaymentMethodWithCountryCommand extends ApplicationCommand {
 	readonly countryId: string;
 	readonly lang?: string;
 
-	constructor(
-		props: CreatePaymentMethodWithCountryCommand,
-	) {
+	constructor(props: CreatePaymentMethodWithCountryCommand) {
 		super(props);
 		this.provider = props.provider;
 		this.type = props.type;

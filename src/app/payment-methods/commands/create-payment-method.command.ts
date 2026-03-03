@@ -10,9 +10,7 @@ export class CreatePaymentMethodCommand extends ApplicationCommand {
 	readonly isActivated: boolean;
 	readonly lang?: string;
 
-	constructor(
-		props: CreatePaymentMethodCommand,
-	) {
+	constructor(props: CreatePaymentMethodCommand) {
 		super(props);
 		this.provider = props.provider;
 		this.type = props.type;
