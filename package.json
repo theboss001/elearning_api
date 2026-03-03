@@ -6,7 +6,7 @@
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
-    "build": "npx nest build && if [ -d src/templates ]; then cp -r src/templates dist/; fi",
+    "build": "npx nest build && if [ -d src/common/email/templates ]; then mkdir -p dist/common/email && cp -r src/common/email/templates dist/common/email/; fi",
     "format": "prettier --write \"src/**/*.ts\"",
     "lint": "eslint \"src/**/*.ts\" --fix",
     "start": "nest start",
