@@ -27,7 +27,7 @@ export class GetAllPaymentMethodsWithCountriesHandler implements IQueryHandler<G
 			this.logger.warn(
 				`No payment methods found with filters: ${JSON.stringify(filters)} and pagination: ${JSON.stringify(pagination)}`,
 			);
-			throw new NotFoundException('Resource not found');
+			throw new NotFoundException('Payment method not found');
 		}
 
 		this.logger.log(`Retrieved payment methods with countries successfully`);

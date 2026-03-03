@@ -24,7 +24,7 @@ export class GetActiveUsersHandler implements IQueryHandler<GetActiveUsersQuery,
 			return users;
 		} catch (error: any) {
 			this.logger.error(`Error getting active users: ${error.message}`, error.stack);
-			throw new InternalServerErrorException('An internal server error occurred');
+			throw new InternalServerErrorException('Failed to get active users');
 		}
 	}
 }

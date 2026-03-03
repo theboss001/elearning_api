@@ -27,7 +27,7 @@ export class GetUsersByStatusHandler implements IQueryHandler<GetUsersByStatusQu
 				`Unexpected error in GetUsersByStatusHandler: ${error.message}`,
 				error.stack,
 			);
-			throw new InternalServerErrorException('An internal server error occurred');
+			throw new InternalServerErrorException('Failed to get users by status');
 		}
 	}
 }

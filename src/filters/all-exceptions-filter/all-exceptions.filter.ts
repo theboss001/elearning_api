@@ -3,16 +3,6 @@ import { HttpAdapterHost } from '@nestjs/core';
 import * as Sentry from '@sentry/nestjs';
 import { sanitizeHeaders, sanitizeBody } from '@utils/sanitize.util';
 
-/**
- * Global exception filter that captures all exceptions and sends them to Sentry
- * with sanitized context to prevent exposure of sensitive data.
- *
- * Security measures:
- * - Redacts authorization tokens and API keys from headers
- * - Removes passwords, secrets, and PII from request bodies
- * - Recursively sanitizes nested objects and arrays
- * - Maintains useful debugging context while protecting sensitive data
- */
 @Catch()
 export class AllExceptionsFilter implements ExceptionFilter {
 	constructor(private readonly httpAdapterHost: HttpAdapterHost) {}

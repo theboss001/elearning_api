@@ -30,7 +30,7 @@ export class GetUsersBySubscriptionStatusHandler implements IQueryHandler<
 				`Unexpected error in GetUsersBySubscriptionStatusHandler: ${error.message}`,
 				error.stack,
 			);
-			throw new InternalServerErrorException('An internal server error occurred');
+			throw new InternalServerErrorException('Failed to get users by subscription status');
 		}
 	}
 }

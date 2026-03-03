@@ -27,7 +27,7 @@ export class GetAllUsersHandler implements IQueryHandler<GetAllUsersQuery, UserE
 				`Unexpected error in GetAllUsersHandler: ${error.message}`,
 				error.stack,
 			);
-			throw new InternalServerErrorException('An internal server error occurred');
+			throw new InternalServerErrorException('Failed to get users');
 		}
 	}
 }

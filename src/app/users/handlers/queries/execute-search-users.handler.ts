@@ -24,7 +24,7 @@ export class SearchUsersHandler implements IQueryHandler<SearchUsersQuery, UserE
 			return users;
 		} catch (error: any) {
 			this.logger.error(`Error searching users: ${error.message}`, error.stack);
-			throw new InternalServerErrorException('An internal server error occurred');
+			throw new InternalServerErrorException('Failed to search users');
 		}
 	}
 }

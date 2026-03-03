@@ -33,7 +33,7 @@ export class GetInstructorsByLanguageHandler implements IQueryHandler<GetInstruc
 				`Error fetching instructors by language: ${error.message}`,
 				error.stack,
 			);
-			throw new InternalServerErrorException('An internal server error occurred');
+			throw new InternalServerErrorException('Failed to get instructors by language');
 		}
 	}
 }

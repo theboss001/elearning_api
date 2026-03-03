@@ -20,7 +20,7 @@ export class GetInstructorFullProfileHandler implements IQueryHandler<GetInstruc
 
 		if (!instructor) {
 			this.logger.warn(`Instructor with code ${instructorCode} not found`);
-			throw new NotFoundException('Resource not found');
+			throw new NotFoundException('Instructor not found');
 		}
 
 		this.logger.log(

@@ -31,7 +31,7 @@ export class BulkUpdateUsersHandler extends ApplicationCommandHandler<
 		if (missingIds.length > 0) {
 			const missingId = missingIds[0];
 			this.logger.warn(`User with ID ${missingId} not found`);
-			throw new NotFoundException('Resource not found');
+			throw new NotFoundException('User not found');
 		}
 
 		if (updateData.status) {

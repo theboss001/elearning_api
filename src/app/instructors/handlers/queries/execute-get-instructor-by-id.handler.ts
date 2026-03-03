@@ -3,7 +3,6 @@ import { Logger, InternalServerErrorException, NotFoundException } from '@nestjs
 import { GetInstructorByIdQuery } from '../../queries/get-instructor-by-id.query';
 import { InstructorsRepository } from '@repositories/instructors-repository';
 import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
-import { InstructorErrorCodes, InstructorTranslationKeys } from '@utils/instructor-constants';
 
 @QueryHandler(GetInstructorByIdQuery)
 export class GetInstructorByIdHandler implements IQueryHandler<GetInstructorByIdQuery> {
@@ -20,14 +19,14 @@ export class GetInstructorByIdHandler implements IQueryHandler<GetInstructorById
 
 			if (!instructor) {
 				this.logger.warn(`Instructor with ID ${id} not found`);
-				throw new NotFoundException('Resource not found');
+				throw new NotFoundException('Instructor not found');
 			}
 
 			this.logger.log(`Retrieved instructor with ID: ${id} successfully`);
 			return instructor;
 		} catch (error) {
 			this.logger.error(`Error retrieving instructor ${id}: ${error.message}`, error.stack);
-			throw new InternalServerErrorException('An internal server error occurred');
+			throw new InternalServerErrorException('Failed to retrieve instructor');
 		}
 	}
 }

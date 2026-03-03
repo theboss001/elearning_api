@@ -17,7 +17,7 @@ export class GetPaymentMethodWithCountriesHandler implements IQueryHandler<GetPa
 
 		if (!paymentMethod) {
 			this.logger.warn(`Payment method with ID ${id} not found`);
-			throw new NotFoundException('Resource not found');
+			throw new NotFoundException('Payment method not found');
 		}
 
 		this.logger.log(`Retrieved payment method with ID: ${id} successfully`);

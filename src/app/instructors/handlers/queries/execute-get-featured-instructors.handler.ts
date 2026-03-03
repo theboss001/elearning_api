@@ -3,7 +3,6 @@ import { Logger, NotFoundException } from '@nestjs/common';
 import { GetFeaturedInstructorsQuery } from '../../queries/get-featured-instructors.query';
 import { InstructorsRepository } from '@repositories/instructors-repository';
 import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
-import { InstructorErrorCodes, InstructorTranslationKeys } from '@utils/instructor-constants';
 
 @QueryHandler(GetFeaturedInstructorsQuery)
 export class GetFeaturedInstructorsHandler implements IQueryHandler<GetFeaturedInstructorsQuery> {
@@ -18,7 +17,7 @@ export class GetFeaturedInstructorsHandler implements IQueryHandler<GetFeaturedI
 		const featuredInstructors = await this.instructorsRepository.getFeaturedInstructors(limit);
 		if (!featuredInstructors || featuredInstructors.length === 0) {
 			this.logger.warn(`No featured instructors found`);
-			throw new NotFoundException('Resource not found');
+			throw new NotFoundException('No featured instructors found');
 		}
 		this.logger.log(`Found ${featuredInstructors.length} featured instructors`);
 		return featuredInstructors;

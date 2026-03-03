@@ -27,7 +27,7 @@ export class GetLeaderboardHandler implements IQueryHandler<GetLeaderboardQuery,
 				`Unexpected error in GetLeaderboardHandler: ${error.message}`,
 				error.stack,
 			);
-			throw new InternalServerErrorException('An internal server error occurred');
+			throw new InternalServerErrorException('Failed to get leaderboard');
 		}
 	}
 }

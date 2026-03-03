@@ -24,7 +24,7 @@ export class GetInactiveUsersHandler implements IQueryHandler<GetInactiveUsersQu
 			return users;
 		} catch (error: any) {
 			this.logger.error(`Error getting inactive users: ${error.message}`, error.stack);
-			throw new InternalServerErrorException('An internal server error occurred');
+			throw new InternalServerErrorException('Failed to get inactive users');
 		}
 	}
 }

@@ -30,7 +30,7 @@ export class GetUserByEmailHandler implements IQueryHandler<
 				`Unexpected error in GetUserByEmailHandler: ${error.message}`,
 				error.stack,
 			);
-			throw new InternalServerErrorException('An internal server error occurred');
+			throw new InternalServerErrorException('Failed to get user by email');
 		}
 	}
 }

@@ -32,13 +32,13 @@ export class FollowInstructorHandler extends ApplicationCommandHandler<
 		const instructor = await instructorsRepo.findInstructorWithFollowers(instructorId, manager);
 		if (!instructor) {
 			this.logger.warn(`Instructor ${instructorId} not found`);
-			throw new NotFoundException('Resource not found');
+			throw new NotFoundException('Instructor not found');
 		}
 
 		const user = await instructorsRepo.findUserById(userId, manager);
 		if (!user) {
 			this.logger.warn(`User ${userId} not found`);
-			throw new NotFoundException('Resource not found');
+			throw new NotFoundException('User not found');
 		}
 
 		const isAlreadyFollowing = await instructorsRepo.isUserFollowingInstructor(

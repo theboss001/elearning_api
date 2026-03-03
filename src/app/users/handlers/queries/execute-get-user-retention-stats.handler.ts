@@ -27,7 +27,7 @@ export class GetUserRetentionStatsHandler implements IQueryHandler<
 			return stats;
 		} catch (error: any) {
 			this.logger.error(`Error getting user retention stats: ${error.message}`, error.stack);
-			throw new InternalServerErrorException('An internal server error occurred');
+			throw new InternalServerErrorException('Failed to get user retention stats');
 		}
 	}
 }

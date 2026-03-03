@@ -18,7 +18,7 @@ export class GetPaymentMethodsByCountryHandler implements IQueryHandler<GetPayme
 
 		if (!paymentMethods || paymentMethods.length === 0) {
 			this.logger.warn(`No payment methods found for country code: ${countryCode}`);
-			throw new NotFoundException('Resource not found');
+			throw new NotFoundException('No payment methods found for country');
 		}
 
 		this.logger.log(

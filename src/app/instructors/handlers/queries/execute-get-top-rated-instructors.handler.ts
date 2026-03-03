@@ -3,7 +3,6 @@ import { GetTopRatedInstructorsQuery } from '../../queries/get-top-rated-instruc
 import { InstructorsRepository } from '@repositories/instructors-repository';
 import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
 import { Logger, NotFoundException } from '@nestjs/common';
-import { InstructorErrorCodes, InstructorTranslationKeys } from '@utils/instructor-constants';
 
 @QueryHandler(GetTopRatedInstructorsQuery)
 export class GetTopRatedInstructorsHandler implements IQueryHandler<GetTopRatedInstructorsQuery> {
@@ -16,7 +15,7 @@ export class GetTopRatedInstructorsHandler implements IQueryHandler<GetTopRatedI
 		const instructors = await this.instructorsRepository.getTopRatedInstructors(limit);
 		if (!instructors || instructors.length === 0) {
 			this.logger.warn(`No top-rated instructors found`);
-			throw new NotFoundException('Resource not found');
+			throw new NotFoundException('No top-rated instructors found');
 		}
 
 		this.logger.log(`Found ${instructors.length} top-rated instructors`);

@@ -2,7 +2,6 @@ import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
 import { Logger, NotFoundException } from '@nestjs/common';
 import { GetInstructorStudentsQuery } from '../../queries/get-instructor-students.query';
 import { InstructorsRepository } from '@repositories/instructors-repository';
-import { InstructorErrorCodes, InstructorTranslationKeys } from '@utils/instructor-constants';
 import { UserEntity } from '@entities/user.entity';
 
 @QueryHandler(GetInstructorStudentsQuery)
@@ -20,7 +19,7 @@ export class GetInstructorStudentsHandler implements IQueryHandler<GetInstructor
 
 		if (!instructor) {
 			this.logger.warn(`Instructor ${instructorId} not found`);
-			throw new NotFoundException('Resource not found');
+			throw new NotFoundException('Instructor not found');
 		}
 
 		this.logger.log(

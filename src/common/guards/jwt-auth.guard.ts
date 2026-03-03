@@ -164,12 +164,4 @@ export class JwtAuthGuard implements CanActivate {
 
 		return AppRole.STUDENT;
 	}
-
-	private extractLang(request: Request): string | undefined {
-		const acceptLanguage = request.headers['accept-language'];
-		if (Array.isArray(acceptLanguage)) {
-			return acceptLanguage[0];
-		}
-		return acceptLanguage;
-	}
 }

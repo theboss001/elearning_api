@@ -27,7 +27,7 @@ export class GetUserEngagementStatsHandler implements IQueryHandler<
 			return stats;
 		} catch (error: any) {
 			this.logger.error(`Error getting user engagement stats: ${error.message}`, error.stack);
-			throw new InternalServerErrorException('An internal server error occurred');
+			throw new InternalServerErrorException('Failed to get user engagement stats');
 		}
 	}
 }

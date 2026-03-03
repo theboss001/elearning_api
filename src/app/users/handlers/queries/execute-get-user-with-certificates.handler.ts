@@ -30,7 +30,7 @@ export class GetUserWithCertificatesHandler implements IQueryHandler<
 				`Unexpected error in GetUserWithCertificatesHandler: ${error.message}`,
 				error.stack,
 			);
-			throw new InternalServerErrorException('An internal server error occurred');
+			throw new InternalServerErrorException('Failed to get user with certificates');
 		}
 	}
 }

@@ -27,7 +27,7 @@ export class GetUsersByCountryHandler implements IQueryHandler<
 			return users;
 		} catch (error: any) {
 			this.logger.error(`Error getting users by country: ${error.message}`, error.stack);
-			throw new InternalServerErrorException('An internal server error occurred');
+			throw new InternalServerErrorException('Failed to get users by country');
 		}
 	}
 }

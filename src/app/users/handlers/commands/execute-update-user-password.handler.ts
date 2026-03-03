@@ -24,7 +24,7 @@ export class UpdateUserPasswordHandler extends ApplicationCommandHandler<
 		const existingUser = await userRepo.findById(userId);
 		if (!existingUser) {
 			this.logger.warn(`User with ID ${userId} not found`);
-			throw new NotFoundException('Resource not found');
+			throw new NotFoundException('User not found');
 		}
 
 		await userRepo.updatePassword(userId, newPassword);

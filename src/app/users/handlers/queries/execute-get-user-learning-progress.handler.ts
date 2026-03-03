@@ -26,7 +26,7 @@ export class GetUserLearningProgressHandler implements IQueryHandler<
 			const user = await this.userRepository.findById(userId);
 			if (!user) {
 				this.logger.warn(`User with ID ${userId} not found`);
-				throw new NotFoundException('Resource not found');
+				throw new NotFoundException('User not found');
 			}
 
 			const progress = await this.userRepository.getLearningProgress(userId);

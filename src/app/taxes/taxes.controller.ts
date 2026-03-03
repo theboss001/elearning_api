@@ -9,8 +9,7 @@ import {
 	Query,
 	ParseIntPipe,
 	DefaultValuePipe,
-	HttpException,
-	HttpStatus,
+	NotFoundException,
 	UseGuards,
 } from '@nestjs/common';
 import {
@@ -193,7 +192,7 @@ export class TaxesController {
 		);
 
 		if (!result) {
-			throw new HttpException('Tax not found', HttpStatus.NOT_FOUND);
+			throw new NotFoundException('Tax not found');
 		}
 
 		return result;

@@ -1,5 +1,10 @@
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
-import { Logger, InternalServerErrorException, BadRequestException } from '@nestjs/common';
+import {
+	Logger,
+	InternalServerErrorException,
+	BadRequestException,
+	HttpException,
+} from '@nestjs/common';
 import { GetUserWithCoursesQuery } from '../../queries/get-user-with-courses.query';
 import { UserRepository } from '@repositories/user-repository';
 import { assertAdminAccess } from '@utils/auth/authorization.util';
@@ -22,7 +27,7 @@ export class GetUserWithCoursesHandler implements IQueryHandler<
 		// Input validation
 		if (!userId) {
 			this.logger.warn(`Missing required parameter: userId`);
-			throw new BadRequestException('Bad request');
+			throw new BadRequestException('User ID is required');
 		}
 
 		this.logger.log(`Getting user with courses for ID: ${userId}`);
@@ -31,12 +36,13 @@ export class GetUserWithCoursesHandler implements IQueryHandler<
 			const userWithCourses = await this.userRepository.getUserWithCourses(userId);
 			this.logger.log(`Query success: userId=${userId}, found=${!!userWithCourses}`);
 			return userWithCourses ?? null;
-		} catch (error: any) {
+		} catch (error: unknown) {
+			if (error instanceof HttpException) throw error;
 			this.logger.error(
-				`Unexpected error in GetUserWithCoursesHandler: ${error.message}`,
-				error.stack,
+				`Unexpected error in GetUserWithCoursesHandler: ${error instanceof Error ? error.message : String(error)}`,
+				error instanceof Error ? error.stack : undefined,
 			);
-			throw new InternalServerErrorException('An internal server error occurred');
+			throw new InternalServerErrorException('Failed to get user with courses');
 		}
 	}
 }

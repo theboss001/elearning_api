@@ -27,7 +27,7 @@ export class UpdateUserSubscriptionHandler extends ApplicationCommandHandler<
 		const existingUser = await userRepo.findById(userId);
 		if (!existingUser) {
 			this.logger.warn(`User with ID ${userId} not found`);
-			throw new NotFoundException('Resource not found');
+			throw new NotFoundException('User not found');
 		}
 
 		await userRepo.updateSubscription(userId, planId, status, startDate, endDate);

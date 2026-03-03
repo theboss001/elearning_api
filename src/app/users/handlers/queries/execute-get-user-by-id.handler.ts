@@ -27,7 +27,7 @@ export class GetUserByIdHandler implements IQueryHandler<GetUserByIdQuery, UserE
 				`Unexpected error in GetUserByIdHandler: ${error.message}`,
 				error.stack,
 			);
-			throw new InternalServerErrorException('An internal server error occurred');
+			throw new InternalServerErrorException('Failed to get user');
 		}
 	}
 }
