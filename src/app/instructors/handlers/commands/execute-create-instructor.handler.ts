@@ -130,15 +130,22 @@ export class CreateInstructorHandler extends ApplicationCommandHandler<
 			return createdInstructor;
 		} catch (error: unknown) {
 			if (error instanceof HttpException) {
+				this.event.publish(
+					new InstructorProfileCreationFailedEvent(userId, error.message, lang),
+				);
 				throw error;
 			}
 			const err = error as { message?: string; code?: string; stack?: string };
 			this.logger.error(`Error creating instructor: ${err.message ?? String(error)}`, err.stack);
 			if (err.code === '23505' || err.message?.includes('unique constraint')) {
 				if (err.message?.includes('instructorCode')) {
-					throw new ConflictException(
+					const conflictException = new ConflictException(
 						InstructorTranslationKeys[InstructorErrorCodes.INSTRUCTOR_CODE_ALREADY_EXISTS],
 					);
+					this.event.publish(
+						new InstructorProfileCreationFailedEvent(userId, conflictException.message, lang),
+					);
+					throw conflictException;
 				}
 			}
 			this.event.publish(new InstructorProfileCreationFailedEvent(userId, err.message ?? '', lang));
