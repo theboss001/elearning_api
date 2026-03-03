@@ -1,8 +1,6 @@
 import { CommandHandler } from '@nestjs/cqrs';
-import { Inject, Logger } from '@nestjs/common';
+import { BadRequestException, Logger, NotFoundException } from '@nestjs/common';
 import { UpdateInstructorCommand } from '../../commands/execute-update-instructor.command';
-import { ExceptionsService } from '@exceptions/exceptions.service';
-import { AppProvidersTokens } from '@utils/app-constants';
 import { InstructorErrorCodes, InstructorTranslationKeys } from '@utils/instructor-constants';
 import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
 import { SupportedLanguageEntity } from '@entities/supported-language.entity';
@@ -16,16 +14,12 @@ export class UpdateInstructorHandler extends ApplicationCommandHandler<
 > {
 	private readonly logger = new Logger(UpdateInstructorHandler.name);
 
-	constructor(
-		unitOfWork: UnitOfWork,
-		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
-		private readonly exceptionService: ExceptionsService,
-	) {
+	constructor(unitOfWork: UnitOfWork) {
 		super(unitOfWork);
 	}
 
 	async action(command: UpdateInstructorCommand): Promise<InstructorProfileEntity> {
-		const { queryRunnerId, id, updates, lang } = command;
+		const { queryRunnerId, id, updates } = command;
 
 		this.logger.log(`Updating instructor: ${id}`);
 
@@ -38,10 +32,8 @@ export class UpdateInstructorHandler extends ApplicationCommandHandler<
 
 		if (!instructor) {
 			this.logger.warn(`Instructor ${id} not found`);
-			this.exceptionService.NotFoundException(
+			throw new NotFoundException(
 				InstructorTranslationKeys[InstructorErrorCodes.INSTRUCTOR_NOT_FOUND],
-				undefined,
-				lang,
 			);
 		}
 
@@ -63,11 +55,7 @@ export class UpdateInstructorHandler extends ApplicationCommandHandler<
 				if (existingLanguages.length !== languageIds.length) {
 					const existingIds = existingLanguages.map(l => l.id);
 					const invalidIds = languageIds.filter(id => !existingIds.includes(id));
-					this.exceptionService.BadRequestException(
-						'common.validation.invalidLanguageIds',
-						`Invalid language IDs: ${invalidIds.join(', ')}`,
-						lang,
-					);
+					throw new BadRequestException(`Invalid language IDs: ${invalidIds.join(', ')}`);
 				}
 			}
 
@@ -86,10 +74,8 @@ export class UpdateInstructorHandler extends ApplicationCommandHandler<
 		});
 
 		if (!updatedInstructor) {
-			this.exceptionService.NotFoundException(
+			throw new NotFoundException(
 				InstructorTranslationKeys[InstructorErrorCodes.INSTRUCTOR_NOT_FOUND],
-				undefined,
-				lang,
 			);
 		}
 

@@ -1,21 +1,15 @@
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
-import { Inject, Logger } from '@nestjs/common';
+import { Logger, InternalServerErrorException } from '@nestjs/common';
 import { GetInstructorsByLanguageQuery } from '../../queries/get-instructors-by-language.query';
 import { InstructorsRepository } from '@repositories/instructors-repository';
 import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
 import { PaginatedResult } from '@repositories/typeorm-repository';
-import { ExceptionsService } from '@exceptions/exceptions.service';
-import { AppProvidersTokens } from '@utils/app-constants';
 
 @QueryHandler(GetInstructorsByLanguageQuery)
 export class GetInstructorsByLanguageHandler implements IQueryHandler<GetInstructorsByLanguageQuery> {
 	private readonly logger = new Logger(GetInstructorsByLanguageHandler.name);
 
-	constructor(
-		private readonly instructorsRepository: InstructorsRepository,
-		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
-		private readonly exceptionService: ExceptionsService,
-	) {}
+	constructor(private readonly instructorsRepository: InstructorsRepository) {}
 
 	async execute(
 		query: GetInstructorsByLanguageQuery,
@@ -39,12 +33,7 @@ export class GetInstructorsByLanguageHandler implements IQueryHandler<GetInstruc
 				`Error fetching instructors by language: ${error.message}`,
 				error.stack,
 			);
-			this.exceptionService.InternalServerErrorException(
-				'common.error.internalServerError',
-				'Failed to fetch instructors by language',
-				lang,
-			);
-			throw error;
+			throw new InternalServerErrorException('Failed to get instructors by language');
 		}
 	}
 }

@@ -3,18 +3,12 @@ import { GetAllPaymentMethodsQuery } from '../../queries/get-all-payment-methods
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
 import { PaymentMethodsRepository } from '@repositories/payment-methods-repository';
 import { PaginatedResult } from '@repositories/typeorm-repository';
-import { Inject, Logger } from '@nestjs/common';
-import { AppProvidersTokens } from '@utils/app-constants';
-import { ExceptionsService } from '@exceptions/exceptions.service';
+import { Logger, NotFoundException } from '@nestjs/common';
 
 @QueryHandler(GetAllPaymentMethodsQuery)
 export class GetAllPaymentMethodsHandler implements IQueryHandler<GetAllPaymentMethodsQuery> {
 	private readonly logger: Logger = new Logger(GetAllPaymentMethodsHandler.name);
-	constructor(
-		private readonly paymentMethodsRepository: PaymentMethodsRepository,
-		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
-		private readonly exceptionService: ExceptionsService,
-	) {}
+	constructor(private readonly paymentMethodsRepository: PaymentMethodsRepository) {}
 
 	async execute(
 		query: GetAllPaymentMethodsQuery,
@@ -36,11 +30,7 @@ export class GetAllPaymentMethodsHandler implements IQueryHandler<GetAllPaymentM
 			this.logger.warn(
 				`No payment methods found with filters: ${JSON.stringify(filters)} and pagination: ${JSON.stringify(pagination)}`,
 			);
-			this.exceptionService.NotFoundException(
-				'common.paymentMethods.notFoundMethods',
-				null,
-				lang,
-			);
+			throw new NotFoundException('Payment method not found');
 		}
 		this.logger.log(`Retrieved payment methods successfully.`);
 		return paymentMethods;

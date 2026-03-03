@@ -7,7 +7,6 @@ import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
 import { PermissionEntity } from '@entities/permission.entity';
 import { RoleEntity } from '@entities/role.entity';
 import { UserEntity } from '@entities/user.entity';
-import { ExceptionsModule } from '@exceptions/Exceptions.module';
 import { CqrsModule } from '@nestjs/cqrs';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { InstructorsRepository } from '@repositories/instructors-repository';
@@ -40,7 +39,6 @@ const sagas = [UserLoginSaga];
 @Module({
 	imports: [
 		CqrsModule,
-		ExceptionsModule,
 		AppTranslationModule,
 		TypeOrmModule.forFeature([
 			UserEntity,

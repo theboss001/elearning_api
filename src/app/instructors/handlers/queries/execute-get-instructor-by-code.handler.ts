@@ -1,24 +1,22 @@
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
-import { Inject, Logger } from '@nestjs/common';
+import {
+	Logger,
+	InternalServerErrorException,
+	NotFoundException,
+	HttpException,
+} from '@nestjs/common';
 import { GetInstructorByCodeQuery } from '../../queries/get-instructor-by-code.query';
 import { InstructorsRepository } from '@repositories/instructors-repository';
 import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
-import { ExceptionsService } from '@exceptions/exceptions.service';
-import { AppProvidersTokens } from '@utils/app-constants';
-import { InstructorErrorCodes, InstructorTranslationKeys } from '@utils/instructor-constants';
 
 @QueryHandler(GetInstructorByCodeQuery)
 export class GetInstructorByCodeHandler implements IQueryHandler<GetInstructorByCodeQuery> {
 	private readonly logger: Logger = new Logger(GetInstructorByCodeHandler.name);
 
-	constructor(
-		private readonly instructorsRepository: InstructorsRepository,
-		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
-		private readonly exceptionService: ExceptionsService,
-	) {}
+	constructor(private readonly instructorsRepository: InstructorsRepository) {}
 
 	async execute(query: GetInstructorByCodeQuery): Promise<InstructorProfileEntity> {
-		const { instructorCode, lang } = query;
+		const { instructorCode } = query;
 
 		try {
 			this.logger.log(`Retrieving instructor with code: ${instructorCode}`);
@@ -26,26 +24,18 @@ export class GetInstructorByCodeHandler implements IQueryHandler<GetInstructorBy
 
 			if (!instructor) {
 				this.logger.warn(`Instructor with code ${instructorCode} not found`);
-				this.exceptionService.NotFoundException(
-					InstructorTranslationKeys[InstructorErrorCodes.INSTRUCTOR_CODE_NOT_FOUND],
-					undefined,
-					lang,
-				);
+				throw new NotFoundException('Instructor not found');
 			}
 
 			this.logger.log(`Retrieved instructor with code: ${instructorCode} successfully`);
 			return instructor;
-		} catch (error) {
+		} catch (error: unknown) {
+			if (error instanceof HttpException) throw error;
 			this.logger.error(
-				`Error retrieving instructor with code ${instructorCode}: ${error.message}`,
-				error.stack,
+				`Error retrieving instructor with code ${instructorCode}: ${error instanceof Error ? error.message : String(error)}`,
+				error instanceof Error ? error.stack : undefined,
 			);
-			this.exceptionService.InternalServerErrorException(
-				'common.error.internalServerError',
-				`Failed to retrieve instructor with code ${instructorCode}`,
-				lang,
-			);
-			throw error;
+			throw new InternalServerErrorException('Failed to retrieve instructor');
 		}
 	}
 }

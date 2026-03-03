@@ -31,7 +31,6 @@
 			"@controllers/*": ["./src/controllers/*"],
 			"@entities/*": ["./src/entities/*"],
 			"@enums/*": ["./src/enums/*"],
-			"@exceptions/*": ["./src/exceptions/*"],
 			"@app/*": ["./src/app/*"],
 			"@modules/*": ["./src/modules/*"],
 			"@services/*": ["./src/services/*"]

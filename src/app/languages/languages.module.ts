@@ -1,5 +1,4 @@
 import { SupportedLanguageEntity } from '@entities/supported-language.entity';
-import { ExceptionsModule } from '@exceptions/Exceptions.module';
 import { Module } from '@nestjs/common';
 import { CqrsModule } from '@nestjs/cqrs';
 import { TypeOrmModule } from '@nestjs/typeorm';
@@ -28,7 +27,6 @@ const QueryHandlers = [
 		CqrsModule,
 		TypeOrmModule.forFeature([SupportedLanguageEntity]),
 		AppTranslationModule,
-		ExceptionsModule,
 		RepositoriesModule,
 		EnvironmentConfigModule,
 	],

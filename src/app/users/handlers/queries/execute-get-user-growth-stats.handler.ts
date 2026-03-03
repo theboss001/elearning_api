@@ -1,9 +1,7 @@
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
-import { Inject, Logger } from '@nestjs/common';
+import { Logger, InternalServerErrorException, BadRequestException } from '@nestjs/common';
 import { GetUserGrowthStatsQuery } from '../../queries/get-user-growth-stats.query';
 import { UserRepository } from '@repositories/user-repository';
-import { ExceptionsService } from '@exceptions/exceptions.service';
-import { AppProvidersTokens } from '@utils/app-constants';
 import { assertAdminAccess } from '@utils/auth/authorization.util';
 import { GrowthStats } from '@repositories/user-repository/user-repository.interface';
 
@@ -14,25 +12,17 @@ export class GetUserGrowthStatsHandler implements IQueryHandler<
 > {
 	private readonly logger = new Logger(GetUserGrowthStatsHandler.name);
 
-	constructor(
-		private readonly userRepository: UserRepository,
-		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
-		private readonly exceptionService: ExceptionsService,
-	) {}
+	constructor(private readonly userRepository: UserRepository) {}
 
 	async execute(query: GetUserGrowthStatsQuery): Promise<GrowthStats> {
 		const { startDate, endDate, lang, authContext } = query;
 
-		assertAdminAccess(authContext, this.exceptionService, lang);
+		assertAdminAccess(authContext);
 
 		// Input validation
 		if (!startDate || !endDate) {
 			this.logger.warn(`Missing required parameters: startDate or endDate`);
-			this.exceptionService.BadRequestException(
-				'user.growthStatsDateRequired',
-				'Missing required start or end date',
-				lang,
-			);
+			throw new BadRequestException('Bad request');
 		}
 
 		this.logger.log(
@@ -50,11 +40,7 @@ export class GetUserGrowthStatsHandler implements IQueryHandler<
 				`Unexpected error in GetUserGrowthStatsHandler: ${error.message}`,
 				error.stack,
 			);
-			this.exceptionService.InternalServerErrorException(
-				'common.error.internalServerError',
-				'Error getting user growth stats',
-				lang,
-			);
+			throw new InternalServerErrorException('Failed to get user growth stats');
 		}
 	}
 }

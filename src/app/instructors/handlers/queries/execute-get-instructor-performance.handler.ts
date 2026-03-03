@@ -1,10 +1,8 @@
 import { IQueryHandler, QueryHandler } from '@nestjs/cqrs';
-import { Inject, Logger } from '@nestjs/common';
+import { Logger, NotFoundException } from '@nestjs/common';
 import { GetInstructorPerformanceQuery } from '../../queries/get-instructor-performance.query';
 import { InstructorsRepository } from '@repositories/instructors-repository';
 import { InstructorPerformanceDto } from '../../dto';
-import { ExceptionsService } from '@exceptions/exceptions.service';
-import { AppProvidersTokens } from '@utils/app-constants';
 
 @QueryHandler(GetInstructorPerformanceQuery)
 export class GetInstructorPerformanceHandler implements IQueryHandler<
@@ -13,14 +11,10 @@ export class GetInstructorPerformanceHandler implements IQueryHandler<
 > {
 	private readonly logger = new Logger(GetInstructorPerformanceHandler.name);
 
-	constructor(
-		private readonly instructorsRepository: InstructorsRepository,
-		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
-		private readonly exceptionsService: ExceptionsService,
-	) {}
+	constructor(private readonly instructorsRepository: InstructorsRepository) {}
 
 	async execute(query: GetInstructorPerformanceQuery): Promise<InstructorPerformanceDto> {
-		const { instructorId, lang } = query;
+		const { instructorId } = query;
 
 		this.logger.log(`Fetching performance metrics for instructor ${instructorId}`);
 
@@ -31,11 +25,7 @@ export class GetInstructorPerformanceHandler implements IQueryHandler<
 			this.logger.warn(
 				`Instructor ${instructorId} not found when requesting performance metrics`,
 			);
-			this.exceptionsService.NotFoundException(
-				'instructors.notFound',
-				`Instructor with ID ${instructorId} not found`,
-				lang,
-			);
+			throw new NotFoundException(`Instructor with ID ${instructorId} not found`);
 		}
 
 		return {

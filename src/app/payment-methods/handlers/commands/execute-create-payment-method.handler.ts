@@ -1,9 +1,7 @@
 import { CreatePaymentMethodCommand } from '@app/payment-methods/commands';
 import { PaymentMethodEntity } from '@entities/payment-method.entity';
-import { ExceptionsService } from '@exceptions/exceptions.service';
-import { Logger, Inject } from '@nestjs/common';
+import { BadRequestException, ConflictException, Logger } from '@nestjs/common';
 import { CommandHandler } from '@nestjs/cqrs';
-import { AppProvidersTokens } from '@utils/app-constants';
 import { ApplicationCommandHandler } from '@common/commands/application-command';
 import { UnitOfWork } from '@repositories/unit-of-work';
 
@@ -14,23 +12,17 @@ export class CreatePaymentMethodHandler extends ApplicationCommandHandler<
 > {
 	private readonly logger = new Logger(CreatePaymentMethodHandler.name);
 
-	constructor(
-		unitOfWork: UnitOfWork,
-		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
-		private readonly exceptionService: ExceptionsService,
-	) {
+	constructor(unitOfWork: UnitOfWork) {
 		super(unitOfWork);
 	}
 
 	async action(command: CreatePaymentMethodCommand): Promise<PaymentMethodEntity> {
-		const { queryRunnerId, provider, type, isActivated, lang } = command;
+		const { queryRunnerId, provider, type, isActivated } = command;
 
 		if (!provider || !type) {
 			this.logger.warn('Provider and type are required to create a payment method.');
-			this.exceptionService.BadRequestException(
-				'common.paymentMethods.missingProviderOrType',
-				null,
-				lang,
+			throw new BadRequestException(
+				'Provider and type are required to create a payment method',
 			);
 		}
 
@@ -41,10 +33,8 @@ export class CreatePaymentMethodHandler extends ApplicationCommandHandler<
 			this.logger.warn(
 				`Payment method with provider ${provider} and type ${type} already exists.`,
 			);
-			this.exceptionService.BadRequestException(
-				'common.paymentMethods.alreadyExists',
-				null,
-				lang,
+			throw new ConflictException(
+				`Payment method with provider ${provider} and type ${type} already exists`,
 			);
 		}
 

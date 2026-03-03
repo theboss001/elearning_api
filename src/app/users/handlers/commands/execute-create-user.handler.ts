@@ -4,8 +4,13 @@ import { AppJwtService } from '@common/config';
 import { RoleName } from '@entities/role.entity';
 import { UserEntity } from '@entities/user.entity';
 import { SubscriptionStatusEnum } from '@enums/entities-enums';
-import { ExceptionsService } from '@exceptions/exceptions.service';
-import { Logger, Inject } from '@nestjs/common';
+import {
+	BadRequestException,
+	ConflictException,
+	Logger,
+	NotFoundException,
+	Inject,
+} from '@nestjs/common';
 import { CommandHandler, EventBus } from '@nestjs/cqrs';
 import { AppProvidersTokens } from '@utils/app-constants';
 import { ApplicationCommandHandler } from '@common/commands/application-command';
@@ -26,8 +31,6 @@ export class CreateUserHandler extends ApplicationCommandHandler<
 	constructor(
 		unitOfWork: UnitOfWork,
 		eventBus: EventBus,
-		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
-		private readonly exceptionService: ExceptionsService,
 		@Inject(AppProvidersTokens.APP_JWT_CONFIG_SERVICE)
 		private readonly jwtService: AppJwtService,
 	) {
@@ -42,41 +45,28 @@ export class CreateUserHandler extends ApplicationCommandHandler<
 		const userRepo = this.unitOfWork.getUsersRepository(queryRunnerId);
 		const countriesRepo = this.unitOfWork.getCountriesRepository(queryRunnerId);
 
+		const existingUser = await userRepo.findByEmail(userData.user.email);
+
 		const countryId = userData.user.countryId;
 		if (countryId) {
 			const country = await countriesRepo.findById(countryId);
 			if (!country) {
 				this.logger.warn(`Country ${countryId} not found while creating user`);
-				this.exceptionService.NotFoundException(
-					'common.countries.notFound',
-					`Country with ID ${countryId} does not exist`,
-					lang,
-				);
+				throw new NotFoundException(`Country with ID ${countryId} does not exist`);
 			}
 		} else {
-			this.exceptionService.BadRequestException(
-				'common.validation.countryIdRequired',
-				'countryId is required to create a user',
-				lang,
-			);
+			throw new BadRequestException('countryId is required to create a user');
 		}
 
-		const existingUser = await userRepo.findByEmail(userData.user.email);
 		if (existingUser) {
-			this.exceptionService.ConflictException(
-				'common.user.alreadyExists',
-				`User with email ${userData.user.email} already exists`,
-				lang,
-			);
+			throw new ConflictException(`User with email ${userData.user.email} already exists`);
 		}
 
 		if (userData.user.userName) {
 			const existingByUsername = await userRepo.findByUserName(userData.user.userName);
 			if (existingByUsername) {
-				this.exceptionService.ConflictException(
-					'common.user.usernameAlreadyExists',
+				throw new ConflictException(
 					`User with username ${userData.user.userName} already exists`,
-					lang,
 				);
 			}
 		}

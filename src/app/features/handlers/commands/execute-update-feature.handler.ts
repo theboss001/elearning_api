@@ -2,34 +2,30 @@ import { UpdateFeatureCommand } from '@app/features/commands';
 import { FeatureUpdatedEvent } from '@app/features/events';
 import { ApplicationCommandHandler } from '@common/commands';
 import { ScopeEnum, StateEnum, FeatureTypeEnum } from '@enums/entities-enums';
-import { FeatureExceptionsService } from '@exceptions/feature-exceptions.service';
+import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { CommandHandler, EventBus } from '@nestjs/cqrs';
 import { UnitOfWork } from '@repositories/unit-of-work';
 import { validateFeatureKey } from '@utils/feature-constants';
 
 @CommandHandler(UpdateFeatureCommand)
 export class UpdateFeatureHandler extends ApplicationCommandHandler<UpdateFeatureCommand, void> {
-	constructor(
-		unitOfWork: UnitOfWork,
-		eventBus: EventBus,
-		private readonly featureException: FeatureExceptionsService,
-	) {
+	constructor(unitOfWork: UnitOfWork, eventBus: EventBus) {
 		super(unitOfWork, eventBus);
 	}
 
 	async action(command: UpdateFeatureCommand): Promise<void> {
-		const { queryRunnerId, key, payload, lang } = command;
+		const { queryRunnerId, key, payload } = command;
 
 		try {
 			validateFeatureKey(key);
-		} catch (error) {
-			await this.featureException.invalidKeyFormat(key, null, null, lang);
+		} catch {
+			throw new BadRequestException(`Invalid feature key format: '${key}'`);
 		}
 
 		const featuresRepo = this.unitOfWork.getFeaturesRepository(queryRunnerId);
 		const feature = await featuresRepo.getFeatureByKey(key);
 		if (!feature) {
-			await this.featureException.featureNotFoundException(key, null, null, lang);
+			throw new NotFoundException(`Feature '${key}' not found`);
 		}
 
 		await featuresRepo.updateById(feature.id, {

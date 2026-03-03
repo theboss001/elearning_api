@@ -1,7 +1,12 @@
-import { Inject, Injectable, Logger } from '@nestjs/common';
+import {
+	Inject,
+	Injectable,
+	Logger,
+	BadRequestException,
+	InternalServerErrorException,
+} from '@nestjs/common';
 import { BaseEmail } from './base-email';
 import { Resend } from 'resend';
-import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppTranslationService } from '@services/i18n';
 import { EmailRecipientOptions } from '@interfaces/email';
 import Handlebars from 'handlebars';
@@ -22,24 +27,18 @@ export class ResendEmailService extends BaseEmail {
 		@Inject(AppProvidersTokens.APP_ENVIRONMENT_CONFIG_SERVICE)
 		private readonly envConfig: EnvironmentConfigService,
 
-		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
-		private readonly exceptionsService: ExceptionsService,
-
 		private readonly translationService: AppTranslationService,
 	) {
 		super();
 
 		if (!this.envConfig.getResendApiKey()) {
 			this.logger.error('Resend API key is not configured.');
-			this.exceptionsService.BadRequestException(
-				'common.email.missing_api_key',
-				'Missing Resend API key',
-			);
+			throw new BadRequestException('Missing Resend API key');
 		}
 
 		if (!this.envConfig.getResendEmailFrom()) {
 			this.logger.error('Resend email "from" address is not configured.');
-			this.exceptionsService.BadRequestException('common.email.missing_from_address');
+			throw new BadRequestException('Missing Resend email from address');
 		}
 
 		// Get templates directory from env or use default
@@ -57,23 +56,23 @@ export class ResendEmailService extends BaseEmail {
 		_options: EmailRecipientOptions,
 		extraArgs?: Record<string, unknown>,
 	): Promise<void> {
+		// Validation
+		if (!_options.to) {
+			this.logger.error('The "to" address is missing to send the Email');
+			throw new BadRequestException('The "to" address is required to send an email');
+		}
+
+		if (!_options.subject) {
+			this.logger.error('The "subject" is missing to send the Email');
+			throw new BadRequestException('The "subject" is required to send an email');
+		}
+
+		if (!_options.template) {
+			this.logger.error('The "template" is missing to send the Email');
+			throw new BadRequestException('The "template" is required to send an email');
+		}
+
 		try {
-			// Validation
-			if (!_options.to) {
-				this.logger.error('The "to" address is missing to send the Email');
-				throw this.exceptionsService.BadRequestException('common.email.missing_to_address');
-			}
-
-			if (!_options.subject) {
-				this.logger.error('The "subject" is missing to send the Email');
-				throw this.exceptionsService.BadRequestException('common.email.missing_subject');
-			}
-
-			if (!_options.template) {
-				this.logger.error('The "template" is missing to send the Email');
-				throw this.exceptionsService.BadRequestException('common.email.missing_template');
-			}
-
 			const fullBody = {
 				..._options.body,
 				...extraArgs,
@@ -103,11 +102,11 @@ export class ResendEmailService extends BaseEmail {
 
 			this.logger.log(`Email sent successfully`);
 		} catch (error: any) {
+			if (error instanceof BadRequestException) {
+				throw error;
+			}
 			this.logger.error(`Failed to send email: ${error.message}`, error.stack);
-			throw this.exceptionsService.InternalServerErrorException(
-				'common.email.sending_failed',
-				error,
-			);
+			throw new InternalServerErrorException('Failed to send email');
 		}
 	}
 
@@ -138,10 +137,7 @@ export class ResendEmailService extends BaseEmail {
 
 			if (!fs.existsSync(templatePath)) {
 				this.logger.error(`Email template file not found: ${templatePath}`);
-				throw this.exceptionsService.InternalServerErrorException(
-					'common.email.template_not_found',
-					`Template file not found: ${template}`,
-				);
+				throw new InternalServerErrorException(`Template file not found: ${template}`);
 			}
 			// Compile and render with Handlebars
 			const templateSource = fs.readFileSync(templatePath, 'utf-8');
@@ -149,11 +145,11 @@ export class ResendEmailService extends BaseEmail {
 
 			return compiledTemplate(translatedBody);
 		} catch (error: any) {
+			if (error instanceof InternalServerErrorException) {
+				throw error;
+			}
 			this.logger.error(`Failed to render template: ${error.message}`, error.stack);
-			throw this.exceptionsService.InternalServerErrorException(
-				'common.email.template_render_failed',
-				error,
-			);
+			throw new InternalServerErrorException('Failed to render email template');
 		}
 	}
 

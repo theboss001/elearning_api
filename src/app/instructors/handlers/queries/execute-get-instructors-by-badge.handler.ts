@@ -1,20 +1,14 @@
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
-import { Inject, Logger } from '@nestjs/common';
+import { Logger, InternalServerErrorException } from '@nestjs/common';
 import { GetInstructorsByBadgeQuery } from '../../queries/get-instructors-by-badge.query';
 import { InstructorsRepository } from '@repositories/instructors-repository';
 import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
-import { ExceptionsService } from '@exceptions/exceptions.service';
-import { AppProvidersTokens } from '@utils/app-constants';
 
 @QueryHandler(GetInstructorsByBadgeQuery)
 export class GetInstructorsByBadgeHandler implements IQueryHandler<GetInstructorsByBadgeQuery> {
 	private readonly logger = new Logger(GetInstructorsByBadgeHandler.name);
 
-	constructor(
-		private readonly instructorsRepository: InstructorsRepository,
-		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
-		private readonly exceptionService: ExceptionsService,
-	) {}
+	constructor(private readonly instructorsRepository: InstructorsRepository) {}
 
 	async execute(query: GetInstructorsByBadgeQuery): Promise<InstructorProfileEntity[]> {
 		const { badgeId, lang } = query;
@@ -29,12 +23,7 @@ export class GetInstructorsByBadgeHandler implements IQueryHandler<GetInstructor
 			return instructors;
 		} catch (error) {
 			this.logger.error(`Error fetching instructors by badge: ${error.message}`, error.stack);
-			this.exceptionService.InternalServerErrorException(
-				'common.error.internalServerError',
-				'Failed to fetch instructors by badge',
-				lang,
-			);
-			throw error;
+			throw new InternalServerErrorException('Failed to get instructors by badge');
 		}
 	}
 }

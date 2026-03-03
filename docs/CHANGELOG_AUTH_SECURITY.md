@@ -19,12 +19,9 @@ Implemented **strict exclusivity authentication model** (Option A) to enhance se
 #### Added Security Check
 
 ```typescript
-// Security: Reject if both credentials are provided (ambiguous authentication)
 if (bearerToken && apiKey) {
-    this.exceptionService.BadRequestException(
-        'common.auth.ambiguousAuth',
+    throw new BadRequestException(
         'Ambiguous authentication: provide either Bearer token or x-api-key header, not both',
-        this.extractLang(request),
     );
 }
 ```
@@ -45,20 +42,9 @@ Added new error message:
 }
 ```
 
-### 3. **Exception Filter Fix** (`src/exceptions/filters/application-exception.filter.ts`)
+### 3. **Exception handling**
 
-Fixed critical bug where filter was catching all exceptions:
-
-```typescript
-// Before: @Catch() - caught ALL exceptions
-// After:  @Catch(ApplicationException) - only catches ApplicationException
-```
-
-This fixed:
-
--  409 Conflict now returns 409 (not 500)
--  404 Not Found now returns 404 (not 500)
--  Translation keys now properly translated
+The API uses NestJS native exceptions (`BadRequestException`, `NotFoundException`, etc.) and a global `AllExceptionsFilter` for consistent HTTP status codes and Sentry reporting.
 
 ### 4. **Documentation**
 
@@ -203,10 +189,7 @@ curl http://localhost:3002/instructors
 If this change causes issues, rollback by reverting the security check:
 
 ```typescript
-// In src/guards/jwt-auth.guard.ts, remove lines 72-79:
-// if (bearerToken && apiKey) {
-//     this.exceptionService.BadRequestException(...);
-// }
+// In src/guards/jwt-auth.guard.ts, remove the dual-credential check that throws BadRequestException.
 ```
 
 **Note:** Rollback is NOT recommended as it reintroduces security vulnerabilities.

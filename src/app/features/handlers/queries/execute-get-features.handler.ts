@@ -5,17 +5,14 @@ import { IFeatureToggleConfig } from '@interfaces/features';
 import { Scope, State, FeatureType, FeatureMap } from '@app-types/feature-toggle';
 import { FeatureEntity } from '@entities/feature.entity';
 import { ScopeEnum, StateEnum, FeatureTypeEnum } from '@enums/entities-enums';
-import { FeatureExceptionsService } from '@exceptions/feature-exceptions.service';
+import { NotFoundException } from '@nestjs/common';
 
 @QueryHandler(GetFeaturesQuery)
 export class GetFeaturesHandler implements IQueryHandler<
 	GetFeaturesQuery,
 	FeatureMap | IFeatureToggleConfig[]
 > {
-	constructor(
-		private readonly featuresRepository: FeaturesRepository,
-		private featureExeption: FeatureExceptionsService,
-	) {}
+	constructor(private readonly featuresRepository: FeaturesRepository) {}
 
 	private convert(e: FeatureEntity): IFeatureToggleConfig {
 		return {
@@ -29,7 +26,7 @@ export class GetFeaturesHandler implements IQueryHandler<
 	}
 
 	async execute(query: GetFeaturesQuery): Promise<FeatureMap | IFeatureToggleConfig[]> {
-		const { scope, enabled, state, type, lang } = query;
+		const { scope, enabled, state, type } = query;
 		const map: FeatureMap = {};
 
 		if (!scope && enabled === undefined && !state && !type) {
@@ -95,8 +92,7 @@ export class GetFeaturesHandler implements IQueryHandler<
 		}
 
 		if (Object.keys(map).length === 0) {
-			await this.featureExeption.noFeaturesDefinedException(null, {}, lang);
-			return;
+			throw new NotFoundException('No features defined');
 		}
 
 		return map;

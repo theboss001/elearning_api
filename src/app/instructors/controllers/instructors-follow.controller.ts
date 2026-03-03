@@ -1,11 +1,10 @@
 import { CurrentAuth, CurrentLanguage } from '@common/decorators';
-import { ExceptionsService } from '@exceptions/exceptions.service';
 import { UserGuard } from '@common/guards/user.guard';
 import { AuthContext } from '@interfaces/auth';
 import {
+	ForbiddenException,
 	UseGuards,
 	Controller,
-	Inject,
 	Post,
 	HttpCode,
 	HttpStatus,
@@ -24,7 +23,6 @@ import {
 	ApiNotFoundResponse,
 	ApiConflictResponse,
 } from '@nestjs/swagger';
-import { AppProvidersTokens } from '@utils/app-constants';
 import { FollowInstructorCommand, UnfollowInstructorCommand } from '../commands';
 import { FollowInstructorDto } from '../dto';
 
@@ -33,11 +31,7 @@ import { FollowInstructorDto } from '../dto';
 @UseGuards(UserGuard)
 @Controller('follow/instructors')
 export class InstructorsFollowController {
-	constructor(
-		private readonly commandBus: CommandBus,
-		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
-		private readonly exceptionsService: ExceptionsService,
-	) {}
+	constructor(private readonly commandBus: CommandBus) {}
 
 	@Post(':id/follow')
 	@HttpCode(HttpStatus.OK)
@@ -61,10 +55,8 @@ export class InstructorsFollowController {
 		@CurrentLanguage() lang?: string,
 	) {
 		if (dto.userId && dto.userId !== auth.actorId) {
-			this.exceptionsService.ForbiddenException(
-				'common.error.forbidden',
+			throw new ForbiddenException(
 				'You can only follow instructors on behalf of your own account',
-				lang,
 			);
 		}
 		const command = new FollowInstructorCommand({
@@ -96,10 +88,8 @@ export class InstructorsFollowController {
 		@CurrentLanguage() lang?: string,
 	) {
 		if (dto.userId && dto.userId !== auth.actorId) {
-			this.exceptionsService.ForbiddenException(
-				'common.error.forbidden',
+			throw new ForbiddenException(
 				'You can only unfollow instructors on behalf of your own account',
-				lang,
 			);
 		}
 

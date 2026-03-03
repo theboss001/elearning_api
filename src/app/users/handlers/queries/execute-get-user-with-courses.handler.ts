@@ -1,9 +1,12 @@
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
-import { Inject, Logger } from '@nestjs/common';
+import {
+	Logger,
+	InternalServerErrorException,
+	BadRequestException,
+	HttpException,
+} from '@nestjs/common';
 import { GetUserWithCoursesQuery } from '../../queries/get-user-with-courses.query';
 import { UserRepository } from '@repositories/user-repository';
-import { ExceptionsService } from '@exceptions/exceptions.service';
-import { AppProvidersTokens } from '@utils/app-constants';
 import { assertAdminAccess } from '@utils/auth/authorization.util';
 import { UserEntity } from '@entities/user.entity';
 
@@ -14,25 +17,17 @@ export class GetUserWithCoursesHandler implements IQueryHandler<
 > {
 	private readonly logger = new Logger(GetUserWithCoursesHandler.name);
 
-	constructor(
-		private readonly userRepository: UserRepository,
-		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
-		private readonly exceptionService: ExceptionsService,
-	) {}
+	constructor(private readonly userRepository: UserRepository) {}
 
 	async execute(query: GetUserWithCoursesQuery): Promise<UserEntity | null> {
 		const { userId, lang, authContext } = query;
 
-		assertAdminAccess(authContext, this.exceptionService, lang);
+		assertAdminAccess(authContext);
 
 		// Input validation
 		if (!userId) {
 			this.logger.warn(`Missing required parameter: userId`);
-			this.exceptionService.BadRequestException(
-				'user.idRequired',
-				'Missing required user ID',
-				lang,
-			);
+			throw new BadRequestException('User ID is required');
 		}
 
 		this.logger.log(`Getting user with courses for ID: ${userId}`);
@@ -41,16 +36,13 @@ export class GetUserWithCoursesHandler implements IQueryHandler<
 			const userWithCourses = await this.userRepository.getUserWithCourses(userId);
 			this.logger.log(`Query success: userId=${userId}, found=${!!userWithCourses}`);
 			return userWithCourses ?? null;
-		} catch (error: any) {
+		} catch (error: unknown) {
+			if (error instanceof HttpException) throw error;
 			this.logger.error(
-				`Unexpected error in GetUserWithCoursesHandler: ${error.message}`,
-				error.stack,
+				`Unexpected error in GetUserWithCoursesHandler: ${error instanceof Error ? error.message : String(error)}`,
+				error instanceof Error ? error.stack : undefined,
 			);
-			this.exceptionService.InternalServerErrorException(
-				'common.error.internalServerError',
-				`Failed to retrieve user with courses for ID ${userId}`,
-				lang,
-			);
+			throw new InternalServerErrorException('Failed to get user with courses');
 		}
 	}
 }

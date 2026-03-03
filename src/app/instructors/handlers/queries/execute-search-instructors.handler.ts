@@ -1,31 +1,21 @@
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
-import { Inject, Logger } from '@nestjs/common';
+import { Logger, InternalServerErrorException, BadRequestException } from '@nestjs/common';
 import { SearchInstructorsQuery } from '../../queries/search-instructors.query';
 import { InstructorsRepository } from '@repositories/instructors-repository';
 import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
-import { ExceptionsService } from '@exceptions/exceptions.service';
-import { AppProvidersTokens } from '@utils/app-constants';
 
 @QueryHandler(SearchInstructorsQuery)
 export class SearchInstructorsHandler implements IQueryHandler<SearchInstructorsQuery> {
 	private readonly logger: Logger = new Logger(SearchInstructorsHandler.name);
 
-	constructor(
-		private readonly instructorsRepository: InstructorsRepository,
-		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
-		protected readonly exceptionService: ExceptionsService,
-	) {}
+	constructor(private readonly instructorsRepository: InstructorsRepository) {}
 
 	async execute(query: SearchInstructorsQuery): Promise<InstructorProfileEntity[]> {
-		const { searchTerm, limit, lang } = query;
+		const { searchTerm, limit } = query;
 
 		if (!searchTerm) {
 			this.logger.error(`Search term is empty`);
-			this.exceptionService.BadRequestException(
-				'common.validation.searchTermRequired',
-				'Search term cannot be empty',
-				lang,
-			);
+			throw new BadRequestException('Search term is required');
 		}
 
 		try {
@@ -40,12 +30,7 @@ export class SearchInstructorsHandler implements IQueryHandler<SearchInstructors
 			return instructors;
 		} catch (error) {
 			this.logger.error(`Error searching instructors: ${error.message}`, error.stack);
-			this.exceptionService.InternalServerErrorException(
-				'common.error.internalServerError',
-				'Failed to search instructors',
-				lang,
-			);
-			throw error;
+			throw new InternalServerErrorException('Failed to search instructors');
 		}
 	}
 }

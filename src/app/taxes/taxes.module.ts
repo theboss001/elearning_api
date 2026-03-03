@@ -1,7 +1,6 @@
 import { Module } from '@nestjs/common';
 import { CountryEntity } from '@entities/country.entity';
 import { TaxeEntity } from '@entities/taxe.entity';
-import { ExceptionsService } from '@exceptions/exceptions.service';
 import { CqrsModule } from '@nestjs/cqrs';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { CountriesRepository } from '@repositories/countries-repository';
@@ -16,7 +15,6 @@ import {
 } from './handlers';
 import { TaxesController } from './taxes.controller';
 import { EnvironmentConfigModule } from '@common/config';
-import { ExceptionsModule } from '@exceptions/Exceptions.module';
 
 const CommandHandlers = [CreateTaxHandler, UpdateTaxHandler, DeleteTaxHandler];
 
@@ -28,16 +26,9 @@ const QueryHandlers = [GetAllTaxesHandler, GetTaxesByCountryHandler];
 		TypeOrmModule.forFeature([TaxeEntity, CountryEntity]),
 		RepositoriesModule,
 		EnvironmentConfigModule,
-		ExceptionsModule,
 	],
 	controllers: [TaxesController],
-	providers: [
-		TaxesRepository,
-		CountriesRepository,
-		ExceptionsService,
-		...CommandHandlers,
-		...QueryHandlers,
-	],
+	providers: [TaxesRepository, CountriesRepository, ...CommandHandlers, ...QueryHandlers],
 	exports: [TaxesRepository],
 })
 export class TaxesModule {}

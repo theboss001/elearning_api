@@ -10,10 +10,8 @@ import {
 	InstructorVerificationStatusEnum,
 	InstructorStatusEnum,
 } from '@enums/entities-enums';
-import { ExceptionsService } from '@exceptions/exceptions.service';
-import { Logger, Inject } from '@nestjs/common';
+import { BadRequestException, ConflictException, Logger, NotFoundException } from '@nestjs/common';
 import { CommandHandler, EventBus } from '@nestjs/cqrs';
-import { AppProvidersTokens } from '@utils/app-constants';
 import { InstructorTranslationKeys, InstructorErrorCodes } from '@utils/instructor-constants';
 import { randomBytes } from 'crypto';
 import { EntityManager } from 'typeorm';
@@ -27,12 +25,7 @@ export class CreateInstructorHandler extends ApplicationCommandHandler<
 > {
 	private readonly logger = new Logger(CreateInstructorHandler.name);
 
-	constructor(
-		unitOfWork: UnitOfWork,
-		eventBus: EventBus,
-		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
-		private readonly exceptionService: ExceptionsService,
-	) {
+	constructor(unitOfWork: UnitOfWork, eventBus: EventBus) {
 		super(unitOfWork, eventBus);
 	}
 
@@ -73,11 +66,7 @@ export class CreateInstructorHandler extends ApplicationCommandHandler<
 			const user = await userRepo.findById(userId, { relations: ['roles'] });
 			if (!user) {
 				this.logger.warn(`User ${userId} not found`);
-				return this.exceptionService.NotFoundException(
-					'user.notFound',
-					`User with ID ${userId} does not exist`,
-					lang,
-				) as never;
+				throw new NotFoundException(`User with ID ${userId} does not exist`);
 			}
 
 			if (!user.roles?.some(role => role.name === RoleName.INSTRUCTOR)) {
@@ -93,11 +82,7 @@ export class CreateInstructorHandler extends ApplicationCommandHandler<
 			const country = await countriesRepo.findById(countryId);
 			if (!country) {
 				this.logger.warn(`Country ${countryId} not found`);
-				return this.exceptionService.NotFoundException(
-					'country.notFound',
-					`Country with ID ${countryId} does not exist`,
-					lang,
-				) as never;
+				throw new NotFoundException(`Country with ID ${countryId} does not exist`);
 			}
 
 			const existingInstructor = await instructorsRepo
@@ -108,11 +93,9 @@ export class CreateInstructorHandler extends ApplicationCommandHandler<
 				.getOne();
 
 			if (existingInstructor) {
-				return this.exceptionService.ConflictException(
+				throw new ConflictException(
 					InstructorTranslationKeys[InstructorErrorCodes.USER_ALREADY_INSTRUCTOR],
-					undefined,
-					lang,
-				) as never;
+				);
 			}
 
 			const instructorCode = await this.generateInstructorCode(manager);
@@ -187,11 +170,7 @@ export class CreateInstructorHandler extends ApplicationCommandHandler<
 					const invalidIds = languageIds.filter(
 						id => !existingLanguages.map(l => l.id).includes(id),
 					);
-					this.exceptionService.BadRequestException(
-						'common.validation.invalidLanguageIds',
-						`Invalid language IDs: ${invalidIds.join(', ')}`,
-						lang,
-					);
+					throw new BadRequestException(`Invalid language IDs: ${invalidIds.join(', ')}`);
 				}
 
 				await manager
@@ -214,12 +193,10 @@ export class CreateInstructorHandler extends ApplicationCommandHandler<
 			this.logger.error(`Error creating instructor: ${error.message}`, error.stack);
 			if (error.code === '23505' || error.message?.includes('unique constraint')) {
 				if (error.message?.includes('instructorCode')) {
-					this.exceptionService.ConflictException(
+					throw new ConflictException(
 						InstructorTranslationKeys[
 							InstructorErrorCodes.INSTRUCTOR_CODE_ALREADY_EXISTS
 						],
-						undefined,
-						lang,
 					);
 				}
 			}

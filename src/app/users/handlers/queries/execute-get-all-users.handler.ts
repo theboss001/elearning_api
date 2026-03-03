@@ -1,9 +1,7 @@
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
-import { Inject, Logger } from '@nestjs/common';
+import { Logger, InternalServerErrorException } from '@nestjs/common';
 import { GetAllUsersQuery } from '../../queries/get-all-users.query';
 import { UserRepository } from '@repositories/user-repository';
-import { ExceptionsService } from '@exceptions/exceptions.service';
-import { AppProvidersTokens } from '@utils/app-constants';
 import { assertAdminAccess } from '@utils/auth/authorization.util';
 import { UserEntity } from '@entities/user.entity';
 
@@ -11,16 +9,12 @@ import { UserEntity } from '@entities/user.entity';
 export class GetAllUsersHandler implements IQueryHandler<GetAllUsersQuery, UserEntity[] | any> {
 	private readonly logger = new Logger(GetAllUsersHandler.name);
 
-	constructor(
-		private readonly userRepository: UserRepository,
-		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
-		private readonly exceptionService: ExceptionsService,
-	) {}
+	constructor(private readonly userRepository: UserRepository) {}
 
 	async execute(query: GetAllUsersQuery): Promise<UserEntity[]> {
 		const { options, lang, authContext } = query;
 
-		assertAdminAccess(authContext, this.exceptionService, lang);
+		assertAdminAccess(authContext);
 
 		this.logger.log('Getting all users');
 
@@ -33,11 +27,7 @@ export class GetAllUsersHandler implements IQueryHandler<GetAllUsersQuery, UserE
 				`Unexpected error in GetAllUsersHandler: ${error.message}`,
 				error.stack,
 			);
-			this.exceptionService.InternalServerErrorException(
-				'common.error.internalServerError',
-				`Failed to retrieve all users`,
-				lang,
-			);
+			throw new InternalServerErrorException('Failed to get users');
 		}
 	}
 }

@@ -213,7 +213,6 @@ NestJS module that provides email functionality.
 
 - `EnvironmentConfigModule`: Configuration access
 - `AppTranslationModule`: Translation service
-- `ExceptionsModule`: Error handling
 - `AppJwtModule`: Token generation for verification links
 - `CqrsModule`: Command/query support
 

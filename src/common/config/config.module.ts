@@ -1,20 +1,17 @@
-import { Module, ValidationPipe } from '@nestjs/common';
-import { AppConfigService } from './config.service';
-import { EnvironmentConfigModule } from './environment-config/environment-config.module';
-import { DatabaseConfigModule } from './database-config/database-config.module';
-import { ImportsType, ProvidersType } from '@app-types/app-modules';
+import { ProvidersType, ImportsType } from '@app-types/app-modules';
+import { ValidationPipe, BadRequestException, Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
 import { APP_PIPE } from '@nestjs/core';
 import { AppProvidersTokens } from '@utils/app-constants';
-import { ConfigModule } from '@nestjs/config';
-import { environmentConfig } from './environment-config/environment.config';
-import { databaseConfig } from './database-config/database.config';
-import { AppJwtConfig, AppJwtModule } from './app-jwt';
-import { apiConsumersConfig } from './api-consumers-config';
-import { emailProviderConfig } from './email-provider-config';
-import { apiKeyConfig } from './api-key-config';
-import { ExceptionsModule } from '@exceptions/Exceptions.module';
-import { ExceptionsService } from '@exceptions/exceptions.service';
 import { ValidationError } from 'class-validator';
+import { apiConsumersConfig } from './api-consumers-config';
+import { apiKeyConfig } from './api-key-config';
+import { AppJwtModule, AppJwtConfig } from './app-jwt';
+import { AppConfigService } from './config.service';
+import { databaseConfig } from './database-config';
+import { DatabaseConfigModule } from './database-config/database-config.module';
+import { emailProviderConfig } from './email-provider-config';
+import { EnvironmentConfigModule, environmentConfig } from './environment-config';
 
 export const AppConfigModuleProviders: ProvidersType = [
 	{
@@ -23,7 +20,7 @@ export const AppConfigModuleProviders: ProvidersType = [
 	},
 	{
 		provide: APP_PIPE,
-		useFactory: (exceptionsService: ExceptionsService) =>
+		useFactory: () =>
 			new ValidationPipe({
 				transform: true,
 				whitelist: true,
@@ -40,13 +37,12 @@ export const AppConfigModuleProviders: ProvidersType = [
 							: undefined,
 					}));
 
-					return exceptionsService.BadRequestException({
-						key: 'common.validation.failed',
+					return new BadRequestException({
+						message: 'Validation failed',
 						errors: formattedErrors,
 					});
 				},
 			}),
-		inject: [AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE],
 	},
 ];
 
@@ -54,7 +50,6 @@ export const AppConfigModuleImports: ImportsType = [
 	EnvironmentConfigModule,
 	DatabaseConfigModule,
 	AppJwtModule,
-	ExceptionsModule,
 	ConfigModule.forRoot({
 		isGlobal: true,
 		envFilePath: [`.env.${process.env.NODE_ENV || 'development'}`, '.env'],

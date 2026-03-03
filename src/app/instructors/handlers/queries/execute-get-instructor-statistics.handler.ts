@@ -1,20 +1,14 @@
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
 import { GetInstructorStatisticsQuery } from '../../queries/get-instructor-statistics.query';
 import { InstructorsRepository } from '@repositories/instructors-repository';
-import { Inject, Logger } from '@nestjs/common';
-import { ExceptionsService } from '@exceptions/exceptions.service';
-import { AppProvidersTokens } from '@utils/app-constants';
+import { Logger, InternalServerErrorException } from '@nestjs/common';
 import { InstructorStatisticsDto } from '../../dto/instructor-statistics.dto';
 
 @QueryHandler(GetInstructorStatisticsQuery)
 export class GetInstructorStatisticsHandler implements IQueryHandler<GetInstructorStatisticsQuery> {
 	private readonly logger = new Logger(GetInstructorStatisticsHandler.name);
 
-	constructor(
-		private readonly instructorsRepository: InstructorsRepository,
-		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
-		private readonly exceptionService: ExceptionsService,
-	) {}
+	constructor(private readonly instructorsRepository: InstructorsRepository) {}
 
 	async execute(query: GetInstructorStatisticsQuery): Promise<InstructorStatisticsDto> {
 		const { lang } = query;
@@ -47,12 +41,7 @@ export class GetInstructorStatisticsHandler implements IQueryHandler<GetInstruct
 				`Error fetching instructor statistics: ${error.message}`,
 				error.stack,
 			);
-			this.exceptionService.InternalServerErrorException(
-				'common.error.internalServerError',
-				'Failed to fetch instructor statistics',
-				lang,
-			);
-			throw error;
+			throw new InternalServerErrorException('Failed to get instructor statistics');
 		}
 	}
 }
