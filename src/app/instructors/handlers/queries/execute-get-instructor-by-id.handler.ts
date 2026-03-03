@@ -28,7 +28,6 @@ export class GetInstructorByIdHandler implements IQueryHandler<GetInstructorById
 		} catch (error) {
 			this.logger.error(`Error retrieving instructor ${id}: ${error.message}`, error.stack);
 			throw new InternalServerErrorException('An internal server error occurred');
-			throw error;
 		}
 	}
 }

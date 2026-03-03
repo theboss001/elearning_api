@@ -42,7 +42,6 @@ export class GetInstructorStatisticsHandler implements IQueryHandler<GetInstruct
 				error.stack,
 			);
 			throw new InternalServerErrorException('An internal server error occurred');
-			throw error;
 		}
 	}
 }

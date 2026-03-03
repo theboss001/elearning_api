@@ -34,7 +34,6 @@ export class GetInstructorsByLanguageHandler implements IQueryHandler<GetInstruc
 				error.stack,
 			);
 			throw new InternalServerErrorException('An internal server error occurred');
-			throw error;
 		}
 	}
 }

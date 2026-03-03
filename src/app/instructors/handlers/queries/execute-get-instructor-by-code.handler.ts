@@ -31,7 +31,6 @@ export class GetInstructorByCodeHandler implements IQueryHandler<GetInstructorBy
 				error.stack,
 			);
 			throw new InternalServerErrorException('An internal server error occurred');
-			throw error;
 		}
 	}
 }

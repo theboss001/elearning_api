@@ -24,7 +24,6 @@ export class GetInstructorsByBadgeHandler implements IQueryHandler<GetInstructor
 		} catch (error) {
 			this.logger.error(`Error fetching instructors by badge: ${error.message}`, error.stack);
 			throw new InternalServerErrorException('An internal server error occurred');
-			throw error;
 		}
 	}
 }
