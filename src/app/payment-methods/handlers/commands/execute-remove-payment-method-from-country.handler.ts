@@ -1,5 +1,4 @@
 import { RemovePaymentMethodFromCountryCommand } from '@app/payment-methods/commands';
-import { CountryPaymentMethodEntity } from '@entities/country-payment-method.entity';
 import { Logger, NotFoundException } from '@nestjs/common';
 import { CommandHandler } from '@nestjs/cqrs';
 import { AppTranslationService } from '@services/i18n';
@@ -24,7 +23,6 @@ export class RemovePaymentMethodFromCountryHandler extends ApplicationCommandHan
 		const { queryRunnerId, paymentMethodId, countryId, lang } = command;
 
 		const paymentMethodsRepo = this.unitOfWork.getPaymentMethodsRepository(queryRunnerId);
-		const manager = this.unitOfWork.getQueryRunner(queryRunnerId).manager;
 
 		this.logger.log(`Checking if payment method with ID ${paymentMethodId} exists`);
 		const paymentMethodExists = await paymentMethodsRepo.exists({
@@ -35,9 +33,10 @@ export class RemovePaymentMethodFromCountryHandler extends ApplicationCommandHan
 			throw new NotFoundException(`Payment method with ID ${paymentMethodId} not found`);
 		}
 
-		const association = await manager.getRepository(CountryPaymentMethodEntity).findOne({
-			where: { paymentMethodId, countryId },
-		});
+		const association = await paymentMethodsRepo.findCountryPaymentMethodAssociation(
+			paymentMethodId,
+			countryId,
+		);
 
 		if (!association) {
 			throw new NotFoundException(

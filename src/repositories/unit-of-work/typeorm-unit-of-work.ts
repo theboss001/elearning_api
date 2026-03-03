@@ -42,8 +42,6 @@ export class TypeOrmUnitOfWork implements IUnitOfWork {
 		},
 		afterRollback?: () => Promise<void>,
 	): Promise<T> {
-		let queryRunner: QueryRunner;
-
 		if (!queryRunnerId) {
 			this.loggerService.warn(
 				`Can not proceed transaction with such queryRunnerId: ${queryRunnerId}`,
@@ -52,7 +50,7 @@ export class TypeOrmUnitOfWork implements IUnitOfWork {
 			throw new Error('Can not proceed with provided queryRunnerId');
 		}
 
-		queryRunner = this.dataSource.createQueryRunner(options?.replicationMode);
+		const queryRunner = this.dataSource.createQueryRunner(options?.replicationMode);
 
 		this.queryRunners.set(queryRunnerId, queryRunner);
 
@@ -77,7 +75,7 @@ export class TypeOrmUnitOfWork implements IUnitOfWork {
 			await queryRunner.commitTransaction();
 			return result;
 		} catch (error) {
-			this.loggerService.fatal(`
+			this.loggerService.error(`
                 Failed to perform transaction for queryRunnerId: ${queryRunnerId}. Rolling back transaction due to error: ${error.toString()}
                 `);
 
@@ -86,6 +84,8 @@ export class TypeOrmUnitOfWork implements IUnitOfWork {
 			if (afterRollback) {
 				await afterRollback();
 			}
+
+			throw error;
 		} finally {
 			if (!queryRunner.isReleased) {
 				await this.finish(queryRunnerId);

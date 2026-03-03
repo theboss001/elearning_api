@@ -151,6 +151,18 @@ export class PaymentMethodsRepository
 	}
 
 	/**
+	 * Find association between payment method and country
+	 */
+	async findCountryPaymentMethodAssociation(
+		paymentMethodId: string,
+		countryId: string,
+	): Promise<CountryPaymentMethodEntity | null> {
+		return this.countryPaymentMethodsRepository.findOne({
+			where: { paymentMethodId, countryId },
+		});
+	}
+
+	/**
 	 * Remove association between payment method and country
 	 */
 	async removePaymentMethodFromCountry(paymentMethodId: string, countryId: string): Promise<void> {

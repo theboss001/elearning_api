@@ -2,7 +2,7 @@ import { CreatePaymentMethodWithCountryCommand } from '@app/payment-methods/comm
 import { ApplicationCommandHandler } from '@common/commands';
 import { CountryPaymentMethodEntity } from '@entities/country-payment-method.entity';
 import { PaymentMethodEntity } from '@entities/payment-method.entity';
-import { ConflictException } from '@nestjs/common';
+import { ConflictException, NotFoundException } from '@nestjs/common';
 import { CommandHandler } from '@nestjs/cqrs';
 import { UnitOfWork } from '@repositories/unit-of-work';
 
@@ -23,6 +23,12 @@ export class CreatePaymentMethodWithCountryHandler extends ApplicationCommandHan
 		association: CountryPaymentMethodEntity;
 	}> {
 		const { queryRunnerId, provider, type, isActivated, countryId } = command;
+
+		const countriesRepo = this.unitOfWork.getCountriesRepository(queryRunnerId);
+		const countryExists = await countriesRepo.exists({ id: countryId });
+		if (!countryExists) {
+			throw new NotFoundException(`Country with ID '${countryId}' not found`);
+		}
 
 		const paymentMethodsRepo = this.unitOfWork.getPaymentMethodsRepository(queryRunnerId);
 

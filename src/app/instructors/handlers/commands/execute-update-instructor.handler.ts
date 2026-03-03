@@ -3,7 +3,6 @@ import { BadRequestException, Logger, NotFoundException } from '@nestjs/common';
 import { UpdateInstructorCommand } from '../../commands/execute-update-instructor.command';
 import { InstructorErrorCodes, InstructorTranslationKeys } from '@utils/instructor-constants';
 import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
-import { SupportedLanguageEntity } from '@entities/supported-language.entity';
 import { ApplicationCommandHandler } from '@common/commands/application-command';
 import { UnitOfWork } from '@repositories/unit-of-work';
 
@@ -23,13 +22,9 @@ export class UpdateInstructorHandler extends ApplicationCommandHandler<
 
 		this.logger.log(`Updating instructor: ${id}`);
 
-		const manager = this.unitOfWork.getQueryRunner(queryRunnerId).manager;
+		const instructorsRepo = this.unitOfWork.getInstructorsRepository(queryRunnerId);
 
-		const instructor = await manager.findOne(InstructorProfileEntity, {
-			where: { id },
-			relations: ['languages'],
-		});
-
+		const instructor = await instructorsRepo.findByIdWithRelations(id, ['languages']);
 		if (!instructor) {
 			this.logger.warn(`Instructor ${id} not found`);
 			throw new NotFoundException(
@@ -40,39 +35,29 @@ export class UpdateInstructorHandler extends ApplicationCommandHandler<
 		const { languageIds, ...instructorUpdates } = updates;
 
 		if (Object.keys(instructorUpdates).length > 0) {
-			// eslint-disable-next-line @typescript-eslint/no-explicit-any
-			await manager.update(InstructorProfileEntity, id, instructorUpdates as any);
+			type UpdatePayload = Partial<Omit<InstructorProfileEntity, 'id' | 'user' | 'languages'>>;
+			await instructorsRepo.updateInstructorFields(id, instructorUpdates as UpdatePayload);
 		}
 
 		if (languageIds !== undefined) {
 			if (languageIds.length > 0) {
-				const languageRepo = manager.getRepository(SupportedLanguageEntity);
-				const existingLanguages = await languageRepo
-					.createQueryBuilder('lang')
-					.where('lang.id IN (:...languageIds)', { languageIds })
-					.getMany();
-
-				if (existingLanguages.length !== languageIds.length) {
-					const existingIds = existingLanguages.map(l => l.id);
-					const invalidIds = languageIds.filter(id => !existingIds.includes(id));
+				const existingIds = await instructorsRepo.getExistingLanguageIds(languageIds);
+				if (existingIds.length !== languageIds.length) {
+					const invalidIds = languageIds.filter(lid => !existingIds.includes(lid));
 					throw new BadRequestException(`Invalid language IDs: ${invalidIds.join(', ')}`);
 				}
 			}
-
-			await manager
-				.createQueryBuilder()
-				.relation(InstructorProfileEntity, 'languages')
-				.of(id)
-				.addAndRemove(languageIds, instructor.languages?.map(l => l.id) || []);
+			await instructorsRepo.setInstructorLanguages(id, languageIds);
 		}
 
 		this.logger.log(`Instructor ${id} updated successfully`);
 
-		const updatedInstructor = await manager.findOne(InstructorProfileEntity, {
-			where: { id },
-			relations: ['country', 'languages', 'user', 'badges'],
-		});
-
+		const updatedInstructor = await instructorsRepo.findByIdWithRelations(id, [
+			'country',
+			'languages',
+			'user',
+			'badges',
+		]);
 		if (!updatedInstructor) {
 			throw new NotFoundException(
 				InstructorTranslationKeys[InstructorErrorCodes.INSTRUCTOR_NOT_FOUND],

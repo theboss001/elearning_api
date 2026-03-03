@@ -27,9 +27,8 @@ export class UnfollowInstructorHandler extends ApplicationCommandHandler<
 		this.logger.log(`User ${userId} attempting to unfollow instructor ${instructorId}`);
 
 		const instructorsRepo = this.unitOfWork.getInstructorsRepository(queryRunnerId);
-		const manager = this.unitOfWork.getQueryRunner(queryRunnerId).manager;
 
-		const instructor = await instructorsRepo.findInstructorWithFollowers(instructorId, manager);
+		const instructor = await instructorsRepo.findInstructorWithFollowers(instructorId);
 		if (!instructor) {
 			this.logger.warn(`Instructor ${instructorId} not found`);
 			throw new NotFoundException(
@@ -37,22 +36,18 @@ export class UnfollowInstructorHandler extends ApplicationCommandHandler<
 			);
 		}
 
-		const user = await instructorsRepo.findUserById(userId, manager);
+		const user = await instructorsRepo.findUserById(userId);
 		if (!user) {
 			this.logger.warn(`User ${userId} not found`);
 			throw new NotFoundException(`User with ID ${userId} does not exist`);
 		}
 
-		const isFollowing = await instructorsRepo.isUserFollowingInstructor(
-			instructorId,
-			userId,
-			manager,
-		);
+		const isFollowing = await instructorsRepo.isUserFollowingInstructor(instructorId, userId);
 		if (!isFollowing) {
 			throw new BadRequestException('User is not following this instructor');
 		}
 
-		await instructorsRepo.removeFollowerFromInstructor(instructorId, userId, manager);
+		await instructorsRepo.removeFollowerFromInstructor(instructorId, userId);
 		await instructorsRepo.decrementFollowersCount(instructorId);
 
 		this.logger.log(`User ${userId} successfully unfollowed instructor ${instructorId}`);

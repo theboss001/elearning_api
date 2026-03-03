@@ -17,18 +17,18 @@ export class DeleteFeatureHandler extends ApplicationCommandHandler<DeleteFeatur
 
 		try {
 			validateFeatureKey(key);
-			const featuresRepo = this.unitOfWork.getFeaturesRepository(queryRunnerId);
-			const feature = await featuresRepo.getFeatureByKey(key);
-
-			if (!feature) {
-				throw new NotFoundException(`Feature '${key}' not found`);
-			}
-
-			await featuresRepo.deleteById(feature.id);
-
-			this.event.publish(new FeatureDeletedEvent(key));
 		} catch {
 			throw new BadRequestException(`Invalid feature key format: '${key}'`);
 		}
+
+		const featuresRepo = this.unitOfWork.getFeaturesRepository(queryRunnerId);
+		const feature = await featuresRepo.getFeatureByKey(key);
+
+		if (!feature) {
+			throw new NotFoundException(`Feature '${key}' not found`);
+		}
+
+		await featuresRepo.deleteById(feature.id);
+		this.event.publish(new FeatureDeletedEvent(key));
 	}
 }
