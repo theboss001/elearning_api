@@ -9,7 +9,7 @@ import {
 	In,
 } from 'typeorm';
 import { UserEntity } from '@entities/user.entity';
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { TypeormRepository } from '@repositories/typeorm-repository';
 import {
@@ -72,7 +72,7 @@ export class UserRepository extends TypeormRepository<UserEntity> implements IUs
 			where: { id: userId },
 			relations: ['roles'],
 		});
-		if (!user) return;
+		if (!user) throw new NotFoundException(`User with ID ${userId} does not exist`);
 		if (user.roles?.some(role => role.name === RoleName.INSTRUCTOR)) return;
 		await this.assignRoles(userId, [RoleName.INSTRUCTOR]);
 	}

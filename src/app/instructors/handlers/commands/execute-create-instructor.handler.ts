@@ -130,6 +130,9 @@ export class CreateInstructorHandler extends ApplicationCommandHandler<
 			return createdInstructor;
 		} catch (error: unknown) {
 			if (error instanceof HttpException) {
+				this.event.publish(
+					new InstructorProfileCreationFailedEvent(userId, error.message, lang),
+				);
 				throw error;
 			}
 			const err = error as { message?: string; code?: string; stack?: string };
