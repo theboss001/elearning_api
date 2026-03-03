@@ -95,7 +95,7 @@ jobs:
   dependency-check:
     name: Dependency Review
     runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request'
+    if: false  # Disabled - requires GitHub Advanced Security for private repos
     permissions:
       contents: read
       pull-requests: write
