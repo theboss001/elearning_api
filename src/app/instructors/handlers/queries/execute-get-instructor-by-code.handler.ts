@@ -3,7 +3,6 @@ import { Logger, InternalServerErrorException, NotFoundException } from '@nestjs
 import { GetInstructorByCodeQuery } from '../../queries/get-instructor-by-code.query';
 import { InstructorsRepository } from '@repositories/instructors-repository';
 import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
-import { InstructorErrorCodes, InstructorTranslationKeys } from '@utils/instructor-constants';
 
 @QueryHandler(GetInstructorByCodeQuery)
 export class GetInstructorByCodeHandler implements IQueryHandler<GetInstructorByCodeQuery> {
@@ -12,7 +11,7 @@ export class GetInstructorByCodeHandler implements IQueryHandler<GetInstructorBy
 	constructor(private readonly instructorsRepository: InstructorsRepository) {}
 
 	async execute(query: GetInstructorByCodeQuery): Promise<InstructorProfileEntity> {
-		const { instructorCode, lang } = query;
+		const { instructorCode } = query;
 
 		try {
 			this.logger.log(`Retrieving instructor with code: ${instructorCode}`);

@@ -122,10 +122,9 @@ export class UsersProfileController {
 	@ApiResponse({ status: 500, description: 'Internal server error' })
 	async getUserWithAllRelations(
 		@Param('id') userId: string,
-		@CurrentLanguage() lang?: string,
 		@CurrentAuth() auth?: AuthContext,
 	): Promise<UserEntity | null> {
-		const query = new GetUserWithAllRelationsQuery(userId, lang, auth);
+		const query = new GetUserWithAllRelationsQuery(userId, auth);
 		return this.queryBus.execute(query);
 	}
 

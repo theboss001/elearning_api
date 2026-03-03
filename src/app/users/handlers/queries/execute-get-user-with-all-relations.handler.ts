@@ -1,9 +1,9 @@
+import { GetUserWithAllRelationsQuery } from '@app/users/queries';
+import { UserEntity } from '@entities/user.entity';
+import { Logger, NotFoundException, InternalServerErrorException } from '@nestjs/common';
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
-import { Logger, InternalServerErrorException, NotFoundException } from '@nestjs/common';
-import { GetUserWithAllRelationsQuery } from '../../queries/get-user-with-all-relations.query';
 import { UserRepository } from '@repositories/user-repository';
 import { assertAdminAccess } from '@utils/auth/authorization.util';
-import { UserEntity } from '@entities/user.entity';
 
 @QueryHandler(GetUserWithAllRelationsQuery)
 export class GetUserWithAllRelationsHandler implements IQueryHandler<
@@ -15,14 +15,13 @@ export class GetUserWithAllRelationsHandler implements IQueryHandler<
 	constructor(private readonly userRepository: UserRepository) {}
 
 	async execute(query: GetUserWithAllRelationsQuery): Promise<UserEntity | null> {
-		const { userId, lang, authContext } = query;
+		const { userId, authContext } = query;
 
 		assertAdminAccess(authContext);
 
 		this.logger.log(`Getting user with all relations for ID: ${userId}`);
 
 		try {
-			// Check if user exists first
 			const user = await this.userRepository.findById(userId);
 			if (!user) {
 				this.logger.warn(`User with ID ${userId} not found`);
