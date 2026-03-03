@@ -1,5 +1,5 @@
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
-import { Logger, InternalServerErrorException} from '@nestjs/common';
+import { Logger, InternalServerErrorException } from '@nestjs/common';
 import { GetInstructorsByLanguageQuery } from '../../queries/get-instructors-by-language.query';
 import { InstructorsRepository } from '@repositories/instructors-repository';
 import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
@@ -9,9 +9,7 @@ import { PaginatedResult } from '@repositories/typeorm-repository';
 export class GetInstructorsByLanguageHandler implements IQueryHandler<GetInstructorsByLanguageQuery> {
 	private readonly logger = new Logger(GetInstructorsByLanguageHandler.name);
 
-	constructor(
-		private readonly instructorsRepository: InstructorsRepository,
-	) {}
+	constructor(private readonly instructorsRepository: InstructorsRepository) {}
 
 	async execute(
 		query: GetInstructorsByLanguageQuery,

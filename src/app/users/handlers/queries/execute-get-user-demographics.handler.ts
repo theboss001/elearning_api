@@ -1,5 +1,5 @@
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
-import { Logger, InternalServerErrorException} from '@nestjs/common';
+import { Logger, InternalServerErrorException } from '@nestjs/common';
 import { GetUserDemographicsQuery } from '../../queries/get-user-demographics.query';
 import { UserRepository } from '@repositories/user-repository';
 import { assertAdminAccess } from '@utils/auth/authorization.util';
@@ -12,9 +12,7 @@ export class GetUserDemographicsHandler implements IQueryHandler<
 > {
 	private readonly logger = new Logger(GetUserDemographicsHandler.name);
 
-	constructor(
-		private readonly userRepository: UserRepository,
-	) {}
+	constructor(private readonly userRepository: UserRepository) {}
 
 	async execute(query: GetUserDemographicsQuery): Promise<DemographicsStats> {
 		const { lang, authContext } = query;

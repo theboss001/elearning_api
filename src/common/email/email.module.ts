@@ -15,12 +15,7 @@ const commandsHandlers = [
 const queriesHandlers = [];
 
 @Module({
-	imports: [
-		EnvironmentConfigModule,
-		AppTranslationModule,
-		AppJwtModule,
-		CqrsModule.forRoot(),
-	],
+	imports: [EnvironmentConfigModule, AppTranslationModule, AppJwtModule, CqrsModule.forRoot()],
 	providers: [ResendEmailService, ...commandsHandlers, ...queriesHandlers],
 	exports: [ResendEmailService],
 })

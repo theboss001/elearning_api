@@ -1,5 +1,5 @@
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
-import { Logger, InternalServerErrorException} from '@nestjs/common';
+import { Logger, InternalServerErrorException } from '@nestjs/common';
 import { GetInstructorsByBadgeQuery } from '../../queries/get-instructors-by-badge.query';
 import { InstructorsRepository } from '@repositories/instructors-repository';
 import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
@@ -8,9 +8,7 @@ import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
 export class GetInstructorsByBadgeHandler implements IQueryHandler<GetInstructorsByBadgeQuery> {
 	private readonly logger = new Logger(GetInstructorsByBadgeHandler.name);
 
-	constructor(
-		private readonly instructorsRepository: InstructorsRepository,
-	) {}
+	constructor(private readonly instructorsRepository: InstructorsRepository) {}
 
 	async execute(query: GetInstructorsByBadgeQuery): Promise<InstructorProfileEntity[]> {
 		const { badgeId, lang } = query;

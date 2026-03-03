@@ -1,5 +1,5 @@
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
-import { Logger, InternalServerErrorException} from '@nestjs/common';
+import { Logger, InternalServerErrorException } from '@nestjs/common';
 import { GetUserByEmailQuery } from '../../queries/get-user-by-email.query';
 import { UserRepository } from '@repositories/user-repository';
 import { assertAdminAccess } from '@utils/auth/authorization.util';
@@ -12,9 +12,7 @@ export class GetUserByEmailHandler implements IQueryHandler<
 > {
 	private readonly logger = new Logger(GetUserByEmailHandler.name);
 
-	constructor(
-		private readonly userRepository: UserRepository,
-	) {}
+	constructor(private readonly userRepository: UserRepository) {}
 
 	async execute(query: GetUserByEmailQuery): Promise<UserEntity | null> {
 		const { email, includePassword, lang, authContext } = query;

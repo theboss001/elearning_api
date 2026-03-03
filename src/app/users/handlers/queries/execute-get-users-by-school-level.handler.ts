@@ -1,5 +1,5 @@
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
-import { Logger, InternalServerErrorException} from '@nestjs/common';
+import { Logger, InternalServerErrorException } from '@nestjs/common';
 import { GetUsersBySchoolLevelQuery } from '../../queries/get-users-by-school-level.query';
 import { UserRepository } from '@repositories/user-repository';
 import { assertAdminAccess } from '@utils/auth/authorization.util';
@@ -12,9 +12,7 @@ export class GetUsersBySchoolLevelHandler implements IQueryHandler<
 > {
 	private readonly logger = new Logger(GetUsersBySchoolLevelHandler.name);
 
-	constructor(
-		private readonly userRepository: UserRepository,
-	) {}
+	constructor(private readonly userRepository: UserRepository) {}
 
 	async execute(query: GetUsersBySchoolLevelQuery): Promise<UserEntity[]> {
 		const { schoolLevel, lang, authContext } = query;

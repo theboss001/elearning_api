@@ -1,5 +1,5 @@
 import { CommandHandler, EventBus } from '@nestjs/cqrs';
-import { Logger, ConflictException, NotFoundException} from '@nestjs/common';
+import { Logger, ConflictException, NotFoundException } from '@nestjs/common';
 import { FollowInstructorCommand } from '../../commands/execute-follow-instructor.command';
 import { AppTranslationService } from '@services/i18n/app-translation.service';
 import { InstructorErrorCodes, InstructorTranslationKeys } from '@utils/instructor-constants';

@@ -1,5 +1,5 @@
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
-import { Logger, InternalServerErrorException} from '@nestjs/common';
+import { Logger, InternalServerErrorException } from '@nestjs/common';
 import { GetTopPerformersQuery } from '../../queries/get-top-performers.query';
 import { UserRepository } from '@repositories/user-repository';
 import { assertAdminAccess } from '@utils/auth/authorization.util';
@@ -9,9 +9,7 @@ import { UserEntity } from '@entities/user.entity';
 export class GetTopPerformersHandler implements IQueryHandler<GetTopPerformersQuery, UserEntity[]> {
 	private readonly logger = new Logger(GetTopPerformersHandler.name);
 
-	constructor(
-		private readonly userRepository: UserRepository,
-	) {}
+	constructor(private readonly userRepository: UserRepository) {}
 
 	async execute(query: GetTopPerformersQuery): Promise<UserEntity[]> {
 		const { limit, lang, authContext } = query;

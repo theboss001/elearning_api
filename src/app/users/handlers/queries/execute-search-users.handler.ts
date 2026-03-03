@@ -1,5 +1,5 @@
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
-import { Logger, InternalServerErrorException} from '@nestjs/common';
+import { Logger, InternalServerErrorException } from '@nestjs/common';
 import { SearchUsersQuery } from '../../queries/search-users.query';
 import { UserRepository } from '@repositories/user-repository';
 import { assertAdminAccess } from '@utils/auth/authorization.util';
@@ -9,9 +9,7 @@ import { UserEntity } from '@entities/user.entity';
 export class SearchUsersHandler implements IQueryHandler<SearchUsersQuery, UserEntity[]> {
 	private readonly logger = new Logger(SearchUsersHandler.name);
 
-	constructor(
-		private readonly userRepository: UserRepository,
-	) {}
+	constructor(private readonly userRepository: UserRepository) {}
 
 	async execute(query: SearchUsersQuery): Promise<UserEntity[]> {
 		const { searchTerm, options, lang, authContext } = query;

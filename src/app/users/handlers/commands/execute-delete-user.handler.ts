@@ -1,5 +1,5 @@
 import { CommandHandler } from '@nestjs/cqrs';
-import { Logger, NotFoundException} from '@nestjs/common';
+import { Logger, NotFoundException } from '@nestjs/common';
 import { DeleteUserCommand } from '../../commands/delete-user.command';
 import { assertAdminAccess } from '@utils/auth/authorization.util';
 import { ApplicationCommandHandler } from '@common/commands/application-command';
@@ -9,9 +9,7 @@ import { UnitOfWork } from '@repositories/unit-of-work';
 export class DeleteUserHandler extends ApplicationCommandHandler<DeleteUserCommand, void> {
 	private readonly logger = new Logger(DeleteUserHandler.name);
 
-	constructor(
-		unitOfWork: UnitOfWork,
-	) {
+	constructor(unitOfWork: UnitOfWork) {
 		super(unitOfWork);
 	}
 

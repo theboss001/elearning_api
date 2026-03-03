@@ -1,5 +1,5 @@
 import { CommandHandler } from '@nestjs/cqrs';
-import { Logger, ConflictException, NotFoundException} from '@nestjs/common';
+import { Logger, ConflictException, NotFoundException } from '@nestjs/common';
 import { UpdateUserCommand } from '../../commands/update-user.command';
 import { SubscriptionStatusEnum } from '@enums/entities-enums';
 import { assertAdminAccess } from '@utils/auth/authorization.util';
@@ -10,9 +10,7 @@ import { UnitOfWork } from '@repositories/unit-of-work';
 export class UpdateUserHandler extends ApplicationCommandHandler<UpdateUserCommand, void> {
 	private readonly logger = new Logger(UpdateUserHandler.name);
 
-	constructor(
-		unitOfWork: UnitOfWork,
-	) {
+	constructor(unitOfWork: UnitOfWork) {
 		super(unitOfWork);
 	}
 

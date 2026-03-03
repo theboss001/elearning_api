@@ -1,16 +1,14 @@
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
 import { GetInstructorStatisticsQuery } from '../../queries/get-instructor-statistics.query';
 import { InstructorsRepository } from '@repositories/instructors-repository';
-import { Logger, InternalServerErrorException} from '@nestjs/common';
+import { Logger, InternalServerErrorException } from '@nestjs/common';
 import { InstructorStatisticsDto } from '../../dto/instructor-statistics.dto';
 
 @QueryHandler(GetInstructorStatisticsQuery)
 export class GetInstructorStatisticsHandler implements IQueryHandler<GetInstructorStatisticsQuery> {
 	private readonly logger = new Logger(GetInstructorStatisticsHandler.name);
 
-	constructor(
-		private readonly instructorsRepository: InstructorsRepository,
-	) {}
+	constructor(private readonly instructorsRepository: InstructorsRepository) {}
 
 	async execute(query: GetInstructorStatisticsQuery): Promise<InstructorStatisticsDto> {
 		const { lang } = query;

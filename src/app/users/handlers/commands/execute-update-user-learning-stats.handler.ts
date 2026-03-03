@@ -1,5 +1,5 @@
 import { CommandHandler } from '@nestjs/cqrs';
-import { Logger, NotFoundException} from '@nestjs/common';
+import { Logger, NotFoundException } from '@nestjs/common';
 import { UpdateUserLearningStatsCommand } from '../../commands/update-user-learning-stats.command';
 import { assertAdminAccess } from '@utils/auth/authorization.util';
 import { ApplicationCommandHandler } from '@common/commands/application-command';
@@ -12,9 +12,7 @@ export class UpdateUserLearningStatsHandler extends ApplicationCommandHandler<
 > {
 	private readonly logger = new Logger(UpdateUserLearningStatsHandler.name);
 
-	constructor(
-		unitOfWork: UnitOfWork,
-	) {
+	constructor(unitOfWork: UnitOfWork) {
 		super(unitOfWork);
 	}
 

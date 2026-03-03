@@ -1,5 +1,5 @@
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
-import { Logger, NotFoundException} from '@nestjs/common';
+import { Logger, NotFoundException } from '@nestjs/common';
 import { GetInstructorFollowersQuery } from '../../queries/get-instructor-followers.query';
 import { InstructorsRepository } from '@repositories/instructors-repository';
 import { InstructorErrorCodes, InstructorTranslationKeys } from '@utils/instructor-constants';
@@ -9,9 +9,7 @@ import { UserEntity } from '@entities/user.entity';
 export class GetInstructorFollowersHandler implements IQueryHandler<GetInstructorFollowersQuery> {
 	private readonly logger = new Logger(GetInstructorFollowersHandler.name);
 
-	constructor(
-		private readonly instructorsRepository: InstructorsRepository,
-	) {}
+	constructor(private readonly instructorsRepository: InstructorsRepository) {}
 
 	async execute(query: GetInstructorFollowersQuery): Promise<UserEntity[]> {
 		const { instructorId, lang } = query;

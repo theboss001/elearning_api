@@ -1,5 +1,5 @@
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
-import { Logger, InternalServerErrorException} from '@nestjs/common';
+import { Logger, InternalServerErrorException } from '@nestjs/common';
 import { GetInactiveUsersQuery } from '../../queries/get-inactive-users.query';
 import { UserRepository } from '@repositories/user-repository';
 import { assertAdminAccess } from '@utils/auth/authorization.util';
@@ -9,9 +9,7 @@ import { UserEntity } from '@entities/user.entity';
 export class GetInactiveUsersHandler implements IQueryHandler<GetInactiveUsersQuery, UserEntity[]> {
 	private readonly logger = new Logger(GetInactiveUsersHandler.name);
 
-	constructor(
-		private readonly userRepository: UserRepository,
-	) {}
+	constructor(private readonly userRepository: UserRepository) {}
 
 	async execute(query: GetInactiveUsersQuery): Promise<UserEntity[]> {
 		const { daysSinceLastActive, lang, authContext } = query;

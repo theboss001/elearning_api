@@ -1,5 +1,5 @@
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
-import { Logger, InternalServerErrorException} from '@nestjs/common';
+import { Logger, InternalServerErrorException } from '@nestjs/common';
 import { GetAllUsersQuery } from '../../queries/get-all-users.query';
 import { UserRepository } from '@repositories/user-repository';
 import { assertAdminAccess } from '@utils/auth/authorization.util';
@@ -9,9 +9,7 @@ import { UserEntity } from '@entities/user.entity';
 export class GetAllUsersHandler implements IQueryHandler<GetAllUsersQuery, UserEntity[] | any> {
 	private readonly logger = new Logger(GetAllUsersHandler.name);
 
-	constructor(
-		private readonly userRepository: UserRepository,
-	) {}
+	constructor(private readonly userRepository: UserRepository) {}
 
 	async execute(query: GetAllUsersQuery): Promise<UserEntity[]> {
 		const { options, lang, authContext } = query;

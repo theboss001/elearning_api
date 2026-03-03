@@ -1,5 +1,5 @@
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
-import { Logger, InternalServerErrorException, BadRequestException} from '@nestjs/common';
+import { Logger, InternalServerErrorException, BadRequestException } from '@nestjs/common';
 import { GetUserReferralStatsQuery } from '../../queries/get-user-referral-stats.query';
 import { UserRepository } from '@repositories/user-repository';
 import { assertAdminAccess } from '@utils/auth/authorization.util';
@@ -12,9 +12,7 @@ export class GetUserReferralStatsHandler implements IQueryHandler<
 > {
 	private readonly logger = new Logger(GetUserReferralStatsHandler.name);
 
-	constructor(
-		private readonly userRepository: UserRepository,
-	) {}
+	constructor(private readonly userRepository: UserRepository) {}
 
 	async execute(query: GetUserReferralStatsQuery): Promise<ReferralStats> {
 		const { userId, lang, authContext } = query;

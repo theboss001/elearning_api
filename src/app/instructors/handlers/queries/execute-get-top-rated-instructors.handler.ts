@@ -2,15 +2,13 @@ import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
 import { GetTopRatedInstructorsQuery } from '../../queries/get-top-rated-instructors.query';
 import { InstructorsRepository } from '@repositories/instructors-repository';
 import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
-import { Logger, NotFoundException} from '@nestjs/common';
+import { Logger, NotFoundException } from '@nestjs/common';
 import { InstructorErrorCodes, InstructorTranslationKeys } from '@utils/instructor-constants';
 
 @QueryHandler(GetTopRatedInstructorsQuery)
 export class GetTopRatedInstructorsHandler implements IQueryHandler<GetTopRatedInstructorsQuery> {
 	private readonly logger = new Logger(GetTopRatedInstructorsHandler.name);
-	constructor(
-		private readonly instructorsRepository: InstructorsRepository,
-	) {}
+	constructor(private readonly instructorsRepository: InstructorsRepository) {}
 
 	async execute(query: GetTopRatedInstructorsQuery): Promise<InstructorProfileEntity[]> {
 		const limit = query.pagination?.limit || 10;

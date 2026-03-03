@@ -1,5 +1,5 @@
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
-import { Logger, InternalServerErrorException} from '@nestjs/common';
+import { Logger, InternalServerErrorException } from '@nestjs/common';
 import { GetUsersByCountryQuery } from '../../queries/get-users-by-country.query';
 import { UserRepository } from '@repositories/user-repository';
 import { assertAdminAccess } from '@utils/auth/authorization.util';
@@ -12,9 +12,7 @@ export class GetUsersByCountryHandler implements IQueryHandler<
 > {
 	private readonly logger = new Logger(GetUsersByCountryHandler.name);
 
-	constructor(
-		private readonly userRepository: UserRepository,
-	) {}
+	constructor(private readonly userRepository: UserRepository) {}
 
 	async execute(query: GetUsersByCountryQuery): Promise<UserEntity[]> {
 		const { countryId, lang, authContext } = query;

@@ -1,5 +1,5 @@
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
-import { Logger, InternalServerErrorException} from '@nestjs/common';
+import { Logger, InternalServerErrorException } from '@nestjs/common';
 import { GetUserWithCertificatesQuery } from '../../queries/get-user-with-certificates.query';
 import { UserRepository } from '@repositories/user-repository';
 import { assertAdminAccess } from '@utils/auth/authorization.util';
@@ -12,9 +12,7 @@ export class GetUserWithCertificatesHandler implements IQueryHandler<
 > {
 	private readonly logger = new Logger(GetUserWithCertificatesHandler.name);
 
-	constructor(
-		private readonly userRepository: UserRepository,
-	) {}
+	constructor(private readonly userRepository: UserRepository) {}
 
 	async execute(query: GetUserWithCertificatesQuery): Promise<UserEntity | null> {
 		const { userId, lang, authContext } = query;

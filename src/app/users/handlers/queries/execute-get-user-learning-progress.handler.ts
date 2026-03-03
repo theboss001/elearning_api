@@ -1,5 +1,5 @@
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
-import { Logger, NotFoundException} from '@nestjs/common';
+import { Logger, NotFoundException } from '@nestjs/common';
 import { GetUserLearningProgressQuery } from '../../queries/get-user-learning-progress.query';
 import { UserRepository } from '@repositories/user-repository';
 import { assertAdminAccess } from '@utils/auth/authorization.util';
@@ -12,9 +12,7 @@ export class GetUserLearningProgressHandler implements IQueryHandler<
 > {
 	private readonly logger = new Logger(GetUserLearningProgressHandler.name);
 
-	constructor(
-		private readonly userRepository: UserRepository,
-	) {}
+	constructor(private readonly userRepository: UserRepository) {}
 
 	async execute(query: GetUserLearningProgressQuery): Promise<LearningProgress> {
 		const { userId, lang, authContext } = query;

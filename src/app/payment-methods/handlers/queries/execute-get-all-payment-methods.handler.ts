@@ -3,14 +3,12 @@ import { GetAllPaymentMethodsQuery } from '../../queries/get-all-payment-methods
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
 import { PaymentMethodsRepository } from '@repositories/payment-methods-repository';
 import { PaginatedResult } from '@repositories/typeorm-repository';
-import { Logger, NotFoundException} from '@nestjs/common';
+import { Logger, NotFoundException } from '@nestjs/common';
 
 @QueryHandler(GetAllPaymentMethodsQuery)
 export class GetAllPaymentMethodsHandler implements IQueryHandler<GetAllPaymentMethodsQuery> {
 	private readonly logger: Logger = new Logger(GetAllPaymentMethodsHandler.name);
-	constructor(
-		private readonly paymentMethodsRepository: PaymentMethodsRepository,
-	) {}
+	constructor(private readonly paymentMethodsRepository: PaymentMethodsRepository) {}
 
 	async execute(
 		query: GetAllPaymentMethodsQuery,
