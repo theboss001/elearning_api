@@ -153,10 +153,7 @@ export class PaymentMethodsRepository
 	/**
 	 * Remove association between payment method and country
 	 */
-	async removePaymentMethodFromCountry(
-		paymentMethodId: string,
-		countryId: string,
-	): Promise<void> {
+	async removePaymentMethodFromCountry(paymentMethodId: string, countryId: string): Promise<void> {
 		await this.countryPaymentMethodsRepository.delete({
 			paymentMethodId,
 			countryId,

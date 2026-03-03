@@ -16,8 +16,6 @@ export const CurrentLanguage = createParamDecorator(
 		const queryLang = request?.query?.lang ?? null;
 		//default to 'en' if no lang is found
 
-		return (queryLang || requestLang || cookieLang || headerLang || 'en')
-			.slice(0, 2)
-			.toLowerCase();
+		return (queryLang || requestLang || cookieLang || headerLang || 'en').slice(0, 2).toLowerCase();
 	},
 );

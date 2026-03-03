@@ -52,10 +52,7 @@ export class ResendEmailService extends BaseEmail {
 		this.client = new Resend(this.apiKey);
 	}
 
-	async send(
-		_options: EmailRecipientOptions,
-		extraArgs?: Record<string, unknown>,
-	): Promise<void> {
+	async send(_options: EmailRecipientOptions, extraArgs?: Record<string, unknown>): Promise<void> {
 		// Validation
 		if (!_options.to) {
 			this.logger.error('The "to" address is missing to send the Email');

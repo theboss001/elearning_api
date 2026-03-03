@@ -37,10 +37,7 @@ export class GetInstructorStatisticsHandler implements IQueryHandler<GetInstruct
 			);
 			return mappedStats;
 		} catch (error) {
-			this.logger.error(
-				`Error fetching instructor statistics: ${error.message}`,
-				error.stack,
-			);
+			this.logger.error(`Error fetching instructor statistics: ${error.message}`, error.stack);
 			throw new InternalServerErrorException('Failed to get instructor statistics');
 		}
 	}

@@ -282,7 +282,9 @@ export class InstructorProfileEntity extends ApplicationEntity {
 	})
 	onboardingCompleted: boolean;
 
-	@OneToOne(() => UserEntity, user => user.instructorProfile, { onDelete: 'CASCADE' })
+	@OneToOne(() => UserEntity, user => user.instructorProfile, {
+		onDelete: 'CASCADE',
+	})
 	@JoinColumn({
 		name: 'user_id',
 		referencedColumnName: 'id',

@@ -72,10 +72,7 @@ export class ApiKeyGuard implements CanActivate {
 				permissions: apiKeyEntity.permissions,
 			});
 
-			await this.apiKeyRepository.updateLastUsed(
-				apiKeyEntity.id,
-				this.extractClientIp(request),
-			);
+			await this.apiKeyRepository.updateLastUsed(apiKeyEntity.id, this.extractClientIp(request));
 
 			return true;
 		} catch (error) {
@@ -120,7 +117,12 @@ export class ApiKeyGuard implements CanActivate {
 
 	private attachServiceToRequest(
 		request: Request,
-		service: { id?: string; name: string; type: ServiceType; permissions?: string[] },
+		service: {
+			id?: string;
+			name: string;
+			type: ServiceType;
+			permissions?: string[];
+		},
 	): void {
 		request['service'] = service;
 	}

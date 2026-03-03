@@ -65,9 +65,7 @@ export class CreateUserHandler extends ApplicationCommandHandler<
 		if (userData.user.userName) {
 			const existingByUsername = await userRepo.findByUserName(userData.user.userName);
 			if (existingByUsername) {
-				throw new ConflictException(
-					`User with username ${userData.user.userName} already exists`,
-				);
+				throw new ConflictException(`User with username ${userData.user.userName} already exists`);
 			}
 		}
 
@@ -88,8 +86,14 @@ export class CreateUserHandler extends ApplicationCommandHandler<
 			);
 		}
 
-		const userWithCountry = await userRepo.findById(user.id, { relations: ['country'] });
-		const payload = { sub: user.id, email: user.email, role: RoleName.STUDENT };
+		const userWithCountry = await userRepo.findById(user.id, {
+			relations: ['country'],
+		});
+		const payload = {
+			sub: user.id,
+			email: user.email,
+			role: RoleName.STUDENT,
+		};
 		const accessToken = await this.jwtService.generateAccessToken(payload);
 		const refreshToken = await this.jwtService.generateRefreshToken(payload);
 

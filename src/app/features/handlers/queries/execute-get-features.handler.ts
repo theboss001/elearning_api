@@ -47,12 +47,9 @@ export class GetFeaturesHandler implements IQueryHandler<
 		}
 
 		if (scope && enabled !== undefined) {
-			(
-				await this.featuresRepository.getFeaturesByScopeAndEnabled(
-					scope as ScopeEnum,
-					enabled,
-				)
-			).map(f => (map[f.key] = this.convert(f)));
+			(await this.featuresRepository.getFeaturesByScopeAndEnabled(scope as ScopeEnum, enabled)).map(
+				f => (map[f.key] = this.convert(f)),
+			);
 		}
 
 		if (scope && state) {

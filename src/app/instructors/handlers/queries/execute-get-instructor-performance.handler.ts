@@ -18,13 +18,10 @@ export class GetInstructorPerformanceHandler implements IQueryHandler<
 
 		this.logger.log(`Fetching performance metrics for instructor ${instructorId}`);
 
-		const instructor =
-			await this.instructorsRepository.getInstructorPerformanceById(instructorId);
+		const instructor = await this.instructorsRepository.getInstructorPerformanceById(instructorId);
 
 		if (!instructor) {
-			this.logger.warn(
-				`Instructor ${instructorId} not found when requesting performance metrics`,
-			);
+			this.logger.warn(`Instructor ${instructorId} not found when requesting performance metrics`);
 			throw new NotFoundException(`Instructor with ID ${instructorId} not found`);
 		}
 

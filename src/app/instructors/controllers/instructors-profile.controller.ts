@@ -113,7 +113,9 @@ export class InstructorsProfileController {
 		summary: 'Get my students',
 		description: 'Retrieves all students enrolled in the instructor courses.',
 	})
-	@ApiOkResponse({ description: 'Instructor students retrieved successfully' })
+	@ApiOkResponse({
+		description: 'Instructor students retrieved successfully',
+	})
 	async getMyStudents(@CurrentAuth() auth: AuthContext, @CurrentLanguage() lang?: string) {
 		const instructorId = auth.instructorProfileId ?? auth.actorId;
 		return this.queryBus.execute(new GetInstructorStudentsQuery(instructorId, lang));
@@ -124,7 +126,9 @@ export class InstructorsProfileController {
 		summary: 'Get my followers',
 		description: 'Retrieves all users following the instructor.',
 	})
-	@ApiOkResponse({ description: 'Instructor followers retrieved successfully' })
+	@ApiOkResponse({
+		description: 'Instructor followers retrieved successfully',
+	})
 	async getMyFollowers(@CurrentAuth() auth: AuthContext, @CurrentLanguage() lang?: string) {
 		const instructorId = auth.instructorProfileId ?? auth.actorId;
 		return this.queryBus.execute(new GetInstructorFollowersQuery(instructorId, lang));

@@ -15,8 +15,7 @@ export class GetInstructorFullProfileHandler implements IQueryHandler<GetInstruc
 		const { instructorCode, lang } = query;
 
 		this.logger.log(`Retrieving full profile for instructor with code: ${instructorCode}`);
-		const instructor =
-			await this.instructorsRepository.getInstructorFullProfile(instructorCode);
+		const instructor = await this.instructorsRepository.getInstructorFullProfile(instructorCode);
 
 		if (!instructor) {
 			this.logger.warn(`Instructor with code ${instructorCode} not found`);

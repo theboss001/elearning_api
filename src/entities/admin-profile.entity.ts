@@ -13,7 +13,12 @@ export class AdminProfileEntity extends ApplicationEntity {
 	@Column({ name: 'last_name', type: 'varchar', length: 255 })
 	lastName: string;
 
-	@Column({ name: 'phone_number', type: 'varchar', length: 20, nullable: true })
+	@Column({
+		name: 'phone_number',
+		type: 'varchar',
+		length: 20,
+		nullable: true,
+	})
 	phoneNumber?: string;
 
 	@Column({
@@ -27,13 +32,20 @@ export class AdminProfileEntity extends ApplicationEntity {
 	@Column({ name: 'job_title', type: 'varchar', length: 100, nullable: true })
 	jobTitle?: string;
 
-	@Column({ name: 'department', type: 'varchar', length: 100, nullable: true })
+	@Column({
+		name: 'department',
+		type: 'varchar',
+		length: 100,
+		nullable: true,
+	})
 	department?: string;
 
 	@Column({ name: 'metadata', type: 'jsonb', nullable: true })
 	metadata?: Record<string, unknown>;
 
-	@OneToOne(() => UserEntity, user => user.adminProfile, { onDelete: 'CASCADE' })
+	@OneToOne(() => UserEntity, user => user.adminProfile, {
+		onDelete: 'CASCADE',
+	})
 	@JoinColumn({
 		name: 'user_id',
 		referencedColumnName: 'id',

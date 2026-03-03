@@ -259,10 +259,9 @@ describe('CountriesRepository', () => {
 			});
 
 			expect(result).toEqual(mockCountries);
-			expect(mockQueryBuilder.andWhere).toHaveBeenCalledWith(
-				'country.continent = :continent',
-				{ continent: 'Europe' },
-			);
+			expect(mockQueryBuilder.andWhere).toHaveBeenCalledWith('country.continent = :continent', {
+				continent: 'Europe',
+			});
 		});
 
 		it('should return paginated results', async () => {

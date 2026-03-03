@@ -65,12 +65,9 @@ export class FeaturesRepository
 			}
 
 			if (filters.search) {
-				queryBuilder.andWhere(
-					'(feature.key ILIKE :search OR feature.description ILIKE :search)',
-					{
-						search: `%${filters.search}%`,
-					},
-				);
+				queryBuilder.andWhere('(feature.key ILIKE :search OR feature.description ILIKE :search)', {
+					search: `%${filters.search}%`,
+				});
 			}
 		}
 
@@ -145,10 +142,7 @@ export class FeaturesRepository
 	/**
 	 * Get features by scope and enabled status
 	 */
-	async getFeaturesByScopeAndEnabled(
-		scope: ScopeEnum,
-		enabled: boolean,
-	): Promise<FeatureEntity[]> {
+	async getFeaturesByScopeAndEnabled(scope: ScopeEnum, enabled: boolean): Promise<FeatureEntity[]> {
 		return await this.findBy({ scope, enabled } as FindOptionsWhere<FeatureEntity>, {
 			order: { key: 'ASC' },
 		});

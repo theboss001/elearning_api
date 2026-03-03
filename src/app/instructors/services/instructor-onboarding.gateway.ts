@@ -66,9 +66,7 @@ export class InstructorOnboardingGateway {
 	resolve(userId: string, instructor: InstructorProfileEntity): void {
 		const pending = this.pending.get(userId);
 		if (!pending) {
-			this.logger.warn(
-				`No pending instructor onboarding promise to resolve for user ${userId}`,
-			);
+			this.logger.warn(`No pending instructor onboarding promise to resolve for user ${userId}`);
 			return;
 		}
 
@@ -78,9 +76,7 @@ export class InstructorOnboardingGateway {
 	reject(userId: string, error: Error): void {
 		const pending = this.pending.get(userId);
 		if (!pending) {
-			this.logger.warn(
-				`No pending instructor onboarding promise to reject for user ${userId}`,
-			);
+			this.logger.warn(`No pending instructor onboarding promise to reject for user ${userId}`);
 			return;
 		}
 

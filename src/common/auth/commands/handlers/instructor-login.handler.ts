@@ -38,35 +38,29 @@ export class InstructorLogInHandler implements ICommandHandler<
 		this.logger.log(`Authenticating instructor`);
 
 		try {
-			const instructorProfile = await this.instructorsRepository.findByEmailOrContactEmail(
-				email,
-				{
-					loadRelations: true,
-				},
-			);
+			const instructorProfile = await this.instructorsRepository.findByEmailOrContactEmail(email, {
+				loadRelations: true,
+			});
 
 			const user = instructorProfile?.user;
 
 			if (!user || !instructorProfile) {
 				this.logger.warn(`Instructor account with identifier ${email} not found`);
 				return {
-					message: await this.translationService.translate(
-						'common.instructors.notFound',
-						{
-							lang,
-							args: { email },
-						},
-					),
+					message: await this.translationService.translate('common.instructors.notFound', {
+						lang,
+						args: { email },
+					}),
 					statusCode: 404,
 				};
 			}
 
 			if (!user.roles?.some(role => role.name === RoleName.INSTRUCTOR)) {
 				return {
-					message: await this.translationService.translate(
-						'common.instructors.notFound',
-						{ lang, args: { email } },
-					),
+					message: await this.translationService.translate('common.instructors.notFound', {
+						lang,
+						args: { email },
+					}),
 					statusCode: 404,
 				};
 			}
@@ -91,23 +85,22 @@ export class InstructorLogInHandler implements ICommandHandler<
 				return {
 					message: await this.translationService.translate(messageKey, {
 						lang,
-						args: { instructorCode: instructorProfile.instructorCode ?? '' },
+						args: {
+							instructorCode: instructorProfile.instructorCode ?? '',
+						},
 					}),
 					statusCode: 403,
 				};
 			}
 
-			if (
-				instructorProfile.verificationStatus !== InstructorVerificationStatusEnum.VERIFIED
-			) {
+			if (instructorProfile.verificationStatus !== InstructorVerificationStatusEnum.VERIFIED) {
 				return {
-					message: await this.translationService.translate(
-						'common.instructors.notVerified',
-						{
-							lang,
-							args: { instructorCode: instructorProfile.instructorCode ?? '' },
+					message: await this.translationService.translate('common.instructors.notVerified', {
+						lang,
+						args: {
+							instructorCode: instructorProfile.instructorCode ?? '',
 						},
-					),
+					}),
 					statusCode: 403,
 				};
 			}
@@ -147,7 +140,9 @@ export class InstructorLogInHandler implements ICommandHandler<
 	private sanitize(instructor: InstructorProfileEntity, user: UserEntity): IInstructor {
 		const sanitizedUser = { ...(user as Partial<UserEntity>) };
 		delete sanitizedUser.password;
-		const instructorCopy = { ...(instructor as Partial<InstructorProfileEntity>) };
+		const instructorCopy = {
+			...(instructor as Partial<InstructorProfileEntity>),
+		};
 		delete instructorCopy.user;
 		return {
 			...(instructorCopy as IInstructor),

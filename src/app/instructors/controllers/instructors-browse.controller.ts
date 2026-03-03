@@ -58,8 +58,18 @@ export class InstructorsBrowseController {
 		type: InstructorPaginatedResponseDto,
 	})
 	@ApiBadRequestResponse({ description: 'Invalid query parameters' })
-	@ApiQuery({ name: 'page', required: false, description: 'Page number', example: 1 })
-	@ApiQuery({ name: 'limit', required: false, description: 'Items per page', example: 10 })
+	@ApiQuery({
+		name: 'page',
+		required: false,
+		description: 'Page number',
+		example: 1,
+	})
+	@ApiQuery({
+		name: 'limit',
+		required: false,
+		description: 'Items per page',
+		example: 10,
+	})
 	@ApiQuery({
 		name: 'status',
 		required: false,
@@ -93,10 +103,14 @@ export class InstructorsBrowseController {
 	@Get('search')
 	@ApiOperation({
 		summary: 'Search instructors',
-		description:
-			'Search instructors by name, bio, expertise area, or title with result limitation',
+		description: 'Search instructors by name, bio, expertise area, or title with result limitation',
 	})
-	@ApiQuery({ name: 'q', description: 'Search term', example: 'John Doe', required: true })
+	@ApiQuery({
+		name: 'q',
+		description: 'Search term',
+		example: 'John Doe',
+		required: true,
+	})
 	@ApiQuery({
 		name: 'limit',
 		description: 'Maximum number of results',
@@ -174,7 +188,12 @@ export class InstructorsBrowseController {
 		description: 'Instructors retrieved successfully',
 		type: InstructorPaginatedResponseDto,
 	})
-	@ApiQuery({ name: 'page', required: false, description: 'Page number', example: 1 })
+	@ApiQuery({
+		name: 'page',
+		required: false,
+		description: 'Page number',
+		example: 1,
+	})
 	@ApiQuery({
 		name: 'limit',
 		required: false,
@@ -206,7 +225,12 @@ export class InstructorsBrowseController {
 		example: 'a1b2c3d4-e5f6-7890-1234-567890abcdef',
 	})
 	@ApiOkResponse({ description: 'Instructors retrieved successfully' })
-	@ApiQuery({ name: 'page', required: false, description: 'Page number', example: 1 })
+	@ApiQuery({
+		name: 'page',
+		required: false,
+		description: 'Page number',
+		example: 1,
+	})
 	@ApiQuery({
 		name: 'limit',
 		required: false,
@@ -220,9 +244,7 @@ export class InstructorsBrowseController {
 		@CurrentLanguage() lang?: string,
 	) {
 		const pagination = { page, limit };
-		return this.queryBus.execute(
-			new GetInstructorsByLanguageQuery(languageId, pagination, lang),
-		);
+		return this.queryBus.execute(new GetInstructorsByLanguageQuery(languageId, pagination, lang));
 	}
 
 	@Get('badge/:badgeId')
@@ -236,10 +258,7 @@ export class InstructorsBrowseController {
 		example: 'a1b2c3d4-e5f6-7890-1234-567890abcdef',
 	})
 	@ApiOkResponse({ description: 'Instructors retrieved successfully' })
-	async getInstructorsByBadge(
-		@Param('badgeId') badgeId: string,
-		@CurrentLanguage() lang?: string,
-	) {
+	async getInstructorsByBadge(@Param('badgeId') badgeId: string, @CurrentLanguage() lang?: string) {
 		return this.queryBus.execute(new GetInstructorsByBadgeQuery(badgeId, lang));
 	}
 
@@ -248,7 +267,11 @@ export class InstructorsBrowseController {
 		summary: 'Get instructors by expertise',
 		description: 'Retrieves instructors with a specific expertise area',
 	})
-	@ApiParam({ name: 'area', description: 'Expertise area', example: 'Web Development' })
+	@ApiParam({
+		name: 'area',
+		description: 'Expertise area',
+		example: 'Web Development',
+	})
 	@ApiOkResponse({ description: 'Instructors retrieved successfully' })
 	async getInstructorsByExpertise(@Param('area') area: string, @CurrentLanguage() lang?: string) {
 		return this.queryBus.execute(new GetInstructorsByExpertiseQuery(area, lang));
@@ -259,7 +282,11 @@ export class InstructorsBrowseController {
 		summary: 'Get instructor with full profile',
 		description: 'Retrieves a specific instructor with all related data using their code',
 	})
-	@ApiParam({ name: 'code', description: 'Instructor code', example: 'INST-2024-001' })
+	@ApiParam({
+		name: 'code',
+		description: 'Instructor code',
+		example: 'INST-2024-001',
+	})
 	@ApiOkResponse({
 		description: 'Instructor with full profile retrieved successfully',
 		type: InstructorFullProfileDto,
@@ -273,7 +300,11 @@ export class InstructorsBrowseController {
 		summary: 'Get instructor by code',
 		description: 'Retrieves details of a specific instructor using their unique code',
 	})
-	@ApiParam({ name: 'code', description: 'Instructor code', example: 'INST-2024-001' })
+	@ApiParam({
+		name: 'code',
+		description: 'Instructor code',
+		example: 'INST-2024-001',
+	})
 	@ApiOkResponse({
 		description: 'Instructor retrieved successfully',
 		type: InstructorResponseDto,

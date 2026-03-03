@@ -76,13 +76,17 @@ export class InstructorSignupHandler implements ICommandHandler<
 		profile: InstructorSignupProfileDto,
 		lang?: string,
 	): Promise<InstructorProfileEntity> {
-		const pending = this.onboardingGateway.createPending(user.id, { isNewUser: true });
+		const pending = this.onboardingGateway.createPending(user.id, {
+			isNewUser: true,
+		});
 		this.eventBus.publish(new UserBecameInstructorEvent(user, profile, lang));
 		return pending;
 	}
 
 	private sanitizeUser(user: UserEntity): UserWithoutPassword {
-		const sanitized = { ...user } as UserWithoutPassword & { password?: string };
+		const sanitized = { ...user } as UserWithoutPassword & {
+			password?: string;
+		};
 		delete sanitized.password;
 		return sanitized as UserWithoutPassword;
 	}

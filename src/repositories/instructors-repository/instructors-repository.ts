@@ -277,9 +277,7 @@ export class InstructorsRepository
 	/**
 	 * Get instructor with full profile (all relations) by instructor code
 	 */
-	async getInstructorFullProfile(
-		instructorCode: string,
-	): Promise<InstructorProfileEntity | null> {
+	async getInstructorFullProfile(instructorCode: string): Promise<InstructorProfileEntity | null> {
 		return await this.instructorsRepository.findOne({
 			where: {
 				instructorCode,

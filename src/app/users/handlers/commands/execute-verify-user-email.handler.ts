@@ -15,9 +15,11 @@ export class VerifyUserEmailHandler extends ApplicationCommandHandler<
 		super(unitOfWork);
 	}
 
-	async action(
-		command: VerifyUserEmailCommand,
-	): Promise<{ responseMessage: string; statusCode: number; userId: string }> {
+	async action(command: VerifyUserEmailCommand): Promise<{
+		responseMessage: string;
+		statusCode: number;
+		userId: string;
+	}> {
 		const { queryRunnerId, userId } = command;
 
 		this.logger.log(`Verifying user email for ID: ${userId}`);
@@ -38,6 +40,10 @@ export class VerifyUserEmailHandler extends ApplicationCommandHandler<
 		await userRepo.verifyEmail(userId);
 		this.logger.log(`User email verified successfully for ID: ${userId}`);
 
-		return { responseMessage: 'User email verified successfully', statusCode: 200, userId };
+		return {
+			responseMessage: 'User email verified successfully',
+			statusCode: 200,
+			userId,
+		};
 	}
 }

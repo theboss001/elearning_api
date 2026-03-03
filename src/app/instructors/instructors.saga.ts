@@ -22,15 +22,12 @@ export class InstructorsSaga {
 	userBecameInstructor = (events$: Observable<unknown>): Observable<ICommand> =>
 		events$.pipe(
 			filter(
-				(event): event is UserBecameInstructorEvent =>
-					event instanceof UserBecameInstructorEvent,
+				(event): event is UserBecameInstructorEvent => event instanceof UserBecameInstructorEvent,
 			),
 			mergeMap(event => {
 				const { user, profile, lang } = event;
 
-				this.logger.log(
-					`User ${user.id} became instructor, dispatching CreateInstructorCommand`,
-				);
+				this.logger.log(`User ${user.id} became instructor, dispatching CreateInstructorCommand`);
 
 				return of(
 					new CreateInstructorCommand({
@@ -55,9 +52,7 @@ export class InstructorsSaga {
 						lang,
 					}),
 				).pipe(
-					tap(() =>
-						this.logger.debug(`CreateInstructorCommand enqueued for user ${user.id}`),
-					),
+					tap(() => this.logger.debug(`CreateInstructorCommand enqueued for user ${user.id}`)),
 					catchError(error => {
 						this.logger.error(
 							`Failed to dispatch CreateInstructorCommand for user ${user.id}: ${error.message}`,

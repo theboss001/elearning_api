@@ -153,9 +153,7 @@ export async function seedTestCountries(dataSource: DataSource): Promise<void> {
 			await languageRepository.save(language);
 			console.log(`Created test language: ${languageData.name} (${languageData.iso6391})`);
 		} else {
-			console.log(
-				`Test language already exists: ${languageData.name} (${languageData.iso6391})`,
-			);
+			console.log(`Test language already exists: ${languageData.name} (${languageData.iso6391})`);
 		}
 	}
 

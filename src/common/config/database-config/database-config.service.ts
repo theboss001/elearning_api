@@ -107,8 +107,7 @@ export class DatabaseConfigService implements IDatabaseConfigService<IDatabaseCo
 				},
 			);
 			if (rejectUnauthorized !== undefined) {
-				sslConfig.rejectUnauthorized =
-					rejectUnauthorized === 'true' || rejectUnauthorized === true;
+				sslConfig.rejectUnauthorized = rejectUnauthorized === 'true' || rejectUnauthorized === true;
 			} else {
 				// Default to false for production (common for managed PostgreSQL services like Render)
 				sslConfig.rejectUnauthorized = false;

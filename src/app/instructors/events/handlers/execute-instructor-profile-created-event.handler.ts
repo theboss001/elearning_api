@@ -16,9 +16,7 @@ export class InstructorProfileCreatedEventHandler implements IEventHandler<Instr
 	) {}
 
 	async handle(event: InstructorProfileCreatedEvent): Promise<void> {
-		this.logger.log(
-			`Instructor profile ${event.instructor.id} created for user ${event.userId}`,
-		);
+		this.logger.log(`Instructor profile ${event.instructor.id} created for user ${event.userId}`);
 
 		const instructorUser = event.instructor.user;
 		const email = event.instructor.contactEmail || instructorUser?.email;
@@ -37,12 +35,7 @@ export class InstructorProfileCreatedEventHandler implements IEventHandler<Instr
 			`${event.instructor.firstName} ${event.instructor.lastName}`.trim();
 
 		await this.commandBus.execute(
-			new SendInstructorWelcomeEmailCommand(
-				email,
-				instructorDisplayName,
-				event.lang,
-				dashboardUrl,
-			),
+			new SendInstructorWelcomeEmailCommand(email, instructorDisplayName, event.lang, dashboardUrl),
 		);
 	}
 }

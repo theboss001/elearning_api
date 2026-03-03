@@ -33,10 +33,7 @@ export class GetUserLearningProgressHandler implements IQueryHandler<
 			this.logger.log(`Retrieved learning progress for user ID: ${userId}`);
 			return progress;
 		} catch (error: any) {
-			this.logger.error(
-				`Error getting user learning progress: ${error.message}`,
-				error.stack,
-			);
+			this.logger.error(`Error getting user learning progress: ${error.message}`, error.stack);
 			throw error;
 		}
 	}

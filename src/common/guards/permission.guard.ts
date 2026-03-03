@@ -27,9 +27,7 @@ export class PermissionGuard implements CanActivate {
 
 		const permissionSet = this.collectPermissions(user);
 
-		const hasPermission = requiredPermissions.every(permission =>
-			permissionSet.has(permission),
-		);
+		const hasPermission = requiredPermissions.every(permission => permissionSet.has(permission));
 
 		if (!hasPermission) {
 			throw new ForbiddenException(

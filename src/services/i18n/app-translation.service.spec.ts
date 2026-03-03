@@ -42,7 +42,9 @@ describe('AppTranslationService', () => {
 			const result = await service.translate(key, { lang });
 
 			expect(result).toBe(expectedTranslation);
-			expect(mockI18nService.translate).toHaveBeenCalledWith(key, { lang });
+			expect(mockI18nService.translate).toHaveBeenCalledWith(key, {
+				lang,
+			});
 		});
 
 		it('should return default value when translation fails', async () => {
@@ -83,7 +85,9 @@ describe('AppTranslationService', () => {
 			const result = await service.translateWithFallback(key, { lang });
 
 			expect(result).toBe(expectedTranslation);
-			expect(mockI18nService.translate).toHaveBeenCalledWith(key, { lang });
+			expect(mockI18nService.translate).toHaveBeenCalledWith(key, {
+				lang,
+			});
 		});
 
 		it('should handle fallback logic', async () => {
@@ -96,7 +100,9 @@ describe('AppTranslationService', () => {
 			const result = await service.translateWithFallback(key, { lang });
 
 			expect(result).toBe(expectedTranslation);
-			expect(mockI18nService.translate).toHaveBeenCalledWith(key, { lang });
+			expect(mockI18nService.translate).toHaveBeenCalledWith(key, {
+				lang,
+			});
 		});
 	});
 

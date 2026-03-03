@@ -20,39 +20,32 @@ export class SendInstructorWelcomeEmailCommandHandler implements ICommandHandler
 	async execute(command: SendInstructorWelcomeEmailCommand): Promise<void> {
 		const { email, instructorName, lang, dashboardUrl } = command;
 
-		const [
-			subject,
-			header,
-			greeting,
-			intro,
-			ctaLabel,
-			nextStepsTitle,
-			supportText,
-			footerText,
-		] = await Promise.all([
-			this.translationService.translate('common.email.instructorWelcome.subject', {
-				lang,
-				args: { instructorName },
-			}),
-			this.translationService.translate('common.email.instructorWelcome.header', { lang }),
-			this.translationService.translate('common.email.instructorWelcome.greeting', {
-				lang,
-			}),
-			this.translationService.translate('common.email.instructorWelcome.intro', { lang }),
-			this.translationService.translate('common.email.instructorWelcome.cta', { lang }),
-			this.translationService.translate('common.email.instructorWelcome.nextStepsTitle', {
-				lang,
-			}),
-			this.translationService.translate('common.email.instructorWelcome.support', { lang }),
-			this.translationService.translate('common.email.instructorWelcome.footer', { lang }),
-		]);
+		const [subject, header, greeting, intro, ctaLabel, nextStepsTitle, supportText, footerText] =
+			await Promise.all([
+				this.translationService.translate('common.email.instructorWelcome.subject', {
+					lang,
+					args: { instructorName },
+				}),
+				this.translationService.translate('common.email.instructorWelcome.header', { lang }),
+				this.translationService.translate('common.email.instructorWelcome.greeting', {
+					lang,
+				}),
+				this.translationService.translate('common.email.instructorWelcome.intro', { lang }),
+				this.translationService.translate('common.email.instructorWelcome.cta', {
+					lang,
+				}),
+				this.translationService.translate('common.email.instructorWelcome.nextStepsTitle', {
+					lang,
+				}),
+				this.translationService.translate('common.email.instructorWelcome.support', { lang }),
+				this.translationService.translate('common.email.instructorWelcome.footer', { lang }),
+			]);
 
 		const nextStepsItems = await Promise.all(
 			['0', '1', '2'].map(step =>
-				this.translationService.translate(
-					`common.email.instructorWelcome.nextSteps.${step}`,
-					{ lang },
-				),
+				this.translationService.translate(`common.email.instructorWelcome.nextSteps.${step}`, {
+					lang,
+				}),
 			),
 		);
 

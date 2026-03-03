@@ -225,8 +225,7 @@ export class CountriesController {
 			continent,
 			region,
 			currencyCode,
-			isLandlocked:
-				isLandlocked === 'true' ? true : isLandlocked === 'false' ? false : undefined,
+			isLandlocked: isLandlocked === 'true' ? true : isLandlocked === 'false' ? false : undefined,
 			search,
 		};
 		const pagination = { page, limit };
@@ -308,8 +307,7 @@ export class CountriesController {
 			continent,
 			region,
 			currencyCode,
-			isLandlocked:
-				isLandlocked === 'true' ? true : isLandlocked === 'false' ? false : undefined,
+			isLandlocked: isLandlocked === 'true' ? true : isLandlocked === 'false' ? false : undefined,
 			search,
 		};
 		const pagination = { page, limit };
@@ -391,8 +389,7 @@ export class CountriesController {
 			continent,
 			region,
 			currencyCode,
-			isLandlocked:
-				isLandlocked === 'true' ? true : isLandlocked === 'false' ? false : undefined,
+			isLandlocked: isLandlocked === 'true' ? true : isLandlocked === 'false' ? false : undefined,
 			search,
 		};
 		const pagination = { page, limit };

@@ -9,20 +9,27 @@ import { UnitOfWork } from '@repositories/unit-of-work';
 @CommandHandler(CreatePaymentMethodWithCountryCommand)
 export class CreatePaymentMethodWithCountryHandler extends ApplicationCommandHandler<
 	CreatePaymentMethodWithCountryCommand,
-	{ paymentMethod: PaymentMethodEntity; association: CountryPaymentMethodEntity }
+	{
+		paymentMethod: PaymentMethodEntity;
+		association: CountryPaymentMethodEntity;
+	}
 > {
 	constructor(unitOfWork: UnitOfWork) {
 		super(unitOfWork);
 	}
 
-	async action(
-		command: CreatePaymentMethodWithCountryCommand,
-	): Promise<{ paymentMethod: PaymentMethodEntity; association: CountryPaymentMethodEntity }> {
+	async action(command: CreatePaymentMethodWithCountryCommand): Promise<{
+		paymentMethod: PaymentMethodEntity;
+		association: CountryPaymentMethodEntity;
+	}> {
 		const { queryRunnerId, provider, type, isActivated, countryId } = command;
 
 		const paymentMethodsRepo = this.unitOfWork.getPaymentMethodsRepository(queryRunnerId);
 
-		const existingPaymentMethod = await paymentMethodsRepo.findOne({ provider, type } as any);
+		const existingPaymentMethod = await paymentMethodsRepo.findOne({
+			provider,
+			type,
+		} as any);
 
 		let paymentMethod: PaymentMethodEntity;
 
@@ -38,11 +45,7 @@ export class CreatePaymentMethodWithCountryHandler extends ApplicationCommandHan
 				);
 			}
 		} else {
-			paymentMethod = await paymentMethodsRepo.createPaymentMethod(
-				provider,
-				type,
-				isActivated,
-			);
+			paymentMethod = await paymentMethodsRepo.createPaymentMethod(provider, type, isActivated);
 		}
 
 		const association = await paymentMethodsRepo.associatePaymentMethodWithCountry(

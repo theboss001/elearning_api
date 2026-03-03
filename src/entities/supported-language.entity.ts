@@ -17,7 +17,13 @@ export class SupportedLanguageEntity extends ApplicationEntity implements ISuppo
 	@Column({ name: 'name_local', type: 'varchar', length: 100 })
 	nameLocal: string;
 
-	@Column({ name: 'iso_639_1', type: 'char', length: 3, nullable: false, unique: true })
+	@Column({
+		name: 'iso_639_1',
+		type: 'char',
+		length: 3,
+		nullable: false,
+		unique: true,
+	})
 	iso6391: string;
 
 	@Column({ name: 'iso_639_2', type: 'char', length: 3, nullable: false })
