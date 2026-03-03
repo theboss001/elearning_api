@@ -3,14 +3,13 @@ import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
 import { RoleName } from '@entities/role.entity';
 import { UserEntity } from '@entities/user.entity';
 import { InstructorStatusEnum, InstructorVerificationStatusEnum } from '@enums/entities-enums';
-import { ExceptionsService } from '@exceptions/exceptions.service';
 import {
 	LoginResponse,
 	LoginErrorResponse,
 	PasswordValidationErrorResponse,
 } from '@interfaces/auth';
 import { IInstructor, IUser } from '@interfaces/index';
-import { Logger, Inject } from '@nestjs/common';
+import { Logger, Inject, UnauthorizedException } from '@nestjs/common';
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import { InstructorsRepository } from '@repositories/instructors-repository';
 import { AppTranslationService } from '@services/i18n';
@@ -26,8 +25,6 @@ export class InstructorLogInHandler implements ICommandHandler<
 
 	constructor(
 		private readonly instructorsRepository: InstructorsRepository,
-		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
-		private readonly exceptionsService: ExceptionsService,
 		@Inject(AppProvidersTokens.APP_JWT_CONFIG_SERVICE)
 		private readonly jwtService: AppJwtService,
 		private readonly translationService: AppTranslationService,
@@ -143,11 +140,7 @@ export class InstructorLogInHandler implements ICommandHandler<
 			}
 
 			this.logger.error(`Instructor authentication failed: ${error.message}`, error.stack);
-			this.exceptionsService.UnauthorizedException(
-				'common.user.badCredentials',
-				'Authentication failed',
-				lang,
-			);
+			throw new UnauthorizedException('Authentication failed');
 		}
 	}
 

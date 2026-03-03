@@ -1,11 +1,9 @@
 import { CreatePaymentMethodWithCountryCommand } from '@app/payment-methods/commands';
+import { ApplicationCommandHandler } from '@common/commands';
 import { CountryPaymentMethodEntity } from '@entities/country-payment-method.entity';
 import { PaymentMethodEntity } from '@entities/payment-method.entity';
-import { ExceptionsService } from '@exceptions/exceptions.service';
-import { Inject } from '@nestjs/common';
+import { ConflictException } from '@nestjs/common';
 import { CommandHandler } from '@nestjs/cqrs';
-import { ApplicationCommandHandler } from '@common/commands/application-command';
-import { AppProvidersTokens } from '@utils/app-constants';
 import { UnitOfWork } from '@repositories/unit-of-work';
 
 @CommandHandler(CreatePaymentMethodWithCountryCommand)
@@ -13,18 +11,14 @@ export class CreatePaymentMethodWithCountryHandler extends ApplicationCommandHan
 	CreatePaymentMethodWithCountryCommand,
 	{ paymentMethod: PaymentMethodEntity; association: CountryPaymentMethodEntity }
 > {
-	constructor(
-		unitOfWork: UnitOfWork,
-		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
-		private readonly exceptionsService: ExceptionsService,
-	) {
+	constructor(unitOfWork: UnitOfWork) {
 		super(unitOfWork);
 	}
 
 	async action(
 		command: CreatePaymentMethodWithCountryCommand,
 	): Promise<{ paymentMethod: PaymentMethodEntity; association: CountryPaymentMethodEntity }> {
-		const { queryRunnerId, provider, type, isActivated, countryId, lang } = command;
+		const { queryRunnerId, provider, type, isActivated, countryId } = command;
 
 		const paymentMethodsRepo = this.unitOfWork.getPaymentMethodsRepository(queryRunnerId);
 
@@ -39,10 +33,8 @@ export class CreatePaymentMethodWithCountryHandler extends ApplicationCommandHan
 				countryId,
 			} as any);
 			if (existingAssociation) {
-				this.exceptionsService.ConflictException(
-					'common.paymentMethods.alreadyAssociated',
+				throw new ConflictException(
 					`Payment method with provider ${provider} and type ${type} is already associated with country ${countryId}`,
-					lang,
 				);
 			}
 		} else {

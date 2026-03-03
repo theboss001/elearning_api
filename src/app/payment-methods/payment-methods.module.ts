@@ -1,7 +1,6 @@
 import { Module } from '@nestjs/common';
 import { CountryPaymentMethodEntity } from '@entities/country-payment-method.entity';
 import { PaymentMethodEntity } from '@entities/payment-method.entity';
-import { ExceptionsModule } from '@exceptions/Exceptions.module';
 import { CqrsModule } from '@nestjs/cqrs';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { PaymentMethodsRepository } from '@repositories/payment-methods-repository';
@@ -37,7 +36,6 @@ const QueryHandlers = [
 	imports: [
 		CqrsModule,
 		TypeOrmModule.forFeature([PaymentMethodEntity, CountryPaymentMethodEntity]),
-		ExceptionsModule,
 		AppTranslationModule,
 	],
 	controllers: [PaymentMethodsController],

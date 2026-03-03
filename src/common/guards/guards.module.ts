@@ -1,7 +1,6 @@
 import { Global, Module } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
 import { RepositoriesModule } from '@repositories/repositories.module';
-import { ExceptionsModule } from '@exceptions/Exceptions.module';
 import { JwtAuthGuard } from './jwt-auth.guard';
 import { RolesGuard } from './roles.guard';
 import { AdminGuard } from './admin.guard';
@@ -14,7 +13,7 @@ import { AppJwtModule, EnvironmentConfigModule } from '@common/config';
 
 @Global()
 @Module({
-	imports: [RepositoriesModule, AppJwtModule, ExceptionsModule, EnvironmentConfigModule],
+	imports: [RepositoriesModule, AppJwtModule, EnvironmentConfigModule],
 	providers: [
 		ApiKeyGuard,
 		JwtAuthGuard,

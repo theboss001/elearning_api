@@ -2,17 +2,13 @@ import { PaymentMethodEntity } from '@entities/payment-method.entity';
 import { GetPaymentMethodsByCountryQuery } from '../../queries/get-payment-methods-by-country.query';
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
 import { PaymentMethodsRepository } from '@repositories/payment-methods-repository';
-import { Inject, Logger } from '@nestjs/common';
-import { AppProvidersTokens } from '@utils/app-constants';
-import { ExceptionsService } from '@exceptions/exceptions.service';
+import { Logger, NotFoundException} from '@nestjs/common';
 
 @QueryHandler(GetPaymentMethodsByCountryQuery)
 export class GetPaymentMethodsByCountryHandler implements IQueryHandler<GetPaymentMethodsByCountryQuery> {
 	private readonly logger: Logger = new Logger(GetPaymentMethodsByCountryHandler.name);
 	constructor(
 		private readonly paymentMethodsRepository: PaymentMethodsRepository,
-		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
-		private readonly exceptionService: ExceptionsService,
 	) {}
 
 	async execute(query: GetPaymentMethodsByCountryQuery): Promise<PaymentMethodEntity[]> {
@@ -24,11 +20,7 @@ export class GetPaymentMethodsByCountryHandler implements IQueryHandler<GetPayme
 
 		if (!paymentMethods || paymentMethods.length === 0) {
 			this.logger.warn(`No payment methods found for country code: ${countryCode}`);
-			this.exceptionService.NotFoundException(
-				'common.paymentMethods.notFoundForCountry',
-				null,
-				lang,
-			);
+			throw new NotFoundException('Resource not found');
 		}
 
 		this.logger.log(

@@ -1,9 +1,7 @@
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
-import { Inject, Logger } from '@nestjs/common';
+import { Logger, InternalServerErrorException, BadRequestException} from '@nestjs/common';
 import { GetUserReferralStatsQuery } from '../../queries/get-user-referral-stats.query';
 import { UserRepository } from '@repositories/user-repository';
-import { ExceptionsService } from '@exceptions/exceptions.service';
-import { AppProvidersTokens } from '@utils/app-constants';
 import { assertAdminAccess } from '@utils/auth/authorization.util';
 import { ReferralStats } from '@repositories/user-repository/user-repository.interface';
 
@@ -16,24 +14,18 @@ export class GetUserReferralStatsHandler implements IQueryHandler<
 
 	constructor(
 		private readonly userRepository: UserRepository,
-		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
-		private readonly exceptionService: ExceptionsService,
 	) {}
 
 	async execute(query: GetUserReferralStatsQuery): Promise<ReferralStats> {
 		const { userId, lang, authContext } = query;
 
-		assertAdminAccess(authContext, this.exceptionService, lang);
+		assertAdminAccess(authContext);
 
 		this.logger.log(`Getting referral stats for user ID: ${userId}`);
 
 		if (!userId) {
 			this.logger.warn(`Missing required parameter: userId`);
-			this.exceptionService.BadRequestException(
-				'user.idRequired',
-				'Missing required user ID',
-				lang,
-			);
+			throw new BadRequestException('Bad request');
 		}
 
 		try {
@@ -42,11 +34,7 @@ export class GetUserReferralStatsHandler implements IQueryHandler<
 			return stats;
 		} catch (error: any) {
 			this.logger.error(`Error getting user referral stats: ${error.message}`, error.stack);
-			this.exceptionService.InternalServerErrorException(
-				'common.error.internalServerError',
-				'Error getting user referral stats',
-				lang,
-			);
+			throw new InternalServerErrorException('An internal server error occurred');
 		}
 	}
 }

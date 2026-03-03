@@ -1,9 +1,7 @@
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
-import { Inject, Logger } from '@nestjs/common';
+import { Logger, NotFoundException} from '@nestjs/common';
 import { GetInstructorStudentsQuery } from '../../queries/get-instructor-students.query';
 import { InstructorsRepository } from '@repositories/instructors-repository';
-import { ExceptionsService } from '@exceptions/exceptions.service';
-import { AppProvidersTokens } from '@utils/app-constants';
 import { InstructorErrorCodes, InstructorTranslationKeys } from '@utils/instructor-constants';
 import { UserEntity } from '@entities/user.entity';
 
@@ -13,8 +11,6 @@ export class GetInstructorStudentsHandler implements IQueryHandler<GetInstructor
 
 	constructor(
 		private readonly instructorsRepository: InstructorsRepository,
-		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
-		private readonly exceptionService: ExceptionsService,
 	) {}
 
 	async execute(query: GetInstructorStudentsQuery): Promise<UserEntity[]> {
@@ -26,11 +22,7 @@ export class GetInstructorStudentsHandler implements IQueryHandler<GetInstructor
 
 		if (!instructor) {
 			this.logger.warn(`Instructor ${instructorId} not found`);
-			this.exceptionService.NotFoundException(
-				InstructorTranslationKeys[InstructorErrorCodes.INSTRUCTOR_NOT_FOUND],
-				undefined,
-				lang,
-			);
+			throw new NotFoundException('Resource not found');
 		}
 
 		this.logger.log(

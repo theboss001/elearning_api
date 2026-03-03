@@ -34,7 +34,6 @@ import {
 	FollowInstructorHandler,
 	UnfollowInstructorHandler,
 } from './handlers';
-import { ExceptionsModule } from '@exceptions/Exceptions.module';
 import { RepositoriesModule } from '@repositories/repositories.module';
 import { InstructorProfileCreatedEventHandler } from './events/handlers/execute-instructor-profile-created-event.handler';
 import { InstructorProfileCreationFailedEventHandler } from './events/handlers/execute-instructor-profile-creation-failed-event.handler';
@@ -77,7 +76,6 @@ const EventHandlers = [
 	imports: [
 		CqrsModule,
 		TypeOrmModule.forFeature([InstructorProfileEntity]),
-		ExceptionsModule,
 		RepositoriesModule,
 		AppTranslationModule,
 		EnvironmentConfigModule,

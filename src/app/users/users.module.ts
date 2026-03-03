@@ -3,7 +3,6 @@ import { CqrsModule } from '@nestjs/cqrs';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { UserEntity } from '@entities/user.entity';
 import { UserRepository } from '@repositories/user-repository';
-import { ExceptionsModule } from '@exceptions/Exceptions.module';
 import { RepositoriesModule } from '@repositories/repositories.module';
 import { AppTranslationModule } from '@services/i18n';
 import { EmailModule } from '@common/email';
@@ -102,7 +101,6 @@ const sagas = [UsersSaga];
 	imports: [
 		CqrsModule,
 		TypeOrmModule.forFeature([UserEntity]),
-		ExceptionsModule,
 		RepositoriesModule,
 		AppTranslationModule,
 		EmailModule,

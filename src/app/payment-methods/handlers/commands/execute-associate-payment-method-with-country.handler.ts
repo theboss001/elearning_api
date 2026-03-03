@@ -1,9 +1,7 @@
 import { AssociatePaymentMethodWithCountryCommand } from '@app/payment-methods/commands';
 import { CountryPaymentMethodEntity } from '@entities/country-payment-method.entity';
-import { ExceptionsService } from '@exceptions/exceptions.service';
-import { Logger, Inject } from '@nestjs/common';
+import { BadRequestException, Logger, NotFoundException } from '@nestjs/common';
 import { CommandHandler } from '@nestjs/cqrs';
-import { AppProvidersTokens } from '@utils/app-constants';
 import { ApplicationCommandHandler } from '@common/commands/application-command';
 import { UnitOfWork } from '@repositories/unit-of-work';
 
@@ -14,18 +12,14 @@ export class AssociatePaymentMethodWithCountryHandler extends ApplicationCommand
 > {
 	private readonly logger = new Logger(AssociatePaymentMethodWithCountryHandler.name);
 
-	constructor(
-		unitOfWork: UnitOfWork,
-		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
-		private readonly exceptionService: ExceptionsService,
-	) {
+	constructor(unitOfWork: UnitOfWork) {
 		super(unitOfWork);
 	}
 
 	async action(
 		command: AssociatePaymentMethodWithCountryCommand,
 	): Promise<CountryPaymentMethodEntity> {
-		const { queryRunnerId, paymentMethodId, countryId, lang } = command;
+		const { queryRunnerId, paymentMethodId, countryId } = command;
 
 		const paymentMethodsRepo = this.unitOfWork.getPaymentMethodsRepository(queryRunnerId);
 		const manager = this.unitOfWork.getQueryRunner(queryRunnerId).manager;
@@ -34,7 +28,7 @@ export class AssociatePaymentMethodWithCountryHandler extends ApplicationCommand
 		const paymentMethodExists = await paymentMethodsRepo.exists({ id: paymentMethodId });
 		if (!paymentMethodExists) {
 			this.logger.warn(`Payment method with ID ${paymentMethodId} not found`);
-			this.exceptionService.NotFoundException('common.paymentMethods.notFound', null, lang);
+			throw new NotFoundException(`Payment method with ID ${paymentMethodId} not found`);
 		}
 
 		const existingAssociation = await manager
@@ -44,10 +38,8 @@ export class AssociatePaymentMethodWithCountryHandler extends ApplicationCommand
 			});
 
 		if (existingAssociation) {
-			this.exceptionService.BadRequestException(
-				'common.paymentMethods.alreadyAssociated',
-				null,
-				lang,
+			throw new BadRequestException(
+				`Payment method ${paymentMethodId} is already associated with country ${countryId}`,
 			);
 		}
 

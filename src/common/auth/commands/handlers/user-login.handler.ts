@@ -1,13 +1,12 @@
 import { UserLogInEvent } from '@common/auth/events';
 import { AppJwtService } from '@common/config';
-import { ExceptionsService } from '@exceptions/exceptions.service';
 import {
 	LoginResponse,
 	LoginErrorResponse,
 	PasswordValidationErrorResponse,
 } from '@interfaces/auth';
 import { IUser } from '@interfaces/index';
-import { Logger, Inject } from '@nestjs/common';
+import { Logger, Inject, UnauthorizedException } from '@nestjs/common';
 import { CommandHandler, ICommandHandler, EventBus } from '@nestjs/cqrs';
 import { UserRepository } from '@repositories/user-repository';
 import { AppTranslationService } from '@services/i18n';
@@ -20,8 +19,6 @@ export class UserLogInHandler implements ICommandHandler<UserLogInCommand, Login
 
 	constructor(
 		private readonly userRepository: UserRepository,
-		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
-		private readonly exceptionsService: ExceptionsService,
 		@Inject(AppProvidersTokens.APP_JWT_CONFIG_SERVICE)
 		private readonly jwtService: AppJwtService,
 		private readonly translationService: AppTranslationService,
@@ -120,11 +117,7 @@ export class UserLogInHandler implements ICommandHandler<UserLogInCommand, Login
 			}
 
 			this.logger.error(`Authentication failed: ${error.message}`, error.stack);
-			this.exceptionsService.UnauthorizedException(
-				'common.user.badCredentials',
-				'Authentication failed',
-				lang,
-			);
+			throw new UnauthorizedException('Authentication failed');
 		}
 	}
 }

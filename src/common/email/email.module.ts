@@ -4,7 +4,6 @@ import {
 	SendInstructorWelcomeEmailCommandHandler,
 } from './commands';
 import { EnvironmentConfigModule, AppJwtModule } from '@common/config';
-import { ExceptionsModule } from '@exceptions/Exceptions.module';
 import { CqrsModule } from '@nestjs/cqrs';
 import { AppTranslationModule } from '@services/i18n';
 import { ResendEmailService } from './resend-email.service';
@@ -19,7 +18,6 @@ const queriesHandlers = [];
 	imports: [
 		EnvironmentConfigModule,
 		AppTranslationModule,
-		ExceptionsModule,
 		AppJwtModule,
 		CqrsModule.forRoot(),
 	],

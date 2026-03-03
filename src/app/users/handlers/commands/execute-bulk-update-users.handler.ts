@@ -1,8 +1,6 @@
 import { CommandHandler } from '@nestjs/cqrs';
-import { Inject, Logger } from '@nestjs/common';
+import { Logger, NotFoundException} from '@nestjs/common';
 import { BulkUpdateUsersCommand } from '../../commands/bulk-update-users.command';
-import { ExceptionsService } from '@exceptions/exceptions.service';
-import { AppProvidersTokens } from '@utils/app-constants';
 import { assertAdminAccess } from '@utils/auth/authorization.util';
 import { ApplicationCommandHandler } from '@common/commands/application-command';
 import { UnitOfWork } from '@repositories/unit-of-work';
@@ -16,8 +14,6 @@ export class BulkUpdateUsersHandler extends ApplicationCommandHandler<
 
 	constructor(
 		unitOfWork: UnitOfWork,
-		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
-		private readonly exceptionService: ExceptionsService,
 	) {
 		super(unitOfWork);
 	}
@@ -25,7 +21,7 @@ export class BulkUpdateUsersHandler extends ApplicationCommandHandler<
 	async action(command: BulkUpdateUsersCommand): Promise<void> {
 		const { queryRunnerId, userIds, updateData, lang, authContext } = command;
 
-		assertAdminAccess(authContext, this.exceptionService, lang);
+		assertAdminAccess(authContext);
 		this.logger.log(`Bulk updating ${userIds.length} users`);
 
 		const userRepo = this.unitOfWork.getUsersRepository(queryRunnerId);
@@ -37,11 +33,7 @@ export class BulkUpdateUsersHandler extends ApplicationCommandHandler<
 		if (missingIds.length > 0) {
 			const missingId = missingIds[0];
 			this.logger.warn(`User with ID ${missingId} not found`);
-			this.exceptionService.NotFoundException(
-				'user.notFound',
-				`User with ID ${missingId} does not exist`,
-				lang,
-			);
+			throw new NotFoundException('Resource not found');
 		}
 
 		if (updateData.status) {

@@ -1,31 +1,21 @@
-import { IQueryHandler, QueryHandler } from '@nestjs/cqrs';
-import { GetFeatureQuery } from '../../queries/get-feature.query';
-import { FeaturesRepository } from '@repositories/features-repository';
+import { State, FeatureType, Scope } from '@app-types/feature-toggle';
+import { GetFeatureQuery } from '@app/features/queries';
 import { IFeatureToggleConfig } from '@interfaces/features';
-import { Scope, State, FeatureType } from '@app-types/feature-toggle';
-import { FeatureExceptionsService } from '@exceptions/feature-exceptions.service';
-import { FeatureTranslationKeys, FeatureErrorCodes } from '@utils/feature-constants';
+import { NotFoundException } from '@nestjs/common';
+import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
+import { FeaturesRepository } from '@repositories/features-repository';
 
 @QueryHandler(GetFeatureQuery)
 export class GetFeatureHandler implements IQueryHandler<
 	GetFeatureQuery,
 	IFeatureToggleConfig | undefined
 > {
-	constructor(
-		private readonly featuresRepository: FeaturesRepository,
-		private readonly featureExceptions: FeatureExceptionsService,
-	) {}
+	constructor(private readonly featuresRepository: FeaturesRepository) {}
 
 	async execute(query: GetFeatureQuery): Promise<IFeatureToggleConfig | undefined> {
 		const entity = await this.featuresRepository.getFeatureByKey(query.key);
 		if (!entity) {
-			await this.featureExceptions.featureNotFoundException(
-				query.key,
-				FeatureTranslationKeys[FeatureErrorCodes.FEATURE_NOT_FOUND],
-				undefined,
-				query.lang,
-			);
-			return undefined;
+			throw new NotFoundException(`Feature '${query.key}' not found`);
 		}
 		return {
 			feature: entity.key,

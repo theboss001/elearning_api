@@ -1,17 +1,9 @@
-import { ExceptionsService } from '@exceptions/exceptions.service';
+import { ForbiddenException } from '@nestjs/common';
 import { AuthContext } from '@interfaces/auth';
 import { AppRole } from '@common/guards/roles.guard';
 
-export const assertAdminAccess = (
-	authContext: AuthContext | undefined,
-	exceptionsService: ExceptionsService,
-	lang?: string,
-) => {
+export const assertAdminAccess = (authContext: AuthContext | undefined) => {
 	if (!authContext || authContext.actorRole !== AppRole.ADMIN) {
-		exceptionsService.ForbiddenException(
-			'common.error.forbidden',
-			'Administrator privileges required',
-			lang,
-		);
+		throw new ForbiddenException('Administrator privileges required');
 	}
 };

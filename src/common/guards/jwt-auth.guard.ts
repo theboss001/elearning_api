@@ -1,13 +1,12 @@
-import { IS_PUBLIC_KEY } from '@common/decorators';
 import { RoleName } from '@entities/role.entity';
 import { UserEntity } from '@entities/user.entity';
-import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AuthContext } from '@interfaces/auth';
 import {
 	Injectable,
 	CanActivate,
 	Inject,
 	ExecutionContext,
+	BadRequestException,
 	UnauthorizedException,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
@@ -16,6 +15,7 @@ import { AppProvidersTokens } from '@utils/app-constants';
 import { AppRole } from './roles.guard';
 import { Request } from 'express';
 import { AppJwtService } from '@common/config';
+import { IS_PUBLIC_KEY } from '@common/decorators';
 
 type EntityType = 'User' | 'Instructor' | 'Administrator';
 
@@ -26,8 +26,6 @@ export class JwtAuthGuard implements CanActivate {
 		private readonly jwtService: AppJwtService,
 		private readonly userRepository: UserRepository,
 		private readonly reflector: Reflector,
-		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
-		private readonly exceptionService: ExceptionsService,
 	) {}
 
 	async canActivate(context: ExecutionContext): Promise<boolean> {
@@ -49,10 +47,8 @@ export class JwtAuthGuard implements CanActivate {
 
 		// Security: Reject if both credentials are provided (ambiguous authentication)
 		if (bearerToken && apiKey) {
-			this.exceptionService.BadRequestException(
-				'common.auth.ambiguousAuth',
+			throw new BadRequestException(
 				'Ambiguous authentication: provide either Bearer token or x-api-key header, not both',
-				this.extractLang(request),
 			);
 		}
 
@@ -66,10 +62,8 @@ export class JwtAuthGuard implements CanActivate {
 		}
 
 		// No authentication provided
-		this.exceptionService.UnauthorizedException(
-			'common.auth.missingToken',
+		throw new UnauthorizedException(
 			'Authentication required. Provide Bearer token or x-api-key header.',
-			this.extractLang(request),
 		);
 	}
 
@@ -81,25 +75,17 @@ export class JwtAuthGuard implements CanActivate {
 			const payload = await this.jwtService.validateAccessToken(token);
 
 			if (!payload?.sub?.id) {
-				this.exceptionService.UnauthorizedException(
-					'common.auth.invalidTokenPayload',
-					'Invalid token payload',
-					this.extractLang(request),
-				);
+				throw new UnauthorizedException('Invalid token payload');
 			}
 
 			const entityType = (payload.entityType as EntityType) || 'User';
 			const user = await this.loadUser(payload.sub.id);
 
 			if (!user) {
-				this.exceptionService.UnauthorizedException(
-					'common.auth.entityNotFound',
-					`${entityType} not found`,
-					this.extractLang(request),
-				);
+				throw new UnauthorizedException(`${entityType} not found`);
 			}
 
-			await this.validateUserStatus(user, entityType, this.extractLang(request));
+			await this.validateUserStatus(user, entityType);
 
 			request['user'] = user;
 			request['authContext'] = this.buildAuthContext(user);
@@ -109,11 +95,7 @@ export class JwtAuthGuard implements CanActivate {
 			if (error instanceof UnauthorizedException) {
 				throw error;
 			}
-			this.exceptionService.UnauthorizedException(
-				'common.auth.invalidToken',
-				'Invalid or expired token',
-				this.extractLang(request),
-			);
+			throw new UnauthorizedException('Invalid or expired token');
 		}
 	}
 
@@ -142,27 +124,15 @@ export class JwtAuthGuard implements CanActivate {
 		return this.userRepository.findByIdWithAuthRelations(id);
 	}
 
-	private async validateUserStatus(
-		user: UserEntity,
-		entityType: EntityType,
-		lang?: string,
-	): Promise<void> {
+	private async validateUserStatus(user: UserEntity, entityType: EntityType): Promise<void> {
 		// Instructor tokens must map to a user with an instructor profile
 		if (entityType === 'Instructor' && !user.instructorProfile) {
-			this.exceptionService.UnauthorizedException(
-				'common.auth.instructorProfileMissing',
-				'Instructor profile not found for this account',
-				lang,
-			);
+			throw new UnauthorizedException('Instructor profile not found for this account');
 		}
 
 		// Administrator tokens must map to a user with the admin base role
 		if (entityType === 'Administrator' && !user.hasRole(RoleName.ADMIN)) {
-			this.exceptionService.UnauthorizedException(
-				'common.auth.adminRoleMissing',
-				'Administrator role not assigned to this account',
-				lang,
-			);
+			throw new UnauthorizedException('Administrator role not assigned to this account');
 		}
 	}
 

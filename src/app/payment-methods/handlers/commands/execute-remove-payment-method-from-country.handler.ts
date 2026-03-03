@@ -1,10 +1,8 @@
 import { RemovePaymentMethodFromCountryCommand } from '@app/payment-methods/commands';
 import { CountryPaymentMethodEntity } from '@entities/country-payment-method.entity';
-import { ExceptionsService } from '@exceptions/exceptions.service';
-import { Logger, Inject } from '@nestjs/common';
+import { Logger, NotFoundException } from '@nestjs/common';
 import { CommandHandler } from '@nestjs/cqrs';
 import { AppTranslationService } from '@services/i18n';
-import { AppProvidersTokens } from '@utils/app-constants';
 import { ApplicationCommandHandler } from '@common/commands/application-command';
 import { UnitOfWork } from '@repositories/unit-of-work';
 
@@ -17,8 +15,6 @@ export class RemovePaymentMethodFromCountryHandler extends ApplicationCommandHan
 
 	constructor(
 		unitOfWork: UnitOfWork,
-		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
-		private readonly exceptionService: ExceptionsService,
 		private readonly translationService: AppTranslationService,
 	) {
 		super(unitOfWork);
@@ -34,7 +30,7 @@ export class RemovePaymentMethodFromCountryHandler extends ApplicationCommandHan
 		const paymentMethodExists = await paymentMethodsRepo.exists({ id: paymentMethodId });
 		if (!paymentMethodExists) {
 			this.logger.warn(`Payment method with ID ${paymentMethodId} not found`);
-			this.exceptionService.NotFoundException('common.paymentMethods.notFound', null, lang);
+			throw new NotFoundException(`Payment method with ID ${paymentMethodId} not found`);
 		}
 
 		const association = await manager.getRepository(CountryPaymentMethodEntity).findOne({
@@ -42,10 +38,8 @@ export class RemovePaymentMethodFromCountryHandler extends ApplicationCommandHan
 		});
 
 		if (!association) {
-			this.exceptionService.NotFoundException(
-				'common.paymentMethods.associationNotFound',
-				null,
-				lang,
+			throw new NotFoundException(
+				`Association between payment method ${paymentMethodId} and country ${countryId} not found`,
 			);
 		}
 

@@ -1,9 +1,7 @@
 import { UserRepository } from '@repositories/user-repository';
 import { UpdateUserLastLoginCommand } from '../cmd';
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
-import { Inject, Logger } from '@nestjs/common';
-import { ExceptionsService } from '@exceptions/exceptions.service';
-import { AppProvidersTokens } from '@utils/app-constants';
+import { InternalServerErrorException, Logger } from '@nestjs/common';
 
 @CommandHandler(UpdateUserLastLoginCommand)
 export class UpdateUserLastLoginHandler implements ICommandHandler<
@@ -11,11 +9,7 @@ export class UpdateUserLastLoginHandler implements ICommandHandler<
 	void
 > {
 	private readonly logger = new Logger(UpdateUserLastLoginHandler.name);
-	constructor(
-		private readonly userRepository: UserRepository,
-		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
-		private readonly exceptionService: ExceptionsService,
-	) {}
+	constructor(private readonly userRepository: UserRepository) {}
 
 	async execute(command: UpdateUserLastLoginCommand): Promise<void> {
 		const { userId } = command;
@@ -28,11 +22,7 @@ export class UpdateUserLastLoginHandler implements ICommandHandler<
 				`Error updating last login for user ${userId}: ${error.message}`,
 				error.stack,
 			);
-			this.exceptionService.InternalServerErrorException(
-				'common.error.internalServerError',
-				null,
-				'en',
-			);
+			throw new InternalServerErrorException('Failed to update last login');
 		}
 	}
 }

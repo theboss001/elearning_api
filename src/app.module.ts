@@ -12,7 +12,6 @@ import { DatabaseConfigModule } from '@common/config/database-config/database-co
 import { DatabaseConfigService } from '@common/config/database-config/database-config.service';
 import { EmailModule } from '@common/email';
 import { GuardsModule } from '@common/guards';
-import { ExceptionsModule } from '@exceptions/Exceptions.module';
 import { AppFiltersModule } from '@filters/filters.module';
 import { Module } from '@nestjs/common';
 import { CqrsModule } from '@nestjs/cqrs';
@@ -32,7 +31,6 @@ import { AppProvidersTokens } from '@utils/app-constants';
 		EnvironmentConfigModule,
 		I18nConfigModule,
 		AppTranslationModule,
-		ExceptionsModule,
 		AppFiltersModule,
 		TypeOrmModule.forRootAsync({
 			imports: [DatabaseConfigModule],

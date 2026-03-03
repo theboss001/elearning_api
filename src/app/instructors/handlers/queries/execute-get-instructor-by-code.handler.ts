@@ -1,10 +1,8 @@
 import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
-import { Inject, Logger } from '@nestjs/common';
+import { Logger, InternalServerErrorException, NotFoundException} from '@nestjs/common';
 import { GetInstructorByCodeQuery } from '../../queries/get-instructor-by-code.query';
 import { InstructorsRepository } from '@repositories/instructors-repository';
 import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
-import { ExceptionsService } from '@exceptions/exceptions.service';
-import { AppProvidersTokens } from '@utils/app-constants';
 import { InstructorErrorCodes, InstructorTranslationKeys } from '@utils/instructor-constants';
 
 @QueryHandler(GetInstructorByCodeQuery)
@@ -13,8 +11,6 @@ export class GetInstructorByCodeHandler implements IQueryHandler<GetInstructorBy
 
 	constructor(
 		private readonly instructorsRepository: InstructorsRepository,
-		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
-		private readonly exceptionService: ExceptionsService,
 	) {}
 
 	async execute(query: GetInstructorByCodeQuery): Promise<InstructorProfileEntity> {
@@ -26,11 +22,7 @@ export class GetInstructorByCodeHandler implements IQueryHandler<GetInstructorBy
 
 			if (!instructor) {
 				this.logger.warn(`Instructor with code ${instructorCode} not found`);
-				this.exceptionService.NotFoundException(
-					InstructorTranslationKeys[InstructorErrorCodes.INSTRUCTOR_CODE_NOT_FOUND],
-					undefined,
-					lang,
-				);
+				throw new NotFoundException('Resource not found');
 			}
 
 			this.logger.log(`Retrieved instructor with code: ${instructorCode} successfully`);
@@ -40,11 +32,7 @@ export class GetInstructorByCodeHandler implements IQueryHandler<GetInstructorBy
 				`Error retrieving instructor with code ${instructorCode}: ${error.message}`,
 				error.stack,
 			);
-			this.exceptionService.InternalServerErrorException(
-				'common.error.internalServerError',
-				`Failed to retrieve instructor with code ${instructorCode}`,
-				lang,
-			);
+			throw new InternalServerErrorException('An internal server error occurred');
 			throw error;
 		}
 	}

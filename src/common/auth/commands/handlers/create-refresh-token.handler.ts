@@ -1,8 +1,7 @@
 import { ICommandHandler, CommandHandler } from '@nestjs/cqrs';
 import { CreateRefreshTokenCommand, CreateRefreshTokenResponse } from '../cmd';
-import { Logger, Inject } from '@nestjs/common';
+import { Logger, UnauthorizedException, Inject } from '@nestjs/common';
 import { UserRepository } from '@repositories/user-repository';
-import { ExceptionsService } from '@exceptions/exceptions.service';
 import { AppProvidersTokens } from '@utils/app-constants';
 import { AppJwtService } from '@common/config';
 
@@ -17,8 +16,6 @@ export class CreateRefreshTokenHandler implements ICommandHandler<
 		private readonly userRepository: UserRepository,
 		@Inject(AppProvidersTokens.APP_JWT_CONFIG_SERVICE)
 		private readonly jwtService: AppJwtService,
-		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
-		private readonly exceptionsService: ExceptionsService,
 	) {}
 
 	async execute(command: CreateRefreshTokenCommand): Promise<CreateRefreshTokenResponse> {
@@ -32,9 +29,7 @@ export class CreateRefreshTokenHandler implements ICommandHandler<
 
 			if (!validatedPayload) {
 				this.logger.error('Invalid refresh token provided');
-				throw this.exceptionsService.UnauthorizedException(
-					'Invalid refresh token provided',
-				);
+				throw new UnauthorizedException('Invalid refresh token provided');
 			}
 
 			this.logger.log(`Generating new refresh token and access token.`);
@@ -46,10 +41,11 @@ export class CreateRefreshTokenHandler implements ICommandHandler<
 				return this.generateRefreshToken(tokenToRefresh);
 			}
 
-			throw this.exceptionsService.UnauthorizedException(
-				'Failed to generate new refresh token',
-				error,
-			);
+			if (error instanceof UnauthorizedException) {
+				throw error;
+			}
+
+			throw new UnauthorizedException('Failed to generate new refresh token');
 		}
 	}
 
@@ -62,23 +58,19 @@ export class CreateRefreshTokenHandler implements ICommandHandler<
 
 		if (!payload || Object.keys(payload).length === 0) {
 			this.logger.error('Invalid payload for refresh token generation');
-			throw this.exceptionsService.UnauthorizedException(
-				'Invalid payload for refresh token generation',
-			);
+			throw new UnauthorizedException('Invalid payload for refresh token generation');
 		}
 
 		if (!payload.sub) {
 			this.logger.error('Payload missing subject (sub) claim');
-			throw this.exceptionsService.UnauthorizedException(
-				'Payload missing subject (sub) claim',
-			);
+			throw new UnauthorizedException('Payload missing subject (sub) claim');
 		}
 
 		const sub = payload.sub;
 
 		if (!sub.userId) {
 			this.logger.error('Payload subject missing userId');
-			throw this.exceptionsService.UnauthorizedException('Payload subject missing userId');
+			throw new UnauthorizedException('Payload subject missing userId');
 		}
 
 		const userId = sub.userId;
@@ -89,25 +81,23 @@ export class CreateRefreshTokenHandler implements ICommandHandler<
 
 		if (!user) {
 			this.logger.error(`User not found for ID: ${userId}`);
-			throw this.exceptionsService.UnauthorizedException('User not found');
+			throw new UnauthorizedException('User not found');
 		}
 
 		if (!user.isActive) {
 			this.logger.error(`User account is inactive for ID: ${userId}`);
-			throw this.exceptionsService.UnauthorizedException('User account is inactive');
+			throw new UnauthorizedException('User account is inactive');
 		}
 
 		if (!user.isValidRefreshToken(token)) {
 			this.logger.error(`Invalid or revoked refresh token for user ID: ${userId}`);
-			throw this.exceptionsService.UnauthorizedException(`Invalid refresh token ${token}`);
+			throw new UnauthorizedException(`Invalid refresh token ${token}`);
 		}
 
 		if (user.isRevokedRefreshToken()) {
 			this.logger.error(`Refresh token has been revoked for user ID: ${userId}`);
 			// TODO: Log this event for security auditing
-			throw this.exceptionsService.UnauthorizedException(
-				`Refresh token has been revoked ${token}`,
-			);
+			throw new UnauthorizedException(`Refresh token has been revoked ${token}`);
 		}
 
 		const newRefreshToken = await this.jwtService.generateRefreshToken({

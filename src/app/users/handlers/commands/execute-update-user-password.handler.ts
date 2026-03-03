@@ -1,8 +1,6 @@
 import { CommandHandler } from '@nestjs/cqrs';
-import { Inject, Logger } from '@nestjs/common';
+import { Logger, NotFoundException} from '@nestjs/common';
 import { UpdateUserPasswordCommand } from '../../commands/update-user-password.command';
-import { ExceptionsService } from '@exceptions/exceptions.service';
-import { AppProvidersTokens } from '@utils/app-constants';
 import { ApplicationCommandHandler } from '@common/commands/application-command';
 import { UnitOfWork } from '@repositories/unit-of-work';
 
@@ -15,8 +13,6 @@ export class UpdateUserPasswordHandler extends ApplicationCommandHandler<
 
 	constructor(
 		unitOfWork: UnitOfWork,
-		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
-		private readonly exceptionService: ExceptionsService,
 	) {
 		super(unitOfWork);
 	}
@@ -30,11 +26,7 @@ export class UpdateUserPasswordHandler extends ApplicationCommandHandler<
 		const existingUser = await userRepo.findById(userId);
 		if (!existingUser) {
 			this.logger.warn(`User with ID ${userId} not found`);
-			this.exceptionService.NotFoundException(
-				'user.notFound',
-				`User with ID ${userId} does not exist`,
-				lang,
-			);
+			throw new NotFoundException('Resource not found');
 		}
 
 		await userRepo.updatePassword(userId, newPassword);

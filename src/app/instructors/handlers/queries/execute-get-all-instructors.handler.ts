@@ -4,23 +4,17 @@ import { InstructorsRepository } from '@repositories/instructors-repository';
 import { InstructorProfileEntity } from '@entities/instructor-profile.entity';
 import { PaginatedResult } from '@repositories/typeorm-repository';
 import { isArray } from 'class-validator';
-import { ExceptionsService } from '@exceptions/exceptions.service';
-import { Inject, Logger } from '@nestjs/common';
-import { AppProvidersTokens } from '@utils/app-constants';
+import { InternalServerErrorException, Logger } from '@nestjs/common';
 
 @QueryHandler(GetAllInstructorsQuery)
 export class GetAllInstructorsHandler implements IQueryHandler<GetAllInstructorsQuery> {
 	protected readonly logger: Logger = new Logger(GetAllInstructorsHandler.name);
-	constructor(
-		private readonly instructorsRepository: InstructorsRepository,
-		@Inject(AppProvidersTokens.APP_EXCEPTIONS_LAYER_SERVICE)
-		protected readonly exceptionService: ExceptionsService,
-	) {}
+	constructor(private readonly instructorsRepository: InstructorsRepository) {}
 
 	async execute(
 		query: GetAllInstructorsQuery,
 	): Promise<InstructorProfileEntity[] | PaginatedResult<InstructorProfileEntity>> {
-		const { filters, pagination, lang } = query;
+		const { filters, pagination } = query;
 
 		this.logger.log(
 			`Executing GetAllInstructorsHandler with filters: ${JSON.stringify(filters)} and pagination: ${JSON.stringify(pagination)}`,
@@ -39,12 +33,7 @@ export class GetAllInstructorsHandler implements IQueryHandler<GetAllInstructors
 			return instructors;
 		} catch (error) {
 			this.logger.error(`Error fetching instructors: ${error.message}`, error.stack);
-			this.exceptionService.InternalServerErrorException(
-				'common.error.internalServerError',
-				'Failed to fetch instructors',
-				lang,
-			);
-			throw error; // This line won't be reached due to exception service throwing
+			throw new InternalServerErrorException('Failed to fetch instructors');
 		}
 	}
 }
