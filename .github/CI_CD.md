@@ -89,6 +89,8 @@ This project uses GitHub Actions for continuous integration focused on code qual
 ---
 
 ### 5. Dependency Review
+**Status**: **Disabled** (requires GitHub Advanced Security for private repositories)
+
 **Purpose**: Analyze dependency changes in PRs
 
 **Checks:**
@@ -96,16 +98,13 @@ This project uses GitHub Actions for continuous integration focused on code qual
 - Incompatible licenses
 - Updates to insecure versions
 
-**Runs**: Only on pull requests
-
-**Features:**
-- Automatic comment in PR
-- Blocks PR if critical vulnerabilities
-- Severity threshold: moderate
+**Note**: This feature requires GitHub Advanced Security which is a paid feature for private repositories. To enable it, upgrade your GitHub plan and enable it in repository settings.
 
 ---
 
 ### 6. CodeQL Analysis
+**Status**: **Disabled** (requires GitHub Advanced Security for private repositories)
+
 **Purpose**: Advanced static code analysis
 
 **Checks:**
@@ -116,7 +115,7 @@ This project uses GitHub Actions for continuous integration focused on code qual
 - Command injection
 - Business logic vulnerabilities
 
-**Language**: JavaScript/TypeScript
+**Note**: This feature requires GitHub Advanced Security which is a paid feature for private repositories. To enable it, upgrade your GitHub plan and enable it in repository settings.
 
 ---
 
