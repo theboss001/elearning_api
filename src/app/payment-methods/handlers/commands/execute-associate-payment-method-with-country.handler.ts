@@ -22,7 +22,6 @@ export class AssociatePaymentMethodWithCountryHandler extends ApplicationCommand
 		const { queryRunnerId, paymentMethodId, countryId } = command;
 
 		const paymentMethodsRepo = this.unitOfWork.getPaymentMethodsRepository(queryRunnerId);
-		const manager = this.unitOfWork.getQueryRunner(queryRunnerId).manager;
 
 		this.logger.log(`Checking if payment method with ID ${paymentMethodId} exists`);
 		const paymentMethodExists = await paymentMethodsRepo.exists({
@@ -33,9 +32,10 @@ export class AssociatePaymentMethodWithCountryHandler extends ApplicationCommand
 			throw new NotFoundException(`Payment method with ID ${paymentMethodId} not found`);
 		}
 
-		const existingAssociation = await manager.getRepository(CountryPaymentMethodEntity).findOne({
-			where: { paymentMethodId, countryId },
-		});
+		const existingAssociation = await paymentMethodsRepo.findCountryPaymentMethodAssociation(
+			paymentMethodId,
+			countryId,
+		);
 
 		if (existingAssociation) {
 			throw new BadRequestException(

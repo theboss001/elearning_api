@@ -64,6 +64,19 @@ export class UserRepository extends TypeormRepository<UserEntity> implements IUs
 			.add(roleEntities.map(role => role.id));
 	}
 
+	/**
+	 * Ensure user has the INSTRUCTOR role; assign it if missing.
+	 */
+	async ensureUserHasInstructorRole(userId: string): Promise<void> {
+		const user = await this.userRepository.findOne({
+			where: { id: userId },
+			relations: ['roles'],
+		});
+		if (!user) return;
+		if (user.roles?.some(role => role.name === RoleName.INSTRUCTOR)) return;
+		await this.assignRoles(userId, [RoleName.INSTRUCTOR]);
+	}
+
 	async findByIdWithAuthRelations(id: string): Promise<UserEntity | null> {
 		return this.userRepository.findOne({
 			where: { id },

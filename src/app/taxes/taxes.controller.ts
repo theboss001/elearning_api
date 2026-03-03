@@ -9,7 +9,6 @@ import {
 	Query,
 	ParseIntPipe,
 	DefaultValuePipe,
-	NotFoundException,
 	UseGuards,
 } from '@nestjs/common';
 import {
@@ -187,15 +186,7 @@ export class TaxesController {
 	})
 	async updateTax(@Param('id') id: string, @Body() updateTaxDto: UpdateTaxDto) {
 		const { rate, validFrom, validTo } = updateTaxDto;
-		const result = await this.commandBus.execute(
-			new UpdateTaxCommand({ id, rate, validFrom, validTo }),
-		);
-
-		if (!result) {
-			throw new NotFoundException('Tax not found');
-		}
-
-		return result;
+		return this.commandBus.execute(new UpdateTaxCommand({ id, rate, validFrom, validTo }));
 	}
 
 	/**
