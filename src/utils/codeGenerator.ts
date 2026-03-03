@@ -1,15 +1,30 @@
 import { randomBytes } from 'node:crypto';
 
 /**
- * Returns a uniform random integer in [0, max) using rejection sampling to avoid modulo bias.
+ * Buffers a block of random bytes and serves uniform indices via rejection sampling.
+ * Generates bytes in bulk upfront to avoid per-character syscall overhead.
+ * Refetches a new buffer only when the current one is exhausted.
  */
-function uniformRandomIndex(max: number): number {
-	const limit = Math.floor(256 / max) * max;
-	let byte: number;
-	do {
-		byte = randomBytes(1)[0]!;
-	} while (byte >= limit);
-	return byte % max;
+class RandomBuffer {
+	private buf: Buffer;
+	private pos = 0;
+
+	constructor(size: number) {
+		this.buf = randomBytes(size);
+	}
+
+	uniformIndex(max: number): number {
+		const limit = Math.floor(256 / max) * max;
+		let byte: number;
+		do {
+			if (this.pos >= this.buf.length) {
+				this.buf = randomBytes(this.buf.length);
+				this.pos = 0;
+			}
+			byte = this.buf[this.pos++]!;
+		} while (byte >= limit);
+		return byte % max;
+	}
 }
 
 /**
@@ -22,9 +37,11 @@ function uniformRandomIndex(max: number): number {
 export function codeGenerator(prefix: string, len: number): string {
 	const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
 	const charactersLength = characters.length;
+	// Allocate 2× the code length to cover worst-case byte rejection in the sampling loop.
+	const rng = new RandomBuffer(len * 2);
 	let result = prefix + '-';
 	for (let i = 0; i < len; i++) {
-		result += characters[uniformRandomIndex(charactersLength)];
+		result += characters[rng.uniformIndex(charactersLength)];
 	}
 	return result;
 }
@@ -43,10 +60,16 @@ export const INSTRUCTOR_CODE_LENGTH_MAX = 12;
  */
 export function generateInstructorCode(length?: number): string {
 	const rangeSize = INSTRUCTOR_CODE_LENGTH_MAX - INSTRUCTOR_CODE_LENGTH_MIN + 1;
-	const len = length ?? INSTRUCTOR_CODE_LENGTH_MIN + uniformRandomIndex(rangeSize);
+	// Pick the code length: if provided, use it directly; otherwise sample uniformly.
+	const len =
+		length !== undefined
+			? length
+			: INSTRUCTOR_CODE_LENGTH_MIN + new RandomBuffer(1).uniformIndex(rangeSize);
+	// Allocate 2× the code length to cover worst-case byte rejection in the sampling loop.
+	const rng = new RandomBuffer(len * 2);
 	let code = '';
 	for (let i = 0; i < len; i++) {
-		code += GRACEFUL_ALPHABET[uniformRandomIndex(ALPHABET_SIZE)];
+		code += GRACEFUL_ALPHABET[rng.uniformIndex(ALPHABET_SIZE)];
 	}
 	return code;
 }

@@ -139,9 +139,13 @@ export class CreateInstructorHandler extends ApplicationCommandHandler<
 			this.logger.error(`Error creating instructor: ${err.message ?? String(error)}`, err.stack);
 			if (err.code === '23505' || err.message?.includes('unique constraint')) {
 				if (err.message?.includes('instructorCode')) {
-					throw new ConflictException(
+					const conflictException = new ConflictException(
 						InstructorTranslationKeys[InstructorErrorCodes.INSTRUCTOR_CODE_ALREADY_EXISTS],
 					);
+					this.event.publish(
+						new InstructorProfileCreationFailedEvent(userId, conflictException.message, lang),
+					);
+					throw conflictException;
 				}
 			}
 			this.event.publish(new InstructorProfileCreationFailedEvent(userId, err.message ?? '', lang));
