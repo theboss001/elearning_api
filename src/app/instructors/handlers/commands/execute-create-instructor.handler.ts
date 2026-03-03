@@ -63,7 +63,9 @@ export class CreateInstructorHandler extends ApplicationCommandHandler<
 			const userRepo = this.unitOfWork.getUsersRepository(queryRunnerId);
 			const countriesRepo = this.unitOfWork.getCountriesRepository(queryRunnerId);
 
-			const user = await userRepo.findById(userId, { relations: ['roles'] });
+			const user = await userRepo.findById(userId, {
+				relations: ['roles'],
+			});
 			if (!user) {
 				this.logger.warn(`User ${userId} not found`);
 				throw new NotFoundException(`User with ID ${userId} does not exist`);
@@ -194,15 +196,11 @@ export class CreateInstructorHandler extends ApplicationCommandHandler<
 			if (error.code === '23505' || error.message?.includes('unique constraint')) {
 				if (error.message?.includes('instructorCode')) {
 					throw new ConflictException(
-						InstructorTranslationKeys[
-							InstructorErrorCodes.INSTRUCTOR_CODE_ALREADY_EXISTS
-						],
+						InstructorTranslationKeys[InstructorErrorCodes.INSTRUCTOR_CODE_ALREADY_EXISTS],
 					);
 				}
 			}
-			this.event.publish(
-				new InstructorProfileCreationFailedEvent(userId, error.message, lang),
-			);
+			this.event.publish(new InstructorProfileCreationFailedEvent(userId, error.message, lang));
 			throw error;
 		}
 	}
@@ -216,8 +214,7 @@ export class CreateInstructorHandler extends ApplicationCommandHandler<
 				.getRepository(InstructorProfileEntity)
 				.findOne({ where: { instructorCode } });
 			if (!existing) return instructorCode;
-			if (attempt < maxRetries)
-				await new Promise(resolve => setTimeout(resolve, 10 * attempt));
+			if (attempt < maxRetries) await new Promise(resolve => setTimeout(resolve, 10 * attempt));
 		}
 		const timestamp = Date.now().toString().slice(-6);
 		return `INST-${year}-T${timestamp.slice(-4)}`;

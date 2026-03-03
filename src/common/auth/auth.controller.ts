@@ -99,8 +99,12 @@ export class AuthController {
 		description:
 			'Creates both the user account and instructor profile in a single operation for self-service instructor onboarding.',
 	})
-	@ApiCreatedResponse({ description: 'Instructor account created successfully' })
-	@ApiBadRequestResponse({ description: 'Invalid payload or validation error' })
+	@ApiCreatedResponse({
+		description: 'Instructor account created successfully',
+	})
+	@ApiBadRequestResponse({
+		description: 'Invalid payload or validation error',
+	})
 	async createInstructorAccount(
 		@Body() signupDto: InstructorSignupDto,
 		@CurrentLanguage() lang?: string,
@@ -145,7 +149,11 @@ export class AuthController {
 		description: 'Invalid login credentials or missing required fields',
 	})
 	@ApiBody({ type: UserAuthDto })
-	@ApiQuery({ name: 'lang', required: false, description: 'Language code for localization' })
+	@ApiQuery({
+		name: 'lang',
+		required: false,
+		description: 'Language code for localization',
+	})
 	async login(
 		@Body() userAuthDto: UserAuthDto,
 		@CurrentLanguage() lang?: string,

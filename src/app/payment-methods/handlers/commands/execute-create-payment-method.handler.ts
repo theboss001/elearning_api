@@ -21,18 +21,17 @@ export class CreatePaymentMethodHandler extends ApplicationCommandHandler<
 
 		if (!provider || !type) {
 			this.logger.warn('Provider and type are required to create a payment method.');
-			throw new BadRequestException(
-				'Provider and type are required to create a payment method',
-			);
+			throw new BadRequestException('Provider and type are required to create a payment method');
 		}
 
 		const paymentMethodsRepo = this.unitOfWork.getPaymentMethodsRepository(queryRunnerId);
 
-		const existingPaymentMethod = await paymentMethodsRepo.findOne({ provider, type });
+		const existingPaymentMethod = await paymentMethodsRepo.findOne({
+			provider,
+			type,
+		});
 		if (existingPaymentMethod) {
-			this.logger.warn(
-				`Payment method with provider ${provider} and type ${type} already exists.`,
-			);
+			this.logger.warn(`Payment method with provider ${provider} and type ${type} already exists.`);
 			throw new ConflictException(
 				`Payment method with provider ${provider} and type ${type} already exists`,
 			);

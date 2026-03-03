@@ -139,11 +139,7 @@ export class JwtAuthGuard implements CanActivate {
 	private buildAuthContext(user: UserEntity): AuthContext {
 		const role = this.resolveRole(user);
 		const entityType: EntityType =
-			role === AppRole.ADMIN
-				? 'Administrator'
-				: user.instructorProfile
-					? 'Instructor'
-					: 'User';
+			role === AppRole.ADMIN ? 'Administrator' : user.instructorProfile ? 'Instructor' : 'User';
 		return {
 			actorId: user.id,
 			actorRole: role,

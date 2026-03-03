@@ -93,7 +93,11 @@ export class UsersController {
 		@CurrentLanguage() lang?: string,
 		@CurrentAuth() auth?: AuthContext,
 	): Promise<void> {
-		const command = new DeleteUserCommand({ userId, lang, authContext: auth });
+		const command = new DeleteUserCommand({
+			userId,
+			lang,
+			authContext: auth,
+		});
 		return this.commandBus.execute(command);
 	}
 

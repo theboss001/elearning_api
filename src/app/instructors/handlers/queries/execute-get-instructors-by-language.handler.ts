@@ -29,10 +29,7 @@ export class GetInstructorsByLanguageHandler implements IQueryHandler<GetInstruc
 
 			return instructors;
 		} catch (error) {
-			this.logger.error(
-				`Error fetching instructors by language: ${error.message}`,
-				error.stack,
-			);
+			this.logger.error(`Error fetching instructors by language: ${error.message}`, error.stack);
 			throw new InternalServerErrorException('Failed to get instructors by language');
 		}
 	}

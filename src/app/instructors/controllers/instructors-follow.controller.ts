@@ -45,9 +45,13 @@ export class InstructorsFollowController {
 		example: 'a1b2c3d4-e5f6-7890-1234-567890abcdef',
 	})
 	@ApiOkResponse({ description: 'Successfully followed instructor' })
-	@ApiBadRequestResponse({ description: 'Invalid request or user already following instructor' })
+	@ApiBadRequestResponse({
+		description: 'Invalid request or user already following instructor',
+	})
 	@ApiNotFoundResponse({ description: 'Instructor or user not found' })
-	@ApiConflictResponse({ description: 'User is already following this instructor' })
+	@ApiConflictResponse({
+		description: 'User is already following this instructor',
+	})
 	async followInstructor(
 		@Param('id') id: string,
 		@Body() dto: FollowInstructorDto,
@@ -55,9 +59,7 @@ export class InstructorsFollowController {
 		@CurrentLanguage() lang?: string,
 	) {
 		if (dto.userId && dto.userId !== auth.actorId) {
-			throw new ForbiddenException(
-				'You can only follow instructors on behalf of your own account',
-			);
+			throw new ForbiddenException('You can only follow instructors on behalf of your own account');
 		}
 		const command = new FollowInstructorCommand({
 			instructorId: id,
@@ -79,7 +81,9 @@ export class InstructorsFollowController {
 		example: 'a1b2c3d4-e5f6-7890-1234-567890abcdef',
 	})
 	@ApiOkResponse({ description: 'Successfully unfollowed instructor' })
-	@ApiBadRequestResponse({ description: 'Invalid request or user is not following instructor' })
+	@ApiBadRequestResponse({
+		description: 'Invalid request or user is not following instructor',
+	})
 	@ApiNotFoundResponse({ description: 'Instructor or user not found' })
 	async unfollowInstructor(
 		@Param('id') id: string,

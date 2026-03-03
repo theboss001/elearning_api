@@ -23,10 +23,7 @@ export class GetUserByIdHandler implements IQueryHandler<GetUserByIdQuery, UserE
 			this.logger.log(`Query success: userId=${userId}, found=${!!user}`);
 			return user ?? null;
 		} catch (error: any) {
-			this.logger.error(
-				`Unexpected error in GetUserByIdHandler: ${error.message}`,
-				error.stack,
-			);
+			this.logger.error(`Unexpected error in GetUserByIdHandler: ${error.message}`, error.stack);
 			throw new InternalServerErrorException('Failed to get user');
 		}
 	}

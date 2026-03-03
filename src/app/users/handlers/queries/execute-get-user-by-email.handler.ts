@@ -26,10 +26,7 @@ export class GetUserByEmailHandler implements IQueryHandler<
 			this.logger.log(`Query success: email=${email}, found=${!!user}`);
 			return user ?? null;
 		} catch (error: any) {
-			this.logger.error(
-				`Unexpected error in GetUserByEmailHandler: ${error.message}`,
-				error.stack,
-			);
+			this.logger.error(`Unexpected error in GetUserByEmailHandler: ${error.message}`, error.stack);
 			throw new InternalServerErrorException('Failed to get user by email');
 		}
 	}

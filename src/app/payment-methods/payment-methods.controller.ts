@@ -78,7 +78,12 @@ export class PaymentMethodsController {
 		const { provider, type, isActivated } = body;
 
 		return await this.commandBus.execute(
-			new CreatePaymentMethodCommand({ provider, type, isActivated, lang }),
+			new CreatePaymentMethodCommand({
+				provider,
+				type,
+				isActivated,
+				lang,
+			}),
 		);
 	}
 
@@ -157,16 +162,13 @@ export class PaymentMethodsController {
 		const filters = {
 			provider: provider,
 			type: type,
-			isActivated:
-				isActivated === 'true' ? true : isActivated === 'false' ? false : undefined,
+			isActivated: isActivated === 'true' ? true : isActivated === 'false' ? false : undefined,
 			countryCode,
 		};
 
 		const pagination = { page, limit };
 
-		return await this.queryBus.execute(
-			new GetAllPaymentMethodsQuery(filters, pagination, lang),
-		);
+		return await this.queryBus.execute(new GetAllPaymentMethodsQuery(filters, pagination, lang));
 	}
 
 	/**
@@ -222,7 +224,11 @@ export class PaymentMethodsController {
 	) {
 		const { paymentMethodId, countryId } = associateDto;
 		return await this.commandBus.execute(
-			new AssociatePaymentMethodWithCountryCommand({ paymentMethodId, countryId, lang }),
+			new AssociatePaymentMethodWithCountryCommand({
+				paymentMethodId,
+				countryId,
+				lang,
+			}),
 		);
 	}
 
@@ -257,7 +263,11 @@ export class PaymentMethodsController {
 		@CurrentLanguage() lang?: string,
 	) {
 		return await this.commandBus.execute(
-			new RemovePaymentMethodFromCountryCommand({ paymentMethodId, countryId, lang }),
+			new RemovePaymentMethodFromCountryCommand({
+				paymentMethodId,
+				countryId,
+				lang,
+			}),
 		);
 	}
 
@@ -357,8 +367,7 @@ export class PaymentMethodsController {
 		const filters = {
 			provider: provider as PaymentMethodProvidersEnum,
 			type: type as PaymentMethodTypeEnum,
-			isActivated:
-				isActivated === 'true' ? true : isActivated === 'false' ? false : undefined,
+			isActivated: isActivated === 'true' ? true : isActivated === 'false' ? false : undefined,
 			countryId,
 			countryCode,
 		};

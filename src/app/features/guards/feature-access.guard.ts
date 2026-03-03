@@ -48,9 +48,7 @@ export class FeatureAccessGuard implements CanActivate {
 		}
 
 		if (config.allowedTypes && !config.allowedTypes.includes(entity.type as FeatureType)) {
-			throw new ForbiddenException(
-				`Feature '${config.feature}' type does not match allowed types`,
-			);
+			throw new ForbiddenException(`Feature '${config.feature}' type does not match allowed types`);
 		}
 
 		return true;

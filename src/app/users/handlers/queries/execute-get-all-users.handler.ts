@@ -23,10 +23,7 @@ export class GetAllUsersHandler implements IQueryHandler<GetAllUsersQuery, UserE
 			this.logger.log(`Query success: count=${users.length}`);
 			return users ?? [];
 		} catch (error: any) {
-			this.logger.error(
-				`Unexpected error in GetAllUsersHandler: ${error.message}`,
-				error.stack,
-			);
+			this.logger.error(`Unexpected error in GetAllUsersHandler: ${error.message}`, error.stack);
 			throw new InternalServerErrorException('Failed to get users');
 		}
 	}

@@ -167,10 +167,7 @@ export abstract class TypeormRepository<T extends ApplicationEntity> {
 	/**
 	 * Update entities by criteria
 	 */
-	async updateBy(
-		criteria: FindOptionsWhere<T>,
-		updateData: DeepPartial<T>,
-	): Promise<UpdateResult> {
+	async updateBy(criteria: FindOptionsWhere<T>, updateData: DeepPartial<T>): Promise<UpdateResult> {
 		try {
 			return await this.repository.update(criteria, updateData as any);
 		} catch (error) {
@@ -210,10 +207,7 @@ export abstract class TypeormRepository<T extends ApplicationEntity> {
 		try {
 			return await this.repository.softDelete(id);
 		} catch (error) {
-			this.logger.error(
-				`Error soft deleting entity by ID ${id}: ${error.message}`,
-				error.stack,
-			);
+			this.logger.error(`Error soft deleting entity by ID ${id}: ${error.message}`, error.stack);
 			throw error;
 		}
 	}

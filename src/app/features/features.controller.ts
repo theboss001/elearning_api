@@ -72,9 +72,7 @@ export class FeaturesController {
 		@CurrentLanguage() lang?: string,
 	): Promise<FeatureMap | IFeatureToggleConfig[]> {
 		const enabledBool = enabled === undefined ? undefined : enabled === 'true';
-		return await this.queryBus.execute(
-			new GetFeaturesQuery(scope, enabledBool, state, type, lang),
-		);
+		return await this.queryBus.execute(new GetFeaturesQuery(scope, enabledBool, state, type, lang));
 	}
 
 	@Get(':key')
@@ -184,7 +182,11 @@ export class FeaturesController {
 		@CurrentLanguage() lang?: string,
 	): Promise<void> {
 		await this.commandBus.execute(
-			new UpdateFeatureCommand({ key, payload: { enabled: body.enabled }, lang }),
+			new UpdateFeatureCommand({
+				key,
+				payload: { enabled: body.enabled },
+				lang,
+			}),
 		);
 	}
 
@@ -202,10 +204,7 @@ export class FeaturesController {
 		summary: 'Delete feature',
 		description: 'Deletes a feature toggle by key',
 	})
-	async deleteFeature(
-		@Param('key') key: string,
-		@CurrentLanguage() lang?: string,
-	): Promise<void> {
+	async deleteFeature(@Param('key') key: string, @CurrentLanguage() lang?: string): Promise<void> {
 		await this.commandBus.execute(new DeleteFeatureCommand({ key, lang }));
 	}
 }

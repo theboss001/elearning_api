@@ -65,7 +65,9 @@ export class InstructorsAdminController {
 		description: 'Instructor accounts retrieved successfully',
 		type: InstructorPaginatedResponseDto,
 	})
-	@ApiBadRequestResponse({ description: 'Invalid filter or pagination parameters' })
+	@ApiBadRequestResponse({
+		description: 'Invalid filter or pagination parameters',
+	})
 	async listInstructors(@Query() query: InstructorQueryDto, @CurrentLanguage() lang: string) {
 		const { page, limit, orderBy, orderDirection, ...filters } = query;
 		const pagination = { page, limit, orderBy, orderDirection };
@@ -90,7 +92,9 @@ export class InstructorsAdminController {
 		summary: 'List instructors pending verification',
 		description: 'Retrieves all instructors whose verification is pending review',
 	})
-	@ApiOkResponse({ description: 'Pending verification instructors retrieved successfully' })
+	@ApiOkResponse({
+		description: 'Pending verification instructors retrieved successfully',
+	})
 	async getPendingVerificationInstructors(@CurrentLanguage() lang: string) {
 		return this.queryBus.execute(new GetPendingVerificationInstructorsQuery(lang));
 	}
@@ -123,12 +127,13 @@ export class InstructorsAdminController {
 		description: 'Instructor created successfully',
 		type: InstructorResponseDto,
 	})
-	@ApiBadRequestResponse({ description: 'Invalid input data or validation error' })
-	@ApiConflictResponse({ description: 'User already has an instructor profile' })
-	async createInstructor(
-		@Body() createDto: CreateInstructorDto,
-		@CurrentLanguage() lang?: string,
-	) {
+	@ApiBadRequestResponse({
+		description: 'Invalid input data or validation error',
+	})
+	@ApiConflictResponse({
+		description: 'User already has an instructor profile',
+	})
+	async createInstructor(@Body() createDto: CreateInstructorDto, @CurrentLanguage() lang?: string) {
 		const command = new CreateInstructorCommand({
 			...createDto,
 			lang,
@@ -147,14 +152,23 @@ export class InstructorsAdminController {
 		description: 'Instructor UUID',
 		example: 'a1b2c3d4-e5f6-7890-1234-567890abcdef',
 	})
-	@ApiOkResponse({ description: 'Instructor updated successfully', type: InstructorResponseDto })
-	@ApiBadRequestResponse({ description: 'Invalid input data or validation error' })
+	@ApiOkResponse({
+		description: 'Instructor updated successfully',
+		type: InstructorResponseDto,
+	})
+	@ApiBadRequestResponse({
+		description: 'Invalid input data or validation error',
+	})
 	async updateInstructor(
 		@Param('id') id: string,
 		@Body() updateDto: UpdateInstructorDto,
 		@CurrentLanguage() lang?: string,
 	) {
-		const command = new UpdateInstructorCommand({ id, updates: updateDto, lang });
+		const command = new UpdateInstructorCommand({
+			id,
+			updates: updateDto,
+			lang,
+		});
 		return this.commandBus.execute(command);
 	}
 }

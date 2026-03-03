@@ -48,10 +48,9 @@ export class SendEmailVerificationCommandHandler implements ICommandHandler<
 
 		const emailOptions: EmailRecipientOptions = {
 			to: email,
-			subject: await this.appTranslationService.translate(
-				'common.email.verification.subject',
-				{ lang },
-			),
+			subject: await this.appTranslationService.translate('common.email.verification.subject', {
+				lang,
+			}),
 			template: 'email-verification',
 			body: body || {},
 			lang,

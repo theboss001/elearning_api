@@ -20,10 +20,7 @@ export class SearchInstructorsHandler implements IQueryHandler<SearchInstructors
 
 		try {
 			this.logger.log(`Searching instructors with term: ${searchTerm}, limit: ${limit}`);
-			const instructors = await this.instructorsRepository.searchInstructors(
-				searchTerm,
-				limit,
-			);
+			const instructors = await this.instructorsRepository.searchInstructors(searchTerm, limit);
 
 			// Empty results are valid - return empty array, don't throw error
 			this.logger.log(`Found ${instructors.length} instructors matching term: ${searchTerm}`);

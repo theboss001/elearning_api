@@ -9,10 +9,10 @@ export class AdminRolesGuard implements CanActivate {
 	constructor(private readonly reflector: Reflector) {}
 
 	async canActivate(context: ExecutionContext): Promise<boolean> {
-		const requiredAdminRoles = this.reflector.getAllAndOverride<AdminRoleName[]>(
-			ADMIN_ROLES_KEY,
-			[context.getHandler(), context.getClass()],
-		);
+		const requiredAdminRoles = this.reflector.getAllAndOverride<AdminRoleName[]>(ADMIN_ROLES_KEY, [
+			context.getHandler(),
+			context.getClass(),
+		]);
 
 		if (!requiredAdminRoles || requiredAdminRoles.length === 0) {
 			return true;

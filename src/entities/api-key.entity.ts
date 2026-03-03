@@ -50,7 +50,12 @@ export class ApiKeyEntity extends ApplicationEntity {
 	@Column({ name: 'last_used_at', type: 'timestamp', nullable: true })
 	lastUsedAt?: Date;
 
-	@Column({ name: 'last_used_ip', type: 'varchar', length: 45, nullable: true })
+	@Column({
+		name: 'last_used_ip',
+		type: 'varchar',
+		length: 45,
+		nullable: true,
+	})
 	lastUsedIp?: string;
 
 	@Column({ name: 'created_by', type: 'uuid', nullable: true })

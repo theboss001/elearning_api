@@ -21,10 +21,7 @@ export class GetAllInstructorsHandler implements IQueryHandler<GetAllInstructors
 		);
 
 		try {
-			const instructors = await this.instructorsRepository.getAllInstructors(
-				filters,
-				pagination,
-			);
+			const instructors = await this.instructorsRepository.getAllInstructors(filters, pagination);
 
 			// Empty results are valid - return empty array or empty paginated result
 			this.logger.log(

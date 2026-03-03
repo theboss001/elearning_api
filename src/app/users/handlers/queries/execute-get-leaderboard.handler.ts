@@ -23,10 +23,7 @@ export class GetLeaderboardHandler implements IQueryHandler<GetLeaderboardQuery,
 			this.logger.log(`Query success: limit=${limit ?? 'default'}, count=${users.length}`);
 			return users ?? [];
 		} catch (error: any) {
-			this.logger.error(
-				`Unexpected error in GetLeaderboardHandler: ${error.message}`,
-				error.stack,
-			);
+			this.logger.error(`Unexpected error in GetLeaderboardHandler: ${error.message}`, error.stack);
 			throw new InternalServerErrorException('Failed to get leaderboard');
 		}
 	}

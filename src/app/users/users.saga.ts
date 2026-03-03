@@ -13,14 +13,8 @@ export class UsersSaga {
 		return event$.pipe(
 			ofType(UserRegistrationEvent),
 			map(event => {
-				this.logger.log(
-					`Sending account verification email to user with ID: ${event.user.id}`,
-				);
-				return new SendEmailVerificationCommand(
-					event.user.email,
-					event.user.id,
-					event.lang,
-				);
+				this.logger.log(`Sending account verification email to user with ID: ${event.user.id}`);
+				return new SendEmailVerificationCommand(event.user.email, event.user.id, event.lang);
 			}),
 		);
 	};

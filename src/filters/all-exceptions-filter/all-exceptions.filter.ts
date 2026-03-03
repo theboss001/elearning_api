@@ -13,9 +13,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
 		const request = context.getRequest();
 
 		const status =
-			exception instanceof HttpException
-				? exception.getStatus()
-				: HttpStatus.INTERNAL_SERVER_ERROR;
+			exception instanceof HttpException ? exception.getStatus() : HttpStatus.INTERNAL_SERVER_ERROR;
 
 		const shouldReportToSentry =
 			status >= HttpStatus.INTERNAL_SERVER_ERROR || status === HttpStatus.UNAUTHORIZED;

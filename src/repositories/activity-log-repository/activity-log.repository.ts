@@ -211,10 +211,7 @@ export class ActivityLogRepository
 		try {
 			return await this.getAllActivities({ startDate, endDate }, pagination);
 		} catch (error) {
-			this.logger.error(
-				`Error getting activities in date range: ${error.message}`,
-				error.stack,
-			);
+			this.logger.error(`Error getting activities in date range: ${error.message}`, error.stack);
 			throw error;
 		}
 	}
@@ -239,9 +236,7 @@ export class ActivityLogRepository
 	/**
 	 * Bulk log activities
 	 */
-	async logBulkActivities(
-		activitiesData: IActivityLogCreateData[],
-	): Promise<ActivityLogEntity[]> {
+	async logBulkActivities(activitiesData: IActivityLogCreateData[]): Promise<ActivityLogEntity[]> {
 		try {
 			const activities = this.activityLogRepository.create(
 				activitiesData.map(data => ({
@@ -272,11 +267,15 @@ export class ActivityLogRepository
 				.groupBy('activity_log.action');
 
 			if (startDate) {
-				queryBuilder.andWhere('activity_log.timestamp >= :startDate', { startDate });
+				queryBuilder.andWhere('activity_log.timestamp >= :startDate', {
+					startDate,
+				});
 			}
 
 			if (endDate) {
-				queryBuilder.andWhere('activity_log.timestamp <= :endDate', { endDate });
+				queryBuilder.andWhere('activity_log.timestamp <= :endDate', {
+					endDate,
+				});
 			}
 
 			const results = await queryBuilder.getRawMany();
@@ -286,10 +285,7 @@ export class ActivityLogRepository
 				count: parseInt(result.count, 10),
 			}));
 		} catch (error) {
-			this.logger.error(
-				`Error getting activity stats by action: ${error.message}`,
-				error.stack,
-			);
+			this.logger.error(`Error getting activity stats by action: ${error.message}`, error.stack);
 			throw error;
 		}
 	}
@@ -309,11 +305,15 @@ export class ActivityLogRepository
 				.groupBy('activity_log.subject');
 
 			if (startDate) {
-				queryBuilder.andWhere('activity_log.timestamp >= :startDate', { startDate });
+				queryBuilder.andWhere('activity_log.timestamp >= :startDate', {
+					startDate,
+				});
 			}
 
 			if (endDate) {
-				queryBuilder.andWhere('activity_log.timestamp <= :endDate', { endDate });
+				queryBuilder.andWhere('activity_log.timestamp <= :endDate', {
+					endDate,
+				});
 			}
 
 			const results = await queryBuilder.getRawMany();
@@ -323,10 +323,7 @@ export class ActivityLogRepository
 				count: parseInt(result.count, 10),
 			}));
 		} catch (error) {
-			this.logger.error(
-				`Error getting activity stats by subject: ${error.message}`,
-				error.stack,
-			);
+			this.logger.error(`Error getting activity stats by subject: ${error.message}`, error.stack);
 			throw error;
 		}
 	}
@@ -348,11 +345,15 @@ export class ActivityLogRepository
 				.addGroupBy('activity_log.country_name');
 
 			if (startDate) {
-				queryBuilder.andWhere('activity_log.timestamp >= :startDate', { startDate });
+				queryBuilder.andWhere('activity_log.timestamp >= :startDate', {
+					startDate,
+				});
 			}
 
 			if (endDate) {
-				queryBuilder.andWhere('activity_log.timestamp <= :endDate', { endDate });
+				queryBuilder.andWhere('activity_log.timestamp <= :endDate', {
+					endDate,
+				});
 			}
 
 			const results = await queryBuilder.getRawMany();
@@ -363,10 +364,7 @@ export class ActivityLogRepository
 				count: parseInt(result.count, 10),
 			}));
 		} catch (error) {
-			this.logger.error(
-				`Error getting activity stats by country: ${error.message}`,
-				error.stack,
-			);
+			this.logger.error(`Error getting activity stats by country: ${error.message}`, error.stack);
 			throw error;
 		}
 	}
@@ -386,11 +384,15 @@ export class ActivityLogRepository
 				.groupBy('activity_log.actor_type');
 
 			if (startDate) {
-				queryBuilder.andWhere('activity_log.timestamp >= :startDate', { startDate });
+				queryBuilder.andWhere('activity_log.timestamp >= :startDate', {
+					startDate,
+				});
 			}
 
 			if (endDate) {
-				queryBuilder.andWhere('activity_log.timestamp <= :endDate', { endDate });
+				queryBuilder.andWhere('activity_log.timestamp <= :endDate', {
+					endDate,
+				});
 			}
 
 			const results = await queryBuilder.getRawMany();
@@ -428,11 +430,15 @@ export class ActivityLogRepository
 				.orderBy('count', 'DESC');
 
 			if (startDate) {
-				queryBuilder.andWhere('activity_log.timestamp >= :startDate', { startDate });
+				queryBuilder.andWhere('activity_log.timestamp >= :startDate', {
+					startDate,
+				});
 			}
 
 			if (endDate) {
-				queryBuilder.andWhere('activity_log.timestamp <= :endDate', { endDate });
+				queryBuilder.andWhere('activity_log.timestamp <= :endDate', {
+					endDate,
+				});
 			}
 
 			if (limit) {
@@ -447,10 +453,7 @@ export class ActivityLogRepository
 				count: parseInt(result.count, 10),
 			}));
 		} catch (error) {
-			this.logger.error(
-				`Error getting activity stats by actor: ${error.message}`,
-				error.stack,
-			);
+			this.logger.error(`Error getting activity stats by actor: ${error.message}`, error.stack);
 			throw error;
 		}
 	}
@@ -634,13 +637,13 @@ export class ActivityLogRepository
 	/**
 	 * Create a filtered query builder
 	 */
-	private createFilteredQuery(
-		filters?: IActivityLogFilter,
-	): SelectQueryBuilder<ActivityLogEntity> {
+	private createFilteredQuery(filters?: IActivityLogFilter): SelectQueryBuilder<ActivityLogEntity> {
 		const queryBuilder = this.activityLogRepository.createQueryBuilder('activity_log');
 
 		if (filters?.subject) {
-			queryBuilder.andWhere('activity_log.subject = :subject', { subject: filters.subject });
+			queryBuilder.andWhere('activity_log.subject = :subject', {
+				subject: filters.subject,
+			});
 		}
 
 		if (filters?.subjectId) {
@@ -662,7 +665,9 @@ export class ActivityLogRepository
 		}
 
 		if (filters?.action) {
-			queryBuilder.andWhere('activity_log.action = :action', { action: filters.action });
+			queryBuilder.andWhere('activity_log.action = :action', {
+				action: filters.action,
+			});
 		}
 
 		if (filters?.actorId) {

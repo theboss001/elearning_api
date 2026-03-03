@@ -51,8 +51,7 @@ export class AppJwtService {
 
 	async generateEmailVerificationToken(payload: Record<string, any>): Promise<string> {
 		const secret = this.envConfigService.getJwtEmailVerificationSecret();
-		const expiresIn =
-			this.envConfigService.getJwtEmailVerificationTokenExpiresIn() as StringValue;
+		const expiresIn = this.envConfigService.getJwtEmailVerificationTokenExpiresIn() as StringValue;
 		return await this.generateToken(payload, secret, expiresIn);
 	}
 

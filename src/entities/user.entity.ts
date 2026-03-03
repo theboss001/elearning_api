@@ -266,7 +266,11 @@ export class UserEntity extends ApplicationEntity {
 	@Column({ name: 'refresh_token', type: 'varchar', nullable: true })
 	refreshToken?: string;
 
-	@Column({ name: 'last_refresh_token_issued_at', type: 'timestamp', nullable: true })
+	@Column({
+		name: 'last_refresh_token_issued_at',
+		type: 'timestamp',
+		nullable: true,
+	})
 	lastRefreshTokenIssuedAt?: Date;
 
 	@Column({ name: 'is_revoked', type: 'boolean', default: false })

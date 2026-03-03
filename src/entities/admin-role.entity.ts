@@ -14,7 +14,10 @@ export enum AdminRoleName {
 	COMMUNITY_MANAGER = 'COMMUNITY_MANAGER',
 }
 
-@Entity({ name: 'admin_role', comment: 'Department-level administrative roles' })
+@Entity({
+	name: 'admin_role',
+	comment: 'Department-level administrative roles',
+})
 @Unique(['name'])
 export class AdminRoleEntity extends ApplicationEntity {
 	@Index()

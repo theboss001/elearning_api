@@ -210,10 +210,7 @@ export async function CountriesSeed(dataSource: DataSource) {
 
 					langId = updatedLanguage?.id ?? existingLanguage[0].id;
 				} else {
-					const [insertedLanguage] = await queryRunner.query(
-						insertLanguageSql,
-						languageValues,
-					);
+					const [insertedLanguage] = await queryRunner.query(insertLanguageSql, languageValues);
 
 					langId = insertedLanguage?.id;
 				}

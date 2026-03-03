@@ -16,19 +16,13 @@ export class GetInstructorsByExpertiseHandler implements IQueryHandler<GetInstru
 		this.logger.log(`Fetching instructors with expertise: ${expertiseArea}`);
 
 		try {
-			const instructors =
-				await this.instructorsRepository.getInstructorsByExpertise(expertiseArea);
+			const instructors = await this.instructorsRepository.getInstructorsByExpertise(expertiseArea);
 
-			this.logger.log(
-				`Found ${instructors.length} instructors with expertise ${expertiseArea}`,
-			);
+			this.logger.log(`Found ${instructors.length} instructors with expertise ${expertiseArea}`);
 
 			return instructors;
 		} catch (error) {
-			this.logger.error(
-				`Error fetching instructors by expertise: ${error.message}`,
-				error.stack,
-			);
+			this.logger.error(`Error fetching instructors by expertise: ${error.message}`, error.stack);
 			throw new InternalServerErrorException('Failed to fetch instructors by expertise');
 		}
 	}

@@ -36,7 +36,10 @@ export class TypeOrmUnitOfWork implements IUnitOfWork {
 	async execute<T>(
 		queryRunnerId: string,
 		callback: () => Promise<T>,
-		options?: { replicationMode: ReplicationMode; isolationLevel: IsolationLevel },
+		options?: {
+			replicationMode: ReplicationMode;
+			isolationLevel: IsolationLevel;
+		},
 		afterRollback?: () => Promise<void>,
 	): Promise<T> {
 		let queryRunner: QueryRunner;
@@ -107,9 +110,7 @@ export class TypeOrmUnitOfWork implements IUnitOfWork {
 		const queryRunner = this.queryRunners.get(queryRunnerId);
 
 		if (!queryRunner)
-			throw new Error(
-				`Unable to find stored queryRunner with queryRunnerId: ${queryRunnerId}`,
-			);
+			throw new Error(`Unable to find stored queryRunner with queryRunnerId: ${queryRunnerId}`);
 
 		return queryRunner;
 	}

@@ -29,19 +29,34 @@ export class ActivityLogEntity extends ApplicationEntity implements IActivityLog
 	@Column({ type: 'jsonb', nullable: true })
 	metadata?: Record<string, any>;
 
-	@Column({ name: 'country_name', type: 'varchar', length: 255, nullable: false })
+	@Column({
+		name: 'country_name',
+		type: 'varchar',
+		length: 255,
+		nullable: false,
+	})
 	countryName: string;
 
 	@Column({ name: 'actor_id', type: 'uuid', nullable: true })
 	actorId?: string;
 
-	@Column({ name: 'actor_type', type: 'enum', enum: ActorTypeEnum, nullable: false })
+	@Column({
+		name: 'actor_type',
+		type: 'enum',
+		enum: ActorTypeEnum,
+		nullable: false,
+	})
 	actorType: ActorTypeEnum;
 
 	@Column({ type: 'varchar', length: 255, nullable: true })
 	device?: string;
 
-	@Column({ name: 'user_agent', type: 'varchar', length: 255, nullable: true })
+	@Column({
+		name: 'user_agent',
+		type: 'varchar',
+		length: 255,
+		nullable: true,
+	})
 	userAgent?: string;
 
 	@ManyToOne(() => CountryEntity, country => country.activityLogs)
