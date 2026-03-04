@@ -1,3 +1,4 @@
+import { CreateInstructorCommand } from '@app/instructors/commands';
 import { UserBecameInstructorEvent } from '@app/instructors/events/cmd/user-became-instructor.event';
 import { InstructorOnboardingGateway } from '@app/instructors/services/instructor-onboarding.gateway';
 import { CreateUserCommand } from '@app/users';
@@ -27,13 +28,6 @@ export class InstructorSignupHandler implements ICommandHandler<
 	async execute(command: InstructorSignupCommand): Promise<InstructorSignupResult> {
 		const { payload, lang } = command;
 
-		if (!payload?.user) {
-			throw new BadRequestException({
-				message: 'common.validation.missingUserData',
-				error: 'InvalidInstructorSignupPayload',
-			});
-		}
-
 		if (!payload?.profile) {
 			throw new BadRequestException({
 				message: 'common.validation.missingProfileData',
@@ -41,8 +35,65 @@ export class InstructorSignupHandler implements ICommandHandler<
 			});
 		}
 
+		const profile = payload.profile;
+
+		// Existing user: profile.userId set → create instructor only (sync)
+		if (profile.userId) {
+			return this.registerExistingUserAsInstructor(profile, lang);
+		}
+
+		// New user: user payload required → create user then instructor via saga (async)
+		if (!payload.user) {
+			throw new BadRequestException({
+				message: 'common.validation.missingUserData',
+				error: 'InvalidInstructorSignupPayload',
+			});
+		}
+
 		const user = await this.createUser(payload, lang);
-		const instructor = await this.createInstructorProfile(user, payload.profile, lang);
+		const instructor = await this.createInstructorProfile(user, profile, lang);
+
+		return {
+			user: this.sanitizeUser(user),
+			instructor: this.sanitizeInstructor(instructor),
+		};
+	}
+
+	private async registerExistingUserAsInstructor(
+		profile: InstructorSignupProfileDto,
+		lang?: string,
+	): Promise<InstructorSignupResult> {
+		const createCommand = new CreateInstructorCommand({
+			userId: profile.userId!,
+			firstName: profile.firstName,
+			lastName: profile.lastName,
+			profilePictureUrl: profile.profilePictureUrl,
+			expertiseArea: profile.expertiseArea,
+			specializations: profile.specializations,
+			countryId: profile.countryId,
+			educationLevel: profile.educationLevel,
+			certifications: profile.certifications,
+			experienceYear: profile.experienceYear,
+			bio: profile.bio,
+			timezone: profile.timezone,
+			teachingStyle: profile.teachingStyle,
+			contentFormatPreferences: profile.contentFormatPreferences,
+			contactEmail: profile.contactEmail,
+			website: profile.website,
+			socialLinks: profile.socialLinks,
+			languageIds: profile.languageIds,
+			lang,
+		});
+
+		const instructor = await this.commandBus.execute(createCommand);
+		const user = instructor.user;
+
+		if (!user) {
+			throw new BadRequestException({
+				message: 'common.validation.userNotFound',
+				error: 'UserNotFound',
+			});
+		}
 
 		return {
 			user: this.sanitizeUser(user),

@@ -6,7 +6,7 @@
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
-    "build": "npx nest build && if [ -d src/common/email/templates ]; then mkdir -p dist/common/email && cp -r src/common/email/templates dist/common/email/; fi",
+    "build": "nest build && (test -d src/common/email/templates && mkdir -p dist/common/email && cp -r src/common/email/templates dist/common/email/ || true)",
     "format": "prettier --write \"src/**/*.ts\"",
     "lint": "eslint \"src/**/*.ts\" --fix",
     "start": "nest start",
@@ -50,13 +50,13 @@
     "pg-query-stream": "^4.12.0",
     "reflect-metadata": "^0.2.0",
     "resend": "^6.9.1",
+    "@nestjs/cli": "^11.0.16",
     "rxjs": "^7.8.1",
     "slonik": "^48.10.0",
     "typeorm": "^0.3.28",
     "validator": "^13.15.26"
   },
   "devDependencies": {
-    "@nestjs/cli": "^11.0.16",
     "@nestjs/schematics": "^11.0.9",
     "@nestjs/testing": "^11.1.13",
     "@types/cookie-parser": "^1.4.10",
