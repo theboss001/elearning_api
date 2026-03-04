@@ -6,7 +6,7 @@
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
-    "build": "nest build && (test -d src/common/email/templates && mkdir -p dist/common/email && cp -r src/common/email/templates dist/common/email/ || true)",
+    "build": "nest build",
     "format": "prettier --write \"src/**/*.ts\"",
     "lint": "eslint \"src/**/*.ts\" --fix",
     "start": "nest start",
